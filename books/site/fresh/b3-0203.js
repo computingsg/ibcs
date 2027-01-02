@@ -60,9 +60,9 @@
   }
   // the kinds of the book: how each is built, which of the three methods it writes, and a sentence that says so
   var BOOK = {
-    Claw: { obj: 'claw', the: 'the claw machine', more: function (r) { return String(r.int(2, 6)); }, ins: false, say: '`Claw` is the claw machine of the book. Of the three methods that the loop calls, it writes only `press()`.' },
-    Ride: { obj: 'rocket', the: 'the rocket', more: function (r) { return '"' + r.pick(['jingle', 'march', 'chimes']) + '", ' + r.pick([45, 60, 90]); }, ins: true, say: '`Ride` is the kiddy ride of the book, and the rocket is one. Of the three methods that the loop calls, it writes `insert_coin()` and `press()`. Its `insert_coin()` calls the one of `Machine`.' },
-    Chair: { obj: 'chair', the: 'the massage chair', more: function (r) { return String(r.pick([3, 5, 8])); }, ins: false, say: '`Chair` is the massage chair of the book. Of the three methods that the loop calls, it writes only `press()`.' }
+    Claw: { obj: 'claw', the: 'the claw machine', more: function (r) { return String(r.int(2, 6)); }, ins: false, say: '`Claw` is the claw machine of the book. Of the three methods that the loop calls, `Claw` writes only `press()`.' },
+    Ride: { obj: 'rocket', the: 'the rocket', more: function (r) { return '"' + r.pick(['jingle', 'march', 'chimes']) + '", ' + r.pick([45, 60, 90]); }, ins: true, say: '`Ride` is the kiddy ride of the book, and the rocket is one. Of the three methods that the loop calls, `Ride` writes `insert_coin()` and `press()`, and its `insert_coin()` calls the one of `Machine`.' },
+    Chair: { obj: 'chair', the: 'the massage chair', more: function (r) { return String(r.pick([3, 5, 8])); }, ins: false, say: '`Chair` is the massage chair of the book. Of the three methods that the loop calls, `Chair` writes only `press()`.' }
   };
   var BODIES = { coin: 1, press: 1, two: 2 };   // coins that go in for each turn of the loop
   kind('B3.2.3', {

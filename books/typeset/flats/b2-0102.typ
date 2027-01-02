@@ -124,12 +124,13 @@ At 07:06 the neighbour in \#10-123 answers. This unit has seven characters, so #
 #land(1)
 Questions 1 and 2 use the first ruler of this flat: the line of 07:05.
 #Q(1)[
-  Fill in what each slice gives. Where a space is taken, draw it like this: #sp
+  Fill in what each slice gives. Where a space is taken, draw it like this: #sp #h(1fr) #text(size: 8.8pt, fill: soft-ink)[One mark for each letter.]
+  #let row(letter, slice) = [#box(width: 6.5mm, letter)#k(slice)]
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     grid(columns: (1fr, 1fr), column-gutter: 4mm,
-      half((1fr, 30mm, 17mm), ([the slice], [it gives], [characters]), (k("line[6:12]"), hand(size: 9.6pt)[\#04-02], hand(size: 9.6pt)[6], k("line[6:11]"), [], [], k("line[7:12]"), [], [])),
-      half((1fr, 30mm, 17mm), ([the slice], [it gives], [characters]), (k("line[14:22]"), [], [], k("line[23:]"), [], [], k("line[12:14]"), [], [])))
+      half((1fr, 30mm, 17mm), ([the slice], [it gives], [characters]), (row([], "line[6:12]"), hand(size: 9.6pt)[\#04-02], hand(size: 9.6pt)[6], row([(a)], "line[6:11]"), [], [], row([], "line[7:12]"), [], [])),
+      half((1fr, 30mm, 17mm), ([the slice], [it gives], [characters]), (row([(b)], "line[14:22]"), [], [], row([], "line[23:]"), [], [], row([(c)], "line[12:14]"), [], [])))
   })
 ]
 #Q(2, parts: true)[
@@ -148,14 +149,16 @@ Questions 1 and 2 use the first ruler of this flat: the line of 07:05.
   #ruler(D.chat.c, w: 5.5mm, tall: 5.6mm, size: 8.8pt, num: 5.8pt)
   #v(-0.6mm)
   #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, left + top),
-    table(columns: (17mm, 21mm, 44mm), rows: (auto,) + (6.6mm,) * 5, align: (center + horizon, left + horizon, left + horizon), inset: (x: 4pt, y: 2.6pt),
-      ..thead([after line], [the name], [its value]),
-      [2], [`cut`], [], [3], [`unit`], [], [4], [`message`], [], [5], [`floor`], [], [6], [`label`], []),
+    table(columns: (8mm, 17mm, 21mm, 42mm), rows: (auto,) + (6.6mm,) * 5, align: (center + horizon, center + horizon, left + horizon, left + horizon), inset: (x: 4pt, y: 2.6pt),
+      ..thead([], [after line], [the name], [its value]),
+      [(a)], [2], [`cut`], [], [], [3], [`unit`], [], [(b)], [4], [`message`], [], [], [5], [`floor`], [], [], [6], [`label`], []),
     {
-      v(6.5mm)
-      [Line 7 prints #blank(w: 58mm)]
-      v(2.2mm)
-      [Line 8 prints #blank(w: 58mm)]
+      v(1mm)
+      [(c) Line 7 prints #linebreak() #blank(w: 60mm)]
+      v(-0.4mm)
+      [#hide[(c)] Line 8 prints #linebreak() #blank(w: 60mm)]
+      v(0.6mm)
+      text(size: 8.8pt, fill: soft-ink)[One mark for each letter.]
     })
 ]
 
@@ -164,7 +167,7 @@ Questions 4 and 5 use the eight lines of the worked example.
 #Q(4, parts: true)[
   At 07:10 the chat itself adds a line, and this line has no colon after the unit: #h(2mm) #bubble(D.chat.d)
   #part("a", m: 1)[`find` finds no #k("\": \""), so `cut` is #blank(w: 12mm).]
-  #part("b", m: 1)[In a Python slice, −1 means the last position, and a slice stops before its end. \ So `unit` is #blank(w: 56mm).]
+  #part("b", m: 1)[In a slice, Python takes this number as the last position, and a slice stops before its end. \ So `unit` is #blank(w: 56mm).]
   #part("c", m: 1)[Python goes on and prints #k(D.nomark.prints.at(0)). The Java stops at line 3 with an error. Which would you rather have, if you looked after the bot? Why? #ln(1)]
 ]
 #Q(5, parts: true)[
@@ -195,19 +198,19 @@ Questions 4 and 5 use the eight lines of the worked example.
       part("a", m: 1)[The program prints #blank(w: 28mm).]
       part("b", m: 1)[Why like that? What happened to the two new strings? #ln(1)]
     })
-  #part("c", m: 1)[Write line 2 again, so that `message` becomes `NOT ME.` #h(2mm) #blank(w: 56mm)]
+  #part("c", m: 1)[Write line 2 again, with `upper`, so that `message` becomes `NOT ME.` #blank(w: 46mm)]
 ]
 
 #land(3)
 #Q(8, parts: true)[
-  The QR code on the first page of this flat holds an address. Here it is on a ruler, in a variable called `url`.
+  The QR code on the first page of this flat holds an address. Here it is on a ruler, as the string `url`.
   #ruler(D.url, w: 3.9mm, tall: 5.2mm, size: 7.4pt, num: 5pt)
   #part("a", m: 1)[#k("url.find(\"u\")") is #blank(w: 12mm) #h(1fr) and #k("url.find(\"u=\")") is #blank(w: 12mm). #h(1fr)]
   #part("b", m: 1)[With #k("mark = url.find(\"u=\")"), the slice #k("url[mark + 2:]") is #blank(w: 22mm).]
   #part("c", m: 1)[#k("url[8:20]") is #blank(w: 36mm).]
 ]
 #Q(9, parts: true)[
-  On the site, every flat also has a short name. For this flat, #k("code = \"B2.1.2\""), and the short name is `B2-0102`. Two pupils make it from the code.
+  Inside the site, every flat also has a short name. For this flat, #k("code = \"B2.1.2\""), and the short name is `B2-0102`. Two pupils make it from the code.
   #v(0.2mm)
   #grid(columns: (auto, 1fr), column-gutter: 3mm, row-gutter: 1.6mm, align: (left + horizon, left + horizon),
     cond([WAY 1], weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em), k("name = code[0:2] + \"-0\" + code[3] + \"0\" + code[5]"),
@@ -218,13 +221,16 @@ Questions 4 and 5 use the eight lines of the worked example.
 ]
 #Q(10)[
   #grid(columns: (1fr, auto), column-gutter: 7mm, align: (left + top, left + top),
-    [Gostan means reverse. Here #k("word = \"mooncake\""). Each slice gave the word beside it. Write the positions above the boxes, then fill in the numbers.],
+    [Gostan means reverse. Here #k("word = \"mooncake\""). Each slice gave the word beside it. Write the positions above the boxes, then fill in the numbers. One mark for each letter.],
     move(dy: -1.4mm, ruler(D.word, w: 6mm, tall: 6mm, numbers: false, room: 4.2mm)))
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
-    grid(columns: (1fr, 1.3fr), column-gutter: 4mm,
-      half((1fr, 16mm), ([the slice], [it gives]), ([`word[`#blank(w: 7mm)`:`#blank(w: 7mm)`]`], [`moon`], [`word[`#blank(w: 7mm)`:]`], [`cake`], [`word[`#blank(w: 7mm)`:`#blank(w: 7mm)`]`], [`on`])),
-      half((1fr, 16mm), ([the slices], [they give]), ([`word[`#blank(w: 7mm)`]`], [`k`], [`word[0] + word[`#blank(w: 7mm)`:]`], [`make`], [`word[`#blank(w: 7mm)`] + word[1:3] + word[`#blank(w: 7mm)`]`], [`cook`])))
+    table(columns: (7mm, 1fr, 17mm, 1.5fr, 17mm), rows: (auto,) + (6mm,) * 3, align: (left + horizon, left + horizon, center + horizon, left + horizon, center + horizon), inset: (x: 3.4pt, y: 2.4pt),
+      stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
+      ..thead([], [the slice], [it gives], [the slice], [it gives]),
+      [(a)], [`word[`#blank(w: 7mm)`:`#blank(w: 7mm)`]`], [`moon`], [`word[`#blank(w: 7mm)`:]`], [`cake`],
+      [(b)], [`word[`#blank(w: 7mm)`:`#blank(w: 7mm)`]`], [`on`], [`word[`#blank(w: 7mm)`]`], [`k`],
+      [(c)], [`word[0] + word[`#blank(w: 7mm)`:]`], [`make`], [`word[`#blank(w: 7mm)`] + word[1:3] + word[`#blank(w: 7mm)`]`], [`cook`])
   })
 ]
 #sec([Jio a friend], [set your own question], note: [Work out the answer first. Then swap books and mark each other's answers.])
@@ -246,7 +252,7 @@ Turn the dial of question 10: choose a word of six letters or more that hides tw
 ]
 
 #sec([Knock next door], [other points of view], note: [The same idea looks different from each flat. Knock on at least two doors.])
-#K(1)[Inside the machine, every character is a number: `A` is 65, `U` is 85 and `a` is 97. The bot sorts three words by these numbers, and `Uncle` comes before `auntie`. Why like that? What should the bot do to each word before it compares?][#ln(2)]
+#K(1)[Inside the machine, every character is a number: `A` is 65, `U` is 85 and `a` is 97. The bot sorts `auntie`, `lift` and `Uncle` by these numbers, and `Uncle` comes first. Why like that? What should the bot do to each word before it compares?][#ln(2)]
 #K(2)[Zhng the bot. It should greet each neighbour by floor, as in #k("Good morning, floor 10!") Write the lines that make this greeting from any line of the chat. Use Python or Java.][#ln(3)]
 #v(1fr)
 #align(right, text(size: 8.8pt, fill: soft-ink)[Meanwhile, in the chat: #h(2mm) #bubble(D.chat.later)])
@@ -277,7 +283,7 @@ Turn the dial of question 10: choose a word of six letters or more that hides tw
       text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
-      Gostan a string. In Python, #k("word[::-1]") gives a word backwards, so #k("\"gostan\"[::-1]") is `natsog`. Some words do not mind: noon, kayak and malam (night, in Malay). Malayalam, a language of south India, is one more, with a small m.
+      Gostan a string. In Python, #k("word[::-1]") gives a word backwards, so #k("\"gostan\"[::-1]") is `natsog`. Some words stay the same: noon, kayak and malam (night, in Malay). Malayalam, a language of south India, is one more, if it starts with a small m.
     ]
   })
 
@@ -287,7 +293,7 @@ Turn the dial of question 10: choose a word of six letters or more that hides tw
 - When a method gives back a new string, say where the new string is kept.
 
 #v(1fr)
-#next-door-line[Next door, the bot meets a line that it cannot read.]
+#next-door-line[A program meets a line that it cannot read.]
 ]
 
 #let key = keyplan(

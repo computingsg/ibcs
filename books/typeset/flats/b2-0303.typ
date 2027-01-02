@@ -151,7 +151,7 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1, parts: true)[
-  Three more bowls. For each one, follow the program of the first page from its first test.
+  Three more bowls. For each one, follow the program of the first worked example from its first test.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((40mm, 1fr, 1fr, 1fr), ([batter at the start], [tests asked], [passes], [it prints]),
@@ -162,12 +162,12 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
   #part("b", m: 1)[For which bowl does the body never run? #blank(w: 14mm) ml. #h(2mm) How many tests are asked for it? #blank(w: 9mm)]
 ]
 #Q(2, parts: true)[
-  A cousin writes line 3 as #k("while batter > " + str(D.ladle) + ":"). Like that also can?
+  In line 3 a cousin writes #k("while batter > " + str(D.ladle) + ":") instead. Like that also can?
   #part("a", m: 2)[Bowl of #D.bowls.at(0) ml: the cousin's program prints #blank(w: 9mm) #blank(w: 9mm). #h(3mm) Bowl of #D.bowls.at(1) ml: it prints #blank(w: 9mm) #blank(w: 9mm).]
   #part("b", m: 1)[The two tests differ only when exactly #blank(w: 10mm) ml is left in the bowl. \ Then the cousin's program stops with one #blank(w: 20mm) of batter still in the bowl.]
 ]
 #Q(3, parts: true)[
-  The counting program (second page) gets a bowl of only #D.count_bowl ml: line 1 is now #k("batter = " + str(D.count_bowl)).
+  The counting program, with its `for` loop, gets a bowl of only #D.count_bowl ml: line 1 is now #k("batter = " + str(D.count_bowl)).
   #part("a", m: 1)[The last line that it prints is #blank(w: 9mm) #blank(w: 12mm).]
   #part("b", m: 1)[Here the `while` program prints #blank(w: 9mm) #blank(w: 9mm). Which loop looked at the bowl? #blank(w: 18mm)]
   #part("c", m: 1)[Tick the loop to choose. \ The number of passes is known before the loop starts: #h(1mm) #tick-box `for` #h(2mm) #tick-box `while` \ The number of passes depends on what happens inside the loop: #h(1mm) #tick-box `for` #h(2mm) #tick-box `while`]
@@ -188,7 +188,7 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
 
 #page-end()
 #Q(5, parts: true)[
-  The gecko has two tries at the Python program of the first page. The bowl holds #D.bowl ml. \
+  The gecko has two tries at the first worked example, in Python. The bowl holds #D.bowl ml. \
   *Try 1.* It moves line 2, #k("made = 0"), into the loop, as the first line of the body.
   #part("a", m: 1)[Now the program prints #blank(w: 9mm) #blank(w: 9mm).]
   #part("b", m: 1)[At the start of every pass, `made` is set to #blank(w: 9mm). So a start value belongs #blank(w: 20mm) the loop.]
@@ -203,7 +203,7 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
   #part("b", m: 1)[With a bowl of 2000 ml, the new program prints #blank(w: 9mm) #blank(w: 12mm).]
   #part("c", m: 1)[After the loop, which test tells the program that the tin is full? #blank(w: 34mm)]
 ]
-#Q(7)[
+#Q(7, parts: true)[
   Can the body of each loop run no times at all? The last loop is Java.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, grid(columns: (98mm, 1fr), column-gutter: 6mm, align: (left + top, left + horizon),
     {
@@ -211,7 +211,8 @@ A wafer goes over the fire first, and then Grandma looks at it. So the test stan
       ruled((1fr, 14mm, 15mm), ([the loop], [can], [cannot]),
         ("while batter >= 20:", "for wafer in range(1, 5):", "for wafer in range(n):", "for name in orders:", "do { ... } while (colour < 100);").map(x => (k(x), tick-box, tick-box)).flatten(), row-h: 5.5mm)
     },
-    [Tick one box in each row. \ Then write a value of `orders` for which its loop runs no times. If there is no such value, write a cross. \ #k("orders =") #blank(w: 22mm)]))
+    [#part("a", m: 2)[Tick one box in each row.]
+     #part("b", m: 1)[Write a value of `orders` for which its loop runs no times. If there is no such value, write a cross. \ #k("orders =") #blank(w: 22mm)]]))
 ]
 #Q(8, parts: true)[
   Some wafers come back for a second toasting, so `colour` can start above 0. A cousin puts the test at the top: #k("while colour < " + str(D.golden) + ":") with the body #k("colour = colour + " + str(D.toast_step)).
@@ -299,7 +300,7 @@ Think of something you do again and again on the way to school: steps to climb, 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same loop looks different from each flat. Knock on at least two doors.])
 #K(1)[
-  A processor has no `while`. It has a compare and a jump. This is the loop of the first page, as the machine runs it. Step 4 has lost its number.
+  A processor has no `while`. It has a compare and a jump. This is the loop of the first worked example, as the machine runs it. Step 4 has lost its number.
   #steps("if batter < 20, jump to step 5", "batter = batter - 20", "made = made + 1", "jump to step ?", "print made and batter")
 ][Step 4 jumps to step #blank(w: 9mm). For #D.bowl ml, step 1 runs #blank(w: 9mm) times and step 4 runs #blank(w: 9mm) times.]
 #K(2)[
@@ -310,7 +311,7 @@ Think of something you do again and again on the way to school: steps to climb, 
 ][With four moulds, a tin takes #blank(w: 12mm) minutes. \ A program has one mould only: its passes come one after another. Three tins, #D.tin_holds wafers in a tin, 2 folds for each wafer: the line inside all three loops runs #blank(w: 14mm) times.]
 #K(7)[
   In 1843 Ada Lovelace wrote about a machine that was never finished. She called a group of operations that is repeated a “cycle”, and a cycle inside a cycle a “cycle of cycles”. A hundred years later, the Harvard Mark I read its program from a punched paper tape. To repeat a part, the end of the tape was joined to its beginning: a real loop.
-][Which listing of the second page is a cycle of cycles? #blank(w: 40mm) \ A ring of tape goes round for ever. Which part of a `while` loop did it lack? #blank(w: 30mm)]
+][Which of the four worked examples is a cycle of cycles? #blank(w: 40mm) \ A ring of tape goes round for ever. Which part of a `while` loop does it lack? #blank(w: 30mm)]
 #K(10)[
   #grid(columns: (1fr, 58mm), column-gutter: 5mm, align: (left + top, left + top),
     [A question asks for the total of `evenings`, for four marks. *A* The total starts at 0 before the loop. *B* The loop visits every item. *C* Each item is added to the total inside the loop. *D* The total is output after the loop. One candidate writes the code on the right.],
@@ -318,13 +319,13 @@ Think of something you do again and again on the way to school: steps to climb, 
 ][The answer earns the marks #blank(w: 26mm), and it outputs #blank(w: 12mm).]
 
 #v(1fr)
-#sec([Relak one corner], [a loop on every poster])
+#sec([Relak one corner], [the loop on a poster])
 #grid(columns: (78mm, 1fr), column-gutter: 8mm, align: (left + horizon, left + horizon),
   notice([Corridor notice], turn: -1deg)[Charcoal stove in use outside \#03-03 this Saturday, from 9 a.m. While batter lasts. Broken ones are free for helpers.],
   {
     set text(size: 9.3pt)
     set par(leading: 0.56em)
-    [“While stocks last” is the loop on every shop poster. The test comes first, and nobody knows the number of passes. \ What is the body of that loop? And which line of this flat says “broken ones are free”?]
+    [“While stocks last” is the loop on many shop posters. The test comes first, and nobody knows the number of passes. \ What is the test of that loop, and what is its body?]
   })
 
 #page-end()

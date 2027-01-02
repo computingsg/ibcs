@@ -966,7 +966,7 @@
      "p": "b"
     }
    ],
-   "tag": "example or non-example",
+   "tag": "who gave the answer",
    "keeps": "one call, two answers"
   },
   {
@@ -1371,7 +1371,7 @@
      ]
     }
    ],
-   "tag": "the defining feature",
+   "tag": "where the call stands",
    "keeps": "what chooses the method"
   },
   {
@@ -1630,7 +1630,12 @@
           "overwrote",
           "overwritesit",
           "hasoverwritten",
-          "takesitsplace"
+          "takesitsplace",
+          "writesover",
+          "redefines",
+          "redefined",
+          "rebinds",
+          "supersedes"
          ],
          "d": "replaces",
          "t": [
@@ -1665,6 +1670,26 @@
           {
            "v": "erases",
            "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "cancels",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "wipesout",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "changes",
+           "say": "Nearly. Which word says that one thing comes in the place of another?"
+          },
+          {
+           "v": "hides",
+           "say": "What is hidden is still there. After the second `def`, does the class still have the first method?"
+          },
+          {
+           "v": "shadows",
+           "say": "What is hidden is still there. After the second `def`, does the class still have the first method?"
           }
          ],
          "w": "long"
@@ -1717,7 +1742,7 @@
      "why": "A `def` is a statement that binds a name. The second `def` binds `insert_coin` again, so the class has one method, the one with `n`. The call with 3 works. The call without a value has nothing for `n`. Java keeps both methods and picks by the arguments."
     }
    ],
-   "tag": "the level of detail",
+   "tag": "one name, two `def`s",
    "keeps": "the calls, with and without 3"
   },
   {
@@ -1944,11 +1969,11 @@
           },
           {
            "v": "nothing",
-           "say": "The torch has no parent. Read the three lines of its class."
+           "say": "That is what a plain `Machine` says, and the torch is no machine. Read the three lines of its class."
           },
           {
            "v": "\"nothing\"",
-           "say": "The torch has no parent. Read the three lines of its class."
+           "say": "That is what a plain `Machine` says, and the torch is no machine. Read the three lines of its class."
           }
          ],
          "w": "long"
@@ -1990,15 +2015,21 @@
           "insert_coin()method",
           "method insert_coin()",
           "method named insert_coin()",
+          "attribute insert_coin()",
           "insert_coin method",
           "method insert_coin",
           "method named insert_coin",
+          "attribute insert_coin",
           "insertCoin()method",
           "method insertCoin()",
           "method named insertCoin()",
+          "attribute insertCoin()",
           "insertCoin method",
           "method insertCoin",
-          "method named insertCoin"
+          "method named insertCoin",
+          "attribute insertCoin",
+          "insert_coin(self)",
+          "attribute'insert_coin'"
          ],
          "d": "insert_coin()",
          "code": true,
@@ -2022,6 +2053,14 @@
           {
            "v": "coin",
            "say": "Nearly. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "coins",
+           "say": "Nearly. Python looks for a method as each line runs. Which call of the loop comes first in a turn?"
+          },
+          {
+           "v": "insert coin",
+           "say": "Nearly. Write the name as the code writes it."
           },
           {
            "v": "label",
@@ -2080,7 +2119,7 @@
      "why": "In (a) no coin goes in, so the two machines answer \"no coin\" and the torch answers \"light\": one call, the `press()` of three classes. Python looks for the method in the object as the line runs. Java checks the row before the run, and `Torch` is no kind of `Machine`. The loop of the round also needs `insert_coin()` and `get_label()`, which a torch does not have."
     }
    ],
-   "tag": "the borderline case",
+   "tag": "a button, and no machine",
    "keeps": "the loop and the call"
   },
   {
@@ -3118,5 +3157,6 @@
    ]
   }
  ],
- "hl": true
+ "hl": true,
+ "kinds": [["row",1],["holds",3],["tryout",4],["child",5],["twice",6],["slip",7],["typed",10]]
 }

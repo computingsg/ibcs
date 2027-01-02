@@ -83,7 +83,7 @@
 ]
 
 #Q(4)[
-  For one shelf the volunteer keeps a queue of days, front first, in the order in which the packs came: #h(1mm) #k("line = deque(" + as-list(D.line) + ")") #h(1mm) Think of the two rules of the first page.
+  For one shelf the volunteer keeps a queue of days, front first, in the order in which the packs came: #h(1mm) #k("line = deque(" + as-list(D.line) + ")") #h(1mm) Think of the two rules of the Food Agency.
   #part("a", m: 1)[First in, first out takes day #h(1mm) #count-box() #h(4mm) First expiry, first out takes day #h(1mm) #count-box()]
   #part("b", m: 1)[So she keeps a list in order of days, #k(as-list(D.by_day)), and takes from the front. A new pack of day #D.new_day goes in behind the other #D.new_day: at index #blank(w: 9mm), and #blank(w: 9mm) packs move back.]
   #part("c", m: 1)[Like that also can? Less food is wasted this way. Is this list still a queue? Say why. #lines(1, gap: 6.4mm)]
@@ -91,9 +91,9 @@
 
 #Q(5)[
   Each evening the volunteer throws away every pack whose day is before `today`. She adds its day to a list, `log`, and makes its place empty.
-  #part("a", m: 1)[*State* the number of packs of the first page that she throws away when #k("today = " + str(D.today)) #h(2mm) #count-box()]
+  #part("a", m: 1)[*State* how many packs in the picture of the fridge she throws away when #k("today = " + str(D.today)) #h(2mm) #count-box()]
   #part("b", m: 3)[*Construct* code that does this job for the whole fridge. `log` starts as an empty list. #v(0.6mm) #code-paper(rows: 6)]
-  #part("c", m: 1)[A first try had the loops of the first page, #k(D.py_try.at(0)) and #k(D.py_try.at(1).trim()), and emptied a place with #k(D.py_try.last().trim()). The log filled up, and the fridge stayed full. *Explain* why. #lines(1, gap: 6.4mm)]
+  #part("c", m: 1)[A first try used the printed loops, #k(D.py_try.at(0)) and #k(D.py_try.at(1).trim()), and emptied a place with #k(D.py_try.last().trim()). The log filled up, and the fridge did not change. *Explain* why. #lines(1, gap: 6.4mm)]
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

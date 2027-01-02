@@ -102,7 +102,7 @@
        "t": [
         {
          "v": 5,
-         "say": "The empty line comes first. `int` cannot read text with no digits in it."
+         "say": "Look at the lines before that one. Can `int` read text with no digits in it?"
         },
         {
          "v": 3,
@@ -117,7 +117,7 @@
        "t": [
         {
          "v": 18,
-         "say": "Line 3 of the file is read now: 10 + 8 + 20."
+         "say": "Line 3 of the file is read now, so its 20 is in the total too."
         }
        ]
       },
@@ -128,7 +128,7 @@
        "t": [
         {
          "v": 38,
-         "say": "It goes on after the bad lines, and adds the 6."
+         "say": "This program goes on after a bad line. Is there a good line further down?"
         },
         {
          "v": 54,
@@ -136,7 +136,7 @@
         },
         {
          "v": 24,
-         "say": "Line 3 of the file is read now, so 20 more is added."
+         "say": "That was the total before the change. Which line of the file can the program read now?"
         }
        ]
       },
@@ -150,7 +150,7 @@
        "t": [
         {
          "v": "skipped3",
-         "say": "Line 3 of the file is good now. Only the empty line and `ten` are skipped."
+         "say": "That was before the change. Count the lines that `int` cannot read now."
         },
         {
          "v": "2",
@@ -210,7 +210,7 @@
          "t": [
           {
            "v": "20",
-           "say": "A space inside the number is not taken off, and `int` cannot read it."
+           "say": "This space stands between two digits. Does `int` take off a space there?"
           },
           {
            "v": "2",
@@ -220,7 +220,8 @@
         }
        ]
       }
-     ]
+     ],
+     "p": "a"
     },
     {
      "say": "A zero in front, and a point",
@@ -246,7 +247,7 @@
           },
           {
            "v": "020",
-           "say": "An integer has no zero in front. `int` gives 20."
+           "say": "That is still the text. How does Python print this integer?"
           }
          ]
         },
@@ -261,25 +262,26 @@
          "t": [
           {
            "v": "20",
-           "say": "`int` does not cut the text at the point. It cannot read a point at all."
+           "say": "`int` does not cut the text at the point. Is a point part of a whole number?"
           },
           {
            "v": "21",
-           "say": "`int` does not round text. It cannot read a point at all."
+           "say": "`int` does not round text. Is a point part of a whole number?"
           },
           {
            "v": "20.5",
-           "say": "That is a decimal, and `int` cannot read a point. `float` could."
+           "say": "That is a decimal, and `int` gives whole numbers only. It does not cut or round the text."
           },
           {
            "v": "20.50",
-           "say": "That is a decimal, and `int` cannot read a point. `float` could."
+           "say": "That is a decimal, and `int` gives whole numbers only. It does not cut or round the text."
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "p": "b"
     },
     {
      "say": "A minus sign, and a comma",
@@ -297,15 +299,15 @@
          "t": [
           {
            "v": "ve",
-           "say": "−5 is a whole number, and `int` reads the minus sign."
+           "say": "Is there anything in this text that is not part of a whole number?"
           },
           {
            "v": "valueerror",
-           "say": "−5 is a whole number, and `int` reads the minus sign."
+           "say": "Is there anything in this text that is not part of a whole number?"
           },
           {
            "v": "5",
-           "say": "The minus sign is read too."
+           "say": "Look at what stands in front of the 5. Is it part of the number?"
           }
          ]
         },
@@ -320,7 +322,7 @@
          "t": [
           {
            "v": "1000",
-           "say": "`int` cannot read a comma."
+           "say": "People write a comma there. Is a comma part of a number for `int`?"
           },
           {
            "v": "1",
@@ -330,7 +332,8 @@
         }
        ]
       }
-     ]
+     ],
+     "p": "c"
     }
    ],
    "tag": "the text that `int` must read",
@@ -541,11 +544,11 @@
          "t": [
           {
            "v": 100,
-           "say": "Line 2 ends with the letter O, so `int` cannot read it. Nothing is added."
+           "say": "Line 2 ends with the letter O, not a zero. What does line 6 do with that?"
           },
           {
            "v": 55,
-           "say": "Line 2 ends with the letter O, so `int` cannot read it. Nothing is added."
+           "say": "Line 2 ends with the letter O. What does line 6 do with that?"
           }
          ]
         },
@@ -627,7 +630,7 @@
          "t": [
           {
            "v": 58,
-           "say": "`int` reads −8, and line 7 adds it: 58 − 8."
+           "say": "`int` can read this line, so line 7 adds the amount to the total."
           },
           {
            "v": 66,
@@ -645,7 +648,7 @@
          "t": [
           {
            "v": "skipped2",
-           "say": "Only the line with the letter O is skipped. `int` reads −8."
+           "say": "Look at your table. In how many rows does line 9 run?"
           },
           {
            "v": "skipped0",
@@ -700,7 +703,7 @@
      ]
     },
     {
-     "say": "A line that raises no exception and is surely wrong",
+     "say": "A line of the file that is wrong but raises no exception",
      "m": 1,
      "mk": [
       {
@@ -758,7 +761,7 @@
           },
           {
            "v": "183",
-           "say": "The loop ends at the first bad line, so only one line is counted."
+           "say": "The first bad line ends the loop. So how many times does line 9 run?"
           },
           {
            "v": "18",
@@ -775,7 +778,7 @@
      ]
     },
     {
-     "say": "Lines of the file that are never read",
+     "say": "Lines of the file that the loop never reaches",
      "m": 1,
      "mk": [
       {
@@ -787,7 +790,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Line 3 of the file was read. It is the one that raised the exception."
+           "say": "The loop did reach line 3 of the file. That is the one that raised the exception."
           },
           {
            "v": 0,
@@ -848,7 +851,7 @@
           },
           {
            "v": 9,
-           "say": "Line 9 runs only when line 8 has caught the exception. Here nothing caught it."
+           "say": "Line 9 runs only after the exception is caught. Here nothing caught it."
           },
           {
            "v": 4,
@@ -876,7 +879,7 @@
          "t": [
           {
            "v": 10,
-           "say": "Line 10 says `finally:`. The line that prints is the one inside it."
+           "say": "Line 10 prints nothing itself. Which line shows the total?"
           },
           {
            "v": 12,
@@ -902,11 +905,11 @@
          "t": [
           {
            "v": 2,
-           "say": "The only `print` inside the loop is line 11. Without it, nothing is shown for any line of the file."
+           "say": "Which line showed those numbers? Is that line still there?"
           },
           {
            "v": 3,
-           "say": "The only `print` inside the loop is line 11. Without it, nothing is shown for any line of the file."
+           "say": "Which line showed those numbers? Is that line still there?"
           }
          ]
         }
@@ -964,7 +967,7 @@
          "t": [
           {
            "v": 1,
-           "say": "`finally` is the part that always runs. Which word starts the part that handles the exception?"
+           "say": "Which word starts the part that handles the exception?"
           }
          ]
         }
@@ -990,7 +993,7 @@
           },
           {
            "v": "parseint",
-           "say": "`parseInt` is the method that reads the text. Which word names the exception?"
+           "say": "That is the name of a method. Which word names an exception?"
           }
          ]
         },
@@ -1009,7 +1012,7 @@
          "t": [
           {
            "v": 0,
-           "say": "`catch` handles the exception. Which part runs every time?"
+           "say": "Which word starts the part that runs every time?"
           }
          ]
         }
@@ -1034,11 +1037,11 @@
          "t": [
           {
            "v": "skipped0",
-           "say": "Python takes the spaces off `\" 8 \"`. Java does not, so `parseInt` raises a `NumberFormatException` for that line."
+           "say": "That is what the Python says. Which of the two lines can the Java not read?"
           },
           {
            "v": "skipped2",
-           "say": "The first line, `10`, has no spaces. Only the second line is refused."
+           "say": "Look at the first line of the file again. Are there any spaces in it?"
           }
          ]
         }
@@ -1078,7 +1081,7 @@
          "t": [
           {
            "v": "skipped3",
-           "say": "`pass` does nothing, so `skipped` is never changed. Three lines are still skipped, and now nothing counts them."
+           "say": "Which line added 1 to `skipped` before? What stands in its place now?"
           },
           {
            "v": "24",
@@ -1104,11 +1107,11 @@
          "t": [
           {
            "v": 24,
-           "say": "Line 7 never adds anything now: the name `amout` does not exist."
+           "say": "Read line 7 as Python does. Is there a variable with that name?"
           },
           {
            "v": 18,
-           "say": "Line 7 never adds anything now: the name `amout` does not exist."
+           "say": "Read line 7 as Python does. Is there a variable with that name?"
           }
          ]
         }
@@ -1163,11 +1166,11 @@
          "t": [
           {
            "v": "eachchildgets4.8",
-           "say": "`//` drops the part after the point: 24 // 5 is 4."
+           "say": "Line 5 divides with `//`, not with `/`. What does `//` do with the part after the point?"
           },
           {
            "v": "eachchildgets5",
-           "say": "`//` does not round up: 24 // 5 is 4."
+           "say": "`//` does not round up."
           },
           {
            "v": "4",
@@ -1186,14 +1189,15 @@
          "t": [
           {
            "v": "closethetin",
-           "say": "No exception was raised, so the program goes on after the `try` statement, to line 11."
+           "say": "No exception was raised. Does the program stop after the `try` statement?"
           }
          ],
          "w": "wide"
         }
        ]
       }
-     ]
+     ],
+     "p": "a"
     },
     {
      "say": "Run 2: `children = 0`",
@@ -1208,11 +1212,11 @@
          "t": [
           {
            "v": 3,
-           "say": "The exception is handled, so the program goes on to line 11."
+           "say": "The exception is handled. Does the program go on after the `try` statement?"
           },
           {
            "v": 5,
-           "say": "Line 5 fails, so line 6 is skipped: no line says what each child gets."
+           "say": "Line 5 fails. Does line 6 still run?"
           }
          ]
         },
@@ -1226,7 +1230,7 @@
          "t": [
           {
            "v": "eachchildgets0",
-           "say": "Dividing by 0 raises a `ZeroDivisionError`. Line 6 is skipped, and the `except` part runs."
+           "say": "Can line 5 divide by 0? If not, which line runs next?"
           },
           {
            "v": "closethetin",
@@ -1245,14 +1249,15 @@
          "t": [
           {
            "v": "closethetin",
-           "say": "The exception was handled, so the program goes on after the `try` statement, to line 11."
+           "say": "The exception was handled. Does the program stop after the `try` statement?"
           }
          ],
          "w": "wide"
         }
        ]
       }
-     ]
+     ],
+     "p": "b"
     },
     {
      "say": "Run 3: `children = \"five\"`, and a `TypeError`",
@@ -1267,7 +1272,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Nothing handles the `TypeError`, so the program stops after the `finally` part. Line 11 never runs."
+           "say": "Line 7 does not name this exception. Does the program still reach line 11?"
           },
           {
            "v": 1,
@@ -1275,7 +1280,7 @@
           },
           {
            "v": 4,
-           "say": "Line 7 names `ZeroDivisionError` only, so the `TypeError` is not caught, and the program stops after `finally`."
+           "say": "Line 7 names `ZeroDivisionError` only. Is the `TypeError` caught?"
           }
          ]
         },
@@ -1289,11 +1294,11 @@
          "t": [
           {
            "v": "lightsoff",
-           "say": "Nothing handles the `TypeError`, so the program stops after the `finally` part. Line 11 never runs."
+           "say": "Nothing handles the `TypeError`. Does the program still reach line 11?"
           },
           {
            "v": "nobodycame",
-           "say": "Line 7 names `ZeroDivisionError` only. A `TypeError` is not caught."
+           "say": "Line 7 names `ZeroDivisionError` only. Is the `TypeError` caught?"
           },
           {
            "v": "openthetin",
@@ -1305,6 +1310,7 @@
        ]
       }
      ],
+     "p": "c",
      "why": "The tin is closed in all three runs. That is what `finally` is for."
     }
    ],
@@ -1338,7 +1344,7 @@
          "t": [
           {
            "v": "10",
-           "say": "`isdigit` says no when any character is not a digit, and a space is not a digit."
+           "say": "`isdigit` looks at every character. Is a space a digit?"
           }
          ]
         },
@@ -1352,7 +1358,7 @@
          "t": [
           {
            "v": "10",
-           "say": "`isdigit` looks at every character. The space and the letters are not digits."
+           "say": "`isdigit` looks at every character, not only at the first two."
           }
          ]
         },
@@ -1366,11 +1372,11 @@
          "t": [
           {
            "v": "-2",
-           "say": "A minus sign is not a digit, so `isdigit` says no."
+           "say": "`isdigit` looks at every character. Is a minus sign a digit?"
           },
           {
            "v": "2",
-           "say": "A minus sign is not a digit, so `isdigit` says no."
+           "say": "`isdigit` looks at every character. Is a minus sign a digit?"
           }
          ]
         }
@@ -1402,7 +1408,7 @@
          "t": [
           {
            "v": "10",
-           "say": "`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has. It raises a `ValueError`, and the handler answers."
+           "say": "`int` reads the whole text, or nothing. It does not stop part of the way and keep what it has."
           }
          ]
         },
@@ -1416,11 +1422,11 @@
          "t": [
           {
            "v": "t",
-           "say": "`int` reads a minus sign: −2 is a whole number."
+           "say": "Is there anything in this text that is not part of a whole number?"
           },
           {
            "v": "2",
-           "say": "The minus sign is read too."
+           "say": "Look at what stands in front of the 2. Is it part of the number?"
           }
          ]
         }
@@ -1453,7 +1459,7 @@
          "t": [
           {
            "v": 0,
-           "say": "A minus sign is not a digit, so way 1 answers \"Type a number.\""
+           "say": "Look at the last row of your table. What does way 1 give there?"
           }
          ]
         }
@@ -1492,7 +1498,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Three winners sit at positions 0, 1 and 2. Position 3 is past the end, and that is what the message says."
+           "say": "That is the position that the message calls out of range. At which position does the first winner sit?"
           }
          ]
         }
@@ -1614,7 +1620,7 @@
           },
           {
            "v": 9,
-           "say": "`print` cannot fail here. Look for a line that divides."
+           "say": "`print` cannot fail here. Look for a calculation that some numbers do not allow."
           },
           {
            "v": 15,
@@ -1646,11 +1652,11 @@
          "t": [
           {
            "v": "8",
-           "say": "The first thing printed comes from line 9, when `int` cannot read `eight`."
+           "say": "Nothing is printed for a line that `int` can read. When does line 9 run, and what does it print?"
           },
           {
            "v": "10",
-           "say": "Line 9 prints first, when `int` cannot read `eight`."
+           "say": "The average comes only after the whole loop. Does the function print anything before that?"
           }
          ],
          "w": "long"
@@ -1662,7 +1668,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Only the lines that `int` could read are counted, so `count` is 2: 20 // 2."
+           "say": "Only the lines that `int` could read are counted. How many is that?"
           },
           {
            "v": 20,
@@ -1697,7 +1703,7 @@
           },
           {
            "v": "0",
-           "say": "`count` is 0, and dividing by 0 raises an exception. Nothing is returned."
+           "say": "The second call returns nothing. What does the function print before the program stops?"
           }
          ],
          "w": "long"
@@ -1795,7 +1801,7 @@
          "t": [
           {
            "v": "0",
-           "say": "Line 12 prints a word before the number. And no total is printed: line 11 is inside the loop."
+           "say": "Write the whole line. Line 12 prints a word before the number."
           },
           {
            "v": "0skipped0",
@@ -1839,7 +1845,7 @@
        "pt": "**Not yet.** He knows that three lines were skipped, and not which ones."
       },
       {
-       "pt": "**The zhng.** The `except` part should print the line that it skipped, and better still its number in the file, such as: cannot read line 3 of the file: $20."
+       "pt": "**The zhng.** The `except` part should print the line that it skipped, or its number in the file. Best is both, such as: cannot read line 3 of the file: $20."
       }
      ],
      "why": "The text alone shows nothing for the empty line, so the number helps."
@@ -1868,7 +1874,7 @@
          "t": [
           {
            "v": 5000,
-           "say": "Only about 1 line in 100 is bad: 5,000 ÷ 100."
+           "say": "Only about 1 line in 100 cannot be read. Do the other lines stop the program?"
           },
           {
            "v": 100,
@@ -1876,7 +1882,7 @@
           },
           {
            "v": 1,
-           "say": "Each bad line stops the program once, and there are about 50 of them."
+           "say": "Each bad line stops the program once. About how many bad lines are in the file?"
           }
          ]
         }
@@ -1973,7 +1979,7 @@
           },
           {
            "v": "double",
-           "say": "That is the Java word for the type. The Python function is `float`."
+           "say": "That is the Java word for the type. Which Python function makes a number with a point?"
           }
          ]
         }
@@ -2006,9 +2012,23 @@
           "line=line.strip(\"$\")",
           "line=line.strip('$')",
           "line=line.lstrip(\"$\")",
-          "line=line.lstrip('$')"
+          "line=line.lstrip('$')",
+          "line=line.removeprefix(\"$\")",
+          "line=line.removeprefix('$')",
+          "amount=int(line[1:])",
+          "amount=int(line.replace(\"$\",\"\"))",
+          "amount=int(line.replace('$',''))",
+          "amount=int(line.strip(\"$\"))",
+          "amount=int(line.strip('$'))",
+          "amount=int(line.lstrip(\"$\"))",
+          "amount=int(line.lstrip('$'))",
+          "line=line.replace(\"$\",\"\");",
+          "line=line.substring(1);",
+          "int amount=Integer.parseInt(line.substring(1));",
+          "int amount=Integer.parseInt(line.replace(\"$\",\"\"));"
          ],
          "d": "line = line.replace(\"$\", \"\")",
+         "code": true,
          "t": [
           {
            "v": "line.replace(\"$\",\"\")",
@@ -2021,6 +2041,34 @@
           {
            "v": "line[1:]",
            "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.strip(\"$\")",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.strip('$')",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.lstrip(\"$\")",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.lstrip('$')",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.replace(\"$\",\"\");",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line.substring(1);",
+           "say": "That makes a new string and throws it away. Keep it: give it to `line`."
+          },
+          {
+           "v": "line=line[1]",
+           "say": "One position gives one character only. How do you take all the characters after the first?"
           },
           {
            "v": "line=line-\"$\"",
@@ -2042,5 +2090,6 @@
    "page": 21,
    "parts": []
   }
- ]
+ ],
+ "kinds": [["int",1],["packets",3],["outside",4],["sweets",8],["ways",9]]
 }

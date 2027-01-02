@@ -100,7 +100,7 @@
   block(width: 100%, inset: (x: 6pt, y: 5pt), steps(
     [Start a trip with a load of 0 kg.],
     [Take the next box in the row.],
-    [If the load and the box together are at most #D.q5.plate kg, put the box on. Go to step~5.],
+    [If the load and the box together are at most #D.q5.plate kg, put the box on and go to step~5.],
     [Otherwise send the trip up. Start a new trip with this box.],
     [If boxes are left in the row, go to step~2. Otherwise send the trip up.]))
 })
@@ -210,8 +210,8 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
 #sec([Die die must know], [three facts and four words])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    (1, [The cut decides who can work at once.], [Parts that do not wait for each other can go on side by side. A chain of parts that wait cannot be hurried by more hands.]),
-    (2, [A model is made for one question.], [Leave out what does not change the answer, and no more than that. A new question needs a new model.]),
+    (1, [The cut decides how many can help.], [Parts that do not wait for each other can go on side by side. A chain of parts that wait cannot be hurried by more hands.]),
+    (2, [A model is made for one question.], [Leave out what does not change the answer, and no more than that. A new question may need a new model.]),
     (3, [Steps must need no asking.], [An algorithm says what to do in every case, in words that need no judgement: “over 15 kg”, and not “heavy”.]),
   ).map(((n, a, b)) => block(width: 100%, height: 24mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
 #block(width: 100%, above: 0.7em, below: 0.6em)[#set text(size: 9.2pt); #set par(leading: 0.55em); *The four ideas.* #h(1mm) *Decomposition:* breaking a problem into smaller parts. #h(1mm) *Pattern recognition:* finding what is alike, in the data or between problems. #h(1mm) *Abstraction:* leaving out the detail that does not matter to the question. #h(1mm) *Algorithmic design:* writing steps that solve the problem.]
@@ -257,7 +257,7 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.3pt)
     ruled((7mm, 1fr, 46mm), ([], [the remark], [the idea at work]),
-      D.q3.enumerate().map(((i, r)) => ([#(i + 1)], [#r], [])).flatten(), row-h: 5.1mm, first: center, lefts: (1,))
+      D.q3.enumerate().map(((i, r)) => ([#(i + 1)], [#r], [])).flatten(), row-h: 4.9mm, first: center, lefts: (1,))
   })
   #part("a", m: 2)[Write the idea beside each remark.]
   #part("b", m: 1)[The speaker of remark 4 needs the model of remark 3. Why? #blank(w: 54mm)]
@@ -270,7 +270,7 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
   #block(width: 100%, above: 0.7em, below: 0.4em, breakable: false, align(center, plan-pic))
   #part("a", m: 2)[One person alone: #blank(w: 12mm) minutes. With enough hands, the minute at which each part ends: \ A #blank(w: 11mm) #h(2.5mm) B #blank(w: 11mm) #h(2.5mm) C #blank(w: 11mm) #h(2.5mm) D #blank(w: 11mm) #h(2.5mm) E #blank(w: 11mm) #h(2.5mm) F #blank(w: 11mm)]
   #part("b", m: 1)[A helper can halve one part. Halve A: the move ends at minute #blank(w: 12mm) #h(2mm) Halve B: #blank(w: 12mm)]
-  #part("c", m: 1)[B lost 45 minutes. Compare this with what the move lost, and explain. #ln(1)]
+  #part("c", m: 1)[Halving B saves 45 minutes of packing. How many minutes does the move save? Explain. #ln(1)]
 ]
 #Q(5, parts: true)[
   The boxes are not alike after all. The cousins follow the steps below exactly. The row of boxes at the lobby, in kg: #D.q5.row.map(str).join(", ").
@@ -313,8 +313,8 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
     { v(0.8mm); block-pic },
     [Blk 15 has #D.floors floors, with #D.units flats in a row on each. Before it drills on Saturday, the household at #D.home writes a note to every flat that shares a wall, a floor or a ceiling with it.
       #part("a", m: 1)[The four notes go to: \ #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm) #h(1mm) #blank(w: 15.5mm)]
-      #part("b", m: 1)[A rule for the flat on floor _f_, flat _u_. \ Above it: floor #blank(w: 11mm) flat #blank(w: 11mm) \ Beside it: flats #blank(w: 11mm) and #blank(w: 11mm)]])
-  #part("c", m: 1)[At the edges of the block the rule points at nothing. \ Notes that \#12-08 writes: #blank(w: 9mm) #h(3mm) Flats in the block that write only two notes: #blank(w: 9mm)]
+      #part("b", m: 1)[A rule for flat _u_ on floor _f_. \ Above it: floor #blank(w: 11mm) flat #blank(w: 11mm) \ Beside it: flats #blank(w: 11mm) and #blank(w: 11mm)]])
+  #part("c", m: 1)[At the edges of the block, some of these flats do not exist. \ Notes that \#12-08 writes: #blank(w: 9mm) #h(3mm) Flats in the block that write only two notes: #blank(w: 9mm)]
   #part("d", m: 1)[Name another grid in which the same rule finds a neighbour. #blank(w: 54mm)]
 ]
 #Q(9, parts: true)[
@@ -330,11 +330,11 @@ Nobody can think about #W.boxes boxes at once. Each of the four ideas of computa
 
 #page-end()
 #Q(10, parts: true)[
-  Grandma tells a cousin how to cook rice. She needs no more than these words. A stranger does.
+  Grandma tells a cousin how to cook rice. The cousin knows what she means. A stranger does not.
   #bubble(w: 118mm)[“Wash the rice a few times. Add water, agak-agak, up to the first joint of your finger. Cook until done.”]
   #part("a", m: 1)[Underline three places where a stranger must ask or guess.]
-  #part("b", m: 2)[Grandma's numbers: #D.q10.washes washes, #D.q10.water_for_a_cup cups of water to a cup of rice, #D.q10.minutes minutes on low heat once the water boils. Write steps for a stranger who cooks #D.q10.cups cups, with a number or a test in each. #lines(3, gap: 6.6mm)]
-  #part("c", m: 1)[A rice cooker has no clock. It stops when the pot gets hotter than boiling water: the water is gone. Which of Grandma's words does this test stand for? #blank(w: 30mm)]
+  #part("b", m: 2)[Grandma's numbers: #D.q10.washes washes, #D.q10.water_for_a_cup cups of water to a cup of rice, #D.q10.minutes minutes on low heat after the water boils. Write steps for a stranger who cooks #D.q10.cups cups, with a number or a test in each. #lines(3, gap: 6.6mm)]
+  #part("c", m: 1)[A simple rice cooker has no clock. It stops when the pot gets hotter than boiling water: the water is gone. Which of Grandma's words does this test replace? #blank(w: 30mm)]
 ]
 #land(4)
 #Q(11, parts: true)[
@@ -355,7 +355,7 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
   label-4,
   [Write your choice on the label. \ What can the one who goes without do instead? #ln(1)])]
 #K(8)[Three households moved into Blk 15. Before the first box came in, one rolled a pineapple across the floor: in Hokkien it is _ong lai_, “prosperity comes”. One boiled milk until it spilled over. One gave thanks in prayer, then shared a meal with family and friends. What is the same in all three? #ln(1) Which two of the four ideas did you just use? #blank(w: 38mm) and #blank(w: 38mm)][]
-#K(9)[A cousin says of another row of boxes: “I tried 20 ways to load them, and none took fewer than five trips. So five is the fewest.” Is the cousin's finding a pattern or a proof? #blank(w: 24mm) \ What would settle it?][#ln(1)]
+#K(9)[A cousin says of another row of boxes: “I tried 20 ways to load them, and none took fewer than five trips. So five is the fewest.” Is the cousin's finding a pattern or a proof? #blank(w: 24mm) \ What would prove that five is the fewest?][#ln(1)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -377,9 +377,9 @@ Your question: a job of at least five parts, at home or at school. A friend cuts
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
     sec([Letterbox], [mail from the flats])
-    M("B2.3.3")[A loop writes a step once and runs it many times. Which idea finds the step that repeats? #blank(w: 28mm)]
+    M("B2.3.3")[In a loop, a step is written once and runs many times. Which idea finds the step that repeats? #blank(w: 28mm)]
     v(0.6mm)
-    M("B2.3.4")[There, `plural` is called without reading its body. Which idea is at work? #blank(w: 28mm)]
+    M("B2.3.4")[There, you call `plural` without reading its body. Which idea is at work? #blank(w: 28mm)]
     v(0.6mm)
     M("A2.3.3")[A long message is cut into packets with numbers, as a box says “3 of 9”. Name the idea, and one thing that the numbers tell the receiver. \ #blank(w: 27mm) #h(2mm) #blank(w: 36mm)]
   },

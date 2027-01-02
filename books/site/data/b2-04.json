@@ -55,7 +55,7 @@
          "t": [
           {
            "v": 63,
-           "say": "In the worst case the pair you want is the last one you look at."
+           "say": "Pair by pair: in the worst case, how many looks come before the last pair, and does that pair need one too?"
           }
          ]
         },
@@ -66,11 +66,11 @@
          "t": [
           {
            "v": 6,
-           "say": "Halve 64 six times and one pair is left. That pair still needs a look."
+           "say": "By halving: after six halvings one pair is left. Does that pair need a look?"
           },
           {
            "v": 32,
-           "say": "One look throws half away. Keep halving: 64, 32, 16, 8, 4, 2, 1."
+           "say": "By halving: one look throws half away. Keep halving until one pair is left."
           }
          ],
          "box": 1
@@ -89,11 +89,11 @@
          "t": [
           {
            "v": 4096,
-           "say": "The walks get shorter each time: 63 + 62 + … + 1, which is 64 × 63 ÷ 2."
+           "say": "Is every walk along the row as long as the first one?"
           },
           {
            "v": 4032,
-           "say": "Each two pairs are compared once: 64 × 63 ÷ 2."
+           "say": "You have counted each two pairs twice."
           },
           {
            "v": 63,
@@ -127,7 +127,7 @@
          "t": [
           {
            "v": 4032,
-           "say": "Twice the pairs do not mean twice the work here. Selection sort is O(n²): about four times the comparisons."
+           "say": "Selection sort: twice the pairs do not mean twice the comparisons. Count them as you did for 64."
           }
          ]
         },
@@ -138,7 +138,7 @@
          "t": [
           {
            "v": 14,
-           "say": "Twice the pairs do not mean twice the work here. One more look halves the row again."
+           "say": "By halving: twice the pairs do not mean twice the looks. What is left after the first look at 128 pairs?"
           }
          ],
          "box": 1
@@ -213,11 +213,11 @@
          "t": [
           {
            "v": 11,
-           "say": "Selection sort does not check. It makes every pass: 11 + 10 + … + 1."
+           "say": "Selection sort: that is the first pass only. Does it stop there?"
           },
           {
            "v": 0,
-           "say": "A sort cannot know that the row is in order without comparing."
+           "say": "Selection sort: a sort cannot know that the row is in order without comparing."
           }
          ]
         },
@@ -228,11 +228,11 @@
          "t": [
           {
            "v": 11,
-           "say": "The plain bubble sort does not check. It makes every pass: 11 + 10 + … + 1."
+           "say": "Bubble sort: that is the first pass only. Does this version stop there?"
           },
           {
            "v": 0,
-           "say": "A sort cannot know that the row is in order without comparing."
+           "say": "Bubble sort: a sort cannot know that the row is in order without comparing."
           }
          ]
         }
@@ -250,15 +250,15 @@
          "t": [
           {
            "v": 12,
-           "say": "Twelve pairs have eleven neighbours to compare."
+           "say": "One walk compares each pair with the next one. Does the last pair have a next one?"
           },
           {
            "v": 0,
-           "say": "It must walk along the row once to learn that nothing needs a swap."
+           "say": "This version: a sort cannot know that the row is in order without comparing."
           },
           {
            "v": 66,
-           "say": "The first walk makes no swap, so the function stops after it."
+           "say": "How many swaps does the first walk make? What does the function do then?"
           }
          ],
          "box": 1
@@ -333,7 +333,11 @@
          "t": [
           {
            "v": 2,
-           "say": "A linear search may start at either end. This one starts at the last door and reads door by door."
+           "say": "Trail C: does a linear search have to start at the first door?"
+          },
+          {
+           "v": 1,
+           "say": "Trail C: which door does a binary search read first?"
           }
          ]
         },
@@ -351,7 +355,11 @@
          "t": [
           {
            "v": 1,
-           "say": "It starts like one. Look at footprint 3: would a binary search go back into the half that it threw away?"
+           "say": "Trail D: it starts like one. Follow it door by door. Does every step stay in the part that is left?"
+          },
+          {
+           "v": 0,
+           "say": "Trail D: a linear search reads the doors one after another. Does this trail?"
           }
          ]
         }
@@ -369,7 +377,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "After its first two doors, 109 and 115, a binary search has thrown away every door up to 109 for good, so it never goes back to 107. A linear search reads the doors one after another, so it cannot jump there either.",
+       "pt": "After its first two doors, 109 and 115, a binary search has thrown away every door up to 109, so it does not go back to 107. A linear search reads the doors one after another, so it cannot jump there either.",
        "f": [
         {
          "k": "num",
@@ -401,7 +409,7 @@
           },
           {
            "v": 2,
-           "say": "There is one more. Which flat numbers are missing between 112 and 115?"
+           "say": "Which flat numbers are missing between 112 and 115? Try a search for each of them."
           }
          ],
          "box": 1
@@ -444,7 +452,7 @@
           },
           {
            "v": 7,
-           "say": "Join these two rows and count. Row 1 is empty after five looks."
+           "say": "Join these two rows, and count a look only when both rows still have a front pair."
           }
          ],
          "box": 1
@@ -471,7 +479,7 @@
          "t": [
           {
            "v": 8,
-           "say": "When one row is empty, the rest move across without a look. So the last pair never needs one."
+           "say": "The most: does the very last pair need a look?"
           }
          ]
         }
@@ -489,11 +497,11 @@
          "t": [
           {
            "v": 1,
-           "say": "Each look moves one pair across. To empty a row of four takes four looks."
+           "say": "The fewest: each look moves one pair across. When may the looks stop?"
           },
           {
            "v": 0,
-           "say": "Each look moves one pair across. To empty a row of four takes four looks."
+           "say": "The fewest: each look moves one pair across. When may the looks stop?"
           }
          ]
         }
@@ -545,11 +553,11 @@
          "t": [
           {
            "v": 5,
-           "say": "The pair of size 33 is not bigger than 34, so the loop stops there. It does not move."
+           "say": "The loop stops at the first pair that is not bigger than 34. Does that pair move?"
           },
           {
            "v": 3,
-           "say": "Trace again: 44, 41, 38 and 36 are all bigger than 34."
+           "say": "Trace it again from the right. Which pairs are bigger than 34?"
           }
          ]
         }
@@ -567,7 +575,7 @@
          "t": [
           {
            "v": 5,
-           "say": "Count from 0. The pairs 25, 28, 30 and 33 fill the indexes 0 to 3."
+           "say": "Indexes start at 0. How many pairs stand before the late pair?"
           }
          ]
         }
@@ -598,7 +606,7 @@
          "t": [
           {
            "v": 25,
-           "say": "Line 4 asks for a pair that is bigger than x. The first pair, 25, is not bigger than 25, so it stays: 7 pairs move."
+           "say": "Every pair moves: line 4 asks for a pair that is bigger than x. Is the first pair bigger than 25?"
           }
          ]
         },
@@ -614,7 +622,7 @@
          "t": [
           {
            "v": 43,
-           "say": "The last pair, 44, is bigger than 43, so one pair moves."
+           "say": "No pair moves: is the last pair bigger than 43?"
           }
          ]
         }
@@ -639,15 +647,15 @@
          "t": [
           {
            "v": 72,
-           "say": "Each two pairs change places at most once: 9 × 8 ÷ 2."
+           "say": "You have counted each two pairs twice."
           },
           {
            "v": 81,
-           "say": "The first pair moves nothing, the next at most 1, and so on: 0 + 1 + … + 8."
+           "say": "How many pairs are on the rack when the first pair goes back, and how many when the last one does?"
           },
           {
            "v": 45,
-           "say": "The first pair goes onto an empty rack and moves nothing: 0 + 1 + … + 8."
+           "say": "The first pair goes onto an empty rack. How many pairs does it move?"
           },
           {
            "v": 8,
@@ -680,11 +688,11 @@
          "t": [
           {
            "v": 2,
-           "say": "One call of `add` is O(n). Here it is called n times."
+           "say": "Here `add` is called n times, and in the worst order each call moves one pair more than the call before it."
           },
           {
            "v": 3,
-           "say": "In the worst order the pair that comes k-th moves k − 1 pairs. The sum is n(n − 1) ÷ 2."
+           "say": "In the worst order each call moves one pair more than the call before it. Is anything halved here?"
           }
          ]
         }
@@ -767,7 +775,7 @@
             "3",
             "3"
            ],
-           "say": "In call 4, `low` is bigger than `high`. Line 2 returns before any `mid` is worked out."
+           "say": "Call 4: compare `low` and `high`. Does this call get as far as line 4?"
           }
          ]
         }
@@ -800,15 +808,15 @@
          "t": [
           {
            "v": 4,
-           "say": "A search that fails returns −1. Part (c) changes that."
+           "say": "What every call returns: size 34 is not in the row. Which line runs in the last call?"
           },
           {
            "v": 36,
-           "say": "A search that fails returns −1. It never returns the nearest size."
+           "say": "What every call returns: size 34 is not in the row. Which line runs in the last call?"
           },
           {
            "v": 33,
-           "say": "A search that fails returns −1. It never returns the nearest size."
+           "say": "What every call returns: size 34 is not in the row. Which line runs in the last call?"
           }
          ]
         }
@@ -881,7 +889,7 @@
          "t": [
           {
            "v": 3,
-           "say": "The call on the empty part, with `low` 4 and `high` 3, is a call too."
+           "say": "Calls in all: a call that finds nothing left to search is a call too."
           }
          ],
          "box": 1
@@ -911,12 +919,20 @@
          "a": 3,
          "t": [
           {
+           "v": 8,
+           "say": "The line: line 8 makes a call. In which line does a search that fails get its answer?"
+          },
+          {
            "v": 9,
-           "say": "That line makes a call. The value to change is the one that the base case returns."
+           "say": "The line: line 9 makes a call. In which line does a search that fails get its answer?"
+          },
+          {
+           "v": 6,
+           "say": "The line: that one is for an x that is in the row."
           },
           {
            "v": 2,
-           "say": "Line 2 is the test. The line after it says what to return."
+           "say": "The line: line 2 is the test. It returns nothing itself."
           }
          ]
         },
@@ -924,18 +940,29 @@
          "k": "text",
          "l": "becomes",
          "a": [
-          "returnlow",
-          "returnlow;"
+          "return low",
+          "return low;",
+          "return high+1",
+          "return high+1;"
          ],
          "d": "return low",
+         "code": true,
          "t": [
           {
-           "v": "returnmid",
-           "say": "In the last call there is no `mid`. The place where x belongs is `low`."
+           "v": "return mid",
+           "say": "The new line: the last call works out no `mid`. Which names does it have?"
           },
           {
-           "v": "returnhigh",
-           "say": "In the last call `high` is one less than `low`. The place where x belongs is `low`."
+           "v": "return high",
+           "say": "The new line: look at call 4 in your table. At which index does 34 belong?"
+          },
+          {
+           "v": "low",
+           "say": "The new line: write the whole line."
+          },
+          {
+           "v": "return x",
+           "say": "The new line: that is the size, not its index."
           }
          ]
         }
@@ -962,15 +989,15 @@
          "t": [
           {
            "v": 20,
-           "say": "Nearly. The last call, on the empty part where `low` is bigger than `high`, is on the pile too."
+           "say": "Nearly. Is the call that finds nothing left to search in your count?"
           },
           {
            "v": 1000000,
-           "say": "Each call halves the part that is left. The pile grows with the number of halvings, not with n."
+           "say": "Each call halves the part that is left. Does the pile grow with n, or with the number of halvings?"
           },
           {
            "v": 1000001,
-           "say": "Each call halves the part that is left. The pile grows with the number of halvings, not with n."
+           "say": "Each call halves the part that is left. Does the pile grow with n, or with the number of halvings?"
           }
          ],
          "box": 1

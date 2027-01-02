@@ -85,7 +85,7 @@
 #opener(
   before: (("B1.1.1", [the card for the trolleys of Blk 15]), ("B1.1.2", [the four ideas, one job])),
   story: [The site meets the same five kinds of work at a tech company, in lesson B1.1.3.],
-  agak: [Blk 15 chose idea A of Playground 1: residents report trolleys in an app. One government app took #D.reports_2021 such reports in 2021. Three students build the report page in five weeks, each a different kind of work.
+  agak: [Blk 15 chose idea A of Playground 1: residents report trolleys in an app. One government app took #D.reports_2021 such reports in 2021. Three students build the report page in five weeks. Each week is a different kind of work.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -104,7 +104,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
 #block(width: 100%, above: 0.7em, below: 0.6em, breakable: false, {
   set text(size: 9.3pt)
   set par(leading: 0.5em)
-  table(columns: (33mm, 1fr, 1fr), align: left + horizon, inset: (x: 4pt, y: 3.2pt), stroke: ruled-stroke,
+  table(columns: (33mm, 1fr, 1fr), align: left + horizon, inset: (x: 4pt, y: 2.7pt), stroke: ruled-stroke,
     ..thead([the idea], [what the students did with it], [what this made possible]),
     idea-name[Decomposition], [They cut the page into three screens: #D.screens.at(0), #D.screens.at(1) and #D.screens.at(2).], [Each student builds and tests one screen, all in the same week.],
     idea-name[Pattern recognition], [They saw that all three screens let the user pick a block.], [The picker is written once and used three times. A new block is added in one place.],
@@ -146,7 +146,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
   #part("b", m: 2)[Explain how algorithmic design helped the students, as fully as answer C does. Use the table of the worked example. #lines(2, gap: 7mm)]
 ]
 #Q(2, parts: true)[
-  Week 2 is database design. The first form asked for the street and a phone number, and the first table kept every answer. Jalan means “road” in Malay, and many people write Jln. The phone numbers are masked here.
+  Week 2 is database design. The first form asked for the street and a phone number, and the first table kept every answer. Jalan means “road” in Malay, and many people write Jln. Here are six of its rows, with the phone numbers masked.
   #block(width: 100%, above: 0.6em, below: 0.2em, breakable: false, grid(columns: (89mm, 1fr), column-gutter: 4mm, align: left + top,
     {
       set text(size: 9.2pt)
@@ -176,19 +176,19 @@ In week 1 the students build the page. A resident picks a block and types a coun
       part("a", m: 2)[Guess first: does rule 1 show more trolleys than \ the driver finds, fewer, or as many? #h(1fr) #blank(w: 18mm) \ Then fill in the table.]
       part("b", m: 1)[Which rule fits both blocks? #blank(w: 10mm) \ Rule 1 took every report to be of #h(1fr) #blank(w: 25mm)]
     }))
-  #part("c", m: 1)[Blk #D.q3.stale.block was last reported #D.q3.stale.hours hours ago: #D.q3.stale.count trolleys. The van has cleared it since. \ The rule of part (b) still shows #blank(w: 9mm) #h(3mm) Add words to that rule that put this right. #lines(1, gap: 7mm)]
+  #part("c", m: 1)[Blk #D.q3.stale.block was last reported #D.q3.stale.hours hours ago: #D.q3.stale.count trolleys. The van has cleared it since. \ The rule of part (b) still shows #blank(w: 9mm) #h(3mm) Add words to that rule to correct this. #lines(1, gap: 7mm)]
 ]
 
 #page-end()
 #land(2)
 #Q(4, parts: true)[
-  Week 4 is network security. The page keeps no names: each phone that opens it gets a ticket, a random code. One evening a script sends report after report. The students build a gate.
+  Week 4 is network security. The page keeps no names: each phone that opens it gets a ticket, a random code. One night a script, a small program, sends many reports. The students add a gate.
   #block(width: 100%, above: 0.45em, below: 0.2em, breakable: false, grid(columns: (1fr, 64mm), column-gutter: 4.5mm, align: (left + top, left + top),
     {
       set text(size: 9.2pt)
       ruled((11mm, 1fr, 13mm, 11mm, 11mm, 10mm, 17mm), ([report], [time], [ticket], [block], [count], [_n_], [accepted?]),
         D.q4.log.enumerate().map(((i, r)) => ([#(i + 1)], mono(r.time, size: 8.4pt), mono(r.ticket, size: 8.4pt), [#r.block], [#r.count],
-          ..if i < D.q4.shown.len() { (ha(D.q4.shown.at(i).n), ha(if D.q4.shown.at(i).accepted { "yes" } else { "no" })) } else { ([], []) })).flatten(), row-h: 4.5mm, first: center)
+          ..if i < D.q4.shown.len() { (ha(D.q4.shown.at(i).n), ha(if D.q4.shown.at(i).accepted { "yes" } else { "no" })) } else { ([], []) })).flatten(), row-h: 4.3mm, first: center)
     },
     {
       gate-steps
@@ -205,7 +205,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
     set par(leading: 0.4em)
     let shade = table.cell(fill: pale)[]
     let row(no, p, last) = ([#no], [#ap(p.what)], [#p.wheels], [#p.basket], [#p.orange], [#p.label], ..last)
-    table(columns: (12mm, 1fr, 11mm, 12mm, 13mm, 15mm, 13mm, 13mm), rows: (auto,) + (4.4mm,) * 4 + (auto,) + (4.4mm,) * 3,
+    table(columns: (12mm, 1fr, 11mm, 12mm, 13mm, 15mm, 13mm, 13mm), rows: (auto,) + (4.2mm,) * 4 + (auto,) + (4.2mm,) * 3,
       align: (x, y) => (if x == 1 { left } else { center }) + horizon, inset: (x: 3.4pt, y: 2.2pt), stroke: ruled-stroke,
       ..thead([photo], [what it shows], [wheels], [wire basket], [orange handle], [the shop's trolley?], [rule B says], [rule C says]),
       ..row([1 to 3], (what: "three trolleys of the shop", wheels: P5.at(0).wheels, basket: P5.at(0).basket, orange: P5.at(0).orange, label: P5.at(0).label), (shade, shade)),
@@ -218,7 +218,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
   #part("c", m: 1)[The program stops at a rule that fits all six. Could that be the worse rule of part (b)? Explain. #lines(1, gap: 6.4mm)]
 ]
 #Q(6, parts: true)[
-  Data analysis again: January's #D.q6.total reports, by the hour sent. A day runs from one list to the next.
+  Data analysis again: January's #D.q6.total reports, by hour. A day runs from one list to the next.
   #block(width: 100%, above: 0.4em, below: 0.2em, breakable: false, {
     set text(size: 9.2pt)
     table(columns: (22mm,) + (1fr,) * 6, align: center + horizon, inset: (x: 3pt, y: 1.9pt), stroke: 0.5pt + rule-grey,
@@ -246,7 +246,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
       [cleared at], [], [], [], [], [], [])
   })
   #part("a", m: 3)[Fill in both rounds: the blocks in order, and the minute at which each is cleared.]
-  #part("b", m: 1)[Both rounds clear Blk #D.q7.goal_block before #D.q7.goal_time, as the card asks. Name one thing that the committee could measure to choose between them, and the round that it favours. #ln(1)]
+  #part("b", m: 1)[Both rounds clear Blk #D.q7.goal_block before #D.q7.goal_time, as the card asks. Name one thing that the students could measure to choose between them, and the round that it favours. #ln(1)]
 ]
 #land(3)
 #Q(8, parts: true)[
@@ -273,7 +273,7 @@ In week 1 the students build the page. A resident picks a block and types a coun
         D.q9.faults.enumerate().map(((i, f)) => ([#(i + 1)], [#ap(f)], [])).flatten(), row-h: 6mm, first: center, lefts: (1,))
     },
     parts-pic))
-  #part("b", m: 1)[The gate is mended and no other part is read. Which idea allows this? #h(1fr) #blank(w: 36mm) \ What must stay the same about the gate? #h(1fr) #blank(w: 84mm)]
+  #part("b", m: 1)[Only the gate is opened and mended. Which idea allows this? #h(1fr) #blank(w: 36mm) \ What must stay the same about the gate? #h(1fr) #blank(w: 84mm)]
 ]
 
 #page-end()
@@ -306,7 +306,7 @@ Your question: an app that you both use, and one thing that it does. Your answer
   },
   [Fill in the last column. For this photo the program's steps do not say what to do. Why not, and what should they say? #lines(1, gap: 6.6mm)])]
 #K(3)[*An honest sender:* a cleaner counts all #D.door3.blocks blocks, and sends a report every #D.door3.every minutes from #D.door3.first. The gate of question 4 refuses #blank(w: 9mm) of them. *A dishonest one:* any phone that opens the page gets a ticket. How can a script get #D.door3.fakes fake reports accepted in one minute?][#lines(1, gap: 6.6mm)]
-#K(6)[In #D.door6.year a city gave its residents an app for reporting street problems. In one district, younger and more at home with technology than the rest, reports more than tripled. In the city as a whole they did not double. In Blk 12 most residents are over 70, and few use the estate's app. In January the page took #D.door6.at("12") reports of Blk 12 and #D.door6.at("15") of Blk 15, yet the driver finds about as many trolleys at each. What does the list say about Blk 12 on most mornings? #blank(w: 40mm) \ Write one change to the page or to the round that is fair to Blk 12.][#lines(1, gap: 6.6mm)]
+#K(6)[In #D.door6.year a city gave its residents a new app for reporting street problems. In one district, where people are younger and use more technology, reports more than tripled. In the city as a whole they did not double. In Blk 12 most residents are over 70, and few use the estate's app. In January the page took #D.door6.at("12") reports of Blk 12 and #D.door6.at("15") of Blk 15, yet the driver finds about as many trolleys at each. \ What does the list say about Blk 12 on most mornings? #blank(w: 40mm) \ Write one change to the page or to the round that is fair to Blk 12.][#lines(1, gap: 6.6mm)]
 
 #grid(columns: (1fr, 75mm), column-gutter: 7mm, align: (left + top, left + top),
   {

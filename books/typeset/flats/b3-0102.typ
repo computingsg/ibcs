@@ -119,7 +119,7 @@ A programmer writes the class from its box. The box gives every header. What hap
     block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), {
       set text(size: 9pt)
       set par(leading: 0.5em)
-      [Python writes no types: the box keeps them. Java writes each type first: #k("int grams"). Here Java has no keyword before a member, and the box draws that as #k("+"). Read line F of the box aloud: “public, weigh, takes an int called grams, gives back a String”.]
+      [Python needs no types: the box keeps them. Java writes each type first: #k("int grams"). Here Java has no keyword before a member, and the box draws that as #k("+"). Read line F of the box aloud: “public, weigh, takes an int called grams, gives back a String”.]
     })
   },
   listing(D.jv_class, lang: "java", title: "Java", size: 7.4pt, tags: D.tags.java))
@@ -221,7 +221,7 @@ A programmer writes the class from its box. The box gives every header. What hap
   #part("b", m: 1)[The machine has taken #blank(w: 8mm) coins and given #blank(w: 8mm) ticket(s).]
 ]
 #Q(8, parts: true)[
-  Question 7 shows a weak point in the design of the worked example. Upgrade the design to mend it.
+  Question 7 shows a weak point in the design of the worked example. Upgrade that design.
   #part("a", m: 1)[Line #blank(w: 9mm) of its box is the cause. #h(1mm) Put in its place: #k("+") #blank(w: 24mm) #k(":") #blank(w: 18mm)]
   #part("b", m: 2)[Say in words what each method must now do to your new attribute. \ #k("insertCoin") #blank(w: 58mm) #h(3mm) #k("weigh") #blank(w: 62mm)]
 ]
@@ -244,7 +244,7 @@ A programmer writes the class from its box. The box gives every header. What hap
     #grid(columns: (auto, 1fr, auto, 1fr), column-gutter: 3mm, row-gutter: 0.8mm, align: left + bottom,
       [an attribute], blank(w: 100%), [the constructor], blank(w: 100%),
       [#k("reached")], grid.cell(colspan: 3, blank(w: 61mm)))]
-  #part("b", m: 1)[C's box has B's attribute with one mark more. Which mark? #blank(w: 40mm)]
+  #part("b", m: 1)[C's box has B's attribute, with one mark added. Which mark? #blank(w: 40mm)]
   #part("c", m: 1)[Write A, B or C: the design that fits each need best.
     #v(-0.8mm)
     #grid(columns: (1fr, auto), row-gutter: 0.6mm, align: (left + bottom, right + bottom),
@@ -310,7 +310,7 @@ Write one line of a class box: a new method for the weighing machine. Your frien
   {
     sec([Lobang], [exam tips])
     [
-      - Three parts, always: the name, the attributes, the methods.
+      - Draw all three parts: name, attributes, methods.
       - A type for every attribute, parameter and method: #k("void") when nothing comes back. No type after a constructor.
       - Use the names that the question uses.
     ]

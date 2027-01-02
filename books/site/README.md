@@ -5,8 +5,17 @@
 `places.js` knows where each of them stands in the estate (`P.address('A1.3.4')` is `Blk 1 #03-04`), what it is called,
 and what a learner means who types a code or an address (`P.find('1-0304')` is `{ go: 'A1.3.4' }`).
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch, checks in a row and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `neurons.js` draws a neuron with its two halves, networks, sheets of numbers with a window, a filter and a map, and trays with holes, `tables.js` draws the tables of a database with their keys, schemas, joins, diagrams of entities and what hangs on what, `learning.js` draws the fields of dots, trees of questions, matrices, curves and the cut through Blk 31 of Blk 4, `sql.js` runs typed SQL in a worker (`sql-worker.js`), where SQLite answers and `sql-judge.js` marks, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch, checks in a row and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `neurons.js` draws a neuron with its two halves, networks, sheets of numbers with a window, a filter and a map, and trays with holes, `tables.js` draws the tables of a database with their keys, schemas, joins, diagrams of entities and what hangs on what, `learning.js` draws the fields of dots, trees of questions, matrices, curves and the cut through Blk 31 of Blk 4, `sql.js` runs typed SQL in a worker (`sql-worker.js`), where SQLite answers and `sql-judge.js` marks, `fresh.js` and the scripts in `fresh/` make the fresh questions, and `labkit.js` and the scripts in `labs/` are the labs. Nothing here is
 built: the files are served as they are.
+
+The landing page loads `boot.js`, `places.js`, `book.js` and `data/index.json`, and no other script. What a page needs beyond those is named
+in the index under `uses`, with a list for each view: `{ "book": ["network"], "fresh": ["network", "chart"], "lab": ["sims", "fresh"] }`.
+`book.js` loads those scripts together with the page's data and then draws. A script counts as needed when it draws a picture on that
+page, when it judges a typed answer there (`gates.js` for `bool`, `network.js` for `v4`, `v6` and `nest`, `uml.js` for `uml`,
+`sql.js` for `sql`, `sims.js` for `own`), or when a unit's fresh questions or its lab name it. Nobody types these lists:
+`node books/tools/uses.js write` works them out from the data, from every fresh question and from the labs, and `check-site.js` fails
+when one is out of date. So run it after every change of them, and after the private step has written the data. When a script does not
+come, the page marks the book without it, and says where a picture is missing.
 
 A unit's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
 has the fresh questions, and `?u=B2.4.2&do=lab` has the unit's lab if it has one. The QR codes in the book open
@@ -130,18 +139,22 @@ word.
 
 ## Fresh questions
 
-The kinds of the playground and of Blk 5 stand in `fresh.js`. Every other unit has a script of its own,
-`fresh/<door>.js`, such as `fresh/b3-0101.js`. The index marks the unit with `fresh: true`, and `book.js` loads the script with
-the unit's page alone. If it does not load, the page still marks the book, with no second tab. Such a script is a
+`fresh.js` is the kit, and every unit has a script of its own, `fresh/<door>.js`, such as `fresh/b3-0101.js`. The index
+marks the unit with `fresh: true`, and `book.js` loads the kit and that one script only when the fresh questions are opened
+(`&do=fresh`), or for a lab that works with the printed listings. The page of the book links to them with the help of `kinds` in the
+unit's data: the name of each kind, its question and its part, which `tools/uses.js` writes there. If the script does not load,
+the page says so and marks the book. Such a script is a
 function of the kit that `fresh.js` gives out (`FRESH.kit`): `kit.kind(code, kind)` adds a kind, and
 `kit.listings(code, python, java)` takes the listings that the kinds show and gives back `CODE(name, more)`. Each
 listing has the name of the page data in `typeset/gen/<door>.json`: `class` is `py_class` and `jv_class`, `q8` is the `py`
-and the `jv` of `q8`, `Ride` is `Ride` of its `py` and `jv`, and `b3-01-party/cart` is a listing of another page.
+and the `jv` of `q8`, `Ride` is `Ride` of its `py` and `jv`, and `b3-01-party/cart` is a listing of another page. A listing with
+another name there is named in a fourth value, as in `{ py: { highest: 'py_zero' } }`.
 `check-site.js` compares them with print. A typed line of code counts there as on the stairs: a line of Java with or
 without its semicolon, and a head with or without its brace or colon (`kit.typedCode`). `tools/fresh-all.js` loads
-every script for the checks, and the second answers stand in `tools/fresh/b3_0101.py`.
+every script for the checks. The second answers stand in `tools/fresh/b3_0101.py`, and those of the playground and of Blk 5 in
+`tools/fresh_answers.py`.
 
-`fresh.js` has no data file. `FRESH.kinds(code)` lists a unit's kinds, each with the question of the stairs
+The questions have no data file. `FRESH.kinds(code)` lists a unit's kinds, each with the question of the stairs
 that it follows (`q`, and `p` when it follows one part), its landing, form, `tag` and `keeps`, and how many
 questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind: `{ n, of, spec, stem, parts }`.
 
@@ -329,8 +342,28 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   finds the same rows in plain Python, without SQL. The two must agree on both sets of rows, and `check-site.js` compares
   them with what the page's model gives.
 
-A lab is an entry in `SSBD_LABS` in `labs.js`: `{ name, mount(box, ui) }`. It takes every step from `sims.js`
-and every listing from `fresh.js`, so a lab cannot do anything that the printed code does not.
+## Labs
+
+In a lab a learner changes one thing, says what will happen, runs it and compares. Each lab is a file of its own,
+`labs/<old door code>.js`, such as `labs/a1-0106.js`, and the page loads it with `labkit.js` only when the lab is opened
+(`?u=A1.1.6&do=lab`). The scripts that it draws with come first, as `uses` in the index names them. `data/index.json` holds the name of each lab, for the tab and for the landing page.
+
+The head of `labkit.js` says what a lab hands over: its controls, a pure function `run(setting)`, the question before the
+run, the picture before and after it, what happened in a sentence, a row for the table of tries, and three to five things
+to make happen. The kit draws all that, in the same order in every lab. Three rules hold for each of them:
+
+- It uses the world and the words of its unit, and no setting of its controls is a question that the book prints.
+- `tools/labs/<door with _>.py` works out a setting in another way, with the book's own programs where there are some.
+  `tools/check-labs.js` compares the two for every setting of `samples()`, for every value of every control, and for 100
+  settings that luck puts together (`more 2000` tries 2,000). It also runs alone, and with `say` it prints what the lab says.
+- A lab keeps nothing, and a goal says what it shows only after it was reached.
+
+`tools/labs/kit_lab.js` is a lab that no learner sees. It has one of each control, with the odd values in them, and
+`test-site.js labs kit` puts it on a page to try the kit itself: with the keyboard alone, with guesses that are no number,
+with a dial that is pulled fast, on a phone, and with an ear on what a screen reader would be told.
+
+The two labs of Blk 5, Level 4 draw themselves (`mount`): they follow a printed listing one step at a time. They take every
+step from `sims.js` and every listing from the script of the unit's fresh questions, so they cannot do anything that the printed code does not.
 
 ## What the browser keeps
 
@@ -346,10 +379,12 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library; adt.js against the sizes and the places that the printed drawings of lists, trees, hash tables and circles give; neurons.js against the networks, sheets and trays of typeset/neurons.typ; tables.js against the boxes, lines, lanes and pairs that typeset/tables.typ gives; learning.js against the dots, lines, rings, boxes, points and floors that typeset/learning.typ gives
+node books/tools/check-site.js              # the data against the plans; sims.js and the fresh questions against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library; adt.js against the sizes and the places that the printed drawings of lists, trees, hash tables and circles give; neurons.js against the networks, sheets and trays of typeset/neurons.typ; tables.js against the boxes, lines, lanes and pairs that typeset/tables.typ gives; learning.js against the dots, lines, rings, boxes, points and floors that typeset/learning.typ gives
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the problem set B2.4 and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
+node books/tools/test-site.js labs B4.1.6   # only the lab of that unit
+node books/tools/test-site.js labs kit      # only the kit of the labs, with a lab that no learner sees
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
 node books/tools/test-site.js network       # all pictures of network.js, in the same way, ten of them in a model answer, with addresses and letterboxes typed and tapped in a question

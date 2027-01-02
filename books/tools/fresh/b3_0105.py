@@ -258,6 +258,8 @@ def typed(spec):
     drawn = box(design)
     values = {'String': 'red', 'int': 7}
     made = lambda lines: names(lines)[name](*[values[t] for _, t, v in members if v is None])
+    # the same class with every name as the class box prints it
+    boxy = [re.sub(r'\b(__)?([a-z]+(?:_[a-z]+)+)\b', lambda m: (m[1] or '') + camel(m[2]), x) for x in py]
     out = []
     for gap, (n, t, v) in zip(spec['gaps'], members):
         get = ('is_' if t == 'boolean' else 'get_') + n
@@ -266,6 +268,8 @@ def typed(spec):
         attr_jv, = [x.strip() for x in jv if x.startswith('    private ') and re.search(rf'\b{camel(n)}\b', x)]
         head_py, head_jv = f'    def {get}(self):', next(x.strip() for x in jv if x.startswith('    public ') and camel(get) + '()' in x)
         assert getattr(made(py), get)() == want and private(made(py), name)[n] == want
+        assert getattr(made(boxy), camel(get))() == want and private(made(boxy), name)[camel(n)] == want
+        as_boxed = lambda x: boxy[py.index(x)].strip()
         if gap == 'attr':
             # without the line the getter finds nothing, and with an open name as well
             for other in ('        pass', attr_py.replace('__', '')):
@@ -278,13 +282,15 @@ def typed(spec):
             assert private(made([hinted if x == attr_py else x for x in py]), name)[n] == want
             bare = f'private {t} {camel(n)}'      # Java starts an int at 0 and a boolean as false by itself
             forms = [attr_py.strip(), hinted.strip(), attr_jv, attr_jv.rstrip(';')] + ([bare + ';', bare] if v in ('0', 'false') else [])
+            forms += [as_boxed(attr_py), as_boxed(attr_py).replace(' = ', f': {HINT[t]} = ')]
             out.append({'text': forms, 'code': True})
         elif gap == 'head':
             hinted = head_py[:-1] + f' -> {HINT[t]}:'
             assert getattr(made([hinted if x == head_py else x for x in py]), get)() == want
-            out.append({'text': [head_py.strip(), hinted.strip(), head_jv, head_jv.removesuffix(' {')], 'code': True})
+            out.append({'text': [head_py.strip(), hinted.strip(), as_boxed(head_py), as_boxed(head_py)[:-1] + f' -> {HINT[t]}:', head_jv, head_jv.removesuffix(' {'), head_jv + '}'], 'code': True})
         elif gap == 'back':
-            out.append({'text': [py[py.index(head_py) + 1].strip(), f'return {camel(n)};', f'return this.{camel(n)};'], 'code': True})
+            body = py[py.index(head_py) + 1]
+            out.append({'text': [body.strip(), as_boxed(body), f'return {camel(n)};', f'return this.{camel(n)};'], 'code': True})
         elif gap == 'attrbox':
             member, = [m for m in drawn['attrs'] if m['text'].startswith(camel(n) + ' :')]
             out.append({'text': [line(member)] + ([line(member) + ' = ' + v] if v is not None else []), 'code': True})

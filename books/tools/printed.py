@@ -3,7 +3,7 @@
 check-site.js sends work on standard input as JSON and reads the results as JSON:
 
     python3 books/tools/printed.py sims     what each printed function does on inputs that check-site.js makes up
-    python3 books/tools/printed.py fresh    the answers to the fresh questions of site/fresh.js (see fresh_answers.py)
+    python3 books/tools/printed.py fresh    the answers to the fresh questions of site/fresh/ (see fresh_answers.py)
     python3 books/tools/printed.py addresses    what Python's own library makes of the addresses that somebody may type
 
 No algorithm is written again here. Every result comes from running the lines that the pages print, which are

@@ -24,15 +24,17 @@
       A unit without code prints its steps in words. There the model that made the numbers of its pages
       stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2, and code/blind_walk.py
       for the rule of the learner's own in A1.3.6. The trees of B4.1.4 are grown by code/tree_model.py.
-   7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
+   7. site/fresh/, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
       show the listings as the pages print them. The text boxes of one part have one width, so that a wider
       box does not say which answer is the long one. Then tools/fresh_answers.py answers each question again by
       running the printed Python, and the two sets of answers must agree, blank by blank: numbers, choices,
       rows, and every way of typing a text that the page takes.
-      A unit may have its kinds in a file of its own, site/fresh/<door>.js, and its second answers in tools/fresh/. Its
-      listings are then compared with the page data by name. With a code, such as "B3.1.1", only the questions of that
-      unit are checked.
+      The kinds of a unit stand in site/fresh/<door>.js, and its second answers in tools/fresh/ (those of B1 and B2 in
+      tools/fresh_answers.py). Its listings are compared with the page data by name. With a code, such as "B3.1.1", only the
+      questions of that unit are checked.
+      A page loads the kit, site/fresh.js, and the other scripts of the site only where it needs them. site/data/index.json
+      says which, and a unit's data names its kinds: both must be what tools/uses.js works out.
    8. site/uml.js, the class boxes of Blk 6: a block of type "uml" in a model answer or in the stem of a fresh
       question is one that the page can draw. A typed line of a class box (a text blank with code and uml) has
       one width, and every answer that it takes is a line of the notation, as site/uml.js reads it. That reader
@@ -76,6 +78,9 @@
       one that the page can draw, with no answer to a blank in its data. In every picture of tools/learning-samples.json the
       dots, lines, boxes and rings stand where typeset/learning.typ puts them (tools/learning-sizes.json), the planted faults
       are turned down, and every picture of this kind in the data of the printed pages can be drawn.
+  16. site/labs/, the labs: what a lab shows in every setting that it lists is what tools/labs/<door>.py works out without the
+      lab's code, its controls reach those settings, each of its goals can be reached and is not reached at the start, and
+      its sentences hold no missing value. tools/check-labs.js does this, and it also runs alone.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -1380,43 +1385,21 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
 const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
 {
-  const g3 = read('typeset/gen/b2-0403.json');
-  const [h1, h2, h3, h4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-010' + n + '.json'));
-  const [d1, d2, d3, d4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-020' + n + '.json'));
-  const [c1, c2, c3, c4] = [1, 2, 3, 4].map(n => read('typeset/gen/b2-030' + n + '.json'));
-  const e1 = read('typeset/gen/b2-0501.json');
-  const pages = {
-    py: { tally: h1.py_tally, early: h1.py_early, battery: h1.py_battery, mark: h2.py_mark, careful: h3.py_careful, outside: h3.py_outside, sweets: h3.py_sweets,
-      way_1: h3.py_way_1, way_2: h3.py_way_2, highest: h4.py_zero, prints: h4.py_prints,
-      stools: d3.py_stools, pile_trace: d3.py_trace, two: d3.py_two, typed: d3.py_back, court: d4.py_court, queue_trace: d4.py_trace, round: d4.py_round, buffer: d4.py_buffer,
-      game: d2.py_game, floor: d2.py_floor, walk: d2.py_walk, walk_cols: d2.py_walk_cols, gecko: d2.py_gecko, poles: d1.py_poles,
-      juice: c1.py_juice, juice_count: c1.py_count,
-      situps: c2.py_situps, situps_long: c2.py_long, station: c2.py_station, nested_a: c2.py_nested_a, nested_b: c2.py_nested_b, monday: c2.py_monday,
-      letters: c3.py_letters, wafers: c3.py_count, toast: c3.py_toast, moulds: c3.py_moulds, half: c3.py_half, garland_a: c3.py_garland_a, garland_b: c3.py_garland_b, yusheng: c3.py_yusheng,
-      count: e1.py_count, mornings: e1.py_mornings, lines_for: e1.py_for, packets: e1.py_packets,
-      notices: c4.py_notices, says: c4.py_says, cousin_1: c4.py_cousin_1, cousin_2: c4.py_cousin_2, fog_typed: c4.py_fog_typed, fog_once: c4.py_fog_once, post: c4.py_post,
-      count_dish: g1.py_count, has_repeat: g1.py_repeat, linear_search: g2.lin, binary_search: g2.py, bubble_sort: g3.py_bubble, selection_sort: g3.py_selection, bubble_sort_stop: g3.py_stop,
-      lunch: g4.py_lunch, off: g4.py_off, back: g4.py_back, echo: g4.py_echo, wash: g4.py_wash, more: g5.py_more, side: g5.py_side, plates: g5.py_plates },
-    jv: { count: e1.jv_count, mornings: e1.jv_mornings, lines_for: e1.jv_scanner, packets: e1.jv_packets, juice: c1.jv_juice, situps: c2.jv_situps, station: c2.jv_station, letters: c3.jv_letters, wafers: c3.jv_count, toast: c3.jv_toast, notices: c4.jv_notices, has_repeat: g1.jv_repeat, linear_search: g2.jlin, binary_search: g2.jv, bubble_sort: g3.jv_bubble, selection_sort: g3.jv_selection, bubble_sort_stop: g3.jv_stop, lunch: g4.jv_lunch, wash: g4.jv_wash, more: g5.jv_more }
-  };
-  for (const lang of ['py', 'jv']) {
-    if (!same(Object.keys(FRESH.code[lang]).sort(), Object.keys(pages[lang]).sort())) fail('site/fresh.js: its ' + lang + ' listings are ' + Object.keys(FRESH.code[lang]).sort().join(', ') + ', and this script knows ' + Object.keys(pages[lang]).sort().join(', '));
-    for (const name of Object.keys(pages[lang])) if (!same(FRESH.code[lang][name], pages[lang][name])) fail('site/fresh.js: the listing ' + name + ' (' + lang + ') is not the one that the page prints');
-  }
-  // a flat with a script of its own: its listings have the names of typeset/gen without "py_" and "jv_", and the index says that the page must load it
+  // the script of a unit: its listings are the ones that the pages print, and the index says that the page must load it
   const openDoors = index.open.filter(o => o.fresh).map(o => o.door.toLowerCase()).sort();
   if (!same(openDoors, FRESH.doors)) fail('site/fresh/ has a script for ' + (FRESH.doors.join(', ') || 'no flat') + ', and the index names ' + (openDoors.join(', ') || 'none'));
   for (const door of FRESH.doors) {
     const o = index.open.find(x => x.door.toLowerCase() === door), own = FRESH.own[o.code], gen = read('typeset/gen/' + door + '.json');
     if (!own || !FRESH.kinds(o.code).length) fail('site/fresh/' + door + '.js gives no listings or no kinds for ' + o.code);
-    // "class" is py_class and jv_class of the unit's page data, "q8" is its q8 (py and jv), "Ride" is Ride of its py and jv. "b3-01-party/cart" is a listing of another page
+    // "class" is py_class and jv_class of the unit's page data, "q8" is its q8 (py and jv), "Ride" is Ride of its py and jv. "b3-01-party/cart" is a listing of another page.
+    // A listing that has another name there is named with it in the script, as in { py: { highest: 'py_zero' } }
     for (const lang of ['py', 'jv']) for (const name of Object.keys(own[lang])) {
-      const other = name.includes('/'), data = other ? read('typeset/gen/' + name.split('/')[0] + '.json') : gen, n = other ? name.split('/')[1] : name;
-      const printed = [data[lang + '_' + n], (data[n] || {})[lang], lang === 'jv' && (data[n] || {}).java, (data[lang] || {})[n]].filter(Array.isArray);
+      const key = (own.as[lang] || {})[name], whole = key || name, other = whole.includes('/'), data = other ? read('typeset/gen/' + whole.split('/')[0] + '.json') : gen, n = other ? whole.split('/')[1] : whole;
+      const printed = (key ? [data[n]] : [data[lang + '_' + n], (data[n] || {})[lang], lang === 'jv' && (data[n] || {}).java, (data[lang] || {})[n]]).filter(Array.isArray);
       if (printed.length !== 1 || !same(own[lang][name], printed[0])) fail('site/fresh/' + door + '.js: the listing ' + name + ' (' + lang + ') is not one that the page prints');
     }
   }
-  FRESH.dishes.forEach(d => { if (!g1.sheet.includes(d) && !g1.changed.includes(d)) fail('site/fresh.js: the dish "' + d + '" is on no printed sheet of B2.4.1'); });
+  FRESH.own['B2.4.1'].dishes.forEach(d => { if (!g1.sheet.includes(d) && !g1.changed.includes(d)) fail('site/fresh/b2-0401.js: the dish "' + d + '" is on no printed sheet of B2.4.1'); });
 }
 // an expression in n, as a learner may type it and as the page stores it: 2n, n*2, nx2, n+n, n^2
 const inN = (text, n) => Function('n', '"use strict"; return ' + text.replace(/x/g, '*').replace(/\^/g, '**').replace(/(\d)n/g, '$1*n') + ';')(n);
@@ -1480,11 +1463,13 @@ function boxWidth(f) {
 }
 const freshCount = { flats: 0, kinds: 0, questions: 0, blanks: 0, own: 0 };
 const asked = [];   // { at, fields, spec }
+const USES = require(path.join(__dirname, 'uses.js')), needed = {};   // needed: for each unit, the scripts that its fresh questions need
 const ONLY = process.argv.slice(2);   // node tools/check-site.js B3.1.1 checks the fresh questions of that flat alone, while it is being written
 for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) {
   const o = index.open.find(x => x.code === code);
-  if (!o) fail('site/fresh.js: flat ' + code + ' is not open');
+  if (!o) fail('site/fresh/: unit ' + code + ' is not open');
   const map = read('blueprint/maps/' + o.door.toLowerCase() + '.json'), ids = new Set();
+  needed[code] = USES.named(fs.readFileSync(path.join(books, 'site/fresh', o.door.toLowerCase() + '.js'), 'utf8'), new Set());
   freshCount.flats++;
   for (const k of FRESH.kinds(code)) {
     const kat = 'fresh ' + code + ' "' + k.id + '"', m = map.questions.find(x => x.q === k.q);
@@ -1506,6 +1491,7 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
       if (!same(q, FRESH.make(code, k.id, n))) fail(at + ': made twice, it is not the same question');
       if (!Array.isArray(q.stem) || !q.stem.length) fail(at + ': nothing sets the question');
       q.stem.forEach((b, i) => freshBlock(at + ' stem ' + (i + 1), b));
+      USES.look([q.stem, q.parts], needed[code]);
       // The flowcharts that the page draws are the flowcharts that the question is answered with, each of them once.
       // The second answering is handed the spec only: a chart of the page that the spec does not hold would be checked
       // by nobody, and a chart of the spec that the page does not draw would be answered without being seen
@@ -1549,6 +1535,13 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
     if (new Set(specs).size < 0.9 * specs.length) fail(kat + ': only ' + new Set(specs).size + ' of its ' + specs.length + ' questions differ');
   }
 }
+// which of the site's scripts each page loads before it is drawn, and the kinds of fresh question that the page of the book links to
+const pagesOf = [].concat(index.open, index.parties || []).filter(o => !ONLY.length || ONLY.includes(o.code));
+for (const o of pagesOf) {
+  const door = o.door.toLowerCase(), uses = USES.usesOf(door, needed[o.code]), kinds = FRESH.doors.includes(door) ? USES.kindsOf(FRESH, o.code) : [], mend = '. Run: node books/tools/uses.js write';
+  if (!same(o.uses || {}, uses)) fail('site/data/index.json: the pages of ' + o.code + ' need the scripts ' + JSON.stringify(uses) + ', and it names ' + JSON.stringify(o.uses || {}) + mend);
+  if (!same(read('site/data/' + door + '.json').kinds || [], kinds)) fail('site/data/' + door + '.json: its list of kinds is not the one of site/fresh/' + door + '.js' + mend);
+}
 {
   const mirror = python('fresh', asked.map(a => a.spec));
   asked.forEach((a, i) => {
@@ -1590,7 +1583,8 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
   });
 }
 if (stale.size) fail(stale.size + ' texts name a place that the estate does not have:\n  ' + [...stale.values()].slice(0, 12).join('\n  '));
-console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} units, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
+console.log(`site/data/index.json names the scripts that each page needs: ${pagesOf.length} units and problem sets, ${pagesOf.filter(o => !(o.uses || {}).book).length} of them with a book page that needs none`);
+console.log(`site/fresh/ agrees with the printed code: ${freshCount.questions} fresh questions of ${freshCount.kinds} kinds in ${freshCount.flats} units, ${freshCount.blanks} blanks (${freshCount.own} rows of the learner's own), each answered again by tools/fresh_answers.py`);
 console.log(`All the site's data agrees with the plans: ${index.open.length} units, ${(index.parties || []).length} problem sets, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
   (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
   (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : '') +
@@ -1599,6 +1593,12 @@ console.log(`All the site's data agrees with the plans: ${index.open.length} uni
   (count.mlBlocks ? ` Machine learning: ${count.mlPictures} drawings in ${count.mlBlocks} blocks.` : '') +
   (count.adtBlocks ? ` Lists and trees: ${count.adtPictures} pictures in ${count.adtBlocks} blocks.` : '') +
   (count.nnBlocks ? ` Neurons, sheets and trays: ${count.nnPictures} pictures in ${count.nnBlocks} blocks.` : ''));
+
+// ---------- 16. the labs ----------
+if (fs.existsSync(path.join(books, 'site', 'labs'))) {
+  const n = require('./check-labs.js').check(ONLY, fail, index);
+  if (n.labs) console.log(`site/labs: ${n.labs} labs, ${n.settings} settings worked out again in tools/labs, ${n.goals} goals that can be reached`);
+}
 
 // ---------- 12. typed SQL ----------
 try { execFileSync('python3', [path.join(__dirname, 'make-db.py'), '--check'], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }); } catch (e) { fail('tools/make-db.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }

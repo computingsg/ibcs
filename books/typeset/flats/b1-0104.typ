@@ -65,7 +65,7 @@
       #set par(leading: 0.5em)
       *A new coat of paint* \ One form for each household. Tick one box. \
       #D.schemes.pairs().map(((l, n)) => [#tick-box #h(2pt) #l #h(2pt) #n]).join(linebreak()) \
-      Unit \# #box(width: 7mm, stroke: (bottom: 0.6pt + ink)) -- #box(width: 7mm, stroke: (bottom: 0.6pt + ink))
+      Unit \# #box(width: 7mm, stroke: (bottom: 0.6pt + ink)) - #box(width: 7mm, stroke: (bottom: 0.6pt + ink))
     ]
   },
   agak: [Blk 15 is due for a new coat of paint. Seven years ago nobody asked the residents, and the block came out purple. This time every household gets a form with four colour schemes, and the forms are counted at the void deck on Sunday. The rule for the count is drawn as a flowchart, so that every counter treats every form in the same way.
@@ -227,14 +227,14 @@ Every row holds every value, also a value that the pass left alone. An output go
     ])
 ]
 #Q(12, parts: true)[
-  “What's the time, Mr Wolf?” The wolf stands #D.q12.far steps away and calls an hour. The players take that many steps. On “dinner time”, a call of 0, they run. A player who gets to the wolf first tags it.
+  “What's the time, Mr Wolf?” The wolf stands #D.q12.far steps away and calls an hour. The players take that many steps. On “dinner time”, a call of 0, they run. A player who reaches the wolf earlier tags it.
   #grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     fc(C.wolf),
     {
       part("a", m: 2)[Complete the table for two games.]
       block(above: 0.5em, below: 0.6em, { set text(size: 9.2pt); ruled((17mm, 16mm, 1fr, 17mm), ([calls], [OUTPUT], [#text(font: "Fira Mono", size: 7.6pt, weight: 500, tracking: 0pt, "steps") at the end], [calls read]), D.q12.calls.map(x => ([#pile(x)], [], [], [])).flatten(), row-h: 6.2mm, first: center) })
       part("b", m: 1)[After the calls #pile(D.q12.before), the next call ends the game with “tag”. What is the smallest hour that it can be? #blank(w: 9mm)]
-      part("c", m: 1)[After the calls #pile(D.q12.close), the wolf wants the players as near as can be, with the game still on. Which hour does it call? #blank(w: 9mm)]
+      part("c", m: 1)[After the calls #pile(D.q12.close), the wolf wants the players as near as possible, with the game still on. Which hour does it call? #blank(w: 9mm)]
     })
 ]
 
@@ -265,7 +265,7 @@ Every row holds every value, also a value that the pass left alone. An output go
       #part("b", m: 1)[State how many times the last diamond is asked in this trace. #blank(w: 9mm)]
       #part("c", m: 2)[At #D.q14.level.at(0) all, side A wins the rally. Explain how the flowchart ends the game with a lead of one point. #ln(2)]
     ])
-  #part("d", m: 2)[Until 2026 a game was played to 21 points, and at 29 all the next point won. Outline the changes that turn the flowchart back to this rule. #ln(2)]
+  #part("d", m: 2)[Before that date a game was played to 21 points, and at 29 all the next point won. Outline the changes that turn the flowchart back to this rule. #ln(2)]
 ]
 
 #page-end()
@@ -280,7 +280,7 @@ Pick a chart of this unit. Change one box or one arrow in secret. Give a friend 
 #K(9)[A chart starts with a whole number #k("n") and has this loop: #k("n ≠ 10 ?") and, for yes, #k("n ← n + 3"). Circle each start for which the loop ends: #h(2mm) #range(1, 11).map(i => [#i]).join(h(3.6mm)) \ The count of question 6 ended for every pile that you traced, and a trace shows this for one pile at a time. Why must the count end for every pile, however big?][#ln(1)]
 #K(10)[A table at the coffee shop wobbles. An uncle folds a flyer in half, again and again, and puts it under the short leg. #k("n") is the number of layers.][#grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, left + top),
   fc(C.fold, numbers: false),
-  [#tag[MARK SCHEME FOR THE TRACE TABLE] #h(1.5mm) #text(size: 9.2pt)[1 mark for the row before the loop, 1 mark if every pass has its row, 1 mark for the output.] \ A candidate wrote this table:
+  [#tag[MARK SCHEME FOR THE TRACE TABLE] #h(1.5mm) #text(size: 9.2pt)[1 mark for the value before the loop, 1 mark if every pass has its value, 1 mark for the output.] \ A candidate wrote this table:
   #block(above: 0.5em, below: 0.6em, width: 80mm, { set text(size: 9.2pt); ruled((15mm,) + (1fr,) * D.door10.candidate.len(), ([#text(font: "Fira Mono", size: 7.6pt, weight: 500, tracking: 0pt, "n")], ..D.door10.candidate.map(ha)), ([OUTPUT], ..D.door10.candidate.slice(1).map(x => []), ha(D.door10.candidate.last())), row-h: 5.2mm, first: center) })
   Mark it: #blank(w: 9mm) out of 3. #h(3mm) What is missing? #blank(w: 1fr)])]
 

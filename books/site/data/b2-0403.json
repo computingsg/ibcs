@@ -53,7 +53,7 @@
    "why": "The worst mess is the row backwards. Every two pairs are then in the wrong order, and one swap of neighbours repairs only one of them: 4 + 3 + 2 + 1 = 10."
   },
   {
-   "say": "The most swaps for 10 pairs",
+   "say": "The most swaps for 20 pairs",
    "m": 0,
    "mk": [
     {
@@ -61,7 +61,7 @@
       {
        "k": "num",
        "l": "your guess",
-       "a": 45,
+       "a": 190,
        "u": "swaps",
        "guess": true
       }
@@ -69,7 +69,7 @@
     }
    ],
    "p": "b",
-   "why": "9 + 8 + 7 + … + 1 = 45. Question 9 gives the rule."
+   "why": "19 + 18 + 17 + … + 1 = 190. Question 9 gives the rule."
   }
  ],
  "turn": [
@@ -94,7 +94,7 @@
           "38",
           "31"
          ],
-         "say": "That is the row after one swap. The walk goes on: 38 is still bigger than 31, so those two swap as well."
+         "say": "Bubble sort: that is the row after one swap. The walk goes on. What happens when 38 meets 31?"
         }
        ]
       },
@@ -113,7 +113,7 @@
           "31",
           "38"
          ],
-         "say": "Selection sort makes one swap in a pass. 26 and 38 change places, and 31 stays where it is."
+         "say": "That is the row after pass 1 of bubble sort. How many swaps does selection sort make in one pass?"
         }
        ]
       }
@@ -183,7 +183,7 @@
             "30",
             "38"
            ],
-           "say": "A pass is one whole walk. Do not stop at the first swap: carry on to the end of the row."
+           "say": "Bubble sort: a pass is one whole walk. Do not stop at the first swap, but go on to the end of the row."
           }
          ]
         },
@@ -234,7 +234,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Six pairs have five neighbours to compare."
+           "say": "Bubble sort: count the looks of pass 1 in the worked example. There are five pairs and four looks."
           }
          ]
         },
@@ -250,7 +250,7 @@
          "t": [
           {
            "v": 6,
-           "say": "The first pair is compared with each of the other five."
+           "say": "Selection sort: the first pair is not compared with itself."
           }
          ]
         },
@@ -261,7 +261,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Selection sort only remembers a place during its walk. It swaps once, after the walk."
+           "say": "Selection sort only remembers a place during its walk. When does it swap?"
           }
          ]
         }
@@ -276,7 +276,7 @@
          "t": [
           {
            "v": 25,
-           "say": "A pass of bubble sort carries the biggest pair to the end. The smallest moves one place only."
+           "say": "The pair that a pass of bubble sort puts in place stands at the end of the row."
           }
          ]
         },
@@ -287,11 +287,11 @@
          "t": [
           {
            "v": 44,
-           "say": "Pass 1 of selection sort finds the smallest pair and swaps it into the first place."
+           "say": "The pair that pass 1 of selection sort puts in place stands at the front of the row."
           },
           {
            "v": 36,
-           "say": "36 also stands in its final place now, but only by luck. The pass put 25 in place."
+           "say": "36 also stands in its final place now, but only by luck. Which pair did the pass look for?"
           }
          ]
         }
@@ -401,7 +401,7 @@
             "41",
             "44"
            ],
-           "say": "Not yet. After pass 2, 36 and 30 are still the wrong way round."
+           "say": "Not yet. Go through pass 2 look by look: 36 and 25, then 36 and 41, and so on."
           }
          ]
         },
@@ -478,7 +478,7 @@
      ]
     },
     {
-     "say": "In order, and still walking",
+     "say": "When was the row in order, and how many passes did the code make?",
      "m": 1,
      "mk": [
       {
@@ -496,11 +496,11 @@
          "t": [
           {
            "v": 3,
-           "say": "The printed bubble sort does not check. It always makes n − 1 passes: 5 for six pairs."
+           "say": "The printed bubble sort does not look back to check. How often does line 3 repeat the walk?"
           },
           {
            "v": 6,
-           "say": "Six pairs need n − 1 = 5 passes. After five, only one pair is left, and it must be in its place."
+           "say": "Look at line 3. What is `n` here, and how many times does that loop turn?"
           }
          ]
         }
@@ -536,7 +536,7 @@
          "t": [
           {
            "v": 30,
-           "say": "`small` holds an index, not a size. 30 stands at index 4."
+           "say": "`small` holds an index, not a size. At which index does 30 stand?"
           }
          ]
         },
@@ -547,7 +547,7 @@
          "t": [
           {
            "v": 36,
-           "say": "`small` holds an index, not a size. 36 stands at index 2."
+           "say": "`small` holds an index, not a size. At which index does 36 stand?"
           }
          ]
         },
@@ -558,7 +558,7 @@
          "t": [
           {
            "v": 38,
-           "say": "`small` holds an index, not a size. 38 stands at index 5."
+           "say": "`small` holds an index, not a size. At which index does 38 stand?"
           }
          ]
         },
@@ -569,7 +569,7 @@
          "t": [
           {
            "v": 41,
-           "say": "`small` holds an index, not a size. 41 stands at index 4."
+           "say": "`small` holds an index, not a size. At which index does 41 stand?"
           }
          ]
         }
@@ -601,7 +601,7 @@
          "t": [
           {
            "v": 0,
-           "say": "In pass 3, `small` is 2 and `i` is 2, so line 8 skips the swap. 36 is already in its place."
+           "say": "Pass 3: compare `small` and `i`. What does the last `if` of the code do then?"
           }
          ]
         },
@@ -629,7 +629,7 @@
          "t": [
           {
            "v": 0,
-           "say": "In pass 5, `small` is 4 and `i` is 4, so line 8 skips the swap."
+           "say": "Pass 5: compare `small` and `i`. What does the last `if` of the code do then?"
           }
          ]
         }
@@ -746,7 +746,7 @@
          "t": [
           {
            "v": 40,
-           "say": "When the second line runs, `a[i]` already holds 28. The 40 was overwritten by the first line."
+           "say": "What does `a[i]` hold when the second line runs?"
           }
          ]
         }
@@ -780,7 +780,7 @@
             "40",
             "43"
            ],
-           "say": "That is what a correct swap gives. With two lines, each swap copies the smaller size over the bigger one."
+           "say": "That is what a correct swap gives. Use the two lines as they stand, and look at part (a) again."
           }
          ]
         }
@@ -837,7 +837,7 @@
          "t": [
           {
            "v": 1,
-           "say": "One pair is out of place, but it stands five places from home. Bubble sort moves it one place at a time."
+           "say": "Row C: one pair is out of place. How many places is it from home? Bubble sort moves it one place at a time."
           }
          ]
         },
@@ -848,7 +848,7 @@
          "t": [
           {
            "v": 1,
-           "say": "One pair is out of place, but it stands five places from home. Bubble sort moves it one place at a time."
+           "say": "Row D: one pair is out of place. How many places is it from home? Bubble sort moves it one place at a time."
           }
          ]
         }
@@ -868,11 +868,11 @@
          "t": [
           {
            "v": 15,
-           "say": "Selection sort swaps at most once in a pass, so 5 is the most it can make."
+           "say": "Look at the code. How often does selection sort swap in one pass?"
           },
           {
            "v": 5,
-           "say": "Trace it. After three swaps the row is in order, and the last two passes find the smallest pair already in its place."
+           "say": "Trace it, and write the row after each swap. Stop when it is in order."
           }
          ]
         }
@@ -887,7 +887,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Trace it. Selection sort swaps in every pass here, because each swap leaves another pair out of place."
+           "say": "Row C: trace it. One swap puts one pair in place, and it moves another one out of place."
           }
          ]
         },
@@ -898,7 +898,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Trace it. Selection sort swaps in every pass here, because each swap leaves another pair out of place."
+           "say": "Row D: trace it. One swap puts one pair in place, and it moves another one out of place."
           }
          ]
         }
@@ -962,15 +962,15 @@
          "t": [
           {
            "v": 36,
-           "say": "The walks get shorter each time: 5 + 4 + 3 + 2 + 1."
+           "say": "The walks get shorter each time. Count the looks of each walk, and add them."
           },
           {
            "v": 30,
-           "say": "The walks get shorter each time: 5 + 4 + 3 + 2 + 1."
+           "say": "The walks get shorter each time. Count the looks of each walk, and add them."
           },
           {
            "v": 25,
-           "say": "The walks get shorter each time: 5 + 4 + 3 + 2 + 1."
+           "say": "The walks get shorter each time. Count the looks of each walk, and add them."
           }
          ]
         }
@@ -1014,7 +1014,7 @@
          "t": [
           {
            "v": 1,
-           "say": "The extra looks compare pairs that are already in place. Nothing is swapped wrongly."
+           "say": "Which pairs do the extra looks compare? Would any of them swap?"
           }
          ]
         }
@@ -1029,11 +1029,11 @@
          "t": [
           {
            "v": 30,
-           "say": "There are still n − 1 = 5 walks, and each one now makes 5 looks."
+           "say": "There are still n − 1 walks. How many looks does each one make now?"
           },
           {
            "v": 36,
-           "say": "There are still n − 1 = 5 walks, and each one now makes 5 looks."
+           "say": "There are still n − 1 walks. How many looks does each one make now?"
           }
          ]
         }
@@ -1069,7 +1069,13 @@
         {
          "k": "num",
          "l": "it stops in pass",
-         "a": 1
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Count the passes as the worked example does."
+          }
+         ]
         },
         {
          "k": "num",
@@ -1078,7 +1084,7 @@
          "t": [
           {
            "v": 6,
-           "say": "The walk stops when `i` is 5. That is when the code reads `a[i + 1]`, which is `a[6]`."
+           "say": "There is no `a[6]`. Which `i` makes the code read it?"
           }
          ]
         }
@@ -1103,7 +1109,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Python and Java both check every index. Reading `a[6]` in a row of six pairs stops the program."
+           "say": "Python and Java both check every index. What happens when there is no such place in the row?"
           }
          ],
          "d": "IndexError in Python, ArrayIndexOutOfBoundsException in Java"
@@ -1142,7 +1148,7 @@
          "t": [
           {
            "v": 0,
-           "say": "It must walk once to learn that nothing needs a swap."
+           "say": "Row A: how does the function learn that nothing needs a swap?"
           }
          ]
         },
@@ -1162,11 +1168,11 @@
          "t": [
           {
            "v": 2,
-           "say": "25 moves only one place to the left in each walk, so every walk makes a swap."
+           "say": "Row C: follow 25. How far does one walk move it?"
           },
           {
            "v": 1,
-           "say": "25 moves only one place to the left in each walk, so every walk makes a swap."
+           "say": "Row C: follow 25. How far does one walk move it?"
           }
          ]
         },
@@ -1177,7 +1183,7 @@
          "t": [
           {
            "v": 1,
-           "say": "The first walk carries 44 to the end, with swaps. The second walk makes no swap, and only then does the function stop."
+           "say": "Row D: the first walk makes swaps, so `swapped` is `True` at its end. Does the function stop there?"
           }
          ]
         }
@@ -1226,7 +1232,7 @@
          "t": [
           {
            "v": "n",
-           "say": "n pairs have n − 1 neighbours to compare."
+           "say": "Try it with 6 pairs. How many looks does one walk make?"
           }
          ]
         },
@@ -1247,7 +1253,7 @@
          "t": [
           {
            "v": 0,
-           "say": "It still walks along the whole row once: n − 1 looks."
+           "say": "It still walks along the whole row once. What happens to that walk when n doubles?"
           },
           {
            "v": 4,
@@ -1331,15 +1337,15 @@
          "t": [
           {
            "v": 100,
-           "say": "Each two pairs are counted once: 10 × 9 ÷ 2."
+           "say": "For 10 pairs: no pair is compared with itself, and every two pairs are compared once."
           },
           {
            "v": 90,
-           "say": "Each two pairs are counted once: 10 × 9 ÷ 2."
+           "say": "For 10 pairs: no pair is compared with itself, and every two pairs are compared once."
           },
           {
            "v": 55,
-           "say": "The longest walk has 9 looks: 9 + 8 + … + 1."
+           "say": "The longest walk has 9 looks, not 10."
           }
          ]
         }
@@ -1487,7 +1493,7 @@
          "t": [
           {
            "v": 5,
-           "say": "That is its place when capital letters do not matter. Here every capital letter comes before every small letter."
+           "say": "That is the order when capital letters do not matter. Here every capital letter comes before every small letter."
           }
          ]
         },
@@ -1498,7 +1504,7 @@
          "t": [
           {
            "v": 1,
-           "say": "That is its place when capital letters do not matter. Here every capital letter comes before every small letter."
+           "say": "That is the order when capital letters do not matter. Here every capital letter comes before every small letter."
           }
          ]
         },
@@ -1509,7 +1515,7 @@
          "t": [
           {
            "v": 3,
-           "say": "That is its place when capital letters do not matter. Here every capital letter comes before every small letter."
+           "say": "That is the order when capital letters do not matter. Here every capital letter comes before every small letter."
           }
          ]
         },
@@ -1520,7 +1526,7 @@
          "t": [
           {
            "v": 4,
-           "say": "That is its place when capital letters do not matter. Here every capital letter comes before every small letter."
+           "say": "That is the order when capital letters do not matter. Here every capital letter comes before every small letter."
           }
          ]
         },
@@ -1531,7 +1537,7 @@
          "t": [
           {
            "v": 2,
-           "say": "That is its place when capital letters do not matter. Here every capital letter comes before every small letter."
+           "say": "That is the order when capital letters do not matter. Here every capital letter comes before every small letter."
           }
          ]
         }
@@ -1640,11 +1646,11 @@
           },
           {
            "v": 1000000,
-           "say": "The old list gets shorter each time: 999 + 998 + … + 1."
+           "say": "The old list gets shorter each time, from 1,000 items down to 1."
           },
           {
            "v": 500500,
-           "say": "Finding the smallest of k items takes k − 1 comparisons: 999 + 998 + … + 0."
+           "say": "Finding the smallest of k items takes k − 1 comparisons, not k."
           }
          ]
         },
@@ -1699,7 +1705,7 @@
          "t": [
           {
            "v": 0,
-           "say": "The new list is extra space, and it grows with n."
+           "say": "Where does the sort keep the items that it has found?"
           }
          ]
         }
@@ -1760,11 +1766,11 @@
          "t": [
           {
            "v": 2997,
-           "say": "Each pass is one look shorter than the last: 999 + 998 + 997."
+           "say": "Each pass is one look shorter than the one before."
           },
           {
            "v": 3000,
-           "say": "A pass over 1,000 scores makes 999 comparisons, and each pass is one look shorter than the last."
+           "say": "No score is compared with itself, and each pass is one look shorter than the one before."
           }
          ]
         }
@@ -1779,11 +1785,11 @@
          "t": [
           {
            "v": 1000000,
-           "say": "The passes get shorter: 999 + 998 + … + 1, which is 1,000 × 999 ÷ 2."
+           "say": "The passes get shorter each time, from 999 looks down to 1."
           },
           {
            "v": 999000,
-           "say": "Each two scores are compared once: 1,000 × 999 ÷ 2."
+           "say": "That compares every two scores twice."
           }
          ]
         }
@@ -1977,11 +1983,11 @@
          "t": [
           {
            "v": 260,
-           "say": "That counts the hours of both drivers. The swapping itself takes 780 × 10 minutes."
+           "say": "Bubble sort: that counts the hours of both drivers. They work at the same time."
           },
           {
            "v": 7800,
-           "say": "That is in minutes. Divide by 60."
+           "say": "Bubble sort: that is in minutes. Divide by 60."
           }
          ]
         },
@@ -1993,11 +1999,11 @@
          "t": [
           {
            "v": 13,
-           "say": "That counts the hours of both drivers. The swapping itself takes 39 × 10 minutes."
+           "say": "Selection sort: that counts the hours of both drivers. They work at the same time."
           },
           {
            "v": 390,
-           "say": "That is in minutes. Divide by 60."
+           "say": "Selection sort: that is in minutes. Divide by 60."
           }
          ]
         }
@@ -2190,7 +2196,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Selection sort is O(n²). Twice the numbers take four times the work, not twice."
+           "say": "Selection sort is O(n²). What does the doubling test say for that?"
           }
          ]
         }
@@ -2206,7 +2212,7 @@
          "t": [
           {
            "v": 16,
-           "say": "40,000 is 8 times 5,000, and 8 × 8 = 64 times the work."
+           "say": "40,000 is 8 times 5,000. By how much does the work of an O(n²) sort grow then?"
           },
           {
            "v": 64,
@@ -2214,7 +2220,7 @@
           },
           {
            "v": 32,
-           "say": "40,000 is 8 times 5,000, and 8 × 8 = 64 times the work."
+           "say": "40,000 is 8 times 5,000. By how much does the work of an O(n²) sort grow then?"
           }
          ]
         }
@@ -2313,5 +2319,6 @@
    ],
    "why": "Each look settles one pair, and the last pair needs no look. A faster sort, called merge sort, is built on this idea."
   }
- ]
+ ],
+ "kinds": [["pass1",1],["passk",2],["small",3],["start",5],["walkend",6],["toofar",7],["flag",8],["gostan",10,"a"],["own",10,"b"],["topk",13,"b"]]
 }

@@ -326,7 +326,7 @@ Write the rules of a game of your own, with one loop. A friend works out which i
 #page-end()
 
 #sec([Knock next door], [other points of view], note: [Who translates, and when? Knock on at least two doors.])
-#K(3)[A phone game saves itself when the battery is at 3 percent, and in that line a name is misspelled. \ In Python, who finds out, and when? #blank(w: 84mm) \ A test that finds it on the first day: #blank(w: 50mm) And in Java? #blank(w: 24mm)]
+#K(3)[A phone game saves itself when the battery is at 3 per cent, and in that line a name is misspelled. \ In Python, who finds out, and when? #blank(w: 84mm) \ A test that finds it on the first day: #blank(w: 50mm) And in Java? #blank(w: 24mm)]
 #K(5)[#D.door5.programmers programmers compile the program #D.door5.builds times a day, #D.door5.minutes minutes each time. They wait #blank(w: 8mm) hours a day in all, at \$#D.door5.hour an hour. Interpreted, the program needs no waiting, but #D.door5.servers more servers at \$#D.door5.server a day. Cheaper: #blank(w: 22mm) Next year it would be #(D.door5.servers * D.door5.times) more servers. Cheaper then: #blank(w: 22mm)]
 #K(7)[In the early 1980s, most home computers started straight into a BASIC interpreter, and magazines printed programs to type in. Give two reasons to print BASIC and not machine code. \ *1* #blank(w: 66mm) #h(2mm) *2* #blank(w: 66mm)]
 #K(9)[The translator has a child in team B2, and nobody else here reads German. How can the committee check the English page? #blank(w: 100mm) \ In 1984 Ken Thompson showed that a compiler can add a secret door to a program. Why is it no help to read the source code? #blank(w: 72mm)]

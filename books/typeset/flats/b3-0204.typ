@@ -62,7 +62,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("B3.2.1", [families of classes]), ("B3.1.4", [objects and names]), ("B3.1.2", [class boxes])),
-  story: [The site builds a school, in lesson B3.2.4.],
+  story: [Lesson B3.2.4 on the site builds a school.],
   agak: [This week the worn-out claw machine outside the mama shop goes to the scrap dealer, and the rocket ride moves to another shop’s row. What goes with a machine, and what stays behind? In the technician’s program a row *has* machines and every machine *has* a coin box: two kinds of “has”.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
@@ -167,7 +167,7 @@
       {
         part("a", m: 1)[Lines 1 to #D.q3.made make #blank(w: 7mm) #k("Claw") objects. \ Line #D.q3.prints.at(0) prints #blank(w: 7mm) #blank(w: 7mm)]
         part("b", m: 1)[Line #D.q3.prints.at(1) prints #blank(w: 7mm) #blank(w: 7mm)]
-        part("c", m: 1)[Line #D.q3.gone: the first shop closes for good, and its row goes. (Java: #k(D.q3.jv)) \ Line #D.q3.prints.at(2) prints #blank(w: 7mm) #blank(w: 16mm)]
+        part("c", m: 1)[Line #D.q3.gone: the first shop closes, and its row goes. (Java: #k(D.q3.jv)) \ Line #D.q3.prints.at(2) prints #blank(w: 7mm) #blank(w: 16mm)]
       }))
 ]
 #Q(4, parts: true)[
@@ -188,7 +188,7 @@
       }))
 ]
 #Q(5, parts: true)[
-  The collector wants to swap a full coin box for an empty one, so a classmate gives `Machine` a setter. The rocket and the claw are made as before. By a slip, lines #D.q5.lines.at(0) and #D.q5.lines.at(1) fit one box into both.
+  The collector wants to swap a full coin box for an empty one, so a classmate gives `Machine` a setter. The rocket and the claw are made as before. By mistake, lines #D.q5.lines.at(0) and #D.q5.lines.at(1) fit one box into both.
   #block(width: 100%, above: 0.45em, below: 0em, breakable: false,
     grid(columns: (72mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
       {
@@ -208,7 +208,7 @@
 #Q(6, parts: true)[
   A classmate has another plan: make `Machine` a child of `CoinBox`, and every machine gets `drop()`, `count()` and `empty()` from its parent. It runs, and a claw still counts and collects its coins.
   #part("a", m: 1)[The test of flat \#02-01: “A machine is a kind of #blank(w: 22mm).” #h(2mm) #tick-box #h(1mm) true #h(2mm) #tick-box #h(1mm) not true]
-  #part("b", m: 1)[A player’s own lines call #k("claw.drop()") #if D.q6.drops == 3 [three] times, and no coin passes the slot. Then #k("claw.get_coins()") gives #blank(w: 7mm) and #k("claw.collect()") gives #blank(w: 7mm).]
+  #part("b", m: 1)[A player’s own lines call #k("claw.drop()") #if D.q6.drops == 3 [three] times on a new claw, and no coin passes the slot. Then #k("claw.get_coins()") gives #blank(w: 7mm) and #k("claw.collect()") gives #blank(w: 7mm).]
   #part("c", m: 1)[Why like that? With the printed classes, the same lines stop the program (Java: they do not compile). What can `Machine` decide when it has a box, and not when it is a child of `CoinBox`? #lines(1, gap: 6.4mm)]
 ]
 
@@ -248,15 +248,16 @@
       }))
 ]
 #Q(9, parts: true)[
-  The technician’s `KeyRing` is written like `Row`: it is handed its keys by #k("add(key)"), and #k("remove(key)") takes one off. Tick what a program can do with public methods alone.
-  #with-marks(2, block(width: 100%, above: 0.6em, below: 0.4em, breakable: false, {
-    set text(size: 9.4pt)
-    ruled((9mm, 1fr, 22mm, 22mm), ([], [a program wants to], [it can], [it cannot]),
-      ([A], [hang one `Key` object on two rings at the same time], tick-box, tick-box,
-       [B], [keep a `Key` object that hangs on no ring], tick-box, tick-box,
-       [C], [make a `Chatterbox` of question 7 with seven flaps], tick-box, tick-box), row-h: 5mm, first: center, lefts: (1,))
-  }))
-  #with-marks(1)[A real key hangs on one ring or none. On the diagram’s line: #h(1mm) at `KeyRing` #blank(w: 11mm) #h(1mm) at `Key` #blank(w: 11mm)]
+  The technician’s `KeyRing` is written like `Row`: it is handed its keys by #k("add(key)"), and #k("remove(key)") takes one off.
+  #part("a", m: 2)[Tick what a program can do with public methods alone.
+    #block(width: 100%, above: 0.6em, below: 0em, breakable: false, {
+      set text(size: 9.4pt)
+      ruled((9mm, 1fr, 22mm, 22mm), ([], [a program wants to], [it can], [it cannot]),
+        ([A], [hang one `Key` object on two rings at the same time], tick-box, tick-box,
+         [B], [keep a `Key` object that hangs on no ring], tick-box, tick-box,
+         [C], [make a `Chatterbox` of question 7 with seven flaps], tick-box, tick-box), row-h: 5mm, first: center, lefts: (1,))
+    })]
+  #part("b", m: 1)[A real key hangs on one ring or none. On the diagram’s line: #h(1mm) at `KeyRing` #blank(w: 11mm) #h(1mm) at `Key` #blank(w: 11mm)]
 ]
 #Q(10, parts: true)[
   In a study of 12 Singapore primary schools, about 3 in 10 pupils were short-sighted in 2017. An optician’s program builds spectacles. A customer keeps her frame and gets new lenses.
@@ -313,10 +314,10 @@ Think of a thing at home with one part that was made with it, and one part that 
 #page-end()
 #sec([Knock next door], [two more doors])
 #K(5)[
-  This week #D.d5.coins coins went into the worn-out claw, and the owner collected once, after coin #D.d5.before. On Friday the scrap dealer carries the claw off, and the last statement that names it is #k("row.remove(claw)"). Coins lost: #blank(w: 9mm) #h(2mm) One statement before that line would have saved them: #blank(w: 36mm)]
+  This week #D.d5.coins coins went into the worn-out claw, and the owner collected once, after coin #D.d5.before. On Friday the scrap dealer carries the claw off, and #k("row.remove(claw)") runs last. Coins lost: #blank(w: 9mm) #h(2mm) One statement before that line would have saved them: #blank(w: 36mm)]
 #v(0.8mm)
 #K(9)[
-  The filled diamond between `Machine` and `CoinBox` is a promise: every box belongs to one machine, and nothing else can reach it. Two things in the printed classes keep it: the box is made #blank(w: 34mm), and no method #blank(w: 30mm). A classmate adds #k("get_box()"), which returns the box. Python or Java complains: #h(1mm) #tick-box #h(1mm) yes #h(2mm) #tick-box #h(1mm) no. #h(1mm) So the promise is kept by #blank(w: 34mm)]
+  The filled diamond between `Machine` and `CoinBox` is a promise: every box belongs to one machine, and nothing else can reach it. The printed classes keep it: the box is made #blank(w: 34mm), and no method #blank(w: 30mm). A classmate adds #k("get_box()"), which returns the box. Python or Java complains: #h(1mm) #tick-box #h(1mm) yes #h(2mm) #tick-box #h(1mm) no. #h(1mm) So the promise is kept by #blank(w: 34mm)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {

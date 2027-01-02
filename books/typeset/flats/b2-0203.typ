@@ -78,7 +78,7 @@
   before: (("B2.2.2", [lists]), ("B2.3.3", [loops])),
   story: [The site stacks plates and checks brackets, in lesson B2.2.3.],
   side: { v(2.6mm); named-pile },
-  agak: [It is Deepavali, the festival of lights, and the family at door 01 has asked the whole corridor in. Four neighbours lend a stool each. Every stool has its door number under the seat. As the guests leave, the stools go on one pile by the door, and only the top stool can be lifted off.
+  agak: [It is Deepavali, the festival of lights, and the family at door 01 has invited the whole corridor. Four neighbours lend a stool each. Every stool has its door number under the seat. As the guests leave, the stools go on one pile by the door, and only the top stool can be lifted off.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -87,7 +87,7 @@
       text(size: 8.2pt, fill: soft-ink)[Come back after question 6, and see the last page.]
       v(0.8mm)
       grid(columns: (1fr, auto), row-gutter: 0.7mm, align: (left + bottom, right + bottom),
-        [(a) Three stools go on the pile in a fixed order, and the top one may go home at any time. How many orders of return can happen?], blank(w: 14mm),
+        [(a) Three stools go on the pile in a fixed order, and the top one may go home at any time. In how many orders can they go home?], blank(w: 14mm),
         [(b) And with four stools?], blank(w: 14mm),
         [(c) How many calls deep can a Python program go?], blank(w: 14mm))
     })])
@@ -186,7 +186,7 @@ The guests from doors #doors-in-words(D.leaving) leave in that order, and each s
       ruled((1fr, 16mm, 16mm), ([the stools come home], [can], [cannot]), D.six.slice(3).map(order-row).flatten()))
   })
   #part("a", m: 2)[Tick one box in each row.]
-  #part("b", m: 1)[Take an order that cannot happen. Which stool is in the way, and of which stool? #ln(1)]
+  #part("b", m: 1)[Take an order that cannot happen. Which stool blocks which other stool? #ln(1)]
 ]
 #Q(7, parts: true)[
   Say it in the other language. The table of the four calls will help.
@@ -210,12 +210,12 @@ The guests from doors #doors-in-words(D.leaving) leave in that order, and each s
       part("b", m: 1)[With #k("keys = \"a<<b\"") the program stops at line #blank(w: 9mm). \ Why? #box(width: 1fr, height: 6mm, baseline: 22%, stroke: (bottom: 0.7pt + ink))]
       part("c", m: 1)[Zhng it: a backspace in an empty box must do nothing. Write the line that goes above line 5. \ #blank(w: 60mm)]
     })
-  #part("d", m: 1)[A new key, #k("#"), wipes the line. Above line 6 go #blank(w: 40mm) and #blank(w: 24mm).]
+  #part("d", m: 1)[A new key, #k("#"), clears the whole line. Above line 6 go #blank(w: 40mm) and #blank(w: 24mm).]
 ]
 #Q(9, parts: true)[
   The worked program keeps its stack in a Python list, and a list can do more than a stack. Take #k("pile = " + as-list(D.leaving)).
   #part("a", m: 1)[#k("pile.pop(0)") takes out the stool of door #blank(w: 9mm). In the real pile, that stool is at the #blank(w: 20mm).]
-  #part("b", m: 2)[In Java, #k("pile.get(1)") does not even compile: an #k("ArrayDeque") has no call that reaches the middle. Give two reasons why a programmer may be glad of a structure that can do less. #ln(2)]
+  #part("b", m: 2)[In Java, #k("pile.get(1)") does not even compile: an #k("ArrayDeque") has no indexes. Give two reasons why a programmer may be glad of a structure that can do less. #ln(2)]
 ]
 #Q(10, parts: true)[
   A classmate keeps the top of the stack at the front of the list: #k("pile.insert(0, x)") to push, and #k("pile.pop(0)") to pop.
@@ -231,7 +231,7 @@ Write six calls for a pile that starts empty: four pushes and two pops, mixed as
 #page-end()
 #land(4)
 #Q(11, parts: true)[
-  A coach takes a school group from Singapore to three stops. Bags go into the hold through one door, so the hold is a stack. Each bag has the number of its stop, and the coach reaches stop 1 first. The list shows the hold from the bottom up: #h(1mm) #k("hold = " + as-list(D.hold))
+  A bus takes a school group from Singapore to three stops. Bags go into the hold, the space under the seats, through one door, so the hold is a stack. Each bag has the number of its stop, and the bus reaches stop 1 first. The list shows the hold from the bottom up: #h(1mm) #k("hold = " + as-list(D.hold))
   #part("a", m: 2)[State what #k("hold.pop()") returns #blank(w: 12mm), and the value of #k("len(hold)") after that call #blank(w: 12mm).]
   #part("b", m: 2)[The bags for stop 3 were loaded first. Outline why. #ln(2)]
   #part("c", m: 4)[At each stop, the driver takes out bags for as long as the top bag is for that stop. Construct code that removes those bags for a stop number `stop`, and outputs how many it removed. The code must not fail when the hold becomes empty. #v(0.6mm) #code-paper(rows: 7)]
@@ -244,7 +244,7 @@ Write six calls for a pile that starts empty: four pushes and two pops, mixed as
 
 #page-end()
 #sec([Knock next door], [one more door])
-#K(7)[In 1955, Friedrich Bauer and Klaus Samelson found a way for a machine to work out a formula with a stack. They called it the Keller, which is German for cellar. A stack still works out formulas. One way: write each sign after its two numbers, and read from the left. For a number, push it. For a sign, pop two numbers, work them out and push the answer. Try #k(D.formula.join(" ")). After the 4, the stack is #k("[2, 3, 4]"). After the #D.formula.at(3) it is #blank(w: 22mm), and after the #D.formula.at(4) it is #blank(w: 14mm). In the usual way of writing, the formula is #blank(w: 34mm).]
+#K(7)[In 1955, Friedrich Bauer and Klaus Samelson found a way for a machine to work out a formula with a stack. They called it the Keller, which is German for cellar. A stack still works out formulas. One way: write each sign after its two numbers, and read from the left. For a number, push it. For a sign, pop two numbers, work out the result and push it. Try #k(D.formula.join(" ")). After the 4, the stack is #k("[2, 3, 4]"). After the #D.formula.at(3) it is #blank(w: 22mm), and after the #D.formula.at(4) it is #blank(w: 14mm). In the usual way of writing, the formula is #blank(w: 34mm).]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
 #chute([A pop gives back the item that has waited longest.], [A peek takes the top item off the stack.], [isEmpty empties the stack.])

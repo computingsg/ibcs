@@ -392,8 +392,8 @@
    ],
    "parts": [
     {
-     "say": "The two gaps under the programs, the two rows of numbers, and the box that is full",
-     "m": 4,
+     "say": "The two gaps under the programs, and the two rows of numbers",
+     "m": 3,
      "mk": [
       {
        "f": [
@@ -616,7 +616,7 @@
             "12",
             "49"
            ],
-           "say": "The lists start at index 0, so index 2 is the third machine. Program B names it."
+           "say": "Row 1: the lists start at index 0, so index 2 is the third machine. Program B names it."
           },
           {
            "v": [
@@ -624,7 +624,7 @@
             "13",
             "49"
            ],
-           "say": "The lists start at index 0, so index 2 is the third machine. Program B names it."
+           "say": "Row 1: the lists start at index 0, so index 2 is the third machine. Program B names it."
           },
           {
            "v": [
@@ -640,7 +640,7 @@
             "12",
             "49"
            ],
-           "say": "That is the row before the afternoon. Row 1 gives one machine a coin."
+           "say": "Row 1: that is the row before the afternoon. The call gives one machine a coin."
           }
          ]
         },
@@ -659,7 +659,7 @@
             "13",
             "49"
            ],
-           "say": "Read the two calls again: `insert_coin(2)` and `insert_coin(1)`. Neither is the rocket, which is index 0."
+           "say": "Row 2: read the calls of rows 1 and 2 again, and look up both indexes in the list `names`."
           },
           {
            "v": [
@@ -667,7 +667,7 @@
             "13",
             "49"
            ],
-           "say": "Each row starts from the row above it: the coin of row 1 stays in its box."
+           "say": "Row 2 starts from row 1: the coin of row 1 stays in its box."
           },
           {
            "v": [
@@ -688,45 +688,9 @@
          ]
         }
        ]
-      },
-      {
-       "f": [
-        {
-         "k": "text",
-         "l": "whose box is full now",
-         "a": [
-          "chair",
-          "thechair",
-          "chair's",
-          "thechair's",
-          "massagechair",
-          "themassagechair",
-          "themassagechair's"
-         ],
-         "d": "the chair",
-         "t": [
-          {
-           "v": "rocket",
-           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
-          },
-          {
-           "v": "therocket",
-           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
-          },
-          {
-           "v": "claw",
-           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
-          },
-          {
-           "v": "theclaw",
-           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
-          }
-         ],
-         "w": "long"
-        }
-       ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -768,8 +732,53 @@
        "stack": true
       }
      ],
-     "why": "The calls give the coins to the chair, then the claw, then the rocket: index 2, index 1, index 0. The chair now holds 50 coins, and its box holds 50.",
-     "rule": "One mark for each gap, one for the two rows of numbers, and one for the box that is full."
+     "why": "The calls give the coins to the chair, then the claw, then the rocket: index 2, index 1, index 0.",
+     "rule": "One mark for each gap, and one for the two rows of numbers."
+    },
+    {
+     "say": "The box that is full now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "whose box is full now",
+         "a": [
+          "chair",
+          "thechair",
+          "chair's",
+          "thechair's",
+          "massagechair",
+          "themassagechair",
+          "themassagechair's"
+         ],
+         "d": "the chair",
+         "t": [
+          {
+           "v": "rocket",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "therocket",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "claw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          },
+          {
+           "v": "theclaw",
+           "say": "A box is full when its coins reach the number in the list `boxes`. Compare the last row of the table with that list."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The chair now holds 50 coins, and its box holds 50."
     }
    ],
    "tag": "the program",
@@ -1067,15 +1076,15 @@
          "t": [
           {
            "v": 1,
-           "say": "In Program A a machine has three values, and each stands in a list of its own."
+           "say": "Where does Program A keep the name of a machine, and where does it keep the box?"
           },
           {
            "v": 4,
-           "say": "The function works for any index, so it stays as it is. Count the lists."
+           "say": "The function works for any index, so it stays as it is."
           },
           {
            "v": 2,
-           "say": "A machine has a name, a box and its coins. Each stands in a list of its own."
+           "say": "Is there a value of the weigher that you left out?"
           }
          ]
         }
@@ -1111,7 +1120,7 @@
          "t": [
           {
            "v": 0,
-           "say": "Program A takes a list that is one value short without a word. Its message comes later."
+           "say": "Which line of Program A is the first to need the value that is missing?"
           }
          ]
         }
@@ -1182,11 +1191,11 @@
          "t": [
           {
            "v": 3,
-           "say": "One new list holds the days of all three machines."
+           "say": "Program A: do three days need three lines? Look at how it keeps the three boxes."
           },
           {
            "v": 0,
-           "say": "The days must stand somewhere. What does Program A need for them?"
+           "say": "Program A: the days must stand somewhere. What does it need for them?"
           }
          ]
         },
@@ -1201,15 +1210,19 @@
          "t": [
           {
            "v": 2,
-           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+           "say": "Program B: two kinds of line change. Some make the objects, and some stand in the class. Add them."
           },
           {
            "v": 3,
-           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+           "say": "Program B: two kinds of line change. Some make the objects, and some stand in the class. Add them."
           },
           {
            "v": 4,
-           "say": "Two kinds of line change: the lines that make the objects, and lines of the class. Add them."
+           "say": "Program B: two kinds of line change. Some make the objects, and some stand in the class. Add them."
+          },
+          {
+           "v": 7,
+           "say": "Program B: count for the three machines. The weigher is not one of them here."
           }
          ]
         }
@@ -1759,7 +1772,7 @@
    "page": 7,
    "parts": [
     {
-     "say": "What an object has that a row of a table has not",
+     "say": "What an object has that a row of a table does not",
      "m": 1,
      "mk": [
       {
@@ -1780,5 +1793,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["where",1],["coins",2],["report",3],["joins",4],["value",5],["card",6]]
 }

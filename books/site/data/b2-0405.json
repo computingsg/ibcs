@@ -94,11 +94,11 @@
        "t": [
         {
          "v": 8,
-         "say": "The new cans become empties too: 12 cans and 8 left over make 20 empties."
+         "say": "What `more(128)` asks: the new cans become empties too. Add them to those left over."
         },
         {
          "v": 12,
-         "say": "The new cans become empties too: 12 cans and 8 left over make 20 empties."
+         "say": "What `more(128)` asks: the new cans become empties too. Add them to those left over."
         }
        ]
       },
@@ -142,11 +142,11 @@
         },
         {
          "v": 2,
-         "say": "One more step. `more(128)` adds its own 12 cans to the 2 that came back."
+         "say": "One step is missing. What does `more(128)` add to the value that it gets back?"
         },
         {
          "v": 12,
-         "say": "Add the 2 that came back from `more(20)`."
+         "say": "Those are its own cans. What about the value that it gets back?"
         }
        ]
       }
@@ -218,7 +218,7 @@
          "t": [
           {
            "v": 73,
-           "say": "Add what comes back: 73 cans from this trip and 8 from the call below."
+           "say": "`more(730)`: those are the cans from this trip. Add what the call below returned."
           },
           {
            "v": 0,
@@ -233,7 +233,7 @@
          "t": [
           {
            "v": 7,
-           "say": "Add what comes back: 7 cans from this trip and 1 from the call below."
+           "say": "`more(73)`: those are the cans from this trip. Add what the call below returned."
           }
          ]
         },
@@ -258,7 +258,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The base case returns 0, not 1. Only a call that trades adds 1."
+           "say": "`trips(730)`: read line 3 again. Does the base case add 1?"
           },
           {
            "v": 0,
@@ -266,7 +266,7 @@
           },
           {
            "v": 81,
-           "say": "That is what `more` returns. `trips` adds 1 for each call that trades, whatever the number of cans."
+           "say": "`trips(730)`: its last line adds 1, not the cans."
           }
          ]
         },
@@ -287,13 +287,14 @@
          "t": [
           {
            "v": 1,
-           "say": "The base case of `trips` is the same as that of `more`: it returns 0."
+           "say": "`trips(1)`: its base case is the same as that of `more`. What does line 3 return?"
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -334,7 +335,8 @@
       {
        "pt": "The calls that are not the base case: the trips to the machine that pay for at least one can. Each such call adds 1 on the way back up."
       }
-     ]
+     ],
+     "p": "b"
     }
    ],
    "tag": "what is added on the way up",
@@ -373,7 +375,7 @@
             "10",
             "1"
            ],
-           "say": "The last call returns something too. The base case gives the 0 at the end of the line."
+           "say": "The line has one number too few. What does the last call return?"
           }
          ]
         }
@@ -388,7 +390,7 @@
          "t": [
           {
            "v": 110,
-           "say": "The last 10 empties pay for one more can."
+           "say": "Did you count the can from the last trip that paid?"
           },
           {
            "v": 0,
@@ -399,6 +401,7 @@
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "p",
@@ -422,7 +425,7 @@
          "t": [
           {
            "v": 3,
-           "say": "The call with 1 empty is a call too. It is the base case."
+           "say": "Calls made: the base case is a call too."
           }
          ]
         },
@@ -433,13 +436,14 @@
          "t": [
           {
            "v": 4,
-           "say": "The last call has 1 empty. It pays for no can."
+           "say": "Calls that pay: does the last call have enough empties for a can?"
           }
          ]
         }
        ]
       }
      ],
+     "p": "b",
      "can": [
       1
      ]
@@ -512,7 +516,7 @@
          "t": [
           {
            "v": 41,
-           "say": "With `/` the cans are 36.5, not 36. So 36.5 + 5 = 41.5."
+           "say": "Look at part (a). With `/`, how many cans does the faulty line give for 365 empties?"
           }
          ]
         }
@@ -527,11 +531,11 @@
          "t": [
           {
            "v": 5,
-           "say": "With `/` the cans are 4.15, and 41.5 % 10 is 1.5. So 4.15 + 1.5 = 5.65."
+           "say": "The second call: divide its input by 10 with `/`. Then add what `%` leaves, which is not a whole number here."
           },
           {
            "v": 5.5,
-           "say": "With `/` the cans are 4.15, and 41.5 % 10 is 1.5. So 4.15 + 1.5 = 5.65."
+           "say": "The second call: divide its input by 10 with `/`. Then add what `%` leaves, which is not a whole number here."
           }
          ]
         },
@@ -542,7 +546,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The faulty line gives 41.5 / 10 = 4.15 cans."
+           "say": "Coming up: how many cans did the second call have, with `/`?"
           }
          ]
         }
@@ -584,17 +588,18 @@
          "k": "text",
          "l": "`more(41)` returns",
          "a": [
-          "none"
+          "none",
+          "nothing"
          ],
          "d": "None",
          "t": [
           {
            "v": "4",
-           "say": "It works out 4 + 0, but nothing hands the 4 back. In Python a call that ends without `return` gives back `None`."
+           "say": "`more(41)` works out 4 + 0. Does any line hand that sum back?"
           },
           {
            "v": "0",
-           "say": "It works out 4 + 0, but nothing hands the 4 back. In Python a call that ends without `return` gives back `None`."
+           "say": "`more(41)` works out 4 + 0. Does any line hand that sum back?"
           }
          ]
         }
@@ -602,7 +607,7 @@
       }
      ],
      "p": "a",
-     "why": "`more(5)` is the base case, and that still has its `return`."
+     "why": "`more(5)` is the base case, and that still has its `return`. `more(41)` hands nothing back, and Python calls that `None`."
     },
     {
      "say": "The two values that Python was trying to add",
@@ -617,7 +622,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The error comes in `more(365)`. Its own cans are 36."
+           "say": "The first value: the error comes in `more(365)`. How many cans of its own does that call have?"
           }
          ]
         },
@@ -625,17 +630,18 @@
          "k": "text",
          "l": "the second value",
          "a": [
-          "none"
+          "none",
+          "nothing"
          ],
          "d": "None",
          "t": [
           {
            "v": "4",
-           "say": "`more(41)` gave back `None`, not 4."
+           "say": "The second value: look at part (a). What did `more(41)` give back?"
           },
           {
            "v": "0",
-           "say": "`more(41)` gave back `None`, not 0."
+           "say": "The second value: look at part (a). What did `more(41)` give back?"
           }
          ]
         }
@@ -683,7 +689,7 @@
          "t": [
           {
            "v": 500,
-           "say": "The new cans give empties too: 500, then 50, then 5."
+           "say": "5,000 empties, more cans: the new cans become empties too. Follow them."
           }
          ]
         },
@@ -694,15 +700,19 @@
          "t": [
           {
            "v": 5000,
-           "say": "Each call divides the empties by about 10, so the calls grow with the number of digits."
+           "say": "5,000 empties, calls made: follow the empties from one call to the next. What happens to their number?"
           },
           {
            "v": 5001,
-           "say": "Each call divides the empties by about 10, so the calls grow with the number of digits."
+           "say": "5,000 empties, calls made: follow the empties from one call to the next. What happens to their number?"
           },
           {
            "v": 500,
-           "say": "Each call divides the empties by about 10, so the calls grow with the number of digits."
+           "say": "5,000 empties, calls made: follow the empties from one call to the next. What happens to their number?"
+          },
+          {
+           "v": 3,
+           "say": "5,000 empties, calls made: did you count the base case?"
           }
          ]
         }
@@ -717,7 +727,7 @@
          "t": [
           {
            "v": 100000,
-           "say": "The new cans give empties too: 100,000, then 10,000, and so on."
+           "say": "1,000,000 empties, more cans: the new cans become empties too. Follow them."
           }
          ]
         },
@@ -728,17 +738,18 @@
          "t": [
           {
            "v": 6,
-           "say": "The base case is a call too: the call with 1 empty."
+           "say": "1,000,000 empties, calls made: did you count the base case?"
           },
           {
            "v": 1000000,
-           "say": "Each call divides the empties by about 10, so the calls grow with the number of digits."
+           "say": "1,000,000 empties, calls made: follow the empties from one call to the next. What happens to their number?"
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -772,7 +783,8 @@
       {
        "pt": "`lunch` made one call for every tier, so 5,000 tiers needed a pile of 5,001 calls. `more` divides the empties by about 10 in every call, so 5,000 empties need only 4 calls. That pile is far below the limit of about 1,000."
       }
-     ]
+     ],
+     "p": "b"
     }
    ],
    "label": "Agak-agak, then count",
@@ -802,14 +814,15 @@
           "need"
          ],
          "d": "need",
+         "code": true,
          "t": [
           {
            "v": "10",
-           "say": "Then a 50-cent can would cost 10 empties from the second trip on. Hand on `need`."
+           "say": "Then a 50-cent can would cost 10 empties from the second trip on. Which input holds the price?"
           },
           {
            "v": "need-1",
-           "say": "The price stays the same from one trip to the next. Hand on the same `need`."
+           "say": "Does the price change from one trip to the next?"
           },
           {
            "v": "cans",
@@ -836,7 +849,7 @@
          "t": [
           {
            "v": 6,
-           "say": "The 6 new cans become empties, and 6 empties pay for 1 more can."
+           "say": "Those are the cans of the first trip. Do they pay for any more?"
           }
          ]
         }
@@ -862,7 +875,7 @@
    "parts": [
     {
      "say": "One empty pays for a can",
-     "m": 2,
+     "m": 1,
      "mk": [
       {
        "pt": "**Cannot.** `more(3, 1)` trades 3 empties for 3 cans and then has 3 empties again, so it calls `more(3, 1)`. The problem never gets smaller, the base case is never reached, and Python stops with `RecursionError`.",
@@ -880,22 +893,40 @@
          "t": [
           {
            "v": 0,
-           "say": "Trace it. After the trade there are 3 empties again, so the next call is the same call."
+           "say": "Trace it. How many empties are there after the first trade?"
           }
          ]
         }
        ]
-      },
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The smallest `need` with which the calls always end",
+     "m": 1,
+     "mk": [
       {
        "f": [
         {
          "k": "num",
-         "l": "it is safe when `need` is at least",
-         "a": 2
+         "l": "`need` is at least",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "That is the price in part (a)."
+          },
+          {
+           "v": 3,
+           "say": "Trace `more(3, 2)`. Does it end?"
+          }
+         ]
         }
        ]
       }
-     ]
+     ],
+     "p": "b"
     }
    ],
    "tag": "the price",
@@ -912,8 +943,8 @@
    ],
    "parts": [
     {
-     "say": "From the returns 0, 1 and 12 back to the first call",
-     "m": 2,
+     "say": "The cans from the first trip",
+     "m": 1,
      "mk": [
       {
        "f": [
@@ -924,12 +955,19 @@
          "t": [
           {
            "v": 12,
-           "say": "The first call returned 12, and 1 of those came back from the call below it."
+           "say": "The first call returned its own cans and something more. What came back to it?"
           }
          ]
         }
        ]
-      },
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A first call that returns 0, 1 and 12 from the bottom up",
+     "m": 1,
+     "mk": [
       {
        "f": [
         {
@@ -951,17 +989,18 @@
           },
           {
            "v": 12,
-           "say": "That is what the first call returned. It had 11 cans, so it had 110 or more empties."
+           "say": "That is what the first call returned. How many empties pay for the cans of part (a)?"
           },
           {
            "v": 120,
-           "say": "120 empties give 12 cans from the first trip. It gave 11."
+           "say": "120 empties pay for 12 cans on the first trip. Compare that with part (a)."
           }
          ]
         }
        ]
       }
      ],
+     "p": "b",
      "why": "11 cans need 110 to 119 empties. The second call must return 1 and have the base case right below it, so it has 11 to 18 empties: 11 cans and 0 to 7 left over."
     }
    ],
@@ -998,14 +1037,14 @@
             "6",
             "9"
            ],
-           "say": "The second input is a remainder. 15 % 6 is 3, because 6 fits twice."
+           "say": "The third call: the second input is a remainder. Take 6 away from 15 as often as it fits."
           },
           {
            "v": [
             "3",
             "6"
            ],
-           "say": "The old second input moves to the front: `side(b, a % b)`."
+           "say": "The third call: the old second input moves to the front, `side(b, a % b)`."
           }
          ]
         },
@@ -1025,7 +1064,7 @@
          "t": [
           {
            "v": 0,
-           "say": "When b is 0, the function returns a. That is 3."
+           "say": "What it returns: when b is 0, line 3 runs. Which of the two inputs does that line return?"
           }
          ]
         }
@@ -1107,7 +1146,7 @@
          "t": [
           {
            "v": 1,
-           "say": "It is not a base case: 1 is not 0, and 1 is not 2. It adds the answers of its two calls."
+           "say": "Each `plates(2, 1)`: 1 is not 0, and 1 is not 2, so it is not a base case. Which two values does it add?"
           }
          ]
         },
@@ -1150,7 +1189,7 @@
          "t": [
           {
            "v": 0,
-           "say": "The two calls do not run side by side. Line 5 waits until line 4 has its answer, and that takes the whole left side of the tree."
+           "say": "The two calls of `plates(4, 2)` do not run side by side. Which of its lines runs first, and when is that line finished?"
           }
          ]
         }
@@ -1274,7 +1313,7 @@
             "M",
             "K"
            ],
-           "say": "Each call gets the rest of the word, not one letter: `spell(\"MK\")`, then `spell(\"K\")`."
+           "say": "Each call gets the rest of the word, not one letter."
           }
          ]
         }
@@ -1305,7 +1344,7 @@
             "A-M",
             "A-M-K"
            ],
-           "say": "Nothing is joined on the way down. `spell(\"K\")` returns first, then `spell(\"MK\")` joins \"M-\" to it."
+           "say": "Nothing is joined on the way down. Which call returns first, and what does it return?"
           }
          ]
         }
@@ -1441,7 +1480,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "One of these, with the reason that their empties are refused or cannot be paid out: a cleaner or a collector who crushes cans to carry more of them. Someone whose cans were crushed in a bag, or have a torn label. Someone with no EZ-Link card and no phone app at hand, such as a visitor."
+       "pt": "One of these, with the reason that their empties are refused or cannot be paid out: a cleaner or a collector who crushes cans to carry more of them. Someone whose cans were crushed in a bag, or have a torn label. Someone with no travel card and no phone app at hand, such as a visitor."
       }
      ]
     },
@@ -1475,11 +1514,11 @@
          "t": [
           {
            "v": 0,
-           "say": "The two calls are right, and they earn a mark."
+           "say": "Read the answer sentence by sentence. Is any of it right?"
           },
           {
            "v": 2,
-           "say": "The answer is wrong: `more(41)` returns 4, not 0."
+           "say": "Trace `more(41)` yourself. Does it return 0?"
           }
          ]
         }
@@ -1555,13 +1594,12 @@
        "f": [
         {
          "k": "num",
-         "l": "ten times the empties cost about",
+         "l": "with ten times as many empties, the number of calls goes up by about",
          "a": 1,
-         "u": "more call",
          "t": [
           {
            "v": 10,
-           "say": "Look at the table of question 5: 3 calls, 4 calls, 7 calls."
+           "say": "Look at your table of question 5. Is the number of calls ten times as large?"
           }
          ]
         }
@@ -1583,7 +1621,11 @@
          "t": [
           {
            "v": 0,
-           "say": "A million empties need only 7 calls. The calls grow with the number of digits, not with n."
+           "say": "If the calls grew as n, a million empties would need about a million calls."
+          },
+          {
+           "v": 2,
+           "say": "If the calls grew as n², ten times as many empties would need a hundred times as many calls."
           }
          ]
         }
@@ -1631,7 +1673,7 @@
          "t": [
           {
            "v": 1,
-           "say": "An empty list has no node, so there is nothing to count."
+           "say": "How many nodes does an empty list have?"
           }
          ]
         }
@@ -1654,5 +1696,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["trips",1],["sums",2],["size",5],["need",6],["gostan",8],["side",9],["tree",10]]
 }

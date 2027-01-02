@@ -1101,6 +1101,7 @@
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -1147,6 +1148,7 @@
        "pt": "**Give it a value of its own choosing:** set it to 99, or add to it."
       }
      ],
+     "p": "b",
      "why": "The getter hands out a copy of the value, and the attribute stays private. A line outside can still call `play`, which takes one prize away under the rules of the class: that is the point.",
      "can": [
       2
@@ -1248,6 +1250,14 @@
           },
           {
            "v": "attributeerror",
+           "say": "Reading a name that is not there stops Python, as at the glass. Line 2 writes to a name: Python lets it."
+          },
+          {
+           "v": "error",
+           "say": "Reading a name that is not there stops Python, as at the glass. Line 2 writes to a name: Python lets it."
+          },
+          {
+           "v": "anerror",
            "say": "Reading a name that is not there stops Python, as at the glass. Line 2 writes to a name: Python lets it."
           },
           {
@@ -1502,11 +1512,29 @@
          "a": [
           "self.__prizes=prizes",
           "private int prizes;",
-          "private int prizes"
+          "private int prizes",
+          "private int prizes=0;",
+          "private int prizes=0"
          ],
          "d": "Python: self.__prizes = prizes · Java: private int prizes;",
          "code": true,
          "t": [
+          {
+           "v": "self.__prizes",
+           "say": "That is the name of the attribute. This cell takes the whole line that gives it its first value."
+          },
+          {
+           "v": "self.__prizes=0",
+           "say": "The attribute is private now. Which value does the constructor of `Claw` give it?"
+          },
+          {
+           "v": "self.__prizes=2",
+           "say": "The attribute is private now. Which value does the constructor of `Claw` give it?"
+          },
+          {
+           "v": "__prizes",
+           "say": "Without `self.` in front, the value is not kept in the object."
+          },
           {
            "v": "self.prizes=prizes",
            "say": "That attribute is open to every line outside. How does Python mark a name as private?"
@@ -1707,6 +1735,10 @@
          "d": "Python: self.__plays = 0 · Java: private int plays = 0;",
          "code": true,
          "t": [
+          {
+           "v": "self.__plays",
+           "say": "That is the name of the attribute. This cell takes the whole line that gives it its first value."
+          },
           {
            "v": "self.plays=0",
            "say": "That attribute is open to every line outside. How does Python mark a name as private?"
@@ -2167,6 +2199,26 @@
            "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
           },
           {
+           "v": "nothing",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "nosuchmethod",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "thereisnone",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "noneatall",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
+           "v": "nomethods",
+           "say": "Look at the bottom part of the class box. Does a public method hand the mark out?"
+          },
+          {
            "v": "mark",
            "say": "That is the private attribute. Which public method gives its value?"
           },
@@ -2225,7 +2277,12 @@
           "none",
           "nomethod",
           "no",
-          "-"
+          "-",
+          "nothing",
+          "nosuchmethod",
+          "thereisnone",
+          "noneatall",
+          "nomethods"
          ],
          "d": "none",
          "t": [
@@ -2347,6 +2404,26 @@
            "say": "Look at the bottom part of the class box. One public method changes `signed`."
           },
           {
+           "v": "nothing",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "nosuchmethod",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "thereisnone",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "noneatall",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
+           "v": "nomethods",
+           "say": "Look at the bottom part of the class box. One public method changes `signed`."
+          },
+          {
            "v": "signed",
            "say": "That is the private attribute. Which public method changes it?"
           },
@@ -2397,7 +2474,12 @@
           "none",
           "nomethod",
           "no",
-          "-"
+          "-",
+          "nothing",
+          "nosuchmethod",
+          "thereisnone",
+          "noneatall",
+          "nomethods"
          ],
          "d": "none",
          "t": [
@@ -2627,7 +2709,10 @@
           "7to8",
           "7/8",
           "steps7and8",
-          "step7and8"
+          "step7and8",
+          "eight",
+          "stepeight",
+          "sevenandeight"
          ],
          "d": "8 (\"7 and 8\" is right too)",
          "t": [
@@ -3196,7 +3281,9 @@
          "a": [
           "frog",
           "\"frog\"",
-          "'frog'"
+          "'frog'",
+          "thefrog",
+          "afrog"
          ],
          "d": "frog",
          "t": [
@@ -3262,5 +3349,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["plays",2],["who",1],["gecko",4],["refill",5],["inside",7],["results",9],["typed",6]]
 }

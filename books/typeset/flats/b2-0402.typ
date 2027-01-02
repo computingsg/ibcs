@@ -17,7 +17,7 @@
     v(0.5mm)
     corridor(D.doors, hide: range(16), labels: false, index: false, w: 6.6mm)
     v(0.5mm)
-    [(a) If you are clever, what is the most doors you must read? \ (b) And on a corridor of 1,000 doors? #h(1fr) #text(size: 8.8pt, fill: soft-ink)[Write your guesses in the box.]]
+    [(a) If you are clever, what is the most doors you must read? \ (b) And on a corridor of 5,000 doors? #h(1fr) #text(size: 8.8pt, fill: soft-ink)[Write your guesses in the box.]]
   },
   side: {
     v(3.5mm)
@@ -27,7 +27,7 @@
       set text(size: 9.4pt)
       grid(columns: (auto, 1fr, auto), row-gutter: 0.6mm, column-gutter: 2mm, align: (left + bottom, left + bottom, right + bottom),
         [(a)], [16 doors], blank(w: 13mm),
-        [(b)], [1,000 doors], blank(w: 13mm))
+        [(b)], [5,000 doors], blank(w: 13mm))
       v(-1pt)
       text(size: 8.2pt, fill: soft-ink)[Come back after Landing 2.]
     })
@@ -47,7 +47,7 @@ Reading every door from the left would find flat 116 after #D.linear_reads reads
     align(left, hand(size: 9.2pt, if r.act == "right" [too small: go right] else if r.act == "left" [too big: go left] else [found: return #r.mid])),
   )).flatten()))
 #v(-1.2mm)
-Four reads, not #D.linear_reads. The corridor has no door 104, 113 or 114, and it made no difference: binary search needs the doors *in order*, not in a run. #text(size: 8.6pt, fill: soft-ink)[(Some buildings skip numbers that sound unlucky.)]
+Four reads, not #D.linear_reads. Doors 104, 113 and 114 are missing, and it made no difference: binary search needs the doors *in order*. It does not need every number. #text(size: 8.6pt, fill: soft-ink)[(Some buildings skip numbers that sound unlucky.)]
 
 #sec([Your turn], [the same search, a new flat], note: [Use the first corridor in the table.])
 Now you want flat #D.turn.target. Which doors do you read, in order? #blank(w: 11mm) #blank(w: 11mm) #blank(w: 11mm) #h(3mm) Reads: #blank(w: 10mm)
@@ -118,13 +118,13 @@ Now you want flat #D.turn.target. Which doors do you read, in order? #blank(w: 1
 ]
 
 #land(2)
-Questions 4 to 9 use the 16 doors of the worked example, unless they say so.
+Questions 4 to 9 use the 16 doors of the worked example, unless they say otherwise.
 #Q(4)[
   Count the reads for each target. You may draw on the corridor.
   #v(0.5mm)
   #corridor(D.doors, labels: false, w: 6.6mm)
   #block(width: 124mm, above: 0.7em, below: 0.7em, table(columns: (36mm, 1fr, 1fr, 1fr, 1fr), rows: (auto, 7.2mm, 7.2mm), align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
-    ..thead([target], [109], [101], [119], [104]),
+    ..thead([target], [109], [103], [119], [114]),
     [number of reads], [], [], [], [],
     [value returned], [], [], [], []))
   Where must the target be for the search to take the most reads? #blank(w: 50mm)
@@ -152,7 +152,7 @@ Questions 4 to 9 use the 16 doors of the worked example, unless they say so.
   Both answers are right. Which search would you use to find the *first* 103, and why? #lines(1)
 ]
 #Q(8, parts: true)[
-  Line 5 looks almost the same in both languages. It is not. A Java `int` cannot go above 2,147,483,647.
+  Line 5 looks almost the same in both languages, but a Java `int` cannot go above 2,147,483,647.
   #part("a", m: 2)[With `low = 1500000000` and `high = 2000000000`, Java gives `mid = -397483648`. Explain why. #lines(2)]
   #part("b", m: 1)[Python gives 1,750,000,000 for the same line. Why is Python safe here? #lines(1)]
   #part("c", m: 1)[Rewrite the Java line so that it cannot go wrong. #v(0.6mm) #code-paper(rows: 1)]
@@ -184,11 +184,11 @@ Questions 4 to 9 use the 16 doors of the worked example, unless they say so.
   #part("c", m: 1)[In Java, `items[mid] < target` does not compile for text. What do you write in its place? #v(0.6mm) #code-paper(rows: 1)]
 ]
 #Q(11)[
-  At one wet market the stalls run from 1 to 200 along one aisle: odd numbers on the left, even numbers on the right. Many have closed, so the numbers have gaps, and 60 stalls are left on each side. You are sent to stall 58 for fish. How does the layout help before any search starts? With binary search, what is the most stall numbers you must read?
+  At one wet market the stalls run from 1 to 200 along one aisle: odd numbers on the left, even numbers on the right. Many have closed, so the numbers have gaps, and 60 stalls are still open on each side. You are sent to stall 58 for fish. How does the layout help before any search starts? With binary search, what is the most stall numbers you must read?
   #lines(2)
 ]
 #Q(12)[
-  Along one road the blocks were numbered as they were built: 118, 105, 123, 101, 110, in no order. Which search can a visitor use to find Blk 110 from the road? The estate's directory board lists the blocks in order, each with its place on a map. What does the board do for the visitor?
+  Along one road the blocks were numbered as they were built. Now they stand in no order: 118, 105, 123, 101, 110. Which search can a visitor use to find Blk 110 from the road? The estate's directory board lists the blocks in order, each with its place on a map. What does the board do for the visitor?
   #lines(2)
 ]
 #Q(13)[
@@ -240,7 +240,7 @@ Turn one dial of the worked example and write a new question. Work out the answe
 #pagebreak(weak: true)
 #sec([Letterbox], [mail from other flats], note: [The same idea turns up all over the estate.])
 #M("B2.4.1")[Linear search is O(n) and binary search is O(log n). Use your table from question 5 to say what each of these means when n doubles.][#lines(2)]
-#M("B2.4.3")[Binary search needs a sorted log, and sorting has a price. Bubble sort can need 1,000 × 999 ÷ 2 comparisons for 1,000 requests. How many is that? At one comparison a second, how many hours would the clerk at \#05 need?][#lines(2)]
+#M("B2.4.3")[Binary search needs a sorted log, and sorting has a price. Bubble sort can need 1,000 × 999 ÷ 2 comparisons for 1,000 requests. How many is that? At one comparison a second, how many hours would the clerk of door \#05 need?][#lines(2)]
 #M("A3")[A database can keep an index for a column: a sorted list of the values, each with the place of its row. Why does an index make a search on that column fast?][#lines(1)]
 #M("B4")[
   A binary search tree keeps the halving in its shape: smaller values to the left, bigger to the right. You will build one in Blk 6, on Level 3.

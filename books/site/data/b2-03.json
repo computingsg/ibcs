@@ -246,7 +246,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Positions start at 0, so position 2 is the third player of the ring."
+           "say": "Positions start at 0, so in round 2 position 2 is the third player of the ring."
           }
          ]
         },
@@ -265,7 +265,7 @@
           },
           {
            "v": "acde",
-           "say": "Positions start at 0, so position 2 is the third player of the ring."
+           "say": "Positions start at 0, so in round 2 position 2 is the third player of the ring."
           }
          ],
          "w": "wide"
@@ -287,7 +287,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Position 0 is the first player of the ring, where the parcel starts."
+           "say": "In round 3, position 0 is the first player of the ring, where the parcel starts."
           },
           {
            "v": 4,
@@ -490,7 +490,7 @@
             "0",
             "1"
            ],
-           "say": "That is what the program prints as it stands on the first page. In try 1, 1 comes off `count` before the call in every pass."
+           "say": "That is what the program prints before the gecko moves a line. In try 1, 1 comes off `count` before the call in every pass."
           },
           {
            "v": [
@@ -589,7 +589,7 @@
             "0",
             "1"
            ],
-           "say": "That is what the program prints as it stands on the first page. In try 2, `count` is set to 6 again at the start of every pass."
+           "say": "That is what the program prints before the gecko moves a line. In try 2, `count` is set to 6 again at the start of every pass."
           }
          ]
         },
@@ -813,6 +813,7 @@
           "&&"
          ],
          "d": "and",
+         "code": true,
          "t": [
           {
            "v": "or",
@@ -840,17 +841,19 @@
          "l": "`n <` ... `:`",
          "a": [
           "len(music)",
+          "len(music):",
           "music.length"
          ],
          "d": "len(music)",
+         "code": true,
          "t": [
           {
            "v": "5",
-           "say": "That fits one list only. The test must hold for a list of any length."
+           "say": "After `n <`, a number fits one list only. The test must hold for a list of any length."
           },
           {
            "v": "3",
-           "say": "That fits one list only. The test must hold for a list of any length."
+           "say": "After `n <`, a number fits one list only. The test must hold for a list of any length."
           },
           {
            "v": "len(music)-1",
@@ -865,12 +868,20 @@
            "say": "The test with `count` is there already. This one asks whether the list has a number at index `n`."
           },
           {
+           "v": "music.length()",
+           "say": "An array in Java has `length` with no brackets after it."
+          },
+          {
+           "v": "music.size()",
+           "say": "An array in Java has `length`. An `ArrayList` has `size()`."
+          },
+          {
            "v": "len(music)+1",
            "say": "The last index of a list is its length less 1. With this test, `music[n]` is still asked for an index that the list does not have."
           }
          ],
          "w": "long",
-         "in": "pj",
+         "in": "ppj",
          "prog": "loop"
         }
        ],
@@ -932,7 +943,7 @@
          "t": [
           {
            "v": 2,
-           "say": "3 is not 1, so the `elif` is asked next. Is 3 at most 3?"
+           "say": "In version 1, 3 is not 1, so the `elif` is asked next. Is 3 at most 3?"
           },
           {
            "v": 0,
@@ -954,7 +965,7 @@
          "t": [
           {
            "v": 1,
-           "say": "4 is not at most 3. Both tests are false, so the last line runs."
+           "say": "For place 4, both tests of version 1 are false, so its last line runs."
           }
          ]
         },
@@ -1008,7 +1019,7 @@
          "t": [
           {
            "v": 1,
-           "say": "4 is not at most 3 and it is not 1. Both tests are false, so the last line runs."
+           "say": "For place 4, both tests of version 2 are false, so its last line runs."
           }
          ]
         }
@@ -1175,7 +1186,7 @@
           },
           {
            "v": 2,
-           "say": "That is the answer for the game of the first page. This call plays three rounds, with `count` at 4, 3 and 2."
+           "say": "That is the answer for the printed game of five rounds. This call plays three rounds, with `count` at 4, 3 and 2."
           }
          ],
          "box": 1
@@ -1254,7 +1265,7 @@
       },
       {
        "t": "p",
-       "x": "`times += 1` is right too, and so is a loop over the indexes of the list. `seconds % count == 0` in place of the call gives the right value and loses the mark for the call. For the game of the first page the function returns 2."
+       "x": "`times += 1` is right too, and so is a loop over the indexes of the list. `seconds % count == 0` in place of the call gives the right value and loses the mark for the call. For the printed game the function returns 2."
       }
      ]
     }

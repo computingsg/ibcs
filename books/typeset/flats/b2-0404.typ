@@ -129,7 +129,7 @@ In code the rule is the function `lunch(n)`, on the next page. `lunch(3)` takes 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1, parts: true)[
-  Here are the two halves of `lunch`, each as a function of its own. The lines are the same. Only their order differs. #h(2mm) #text(size: 8.6pt, fill: soft-ink)[In Java the print line is #nb("System.out.println(\"off \" + n);")]
+  Here are the two halves of `lunch`, each as a function of its own. Each has one print and one call. Only their order differs. #h(2mm) #text(size: 8.6pt, fill: soft-ink)[In Java the print line is #nb("System.out.println(\"off \" + n);")]
   #v(0.4mm)
   #grid(columns: (45mm, 47mm, 1fr), column-gutter: 3.5mm, align: (left + top, left + top, left + top),
     listing(D.py_off, lang: "python", title: "off", size: size),
@@ -139,54 +139,53 @@ In code the rule is the function `lunch(n)`, on the next page. `lunch(3)` takes 
       part("a", m: 1)[`off(3)` prints \ #blank(w: 15mm) #blank(w: 15mm) #blank(w: 15mm)]
       part("b", m: 1)[`back(3)` prints \ #blank(w: 15mm) #blank(w: 15mm) #blank(w: 15mm)]
     })
-  #part("c", m: 1)[Before `back(3)` prints its first line, #blank(w: 10mm) calls have been made.]
+  #part("c", m: 1)[Count `back(3)` as call 1. When the first line is printed, #blank(w: 10mm) calls have been made.]
 ]
 #Q(2, parts: true)[
-  Lunch with two loops, and no call to itself. Like that also can?
+  Here is lunch with two loops, and no call to itself.
   #v(0.4mm)
   #grid(columns: (80mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.py_loops, lang: "python", title: "lunch with loops", size: size),
     {
       v(-1.5mm)
       part("a", m: 1)[Fill in the two gaps, so that #nb("lunch_loops(n)") prints what `lunch(n)` prints.]
-      part("b", m: 1)[`lunch_loops` keeps one number, `tier`, however tall the tingkat is. For 80 tiers, `lunch` keeps a pile of #blank(w: 12mm) calls.]
+      part("b", m: 1)[`lunch_loops` counts with one number, however tall the tingkat is. For 80 tiers, the pile of `lunch` grows to #blank(w: 12mm) calls.]
       text(size: 8.6pt, fill: soft-ink)[Java, first loop: #nb("for (int tier = n; tier >= 1; tier--)")]
     })
 ]
 #Q(3, parts: true)[
-  Trace `lunch(2)` in the table: each line that is printed, the call that prints it, and the calls that wait below it on the pile. Row 1 is done.
-  #with-marks(2, block(width: 146mm, above: 0.6em, below: 0.5em, table(columns: (10mm, 42mm, 34mm, 1fr), rows: (auto,) + (6.3mm,) * 5, align: (center + horizon, left + horizon, left + horizon, left + horizon), inset: (x: 5pt, y: 3pt),
+  #part("a", m: 2)[Trace `lunch(2)` in the table: each line that is printed, the call that prints it, and the calls that wait below it on the pile. Row 1 is done.
+  #block(width: 146mm, above: 0.6em, below: 0.5em, table(columns: (10mm, 42mm, 34mm, 1fr), rows: (auto,) + (6.3mm,) * 5, align: (center + horizon, left + horizon, left + horizon, left + horizon), inset: (x: 5pt, y: 3pt),
     ..thead([row], [the line printed], [printed by], [waiting below it, bottom first]),
     [1], hand(size: 9.6pt, D.first_row.line), hand(size: 9.6pt)[lunch(#D.first_row.by)], hand(size: 9.6pt)[none],
-    ..range(2, 6).map(k => ([#k], [], [], [])).flatten())))
-  #with-marks(1)[Every waiting call stopped at the same line of the code: line #blank(w: 10mm) in Python, line #blank(w: 10mm) in Java.]
+    ..range(2, 6).map(k => ([#k], [], [], [])).flatten()))]
+  #part("b", m: 1)[Every waiting call stopped at the same line of code: line #blank(w: 10mm) in Python, line #blank(w: 10mm) in Java.]
 ]
 
 #page-end()
 #land(2)
 #Q(4, parts: true)[
-  Sabo! The gecko deletes one word from the base case: `return`. Every other line stays as it is.
+  The gecko deletes one word from the base case: `return`. Every other line stays as it is.
   #part("a", m: 2)[Write the first four lines that `lunch(1)` prints now. \ #blank(w: 33mm) #h(1.5mm) #blank(w: 33mm) #h(1.5mm) #blank(w: 33mm) #h(1.5mm) #blank(w: 33mm)]
   #part("b", m: 1)[The base case is still there, and the calls still do not stop by themselves. Why not? #ln(1)]
 ]
 #Q(5, parts: true)[
-  How does the work grow with the tingkat? Guess the empty boxes first. Then count.
-  #with-marks(2, block(width: 132mm, above: 0.6em, below: 0.6em, table(columns: (36mm, 1fr, 1fr, 1fr, 1fr), rows: (auto, 6.3mm, 6.3mm, 6.3mm), align: (left + horizon,) + (center + horizon,) * 4, inset: (x: 5pt, y: 3pt),
+  #part("a", m: 2)[How does the work grow with the tingkat? Guess the empty boxes first. Then count.
+  #block(width: 132mm, above: 0.6em, below: 0.6em, table(columns: (36mm, 1fr, 1fr, 1fr, 1fr), rows: (auto, 6.3mm, 6.3mm, 6.3mm), align: (left + horizon,) + (center + horizon,) * 4, inset: (x: 5pt, y: 3pt),
     ..thead([tiers in the tingkat], [3], [10], [500], [n]),
     [calls made], hand(str(D.counts.calls)), [], [], [],
     [lines printed], hand(str(D.counts.lines)), [], [], [],
-    [tallest pile, in calls], hand(str(D.counts.pile)), [], [], [])))
-  #with-marks(1)[Python stops a pile at about 1,000 calls, with `RecursionError`. Java stops when the memory for the pile is full, with `StackOverflowError`. Predict what `lunch(5000)` prints in Python before it stops. #ln(1)]
+    [tallest pile, in calls], hand(str(D.counts.pile)), [], [], []))]
+  #part("b", m: 1)[Python stops a pile at about 1,000 calls (`RecursionError`). Java stops when the memory for the pile is full (`StackOverflowError`). Predict what `lunch(5000)` prints in Python before it stops. #ln(1)]
   #v(-0.6mm)
-  #text(size: 8.8pt, fill: soft-ink)[Now check your guesses on the first page.]
+  #text(size: 8.8pt, fill: soft-ink)[Now check your guesses.]
 ]
 #grid(columns: (1fr, 1fr), column-gutter: 5mm, align: (left + top, left + top),
-  Q(6)[
-    A tingkat with no tiers, and one with −1 tiers.
-    #v(0.5mm)
-    `lunch(0)` prints #blank(w: 28mm) \
-    `lunch(-1)`: can or not? Give your reason. #ln(2)
-    One line changed, and it can: #blank(w: 24mm)
+  Q(6, parts: true)[
+    No tiers, and then −1 tiers.
+    #part("a", m: 1)[`lunch(0)` prints #blank(w: 28mm) \
+    `lunch(-1)`: can or not, and why? #ln(2)]
+    #part("b", m: 1)[Change one line, so that `lunch(n)` stops for every whole number n. \ The new line: #blank(w: 34mm)]
   ],
   Q(7)[
     Gostan means reverse. The three lines of the recursive case stood in another order, and `lunch(2)` printed X. A third order printed Y. Work back: was the call #nb("lunch(n - 1)") the first, the second or the third of the three lines?
@@ -196,7 +195,7 @@ In code the rule is the function `lunch(n)`, on the next page. `lunch(3)` takes 
     X: the #blank(w: 14mm) line #h(1fr) Y: the #blank(w: 14mm) line
   ])
 #Q(8, parts: true)[
-  Zhng `lunch` so that its output shows how deep each call is. Every line is pushed to the right by two spaces for each call that waits below it. The first call is now #nb("lunch(2, 0)"). #h(2mm) #box(text(size: 8.6pt, fill: soft-ink)[In Java, line 2 is #raw("String pad = \"  \".repeat(depth);")])
+  Change `lunch` so that its output shows how deep each call is. Every line is pushed to the right by two spaces for each call that waits below it. The first call is now #nb("lunch(2, 0)"). #h(2mm) #box(text(size: 8.6pt, fill: soft-ink)[In Java, line 2 is #raw("String pad = \"  \".repeat(depth);")])
   #v(0.4mm)
   #grid(columns: (73mm, 31mm, 1fr), column-gutter: 3.5mm, align: (left + top, left + top, left + top),
     listing(D.py_depth, lang: "python", title: "lunch, with its depth", size: size),
@@ -220,7 +219,7 @@ In code the rule is the function `lunch(n)`, on the next page. `lunch(3)` takes 
     text(size: 8.6pt, fill: soft-ink)[#D.quick.pivot is in its final place]))
   #part("a", m: 1)[Left side: pivot #blank(w: 9mm), then #blank(w: 9mm) on its left and #blank(w: 9mm) on its right, in #blank(w: 8mm) looks. \ Right side: pivot #blank(w: 8mm), then #blank(w: 8mm) on its left, in #blank(w: 7mm) look. In all: #blank(w: 8mm) looks (selection sort: #D.quick.selection).]
   #part("b", m: 1)[A side with one pair, or with none, is the base case. Why does it need no call? #ln(1)]
-  #part("c", m: 1)[Why like that: every call can make two more calls. How can you be sure that the sorting ends? #ln(1)]
+  #part("c", m: 1)[Every call can make two more calls. How can you be sure that the sorting ends? #ln(1)]
 ]
 #Q(10, parts: true)[
   A toy echo in the stairwell: each time the word comes back, it has lost its first letter. The problem that gets smaller is a word, not a number. In Python, `word[1:]` is the word without its first letter.
@@ -245,7 +244,7 @@ Turn the dial of question 7. Put the three lines in an order of your own, or add
   tile(3, side: 27mm),
   [The rule for a square: *if it is too small to draw, stop. Otherwise draw it, then do the same for the square that joins the middle points of its sides.* Three squares are drawn. Take turns to draw the next one. The player who cannot fit another square loses.
 
-   Each square has half the area of the one before. This base case is not a number that reaches 0: it is a size, and your pencil decides it. A picture that holds smaller copies of itself is a *fractal*. Programs draw fractals with recursion.])
+   Each square has half the area of the one before. This base case is not a number that reaches 0: it is a size, and your pencil decides it. A picture that holds smaller copies of itself is a *fractal*. Programs often draw fractals with recursion.])
 
 #page-end()
 #land(4)
@@ -264,7 +263,7 @@ Turn the dial of question 7. Put the three lines in an order of your own, or add
 #sec([Knock next door], [other points of view], note: [The same idea looks different from each flat. Knock on at least two doors.])
 #K(4)[The class fund is in a spreadsheet. Cell B6 should hold the total, and the treasurer types #nb("=SUM(B2:B6)"). The spreadsheet warns of a circular reference. Why can B6 never be worked out? Why is a warning better for the treasurer than a spreadsheet that keeps trying?][#ln(2)]
 #K(7)[Early languages gave each function one fixed place in memory, for its values and for the place to go back to. Why can `lunch(3)` not work like that? In 1960 Edsger Dijkstra described the way that is still used. What does each call get?][#ln(2)]
-#K(8)[Russian dolls are the site's picture of recursion: a doll holds a smaller doll, down to the smallest. Name one thing about `lunch` that the dolls do not show. Then give a picture of your own.][#ln(2)]
+#K(8)[Russian dolls are a common picture of recursion: a doll holds a smaller doll, down to the smallest. Name one thing about `lunch` that the dolls do not show. Then give a picture of your own.][#ln(2)]
 #K(9)[How can you be sure that `lunch(n)` stops for every whole number n from 0 up, without running them all? Does your reason still hold for #nb("lunch(2.5)") in Python?][#ln(2)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])

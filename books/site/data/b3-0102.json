@@ -398,7 +398,8 @@
          "a": [
           "noticket",
           "\"noticket\"",
-          "'noticket'"
+          "'noticket'",
+          "noticket."
          ],
          "d": "No ticket",
          "t": [
@@ -669,7 +670,16 @@
           "astring",
           "string",
           "onestring",
-          "text"
+          "text",
+          "atext",
+          "apieceoftext",
+          "stringgrams",
+          "grams:string",
+          "gramsasastring",
+          "astringgrams",
+          "astringcalledgrams",
+          "stringvalue",
+          "astringvalue"
          ],
          "d": "a String",
          "t": [
@@ -703,7 +713,9 @@
           "awholenumber",
           "wholenumber",
           "anumber",
-          "number"
+          "number",
+          "intvalue",
+          "anintvalue"
          ],
          "d": "an int",
          "t": [
@@ -771,7 +783,20 @@
           "apairofbrackets",
           "twobrackets",
           "emptybrackets",
-          "theemptybrackets"
+          "theemptybrackets",
+          "theemptybrackets()",
+          "emptybrackets()",
+          "roundbrackets()",
+          "parentheses()",
+          "parenthesis",
+          "abracket",
+          "itsbrackets",
+          "ithasbrackets",
+          "hasbrackets",
+          "bracketsafterthename",
+          "thebracketsafterthename",
+          "bracketsafteritsname",
+          "thebracketsafteritsname"
          ],
          "d": "the brackets ( )",
          "t": [
@@ -1178,7 +1203,7 @@
       }
      ],
      "why": "For line A, \"no type\" earns the mark too. The 1 is the count of one machine after one coin: it belongs to an object, not to the class.",
-     "rule": "One mark for each of lines A, B, D and E. Line C counts with line B, and line F with line E."
+     "rule": "One mark for line A, one for lines B and C, one for line D, and one for lines E and F."
     }
    ],
    "tag": "the notation",
@@ -1361,6 +1386,17 @@
           "weigh",
           "weigh()",
           "themethodweigh",
+          "themethodweigh()",
+          "theweighmethod",
+          "weighmethod",
+          "weigh(grams)",
+          "weigh(grams:int)",
+          "theweigherclass",
+          "weigherclass",
+          "weigheritself",
+          "theclassweigheritself",
+          "codeinsidetheclass",
+          "codeinsideweigher",
           "theclass",
           "theclassitself",
           "weigher",
@@ -1436,10 +1472,16 @@
           "def is_empty(self)",
           "def is_empty(self)->bool:",
           "def is_empty(self)->bool",
+          "def isEmpty(self):",
+          "def isEmpty(self)",
+          "def isEmpty(self)->bool:",
+          "def isEmpty(self)->bool",
           "boolean isEmpty(){",
           "boolean isEmpty()",
+          "boolean isEmpty(){}",
           "public boolean isEmpty(){",
-          "public boolean isEmpty()"
+          "public boolean isEmpty()",
+          "public boolean isEmpty(){}"
          ],
          "d": "Python: def is_empty(self): · Java: boolean isEmpty() {",
          "code": true,
@@ -1453,20 +1495,20 @@
            "say": "A method of a Python class takes `self` first."
           },
           {
-           "v": "def isEmpty(self):",
-           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+           "v": "def isEmpty():",
+           "say": "A method of a Python class takes `self` first."
           },
           {
-           "v": "def isEmpty(self)",
-           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+           "v": "def isEmpty()",
+           "say": "A method of a Python class takes `self` first."
           },
           {
            "v": "def isempty(self):",
-           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+           "say": "Nearly. Copy the name as the box prints it, or write it with an underscore, as `insert_coin` in the worked example."
           },
           {
            "v": "def isempty(self)",
-           "say": "Nearly. Python writes a name of two words with an underscore, as `insert_coin` in the worked example."
+           "say": "Nearly. Copy the name as the box prints it, or write it with an underscore, as `insert_coin` in the worked example."
           },
           {
            "v": "isEmpty():boolean",
@@ -1524,8 +1566,10 @@
           "def refill(self,more:int)->None",
           "void refill(int more){",
           "void refill(int more)",
+          "void refill(int more){}",
           "public void refill(int more){",
-          "public void refill(int more)"
+          "public void refill(int more)",
+          "public void refill(int more){}"
          ],
          "d": "Python: def refill(self, more): · Java: void refill(int more) {",
          "code": true,
@@ -1602,7 +1646,7 @@
       }
      ],
      "p": "a",
-     "why": "Python: `self` first, no types, and names with an underscore. Java: the type that comes back first, then the name, then each parameter with its type. A missing colon or brace costs no mark."
+     "why": "Python: `self` first, and no types. The name `isEmpty`, as the box prints it, earns the mark too. Java: the type that comes back first, then the name, then each parameter with its type. A missing colon or brace costs no mark."
     },
     {
      "say": "The line of the box for the Java header of `isHeavy`",
@@ -1753,7 +1797,8 @@
          "a": [
           "noticket",
           "\"noticket\"",
-          "'noticket'"
+          "'noticket'",
+          "noticket."
          ],
          "d": "No ticket",
          "t": [
@@ -2374,8 +2419,10 @@
          "a": [
           "boolean reached(int target){",
           "boolean reached(int target)",
+          "boolean reached(int target){}",
           "public boolean reached(int target){",
-          "public boolean reached(int target)"
+          "public boolean reached(int target)",
+          "public boolean reached(int target){}"
          ],
          "d": "boolean reached(int target) {",
          "code": true,
@@ -2603,7 +2650,7 @@
      "rule": "One mark for the attribute with the constructor, and one for `reached`."
     },
     {
-     "say": "The one mark more on C's attribute",
+     "say": "The mark that C's attribute has and B's has not",
      "m": 1,
      "mk": [
       {
@@ -2622,10 +2669,38 @@
           "alineunder",
           "anunderlining",
           "alineunderneath",
-          "alineunderneathit"
+          "alineunderneathit",
+          "lineunderit",
+          "alineunderthename",
+          "alineundertheattribute",
+          "alinebelowit",
+          "alinebeneathit",
+          "anunderlinedline",
+          "ithasanunderline",
+          "thelineisunderlined",
+          "thenameisunderlined",
+          "theattributeisunderlined",
+          "thememberisunderlined",
+          "underlinedtext"
          ],
          "d": "an underline",
          "t": [
+          {
+           "v": "anunderscore",
+           "say": "An underscore is a sign inside a name. How does question 3 draw a shared member?"
+          },
+          {
+           "v": "underscore",
+           "say": "An underscore is a sign inside a name. How does question 3 draw a shared member?"
+          },
+          {
+           "v": "aline",
+           "say": "Say where that line is drawn."
+          },
+          {
+           "v": "line",
+           "say": "Say where that line is drawn."
+          },
           {
            "v": "static",
            "say": "That is what the mark means. Which mark does a class box draw to show it?"
@@ -3426,5 +3501,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["calls",7],["acts",1],["wrong",4],["typed",6],["box",9],["signs",5],["lives",10]]
 }

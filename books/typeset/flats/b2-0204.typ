@@ -69,7 +69,7 @@
   before: (("B2.2.3", [stacks]), ("B2.3.3", [loops])),
   story: [The site lines up print jobs and sorts stacks from queues, in lesson B2.2.4.],
   side: { v(2.6mm); named-line },
-  agak: [It is 5 pm at the street soccer court beside the block. Two teams play, and the other teams wait in a line by the gate. The house rules: the winner stays on, and the loser joins the back of the line.
+  agak: [It is 5 pm at the street soccer court beside the block. Two teams play, and the other teams wait in a line by the gate. The rules of the court: the winner stays on, and the loser joins the back of the line.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -233,7 +233,7 @@ Write six calls for an empty queue: four enqueues and two dequeues, mixed as you
   Before the exams, students wait outside the staff room to ask a teacher their questions, first come, first served. A queue holds the minutes that each student needs, front first. Every part starts from this queue: #h(1mm) #k("needs = deque(" + as-list(D.needs) + ")")
   #part("a", m: 2)[State what #k("needs.popleft()") returns #blank(w: 12mm), and the value of #k("needs[0]") after that call #blank(w: 12mm).]
   #part("b", m: 2)[Outline why a queue is the right structure for this line. #ln(2)]
-  #part("c", m: 4)[The teacher has `left` minutes. Construct code that sees students from the front for as long as the student at the front needs no more than the minutes left. It outputs the number of students seen. The code must not fail when the queue becomes empty. #v(0.6mm) #code-paper(rows: 7)]
+  #part("c", m: 4)[The teacher has `left` minutes. Construct code that takes students from the front for as long as the first one needs no more than the minutes that are left. It outputs the number of students that the teacher sees. The code must not fail when the queue becomes empty. #v(0.6mm) #code-paper(rows: 7)]
   #part("d", m: 2)[With #D.short minutes left, the code stops at the student who needs 7 minutes, and a student behind needs only 1. Describe what a rule of "shortest first" would change, and give one reason against it. #ln(2)]
 ]
 
@@ -243,7 +243,7 @@ Write six calls for an empty queue: four enqueues and two dequeues, mixed as you
 
 #page-end()
 #sec([Knock next door], [one more door])
-#K(6)[The line at the court is fair: no team passes another. Still, the best team has played for an hour, and a team of Primary 4 pupils gets three minutes each time. Which rule does that, the queue or "winner stays"? #blank(w: 24mm) Change one house rule so that the teams play more equally, and say what it costs the best team.][#ln(1)]
+#K(6)[The line at the court is fair: no team passes another. Still, the best team has played for an hour, and a team of Primary 4 pupils gets five minutes each time. Which rule does that, the queue or "winner stays"? #blank(w: 24mm) Change one rule of the court so that the teams play more equally, and say what it costs the best team.][#ln(1)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
 #chute([A dequeue gives back the item that joined last.], [front takes the first item out of the queue.], [A queue has one open end, like a stack.])

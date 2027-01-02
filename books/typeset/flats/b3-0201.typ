@@ -55,7 +55,7 @@
 #opener(
   before: (("B3.1.5", [private attributes]), ("B3.1.4", [classes and objects]), ("B3.1.2", [class boxes])),
   story: [The site builds a family of pets, in lesson B3.2.1.],
-  agak: [The technician lays out her listings. The owner’s `CoinMachine` (flat \#01-01) was one class for every machine. Her own classes (flats \#01-02 to \#01-05) are one for each kind. Each has a label today, and all four repeat the same lines for the label and the coins. `Machine` now keeps what is common, and each kind is built on it.
+  agak: [The technician puts the listings side by side. The owner’s `CoinMachine` (flat \#01-01) was one class for every machine. She wrote one class for each kind (flats \#01-02 to \#01-05). These four have a label now, and all four repeat the same lines for the label and the coins. So she writes those lines once, in a class called `Machine`, and builds each kind on it.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -227,13 +227,13 @@ A ride does more than count when a coin drops: it adds seconds. So `Ride` writes
       listing(D.q9.jv, lang: "java", title: "Java", size: 7.2pt),
       {
         part("a", m: 3)[Write the class in Python.
-          #block(width: 100%, above: 0.5em, below: 0em, code-rows(6, gap: 5.6mm))]
+          #block(width: 100%, above: 0.5em, below: 0em, code-rows(7, gap: 5.6mm))]
         part("b", m: 1)[Lines #D.q9.lines.at(0) to #D.q9.lines.at(1) are deleted from the Java. It then \ #tick-box #h(1mm) runs as before #h(3mm) #tick-box #h(1mm) refuses to compile \ #tick-box #h(1mm) stops when a phone is made.]
       }))
 ]
 #Q(10, parts: true)[
   A milk bar keeps an old jukebox: a coin, a button, one tune for #D.q10.minutes minutes. A classmate writes one line for it: #k(D.q10.py). It works: #k("box = " + D.q10.made) counts its coins and plays its tune. (Java: with a constructor that passes the values on.)
-  #part("a", m: 1)[Finish the test sentence, then tick. “A jukebox is a kind of #blank(w: 18mm).” #h(3mm) #tick-box #h(1mm) true #h(3mm) #tick-box #h(1mm) not true]
+  #part("a", m: 1)[Test the parent in that line. “A jukebox is a kind of #blank(w: 18mm).” #h(3mm) #tick-box #h(1mm) true #h(3mm) #tick-box #h(1mm) not true]
   #part("b", m: 1)[Next month `Ride` gets #k("get_max_weight()"), for the heaviest child that a ride may carry. \ On that day, every jukebox gets #blank(w: 44mm).]
   #part("c", m: 1)[The better parent of `Jukebox`: #blank(w: 22mm) #h(2mm) Then it must hold its own #blank(w: 34mm)]
 ]

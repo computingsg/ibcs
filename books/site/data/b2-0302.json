@@ -747,7 +747,7 @@
      "rule": "One mark for 45, and one for 38 and 30."
     },
     {
-     "say": "Now every `if` is asked. The true test that decides the grade",
+     "say": "The true test that decides the grade now",
      "m": 1,
      "mk": [
       {
@@ -1076,7 +1076,7 @@
    ],
    "parts": [
     {
-     "say": "One tick for each of the five pupils",
+     "say": "To the pull-up bar? One tick for each of the five pupils",
      "m": 2,
      "mk": [
       {
@@ -1085,8 +1085,8 @@
          "k": "pick",
          "l": "a girl of 16",
          "o": [
-          "can",
-          "cannot"
+          "yes",
+          "no"
          ],
          "a": [
           1
@@ -1102,8 +1102,8 @@
          "k": "pick",
          "l": "a boy of 14",
          "o": [
-          "can",
-          "cannot"
+          "yes",
+          "no"
          ],
          "a": [
           1
@@ -1119,8 +1119,8 @@
          "k": "pick",
          "l": "a boy of 15",
          "o": [
-          "can",
-          "cannot"
+          "yes",
+          "no"
          ],
          "a": [
           0
@@ -1140,8 +1140,8 @@
          "k": "pick",
          "l": "a boy of 17",
          "o": [
-          "can",
-          "cannot"
+          "yes",
+          "no"
          ],
          "a": [
           0
@@ -1157,8 +1157,8 @@
          "k": "pick",
          "l": "a girl of 14",
          "o": [
-          "can",
-          "cannot"
+          "yes",
+          "no"
          ],
          "a": [
           1
@@ -1362,7 +1362,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "The `if` that it **lines up with**: the one that is set in as far as the `else` is."
+       "pt": "The `if` that it **lines up with**: the one with the same indentation."
       }
      ],
      "p": "b",
@@ -1536,40 +1536,149 @@
          "k": "text",
          "l": "the test",
          "a": [
-          "day==\"saturday\"orday==\"sunday\"",
-          "day==\"sunday\"orday==\"saturday\"",
-          "day=='saturday'orday=='sunday'",
-          "day=='sunday'orday=='saturday'",
-          "dayin(\"saturday\",\"sunday\")",
-          "dayin[\"saturday\",\"sunday\"]",
-          "ifday==\"saturday\"orday==\"sunday\":",
-          "(day==\"saturday\")or(day==\"sunday\")"
+          "day==\"Saturday\"or day==\"Sunday\"",
+          "if day==\"Saturday\"or day==\"Sunday\"",
+          "if day==\"Saturday\"or day==\"Sunday\":",
+          "day=='Saturday'or day=='Sunday'",
+          "if day=='Saturday'or day=='Sunday'",
+          "if day=='Saturday'or day=='Sunday':",
+          "(day==\"Saturday\"or day==\"Sunday\")",
+          "if(day==\"Saturday\"or day==\"Sunday\")",
+          "if(day==\"Saturday\"or day==\"Sunday\"):",
+          "(day=='Saturday'or day=='Sunday')",
+          "if(day=='Saturday'or day=='Sunday')",
+          "if(day=='Saturday'or day=='Sunday'):",
+          "(day==\"Saturday\")or(day==\"Sunday\")",
+          "if(day==\"Saturday\")or(day==\"Sunday\")",
+          "if(day==\"Saturday\")or(day==\"Sunday\"):",
+          "(day=='Saturday')or(day=='Sunday')",
+          "if(day=='Saturday')or(day=='Sunday')",
+          "if(day=='Saturday')or(day=='Sunday'):",
+          "day in(\"Saturday\",\"Sunday\")",
+          "if day in(\"Saturday\",\"Sunday\")",
+          "if day in(\"Saturday\",\"Sunday\"):",
+          "day in('Saturday','Sunday')",
+          "if day in('Saturday','Sunday')",
+          "if day in('Saturday','Sunday'):",
+          "day in[\"Saturday\",\"Sunday\"]",
+          "if day in[\"Saturday\",\"Sunday\"]",
+          "if day in[\"Saturday\",\"Sunday\"]:",
+          "day in['Saturday','Sunday']",
+          "if day in['Saturday','Sunday']",
+          "if day in['Saturday','Sunday']:",
+          "day in{\"Saturday\",\"Sunday\"}",
+          "if day in{\"Saturday\",\"Sunday\"}",
+          "if day in{\"Saturday\",\"Sunday\"}:",
+          "day in{'Saturday','Sunday'}",
+          "if day in{'Saturday','Sunday'}",
+          "if day in{'Saturday','Sunday'}:",
+          "\"Saturday\"==day or\"Sunday\"==day",
+          "if\"Saturday\"==day or\"Sunday\"==day",
+          "if\"Saturday\"==day or\"Sunday\"==day:",
+          "'Saturday'==day or'Sunday'==day",
+          "if'Saturday'==day or'Sunday'==day",
+          "if'Saturday'==day or'Sunday'==day:",
+          "day==\"Sunday\"or day==\"Saturday\"",
+          "if day==\"Sunday\"or day==\"Saturday\"",
+          "if day==\"Sunday\"or day==\"Saturday\":",
+          "day=='Sunday'or day=='Saturday'",
+          "if day=='Sunday'or day=='Saturday'",
+          "if day=='Sunday'or day=='Saturday':",
+          "(day==\"Sunday\"or day==\"Saturday\")",
+          "if(day==\"Sunday\"or day==\"Saturday\")",
+          "if(day==\"Sunday\"or day==\"Saturday\"):",
+          "(day=='Sunday'or day=='Saturday')",
+          "if(day=='Sunday'or day=='Saturday')",
+          "if(day=='Sunday'or day=='Saturday'):",
+          "(day==\"Sunday\")or(day==\"Saturday\")",
+          "if(day==\"Sunday\")or(day==\"Saturday\")",
+          "if(day==\"Sunday\")or(day==\"Saturday\"):",
+          "(day=='Sunday')or(day=='Saturday')",
+          "if(day=='Sunday')or(day=='Saturday')",
+          "if(day=='Sunday')or(day=='Saturday'):",
+          "day in(\"Sunday\",\"Saturday\")",
+          "if day in(\"Sunday\",\"Saturday\")",
+          "if day in(\"Sunday\",\"Saturday\"):",
+          "day in('Sunday','Saturday')",
+          "if day in('Sunday','Saturday')",
+          "if day in('Sunday','Saturday'):",
+          "day in[\"Sunday\",\"Saturday\"]",
+          "if day in[\"Sunday\",\"Saturday\"]",
+          "if day in[\"Sunday\",\"Saturday\"]:",
+          "day in['Sunday','Saturday']",
+          "if day in['Sunday','Saturday']",
+          "if day in['Sunday','Saturday']:",
+          "day in{\"Sunday\",\"Saturday\"}",
+          "if day in{\"Sunday\",\"Saturday\"}",
+          "if day in{\"Sunday\",\"Saturday\"}:",
+          "day in{'Sunday','Saturday'}",
+          "if day in{'Sunday','Saturday'}",
+          "if day in{'Sunday','Saturday'}:",
+          "\"Sunday\"==day or\"Saturday\"==day",
+          "if\"Sunday\"==day or\"Saturday\"==day",
+          "if\"Sunday\"==day or\"Saturday\"==day:",
+          "'Sunday'==day or'Saturday'==day",
+          "if'Sunday'==day or'Saturday'==day",
+          "if'Sunday'==day or'Saturday'==day:"
          ],
          "d": "day == \"Saturday\" or day == \"Sunday\"",
+         "code": true,
          "t": [
           {
-           "v": "day==\"saturday\"or\"sunday\"",
+           "v": "day==\"Saturday\"or\"Sunday\"",
            "say": "That is the test as printed. The second half needs a `day ==` of its own."
           },
           {
-           "v": "ifday==\"saturday\"or\"sunday\":",
+           "v": "day=='Saturday'or'Sunday'",
            "say": "That is the test as printed. The second half needs a `day ==` of its own."
           },
           {
-           "v": "day==\"saturday\"andday==\"sunday\"",
+           "v": "if day==\"Saturday\"or\"Sunday\":",
+           "say": "That is the test as printed. The second half needs a `day ==` of its own."
+          },
+          {
+           "v": "if day=='Saturday'or'Sunday':",
+           "say": "That is the test as printed. The second half needs a `day ==` of its own."
+          },
+          {
+           "v": "day==\"Saturday\"and day==\"Sunday\"",
            "say": "No day is both. One true half is enough: `or`."
           },
           {
-           "v": "day==(\"saturday\"or\"sunday\")",
+           "v": "day=='Saturday'and day=='Sunday'",
+           "say": "No day is both. One true half is enough: `or`."
+          },
+          {
+           "v": "day==(\"Saturday\"or\"Sunday\")",
            "say": "Python works out the brackets first, and `\"Saturday\" or \"Sunday\"` is `\"Saturday\"`. A Sunday would get nothing. Give each half a `day ==` of its own."
           },
           {
-           "v": "day==\"saturday\"||day==\"sunday\"",
+           "v": "day==('Saturday'or'Sunday')",
+           "say": "Python works out the brackets first, and `\"Saturday\" or \"Sunday\"` is `\"Saturday\"`. A Sunday would get nothing. Give each half a `day ==` of its own."
+          },
+          {
+           "v": "day==\"Saturday\"||day==\"Sunday\"",
            "say": "That is how Java joins two tests. The listing is Python: `or`."
           },
           {
-           "v": "day=\"saturday\"orday=\"sunday\"",
+           "v": "day=='Saturday'||day=='Sunday'",
+           "say": "That is how Java joins two tests. The listing is Python: `or`."
+          },
+          {
+           "v": "day.equals(\"Saturday\")||day.equals(\"Sunday\")",
+           "say": "That is Java. The listing is Python: `==` and `or`."
+          },
+          {
+           "v": "day=\"Saturday\"or day=\"Sunday\"",
            "say": "One `=` stores a value. A test for equal needs two: `==`."
+          },
+          {
+           "v": "day='Saturday'or day='Sunday'",
+           "say": "One `=` stores a value. A test for equal needs two: `==`."
+          },
+          {
+           "v": "day==Saturday or day==Sunday",
+           "say": "The names of the days are strings, so each needs its quotes."
           }
          ],
          "w": "wide"
@@ -1670,25 +1779,74 @@
          "l": "`not boy or age < 15`",
          "a": [
           "!boy||age<15",
+          "!boy||age<15;",
+          "(!boy||age<15)",
+          "if(!boy||age<15)",
+          "if(!boy||age<15){",
+          "!(boy)||age<15",
+          "!(boy)||age<15;",
+          "(!(boy)||age<15)",
+          "if(!(boy)||age<15)",
+          "if(!(boy)||age<15){",
           "(!boy)||(age<15)",
+          "(!boy)||(age<15);",
+          "((!boy)||(age<15))",
+          "if((!boy)||(age<15))",
+          "if((!boy)||(age<15)){",
           "(!boy)||age<15",
+          "(!boy)||age<15;",
+          "((!boy)||age<15)",
+          "if((!boy)||age<15)",
+          "if((!boy)||age<15){",
           "!boy||(age<15)",
+          "!boy||(age<15);",
+          "(!boy||(age<15))",
+          "if(!boy||(age<15))",
+          "if(!boy||(age<15)){",
           "age<15||!boy",
+          "age<15||!boy;",
+          "(age<15||!boy)",
+          "if(age<15||!boy)",
+          "if(age<15||!boy){",
+          "(age<15)||(!boy)",
+          "(age<15)||(!boy);",
+          "((age<15)||(!boy))",
+          "if((age<15)||(!boy))",
+          "if((age<15)||(!boy)){",
+          "(age<15)||!boy",
+          "(age<15)||!boy;",
+          "((age<15)||!boy)",
+          "if((age<15)||!boy)",
+          "if((age<15)||!boy){",
           "!boy||age<=14",
-          "!boy||15>age"
+          "!boy||age<=14;",
+          "(!boy||age<=14)",
+          "if(!boy||age<=14)",
+          "if(!boy||age<=14){",
+          "!boy||15>age",
+          "!boy||15>age;",
+          "(!boy||15>age)",
+          "if(!boy||15>age)",
+          "if(!boy||15>age){",
+          "boy==false||age<15",
+          "boy==false||age<15;",
+          "(boy==false||age<15)",
+          "if(boy==false||age<15)",
+          "if(boy==false||age<15){"
          ],
          "d": "!boy || age < 15",
+         "code": true,
          "t": [
           {
-           "v": "notboyorage<15",
+           "v": "not boy or age<15",
            "say": "That is still Python. Java writes `!` for `not`, `||` for `or` and `&&` for `and`."
           },
           {
-           "v": "!boyorage<15",
+           "v": "!boy or age<15",
            "say": "Java writes `||` for `or`."
           },
           {
-           "v": "notboy||age<15",
+           "v": "not boy||age<15",
            "say": "Java writes `!` for `not`."
           },
           {
@@ -1719,16 +1877,68 @@
          "l": "`40 <= situps <= 42`",
          "a": [
           "situps>=40&&situps<=42",
+          "situps>=40&&situps<=42;",
+          "(situps>=40&&situps<=42)",
+          "if(situps>=40&&situps<=42)",
+          "if(situps>=40&&situps<=42){",
           "40<=situps&&situps<=42",
+          "40<=situps&&situps<=42;",
+          "(40<=situps&&situps<=42)",
+          "if(40<=situps&&situps<=42)",
+          "if(40<=situps&&situps<=42){",
           "situps<=42&&situps>=40",
+          "situps<=42&&situps>=40;",
+          "(situps<=42&&situps>=40)",
+          "if(situps<=42&&situps>=40)",
+          "if(situps<=42&&situps>=40){",
           "(situps>=40)&&(situps<=42)",
+          "(situps>=40)&&(situps<=42);",
+          "((situps>=40)&&(situps<=42))",
+          "if((situps>=40)&&(situps<=42))",
+          "if((situps>=40)&&(situps<=42)){",
           "(40<=situps)&&(situps<=42)",
+          "(40<=situps)&&(situps<=42);",
+          "((40<=situps)&&(situps<=42))",
+          "if((40<=situps)&&(situps<=42))",
+          "if((40<=situps)&&(situps<=42)){",
+          "(situps<=42)&&(situps>=40)",
+          "(situps<=42)&&(situps>=40);",
+          "((situps<=42)&&(situps>=40))",
+          "if((situps<=42)&&(situps>=40))",
+          "if((situps<=42)&&(situps>=40)){",
           "40<=situps&&42>=situps",
+          "40<=situps&&42>=situps;",
+          "(40<=situps&&42>=situps)",
+          "if(40<=situps&&42>=situps)",
+          "if(40<=situps&&42>=situps){",
+          "situps<=42&&40<=situps",
+          "situps<=42&&40<=situps;",
+          "(situps<=42&&40<=situps)",
+          "if(situps<=42&&40<=situps)",
+          "if(situps<=42&&40<=situps){",
+          "42>=situps&&situps>=40",
+          "42>=situps&&situps>=40;",
+          "(42>=situps&&situps>=40)",
+          "if(42>=situps&&situps>=40)",
+          "if(42>=situps&&situps>=40){",
           "situps>39&&situps<43",
+          "situps>39&&situps<43;",
+          "(situps>39&&situps<43)",
+          "if(situps>39&&situps<43)",
+          "if(situps>39&&situps<43){",
           "situps>=40&&situps<43",
-          "situps>39&&situps<=42"
+          "situps>=40&&situps<43;",
+          "(situps>=40&&situps<43)",
+          "if(situps>=40&&situps<43)",
+          "if(situps>=40&&situps<43){",
+          "situps>39&&situps<=42",
+          "situps>39&&situps<=42;",
+          "(situps>39&&situps<=42)",
+          "if(situps>39&&situps<=42)",
+          "if(situps>39&&situps<=42){"
          ],
          "d": "situps >= 40 && situps <= 42",
+         "code": true,
          "t": [
           {
            "v": "40<=situps<=42",
@@ -1739,11 +1949,11 @@
            "say": "Java refuses this. It works out `40 <= situps` first, and cannot compare true or false with 42. Write two tests and join them."
           },
           {
-           "v": "situps>=40andsitups<=42",
+           "v": "situps>=40 and situps<=42",
            "say": "Java writes `&&` for `and`."
           },
           {
-           "v": "40<=situpsandsitups<=42",
+           "v": "40<=situps and situps<=42",
            "say": "Java writes `&&` for `and`."
           },
           {
@@ -1757,6 +1967,10 @@
           {
            "v": "situps>=40&situps<=42",
            "say": "Tests are joined with two ampersands: `&&`."
+          },
+          {
+           "v": "situps>40&&situps<42",
+           "say": "The Python takes both ends: 40 and 42 pass its test. Keep the `=` in both halves."
           }
          ],
          "w": "wide"
@@ -1770,12 +1984,33 @@
          "l": "`grade != \"none\"`",
          "a": [
           "!grade.equals(\"none\")",
+          "!grade.equals(\"none\");",
+          "(!grade.equals(\"none\"))",
+          "if(!grade.equals(\"none\"))",
+          "if(!grade.equals(\"none\")){",
           "!(grade.equals(\"none\"))",
+          "!(grade.equals(\"none\"));",
+          "(!(grade.equals(\"none\")))",
+          "if(!(grade.equals(\"none\")))",
+          "if(!(grade.equals(\"none\"))){",
           "!\"none\".equals(grade)",
+          "!\"none\".equals(grade);",
+          "(!\"none\".equals(grade))",
+          "if(!\"none\".equals(grade))",
+          "if(!\"none\".equals(grade)){",
+          "!(\"none\".equals(grade))",
+          "!(\"none\".equals(grade));",
+          "(!(\"none\".equals(grade)))",
+          "if(!(\"none\".equals(grade)))",
+          "if(!(\"none\".equals(grade))){",
           "grade.equals(\"none\")==false",
-          "!grade.equals(\"none\");"
+          "grade.equals(\"none\")==false;",
+          "(grade.equals(\"none\")==false)",
+          "if(grade.equals(\"none\")==false)",
+          "if(grade.equals(\"none\")==false){"
          ],
          "d": "!grade.equals(\"none\")",
+         "code": true,
          "t": [
           {
            "v": "grade!=\"none\"",
@@ -1794,7 +2029,7 @@
            "say": "Java writes a string in double quotes. Single quotes hold one character."
           },
           {
-           "v": "notgrade.equals(\"none\")",
+           "v": "not grade.equals(\"none\")",
            "say": "Java writes `!` for `not`."
           },
           {
@@ -2320,7 +2555,7 @@
    "page": 13,
    "parts": [
     {
-     "say": "Diamonds for the chain of the first page",
+     "say": "Diamonds for the chain of the worked example",
      "m": 1,
      "mk": [
       {
@@ -2441,5 +2676,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["tests",1],["first",2],["ifs",3],["order",4],["pupil",6],["nested",7],["bands",5],["shuttle",8],["days",9],["java",10]]
 }

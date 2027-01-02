@@ -123,7 +123,7 @@ lasted = many(jump, 2, GAMES, SEED)
 model = {'games': GAMES, 'games_text': f'{GAMES:,}', 'players': 2, 'half': lasted[GAMES // 2 - 1]}
 
 # A strip of die rolls for a class with no die. The seed was picked so that these rolls finish a game for one, two,
-# three or four players, and so that a pair meets two staircases, a chute and a roll that house rule 4 does not use.
+# three or four players, and so that a pair meets two staircases, a chute and a roll that rule 4 of the game does not use.
 STRIP_SEED, STRIP_ROLLS = 436, 36
 dice = random.Random(STRIP_SEED)
 strip = [dice.randint(1, 6) for _ in range(STRIP_ROLLS)]

@@ -90,10 +90,10 @@
 #sec([Like this], [from a grumble to a card], note: [The numbers in circles are the six parts.])
 A grumble is not a problem statement. This one has no number (“everywhere”), it blames (“inconsiderate”), and it has already chosen a solution (“chain them up”). The count gives part 1 of the card its numbers. A program cannot stop anyone from taking a trolley. It can tell the driver of the shop's van where the trolleys are. Parts 2 to 6 say what such a program must do, and how anyone will know that it worked. Nobody has designed anything yet.
 #card([PROBLEM SPECIFICATION #h(4pt)·#h(4pt) TROLLEYS AT BLK 15],
-  [At 07:00 on #W.mornings mornings in November 2026, between #W.least and #W.most trolleys, #W.average on average, stood at the void deck of Blk 15. They narrow the ramp until the shop's van comes at 08:00. The driver does not know which blocks have trolleys, so the van passes all #D.blocks.len().],
+  [At 07:00 on #W.mornings mornings in November 2026, between #W.least and #W.most trolleys, #W.average on average, stood at the void deck of Blk 15. They narrow the ramp until the shop's van comes at 08:00. The driver does not know which blocks have trolleys, so the van goes to all #D.blocks.len().],
   [Constraints: the shop pays at most #D.limit_text in the first year. A customer who returns a trolley has nothing extra to do. No personal data is kept. Limitation: it will not stop anyone from taking a trolley.],
   [Objective: trolleys go back sooner. Goal: by #D.goal_by, at most #D.goal trolleys at Blk 15 at 07:00, on average over 14 mornings.],
-  [A report has four inputs. `block`: one of #D.blocks.join(", "). `count`: a whole number from #D.count_low to #D.count_high. `date`: #k("YYYY-MM-DD"). `time`: #k("HH:MM"), on the 24-hour clock.],
+  [A report has four inputs. `block`: one of #D.blocks.join(", "). `count`: a whole number from #D.count_low to #D.count_high. `date`: a real day, #k("YYYY-MM-DD"). `time`: #k("HH:MM"), on the 24-hour clock.],
   [For the driver at 06:00: a list of the blocks with trolleys, the most trolleys first. For the shop on Mondays: a chart of last week's counts.],
   [Effective: the goal is met. Usable: a new user sends a report in under #D.quick seconds. Accurate: the list is right, give or take 1 trolley a block.])
 
@@ -104,9 +104,9 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     (1, [Count before you write.], [A problem statement has a number that a stranger could check. It blames no one and names no solution.]),
-    (2, [A rule fences in every solution.], [A constraint is a limit of money, time, equipment or law. It does not choose among the ideas that are left. A limitation is what the solution will not do.]),
+    (2, [Every solution must obey the constraints.], [They are limits of money, time, equipment or law. A limitation is something that the solution will not do.]),
     (3, [What cannot be checked is a wish.], [A goal and a criterion each need a number, a unit, and a date or a way to measure.]),
-  ).map(((n, a, b)) => block(width: 100%, height: 28.2mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
+  ).map(((n, a, b)) => block(width: 100%, height: 24.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #box(width: 4.5mm, height: 0pt, place(left + bottom, dy: 0.8mm, goal(n)))*#a* #b]))
 #block(width: 100%, above: 0.7em, below: 0.6em)[#set text(size: 9.2pt); #set par(leading: 0.55em); *Five words for part 6.* #h(1mm) *Effective:* the problem is solved. #h(1mm) *Efficient:* little time or money is wasted. #h(1mm) *Accurate:* the results are right. #h(1mm) *Usable:* people can work it without help. #h(1mm) *Maintainable:* it can be changed later.]
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
@@ -124,12 +124,12 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
   #part("c", m: 1)[The shop can send an early van on one morning a week. Which block does it help most, and on which morning? #blank(w: 44mm)]
 ]
 #Q(2, parts: true)[
-  The committee adds five lines to the card. The gecko has bitten a piece off four of them: a number, a unit, a date or a reader. One line is whole.
+  The residents' committee adds five lines to the card. The gecko has bitten a piece off four of them: a number, a unit, a date or a reader. One line is whole.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((7mm, 23mm, 1fr, 30mm), ([], [part], [the line], [it has lost]),
       ([1], [Goal], [From 1 March 2027, most trolleys are fetched before 07:00.], [],
-       [2], [Constraint], [The page must be ready soon.], [],
+       [2], [Constraint], [The program must be ready soon.], [],
        [3], [Constraint], [The shop pays at most #D.limit_text in the first year.], [],
        [4], [Output], [Every Monday: a chart of last week's counts, block by block.], [],
        [5], [Criterion], [A new user sends a report in under #D.quick.], []), row-h: 5.6mm, first: center, others: left)
@@ -151,7 +151,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
 ]
 #land(2)
 #Q(4, parts: true)[
-  Six ideas for knowing where the trolleys are. Part 2 of the card has three rules that every idea must obey. *Rule 1:* the shop pays at most #D.limit_text in the first year. *Rule 2:* a customer who returns a trolley has nothing extra to do. *Rule 3:* no personal data is kept.
+  Here are six ideas for finding out where the trolleys are. Part 2 of the card has three rules that every idea must obey. *Rule 1:* the shop pays at most #D.limit_text in the first year. *Rule 2:* a customer who returns a trolley has nothing extra to do. *Rule 3:* no personal data is kept.
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.2pt)
     set par(leading: 0.48em)
@@ -162,7 +162,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
   })
   #part("a", m: 2)[Cross out ideas rule by rule. Number left after rule 1: #blank(w: 8mm) #h(1mm) rules 1 and 2: #blank(w: 8mm) #h(1mm) all three: #blank(w: 8mm)]
   #part("b", m: 1)[Do the rules say which of the ideas that are left is the best? Which part of the card will? #ln(1)]
-  #part("c", m: 1)[The shop cuts rule 1 to #D.tight_text. Ideas left: #blank(w: 9mm) #h(1mm) What should the team do next? #ln(1)]
+  #part("c", m: 1)[The shop cuts rule 1 to #D.tight_text. Ideas left: #blank(w: 9mm) #h(1mm) What should the committee do next? #ln(1)]
 ]
 #Q(5, parts: true)[
   An earlier card said: “The driver's list at #D.list_at shows the reports of the last day.” Three programmers read “the last day” in three ways. It is now #D.list_at on Monday, with five reports.
@@ -227,7 +227,7 @@ A grumble is not a problem statement. This one has no number (“everywhere”),
   Four neighbours share a restaurant bill equally. A friend's program has this specification: “Input: the total, and the number of people. Output: each person's share.” The menu's prices end with ++: a #D.bill.service% service charge is added to the food, then #D.bill.gst% GST on both together. The food costs \$#D.bill.food.
   #part("a", m: 2)[Service charge \$#blank(w: 16mm) #h(3mm) GST, to the nearest cent \$#blank(w: 16mm) #h(3mm) Total \$#blank(w: 18mm)]
   #part("b", m: 1)[A share, to the nearest cent: \$#blank(w: 15mm) #h(1.5mm) Four shares: \$#blank(w: 16mm), or #blank(w: 8mm) cent too much.]
-  #part("c", m: 1)[Improve the specification. Write the line that says what happens to cents that do not divide. #ln(1)]
+  #part("c", m: 1)[Improve the specification. Write the line that says what happens to the cents left over. #ln(1)]
 ]
 
 #page-end()
@@ -259,9 +259,9 @@ Your question is a grumble about your school or your block, typed as in a chat. 
 
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same trolleys look different from each flat. Knock on at least two doors.])
-#K(4)[An uncle with bad knees wheels 10 kg of rice home in a trolley and takes the trolley back the next morning. The card has no line for him. Write a constraint that keeps him in mind. Which idea of question 4 is hardest on him? #blank(w: 9mm)][#ln(1)]
+#K(4)[An uncle with bad knees wheels 10 kg of rice home in a trolley and takes the trolley back the next morning. The card does not say whether he may. Write a constraint that keeps him in mind. Which idea of question 4 would treat him as if he had done wrong? #blank(w: 9mm)][#ln(1)]
 #K(5)[The chain of #D.chain.year paid more than #D.chain_cost_text for about #D.chain_trolleys_text trolleys: more than \$#blank(w: 14mm) for each one. The shop of Blk 15 loses #D.shop_loses trolleys a year. At that price it loses more than \$#blank(w: 16mm) a year. Why might rule 1 of its card stop at #D.limit_text?][#ln(1)]
-#K(7)[The same chain gave up two inventions. Registering by a code before taking a trolley bothered the many customers who bring trolleys back. Wheels that lock at the shop's edge had their sensors damaged. For each, write a line that its specification needed.][#ln(2)]
+#K(7)[The chain of #D.chain.year gave up two inventions. Scanning a code before taking a trolley bothered the many customers who bring trolleys back. Wheels that lock at the edge of the shop had their sensors damaged. For each, write a line that its specification needed.][#ln(2)]
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -287,7 +287,7 @@ Your question is a grumble about your school or your block, typed as in a chat. 
     v(1.2mm)
     M("B2.3.4")[There, `plural` takes a count and a word, and returns text. Its parameters match part #blank(w: 9mm) of a card, and its return value part #blank(w: 9mm).]
     v(1.2mm)
-    M("B2.4.1")[The sign-up app there was tested with 8 households, then used by a town. It crawled. Which of the five words was not tested at that size? #blank(w: 24mm)]
+    M("B2.4.1")[The sign-up app there was tested with 8 households, then used by a town. There it was very slow. Which of the five words was not tested at that size? #blank(w: 24mm)]
   },
   {
     sec([Double confirm], [before you move on])

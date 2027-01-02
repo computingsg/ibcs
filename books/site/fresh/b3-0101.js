@@ -164,7 +164,7 @@
             seq('after coin 3', after[2], [slip(2), [after[1], 'That is the row after coin 2.']])
           ]], { show: [TABLE(['after coin'].concat(names.map(function (x) { return '`' + x + '`'; })), after.map(function (row, k) { return [String(k + 1)].concat(row.map(String)); }))] }),
           part('The box that is full after coin 3', [[
-            pick('the full box', ['rocket', 'claw', 'chair'], at(full), [0, 1, 2].filter(function (i) { return i !== full; }).map(function (i) { return [at(i), 'The ' + at(i) + ' holds ' + after[2][i] + ' coins. How many does its box take?']; }))
+            pick('the full box', ['rocket', 'claw', 'chair'], at(full), [0, 1, 2].filter(function (i) { return i !== full; }).map(function (i) { return [at(i), 'How many coins does the box of the ' + at(i) + ' take, and how many are in it after coin 3?']; }))
           ]], { why: 'The box of the ' + at(full) + ' takes ' + boxes[full] + ' coins, and ' + after[2][full] + ' are in it. In Program B the object `' + at(full) + '` holds both numbers. In Program A they stand at index ' + full + ' of two lists: ' + list(boxes) + ' and ' + list(after[2]) + '.' })
         ]
       };
@@ -329,7 +329,7 @@
           ], { why: 'Program A gets ' + many(v, 'new list', 'new lists') + '. In Program B each of the ' + n + ' lines that make a machine changes, and ' + c + ' lines of the class: ' + n + ' + ' + c + ' = ' + b[0] + '.' }),
           part(m === 1 ? 'The machine that joins later' : 'The ' + m + ' machines that join later', [[
             num('Program A', a[1], [[3 * m, 'After the first change Program A has more than three lists.'], [m, 'In Program A a new machine needs a place in every list.'], [3 + v, 'That is for one machine. How many join?'], [v * m, 'The old lists get a value for each new machine too.'], [3, 'Count the lists that Program A has by now, and the machines that join.']]),
-            num('Program B', b[1], [[m * (3 + v), 'That is Program A. What does Program B need for one more machine?'], [m + c, 'The class stays as it is when a machine joins.'], [m * (1 + c), 'The class stays as it is when a machine joins.'], [n + m, 'The lines of the old machines stay as they are.'], [1, 'That is for one machine. How many join?'], [0, 'Each new machine must be made somewhere.']])
+            num('Program B', b[1], [[m * (3 + v), 'What does Program B need for one more machine?'], [m + c, 'The class stays as it is when a machine joins.'], [m * (1 + c), 'The class stays as it is when a machine joins.'], [n + m, 'The lines of the old machines stay as they are.'], [1, 'That is for one machine. How many join?'], [0, 'Each new machine must be made somewhere.']])
           ]], { why: 'Program A has ' + (3 + v) + ' lists by now, and all of them change for each machine: ' + m + ' × ' + (3 + v) + ' = ' + a[1] + '. Program B needs one new line for each.' }),
           part('Both changes together', [[pick('fewer new or changed lines', ['Program A', 'Program B', 'the same'], names[goal], ['A', 'B', 'same'].filter(function (g) { return g !== goal; }).map(function (g) { return [names[g], add]; }))]],
             { why: 'Program A: ' + a[0] + ' + ' + a[1] + ' = ' + sums[0] + '. Program B: ' + b[0] + ' + ' + b[1] + ' = ' + sums[1] + '. A new kind of value costs Program B more, and a new machine costs Program A more. So it depends on what joins, and how often.' })

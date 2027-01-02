@@ -16,7 +16,7 @@
  "goals": [
   "say what a queue is: two ends, and first in, first out",
   "trace enqueue, dequeue, front and isEmpty, in Python and in Java",
-  "tell a queue from a stack on the same calls",
+  "tell a queue from a stack when both get the same calls",
   "decide whether a queue fits a job, with a reason from the job"
  ],
  "can": [
@@ -185,7 +185,7 @@
            "v": [
             "Red"
            ],
-           "say": "A dequeue takes the front team, Red, which joined first. Which team is left?"
+           "say": "A dequeue takes the front team, the one that joined first. Which team is left?"
           },
           {
            "v": [
@@ -241,7 +241,7 @@
             "Green",
             "White"
            ],
-           "say": "Line 5 took Red off. It is no longer in the queue."
+           "say": "Line 5 took a team off. It is no longer in the queue."
           },
           {
            "v": [
@@ -249,7 +249,7 @@
             "Green",
             "White"
            ],
-           "say": "The dequeue of line 5 took the front team, Red. Blue stayed."
+           "say": "The dequeue of line 5 took the front team. Which team was that?"
           }
          ]
         },
@@ -266,11 +266,11 @@
          "t": [
           {
            "v": "red",
-           "say": "That was printed by line 5. Lines 6 and 7 print nothing."
+           "say": "That was printed by line 5. What do lines 6 and 7 print?"
           },
           {
            "v": "white",
-           "say": "Lines 6 and 7 only enqueue. Nothing is printed until line 8."
+           "say": "Lines 6 and 7 only enqueue. What does an enqueue print?"
           }
          ],
          "w": "long"
@@ -299,7 +299,7 @@
             "Blue",
             "Green"
            ],
-           "say": "A dequeue takes the front team, Blue. White, at the back, stays."
+           "say": "A dequeue takes the front team, not the one at the back."
           },
           {
            "v": [
@@ -327,11 +327,11 @@
           },
           {
            "v": "red",
-           "say": "Line 5 took Red off. Which team is at the front now?"
+           "say": "Line 5 took that team off. Which team is at the front now?"
           },
           {
            "v": "green",
-           "say": "Blue joined before Green, so Blue is at the front."
+           "say": "Another team joined before Green."
           }
          ],
          "w": "long"
@@ -347,7 +347,7 @@
            "v": [
             "Green"
            ],
-           "say": "A dequeue takes the front team, Green. Which team stays?"
+           "say": "A dequeue takes the front team. Which team stays?"
           },
           {
            "v": [
@@ -370,11 +370,11 @@
          "t": [
           {
            "v": "white",
-           "say": "White joined after Green, so Green is at the front."
+           "say": "Another team joined before White."
           },
           {
            "v": "blue",
-           "say": "Line 8 took Blue off. Which team is at the front now?"
+           "say": "Line 8 took that team off. Which team is at the front now?"
           }
          ],
          "w": "long"
@@ -442,7 +442,7 @@
          "t": [
           {
            "v": "green",
-           "say": "Line 9 took Green off. Which team is at the front now?"
+           "say": "Line 9 took that team off. Which team is at the front now?"
           },
           {
            "v": "nothing",
@@ -458,7 +458,7 @@
          "t": [
           {
            "v": 0,
-           "say": "front takes nothing off. White is still in the queue."
+           "say": "front takes nothing off."
           }
          ]
         }
@@ -514,7 +514,7 @@
             "Blue",
             "Red"
            ],
-           "say": "The first take comes before Green is added. Of Red and Blue, `pop()` takes the newer one."
+           "say": "The first take comes before Green is added."
           }
          ]
         }
@@ -545,7 +545,7 @@
             "Green",
             "Blue"
            ],
-           "say": "After the first take, Blue is at the front. Green joins behind it."
+           "say": "Green joins behind the team that is already in the line."
           }
          ]
         }
@@ -573,7 +573,7 @@
          "t": [
           {
            "v": 0,
-           "say": "Helper A takes the newest team each time. Red came first and is taken last."
+           "say": "Helper A takes the newest team each time."
           }
          ]
         },
@@ -700,7 +700,7 @@
          "t": [
           {
            "v": "white",
-           "say": "White came last and plays first. Which team came first and now plays last?"
+           "say": "Which team came first and now plays last?"
           }
          ],
          "w": "long"
@@ -753,7 +753,7 @@
          "t": [
           {
            "v": "redvgreen",
-           "say": "Blue won match 1. The winner stays on, and Red joins the back of the line."
+           "say": "The winner stays on. Line 6 holds the winners: who won match 1?"
           },
           {
            "v": "greenvblue",
@@ -761,7 +761,7 @@
           },
           {
            "v": "bluevred",
-           "say": "Red lost, so it joins the back of the line. The team at the front comes on."
+           "say": "The loser joins the back of the line, and the team at the front comes on."
           }
          ],
          "w": "long"
@@ -780,7 +780,7 @@
           },
           {
            "v": "greenvwhite",
-           "say": "Blue won again, so Blue stays on court."
+           "say": "The winner stays on. Line 6 holds the winners: who won match 2?"
           },
           {
            "v": "whitevblue",
@@ -799,11 +799,11 @@
          "t": [
           {
            "v": "bluevgold",
-           "say": "White won match 3, so White stays and Blue joins the back."
+           "say": "The winner stays on. Line 6 holds the winners: who won match 3?"
           },
           {
            "v": "whitevred",
-           "say": "Gold is in front of Red: it has waited since the start."
+           "say": "Another team has waited since the start."
           },
           {
            "v": "goldvwhite",
@@ -848,7 +848,7 @@
             "Green",
             "Blue"
            ],
-           "say": "Gold came on for the last match that is printed. It is on court, not in the line."
+           "say": "One of these teams came on for the last match that is printed: it is on court, not in the line."
           },
           {
            "v": [
@@ -878,11 +878,11 @@
          "t": [
           {
            "v": 4,
-           "say": "Three teams were in front of Red when it joined the back, and one comes on for each match."
+           "say": "Count the teams in front of Red when it joins the back: one comes on for each match."
           },
           {
            "v": 5,
-           "say": "Five teams take turns, and two of them are on court."
+           "say": "Count the teams in front of Red when it joins the back: one comes on for each match."
           },
           {
            "v": 2,
@@ -906,7 +906,7 @@
           },
           {
            "v": 3,
-           "say": "That is the number of matches. A match lasts 5 minutes."
+           "say": "A match lasts 5 minutes."
           }
          ]
         }
@@ -1053,7 +1053,7 @@
           },
           {
            "v": 3,
-           "say": "Green lost match 3. The team at the front lost before that."
+           "say": "Green lost match 3. Did a team that is still in the line lose before that?"
           },
           {
            "v": 5,
@@ -1217,15 +1217,15 @@
          "t": [
           {
            "v": 6,
-           "say": "Red and Blue are still in one line, so Blue cannot come on before Red."
+           "say": "Two of the teams are still in one line. Which orders does that forbid?"
           },
           {
            "v": 2,
-           "say": "Green can come on first, between Red and Blue, or last."
+           "say": "Green stands alone in its line. At how many places of the order can it come on?"
           },
           {
            "v": 1,
-           "say": "Green stands alone in its line, so it can come on before Red, between Red and Blue, or last."
+           "say": "Green stands alone in its line. At how many places of the order can it come on?"
           },
           {
            "v": 5,
@@ -1295,35 +1295,40 @@
          "k": "text",
          "l": "Java for `queue.append(\"Pink\")`",
          "a": [
-          "queue.add(\"pink\");",
-          "queue.add(\"pink\")",
-          "queue.offer(\"pink\");",
-          "queue.offer(\"pink\")"
+          "queue.add(\"Pink\");",
+          "queue.add(\"Pink\")",
+          "queue.offer(\"Pink\");",
+          "queue.offer(\"Pink\")"
          ],
          "d": "queue.add(\"Pink\");",
+         "code": true,
          "t": [
           {
-           "v": "queue.append(\"pink\");",
+           "v": "queue.append(\"Pink\");",
            "say": "A Java `Queue` has no `append`. The table of the four calls has the word."
           },
           {
-           "v": "queue.append(\"pink\")",
+           "v": "queue.append(\"Pink\")",
            "say": "A Java `Queue` has no `append`. The table of the four calls has the word."
           },
           {
-           "v": "queue.push(\"pink\");",
+           "v": "queue.push(\"Pink\");",
            "say": "A `Queue` has no `push`: that is the stack's word. The table of the four calls has the queue's."
           },
           {
-           "v": "queue.add(pink);",
+           "v": "queue.add(Pink);",
            "say": "The name of the team is text: keep its quote marks."
           },
           {
-           "v": "queue.add('pink');",
+           "v": "queue.add('Pink');",
            "say": "In Java a string takes double quote marks."
           },
           {
-           "v": "queue.enqueue(\"pink\");",
+           "v": "queue.add(\"pink\");",
+           "say": "Inside quote marks capital letters count. Copy the name as it is printed."
+          },
+          {
+           "v": "queue.enqueue(\"Pink\");",
            "say": "Enqueue is the name of the idea. The table of the four calls has Java's word for it."
           }
          ],
@@ -1341,6 +1346,7 @@
           "team=queue[0]"
          ],
          "d": "team = queue[0]",
+         "code": true,
          "t": [
           {
            "v": "team=queue.popleft()",
@@ -1359,7 +1365,7 @@
            "say": "Give the value to `team`, as the Java line does."
           },
           {
-           "v": "stringteam=queue[0]",
+           "v": "String team=queue[0]",
            "say": "Python does not name the type. Leave out `String`."
           }
          ],
@@ -1372,6 +1378,7 @@
           "team=queue.popleft()"
          ],
          "d": "team = queue.popleft()",
+         "code": true,
          "t": [
           {
            "v": "team=queue.pop()",
@@ -1419,7 +1426,9 @@
           "remove",
           "queue.remove()",
           "queue.remove();",
-          "remove();"
+          "remove();",
+          "queue.remove",
+          "stringteam=queue.remove();"
          ],
          "d": "remove()",
          "t": [
@@ -1434,6 +1443,10 @@
           {
            "v": "peek()",
            "say": "`peek()` only looks. Which call takes the front item off and stops on an empty queue?"
+          },
+          {
+           "v": "element()",
+           "say": "`element()` only looks. Which call takes the front item off and stops on an empty queue?"
           }
          ],
          "w": "long"
@@ -1487,7 +1500,7 @@
             "show",
             "show"
            ],
-           "say": "The frames of tick 4 arrive before the test of line 7, so one of them is shown in that tick."
+           "say": "The frames of tick 4 arrive before the test of line 7."
           },
           {
            "v": [
@@ -1496,7 +1509,7 @@
             "show",
             "wait"
            ],
-           "say": "Ticks 1 and 2 show the two frames of tick 1. Tick 3 finds the queue empty."
+           "say": "Ticks 1 and 2 show the two frames that arrive at tick 1. What does tick 3 find?"
           },
           {
            "v": [
@@ -1505,7 +1518,7 @@
             "show",
             "show"
            ],
-           "say": "The first two lines are given. Tick 3 finds the queue empty, and tick 4 brings three frames."
+           "say": "The first two lines are given. Start with tick 3: is a frame waiting then?"
           }
          ]
         }
@@ -1699,11 +1712,11 @@
          "t": [
           {
            "v": "1",
-           "say": "A deque takes its front item off and moves none of the others."
+           "say": "A deque takes its front item off. Does any other item have to move?"
           },
           {
            "v": "999",
-           "say": "That is the list. A deque takes its front item off and moves none of the others."
+           "say": "That is the list. A deque takes its front item off. Does any other item have to move?"
           }
          ],
          "w": "long"
@@ -1863,7 +1876,7 @@
           },
           {
            "v": 2,
-           "say": "The front is the first number. The 2 stands behind it."
+           "say": "The front is the first number of the list."
           }
          ]
         }
@@ -1878,11 +1891,11 @@
          "t": [
           {
            "v": 4,
-           "say": "The 4 has been taken off. Which number is at the front now?"
+           "say": "That student has left. Who is at the front now?"
           },
           {
            "v": 7,
-           "say": "One student has left. The front is now the second number of the list."
+           "say": "Only one student has left."
           },
           {
            "v": 3,
@@ -1915,7 +1928,7 @@
      ]
     },
     {
-     "say": "Code that sees students from the front while the minutes last",
+     "say": "Code that takes students from the front while the minutes last",
      "m": 4,
      "mk": [
       {
@@ -2036,7 +2049,7 @@
        ]
       },
       {
-       "pt": "**A view with its cost.** One line is better for the shopper: nobody who came later is served first, and one slow customer delays everybody a little and not one line a lot. It costs the shop floor space for one long line, and a line that looks long may turn shoppers away."
+       "pt": "**A view with its cost.** One line is better for the shopper: nobody who came later is served first, and one slow customer delays everybody a little, not one line for a long time. It costs the shop floor space for one long line, and a line that looks long may turn shoppers away."
       }
      ]
     }
@@ -2062,7 +2075,7 @@
          "t": [
           {
            "v": 300,
-           "say": "The server answers 100 requests each second: 3,000 ÷ 100."
+           "say": "The server answers 100 requests each second. How many seconds does it need for 3,000?"
           },
           {
            "v": 3000,
@@ -2102,7 +2115,7 @@
    "page": 27,
    "parts": [
     {
-     "say": "A fair line, and a team that gets three minutes each time",
+     "say": "A fair line, and a team that gets five minutes each time",
      "m": 2,
      "mk": [
       {
@@ -2199,7 +2212,7 @@
             "P3",
             "P1"
            ],
-           "say": "P3 needs 4 ms. After its first 2 ms it joins the back, behind P1."
+           "say": "P3 needs 4 ms. Which job is in the line in front of it after its first 2 ms?"
           }
          ]
         }
@@ -2346,5 +2359,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["calls",1],["compare",2],["sabo",3],["round",4],["back",5],["buffer",8],["moves",9]]
 }

@@ -786,7 +786,7 @@
     fig.appendChild(frame);
     fig.appendChild(h('p', 'fcslide', 'Slide the ' + (table ? 'table' : 'picture') + ' sideways to see the rest of it.'));
     if (watch) watch(frame); else frame.tabIndex = 0;
-    if (!table) fig.appendChild(h('details', 'fold fcwords', [h('summary', '', name + ' in words'), h('ol', '', G.inWords(it).map(function (line) { return h('li', '', line); }))]));
+    if (!table) fig.appendChild(h('details', 'fold fcwords', [h('summary', '', (/[.:,?]|(\S+ ){5}/.test(name) ? 'The picture' : name) + ' in words'), h('ol', '', G.inWords(it).map(function (line) { return h('li', '', line); }))]));
     return fig;
   };
   G.draw = function (b, watch) {

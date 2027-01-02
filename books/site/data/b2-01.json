@@ -60,11 +60,11 @@
          "t": [
           {
            "v": 0,
-           "say": "The ball is right. But a small `n` is not the same character as a capital `N`."
+           "say": "`n34`: the ball is right. Is a small `n` the same character as a capital `N`?"
           },
           {
            "v": 2,
-           "say": "Nothing stops here. Line 5 makes ball 34, and line 6 compares two characters, which differ."
+           "say": "`n34`: line 5 can make a number from `34`, so the program gets to line 6."
           }
          ]
         },
@@ -82,11 +82,11 @@
          "t": [
           {
            "v": 0,
-           "say": "Ball 16 is the first ball of column I, so the letter B does not fit."
+           "say": "`B16`: look at the house rules. In which column is ball 16?"
           },
           {
            "v": 2,
-           "say": "A wrong call is not an exception. Line 6 compares the two letters and gives `False`."
+           "say": "`B16`: a wrong call is not an exception. What does line 6 give when two letters differ?"
           }
          ]
         },
@@ -104,11 +104,11 @@
          "t": [
           {
            "v": 1,
-           "say": "Ball 30 is the last ball of column I: `(30 - 1) // 15` is 1."
+           "say": "`I30`: look at the house rules. In which column is ball 30?"
           },
           {
            "v": 2,
-           "say": "Nothing stops here: 30 is a number, and `\"BINGO\"` has a position 1."
+           "say": "`I30`: 30 is a number. Which position does line 2 ask for, and is it there?"
           }
          ]
         }
@@ -134,11 +134,11 @@
          "t": [
           {
            "v": 1,
-           "say": "The program never gets as far as comparing. Line 5 cannot make a number from `5O`, which ends with the letter O."
+           "say": "`G5O`: does the program get as far as comparing? Follow it line by line."
           },
           {
            "v": 0,
-           "say": "The typist meant a zero, but the program gets the letter O. Line 5 cannot make a number from `5O`."
+           "say": "`G5O`: the typist meant a zero, and the program gets the letter O. Follow it line by line."
           }
          ]
         },
@@ -156,11 +156,11 @@
          "t": [
           {
            "v": 1,
-           "say": "The program never gets as far as comparing. For ball 76, line 2 asks for position 5, and `\"BINGO\"` has positions 0 to 4 only."
+           "say": "`O76`: does the program get as far as comparing? Follow it line by line."
           },
           {
            "v": 0,
-           "say": "The balls stop at 75. For ball 76, line 2 asks for position 5, and `\"BINGO\"` has positions 0 to 4 only."
+           "say": "`O76`: look at the house rules. Is there a ball 76?"
           }
          ]
         }
@@ -187,7 +187,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Line 6 never runs for this call. The line before it cannot finish."
+           "say": "Line 6 never runs for this call. Which line could not finish?"
           },
           {
            "v": 2,
@@ -211,7 +211,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Line 6 makes the call, and the program stops inside `letter`. Read Python's message from its last line up."
+           "say": "Line 6 calls `letter`. Does the program stop on line 6 itself, or inside `letter`?"
           },
           {
            "v": 5,
@@ -255,19 +255,19 @@
          "t": [
           {
            "v": 1,
-           "say": "For ball 1, `1 // 15` is 0, and position 0 holds B. That is right."
+           "say": "The ball: for ball 1, `1 // 15` is 0, and position 0 holds B. That is right."
           },
           {
            "v": 16,
-           "say": "For ball 16, `16 // 15` is 1, and position 1 holds I. That is right. Look one ball lower."
+           "say": "The ball: for ball 16, `16 // 15` is 1, and position 1 holds I. That is right. Try other balls near the edge of a column."
           },
           {
            "v": 14,
-           "say": "For ball 14, `14 // 15` is 0, and position 0 holds B. That is right. Look one ball higher."
+           "say": "The ball: for ball 14, `14 // 15` is 0, and position 0 holds B. That is right. Try other balls near the edge of a column."
           },
           {
            "v": 75,
-           "say": "Ball 75 stops the program. An earlier ball gets a wrong letter with no message."
+           "say": "The ball: an earlier ball gets a wrong letter already."
           }
          ],
          "box": 1
@@ -288,7 +288,7 @@
          "t": [
           {
            "v": 0,
-           "say": "That is what the rules say. `15 // 15` is 1: which letter is at position 1?"
+           "say": "The program says: work out the gecko's line for your ball. Which letter stands at that position?"
           }
          ]
         },
@@ -308,7 +308,7 @@
          "t": [
           {
            "v": 1,
-           "say": "That is what the gecko's line says. By the rules, ball 15 is the last ball of column B."
+           "say": "The rules say: look for your ball in the house rules, and not in the gecko's line."
           }
          ]
         }
@@ -334,19 +334,19 @@
          "t": [
           {
            "v": 5,
-           "say": "Ball 75 does not get a wrong letter. It stops the program, so there is a message."
+           "say": "Does each of your balls get a letter? Try the gecko's line for each one."
           },
           {
            "v": 15,
-           "say": "Not a whole column. Only the last ball of a column moves on to the next letter."
+           "say": "Not a whole column. Try the first, the middle and the last ball of a column."
           },
           {
            "v": 75,
-           "say": "Most balls keep their letter. Only the last ball of a column moves on to the next letter."
+           "say": "Most balls keep their letter. Try the first, the middle and the last ball of a column."
           },
           {
            "v": 1,
-           "say": "Ball 15 is the first. The last balls of three more columns go wrong in the same way."
+           "say": "You have found the first one. Does the same thing happen in other columns?"
           }
          ],
          "box": 1
@@ -373,15 +373,15 @@
          "t": [
           {
            "v": 76,
-           "say": "The balls stop at 75."
+           "say": "The ball: look at the house rules. Is there a ball 76?"
           },
           {
            "v": 15,
-           "say": "Ball 15 gets a wrong letter, and no message. Which ball asks for a position that is not there?"
+           "say": "The ball: this one gets a letter, and no message. Which ball asks for a position that is not there?"
           },
           {
            "v": 60,
-           "say": "For ball 60, `60 // 15` is 4. Position 4 holds the letter O: wrong, but it is there."
+           "say": "The ball: for ball 60, `60 // 15` is 4. Is there a character at position 4?"
           }
          ],
          "box": 1
@@ -393,11 +393,11 @@
          "t": [
           {
            "v": 4,
-           "say": "Position 4 is there. It holds the last letter, O. `75 // 15` is one more."
+           "say": "The position: count the letters of `\"BINGO\"` from 0. Is there one at position 4?"
           },
           {
            "v": 6,
-           "say": "Count from 0: `75 // 15` is 5."
+           "say": "The position: work out the gecko's line for your ball."
           }
          ]
         }
@@ -427,15 +427,15 @@
          "t": [
           {
            "v": 16,
-           "say": "For ball 16 both lines give position 1. Take the last ball of a column."
+           "say": "For ball 16 both lines give position 1, so this ball does not show the bug."
           },
           {
            "v": 1,
-           "say": "For ball 1 both lines give position 0. Take the last ball of a column."
+           "say": "For ball 1 both lines give position 0, so this ball does not show the bug."
           },
           {
            "v": 14,
-           "say": "For ball 14 both lines give position 0. Take the last ball of a column."
+           "say": "For ball 14 both lines give position 0, so this ball does not show the bug."
           },
           {
            "v": 7,
@@ -520,7 +520,7 @@
          "t": [
           {
            "v": "2",
-           "say": "In Python one slash always gives a decimal. Write it as Python shows it, with a point."
+           "say": "In Python one slash always gives a decimal. How does Python show it?"
           }
          ]
         }
@@ -546,11 +546,11 @@
          "t": [
           {
            "v": 0,
-           "say": "One slash gives a decimal for every ball, also when nothing is left over: `30 / 15` is 2.0."
+           "say": "Try ball 16. What does Python show for `(16 - 1) / 15`, and is that a position?"
           },
           {
            "v": 2,
-           "say": "One slash gives a decimal for every ball: `(1 - 1) / 15` is 0.0, and 0.0 is not a position."
+           "say": "Try ball 1. What does Python show for `(1 - 1) / 15`, and is that a position?"
           }
          ]
         }
@@ -583,11 +583,11 @@
          "t": [
           {
            "v": 2,
-           "say": "Python's `int` takes spaces around the digits: `int(\" 22\")` is 22."
+           "say": "In Python: does `int` take a space in front of the digits?"
           },
           {
            "v": 1,
-           "say": "Python's `int` takes spaces around the digits. The ball is 22, and 22 is in column I."
+           "say": "In Python: line 5 makes a number. In which column is that ball?"
           }
          ]
         },
@@ -605,11 +605,11 @@
          "t": [
           {
            "v": 0,
-           "say": "Java's `parseInt` takes no space. It stops with a NumberFormatException."
+           "say": "In Java: does `parseInt` take a space in front of the digits?"
           },
           {
            "v": 1,
-           "say": "Java does not get as far as comparing. Its `parseInt` takes no space."
+           "say": "In Java: does the program get as far as comparing?"
           }
          ]
         }
@@ -673,7 +673,7 @@
           },
           {
            "v": 14,
-           "say": "Count both ends: 61 to 75 is 15 balls."
+           "say": "Count the first and the last ball of the column too."
           }
          ],
          "box": 1
@@ -767,7 +767,7 @@
           },
           {
            "v": "O76",
-           "say": "Ball 76 is not in the game. Take a right call of column O, from 61 to 75."
+           "say": "Look at the house rules. Is there a ball 76?"
           },
           {
            "v": "O60",
@@ -831,7 +831,7 @@
           },
           {
            "v": "G5O",
-           "say": "Line 10 prints the word `skip` first, then the call."
+           "say": "Write the whole line. What does line 10 print before the call?"
           },
           {
            "v": "skip B16",
@@ -857,15 +857,15 @@
          "t": [
           {
            "v": 3,
-           "say": "`B16` is a wrong call: `check` gives `False`, so line 8 does not run for it."
+           "say": "Go through the calls one by one. For which of them does line 8 run?"
           },
           {
            "v": 1,
-           "say": "`N34` and `O61` are both right calls."
+           "say": "Go through the calls one by one. For which of them does line 8 run?"
           },
           {
            "v": 0,
-           "say": "That is what the last line prints. `count` returns its own `good`."
+           "say": "Which `good` does line 11 hand back: the one of line 1, or the one of line 4?"
           },
           {
            "v": 4,
@@ -896,7 +896,7 @@
          "t": [
           {
            "v": 2,
-           "say": "That is what `count` returns. Nothing keeps that value, and the last line prints the `good` of line 1."
+           "say": "Which `good` does the last line see: the one of line 1, or the one of line 4?"
           }
          ]
         }

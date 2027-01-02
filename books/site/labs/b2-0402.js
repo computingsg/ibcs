@@ -1,25 +1,13 @@
-/* The labs of Level 4 of Blk 5: the corridor (B2.4.2) and rows of four (B2.4.3).
-   A lab follows a printed listing one step at a time, and the learner says what the code does next.
-   Every step comes from site/sims.js, which tools/check-site.js checks against the printed Python, so a lab
-   cannot go another way than the listing. The listings themselves are the ones in site/fresh.js.
-   A lab keeps nothing: it starts afresh each time, and nothing is sent anywhere. */
+/* The lab of B2.4.2 (Blk 5 #04-02): the corridor.
+   It follows a printed listing one step at a time, and the learner says what the code does next. Every step comes from
+   site/sims.js, which tools/check-site.js checks against the printed Python, so the lab cannot go another way than the
+   listing. The listings themselves are the ones in site/fresh/b2-0402.js. */
 (function (root) {
   'use strict';
-  var SIMS = root.SSBD_SIMS, FRESH = root.SSBD_FRESH;
-  if (!SIMS || !FRESH) return;
-  var MINUS = '\u2212';
-
-  // ---------- small helpers ----------
-  function pickOne(list) { return list[Math.floor(Math.random() * list.length)]; }
-  function shuffled(list) {
-    var b = list.slice();
-    for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
-    return b;
-  }
-  function sameList(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+  var node = typeof module !== 'undefined' && module.exports;
+  var SIMS = node ? require('../sims.js') : root.SSBD_SIMS, FRESH = node ? null : root.SSBD_FRESH, K = node ? require('../labkit.js') : root.SSBD_LABKIT.kit;
+  var many = K.many, shown = K.shown, pickOne = K.pickOne, shuffled = K.shuffled, sameList = K.sameList, MINUS = K.MINUS;
   function inOrder(a) { return a.every(function (x, i) { return i === 0 || a[i - 1] <= x; }); }
-  function many(n, one, more) { return n + ' ' + (n === 1 ? one : more); }
-  function shown(n) { return String(n).replace('-', MINUS); }
   function linesWith(lines, needles) { // the numbers of the lines that hold one of the needles
     var out = [];
     lines.forEach(function (line, i) { if (needles.some(function (n) { return line.indexOf(n) >= 0; })) out.push(i + 1); });
@@ -27,50 +15,19 @@
   }
   // the printed listing in Python and in Java, with the lines in play marked
   function listing(ui, name, needles, cap) {
-    var py = FRESH.code.py[name], jv = FRESH.code.jv[name];
+    var own = FRESH.own['B2.4.2'], py = own.py[name], jv = own.jv[name];
     var b = { t: 'code', lang: 'python', lines: py, java: { lines: jv }, cap: cap };
     var a = linesWith(py, needles), c = linesWith(jv, needles);
     if (a.length && c.length) { b.mark = a; b.java.mark = c; }
     return ui.block(b);
   }
-  function button(ui, cls, text, onPress) {
-    var b = ui.el('button', cls, typeof text === 'string' ? ui.rich(text) : text);
-    b.type = 'button';
-    b.addEventListener('click', onPress);
-    return b;
-  }
-  // a small group of buttons of which one is pressed
-  function choice(ui, label, options, now, onPick) {
-    var g = ui.el('div', 'seg');
-    g.setAttribute('role', 'group');
-    g.setAttribute('aria-label', label);
-    ui.add(g, ui.el('span', 'seglab', label));
-    options.forEach(function (o) {
-      var b = button(ui, 'lang', o[1], function () { if (o[0] !== now) onPick(o[0]); });
-      b.setAttribute('aria-pressed', o[0] === now ? 'true' : 'false');
-      b.setAttribute('data-pick', String(o[0]));
-      ui.add(g, b);
-    });
-    return g;
-  }
-  function focusOn(box, selector) {
-    var e = selector && box.querySelector(selector);
-    if (e) e.focus();
-  }
-  // the lab draws itself again after every tap, so its words are also put in a place that stays: a screen reader hears them there
-  function voice(box, ui) {
-    var live = ui.el('p', 'vh');
-    live.setAttribute('role', 'status');
-    box.parentNode.insertBefore(live, box.nextSibling);
-    return function (text) { live.textContent = String(text).replace(/[`*]/g, ''); };
-  }
 
-  // ===================== B2.4.2: the corridor =====================
   var SEARCHES = { binary: 'binary search', linear: 'linear search' };
   var ORDERS = { up: 'doors in order', jumbled: 'the same doors, jumbled' };
-  function corridor(box, ui) {
+  function mount(box, ui, kit) {
+    var button = function (ui, cls, text, go) { return kit.button(cls, text, go); }, choice = function (ui, label, options, now, go) { return kit.choice(label, options, now, go); }, focusOn = function (box, s) { kit.focusOn(s); };
     var S = { size: 8, search: 'binary', order: 'up', doors: [], jumbled: [], target: 0, done: {} };
-    var run = null, speak = voice(box, ui);
+    var run = null, speak = kit.voice();
 
     function freshDoors() { // flat numbers that go up, with some missing. None holds a 4 and none ends in 13, as on the book's corridor
       var base = pickOne([1, 2, 3, 5, 6, 7, 8, 9]) * 100, pool = [], gaps = [], x;
@@ -264,152 +221,21 @@
     begin(null);
   }
 
-  // ===================== B2.4.3: rows of four =====================
-  var SORTS = { bubble: 'bubble sort', selection: 'selection sort' };
-  function rows(box, ui) {
-    var S = { size: 4, sort: 'bubble', row: [], done: {} };
-    var run = null, speak = voice(box, ui);
-
-    function freshRow() {
-      var sizes = [], x;
-      for (x = 24; x <= 45; x++) sizes.push(x);
-      do { S.row = shuffled(sizes).slice(0, S.size); } while (inOrder(S.row));
-      S.done = {};
+  // what tools/labs/b2_0402.py works out again: what each search reads, and what it returns
+  function run(S) { var r = SIMS.search[S.search](S.items, S.target); return { index: r.index, reads: r.reads }; }
+  function samples() {
+    var out = [], luck = K.chance(4);
+    for (var i = 0; i < 40; i++) {
+      var n = i % 2 ? 16 : 8, pool = [], x;
+      for (x = 501; pool.length < 24; x++) pool.push(x);
+      var items = pool.filter(function () { return luck() < 0.8; }).slice(0, n);
+      if (items.length < n) items = pool.slice(0, n);
+      if (i % 4 > 1) items = items.map(function (v) { return [luck(), v]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (v) { return v[1]; });
+      ['binary', 'linear'].forEach(function (s) { out.push({ search: s, items: items, target: i % 5 ? items[Math.floor(luck() * n)] : 499 }); });
     }
-    function ask() { // the words for the event in play
-      var e = run.res.events[run.k], a = run.a;
-      if (S.sort === 'bubble') return 'Pass ' + e.pass + ': the code looks at places ' + e.i + ' and ' + e.j + ', sizes **' + a[e.i] + '** and **' + a[e.j] + '**. What does it do?';
-      if (e.t === 'look') return 'Pass ' + e.pass + ': the smallest so far is size **' + a[e.j] + '**, at place ' + e.j + '. The code looks at place ' + e.i + ', size **' + a[e.i] + '**. What does it do?';
-      return 'End of pass ' + e.pass + ': the smallest pair that is left is size **' + a[e.j] + '**, at place ' + e.j + '. The pass began at place ' + e.i + '. What does the code do?';
-    }
-    function begin(focus) {
-      run = { res: SIMS.sorts[S.sort](S.row), a: S.row.slice(), k: 0, looks: 0, swaps: 0, slips: 0, after: [], over: false, tone: '', note: '' };
-      run.say = ask();
-      draw(focus);
-    }
-    function passEnds(e) { // the row after a pass, and what to say about it
-      run.after.push(run.a.slice());
-      var passes = run.res.rows.length;
-      if (!sameList(run.a, run.res.rows[e.pass - 1])) throw new Error('the lab and site/sims.js differ after pass ' + e.pass);
-      run.note = 'After pass ' + e.pass + ' the row is ' + run.a.join(', ') + '.' + (e.pass < passes && inOrder(run.a) ? ' It is in order already, but the code does not know that. It walks on.' : '');
-    }
-    function answer(yes) {
-      if (run.over) return;
-      var e = run.res.events[run.k], a = run.a, t;
-      if (yes !== e.yes) {
-        run.slips++;
-        run.tone = 'notyet';
-        if (S.sort === 'bubble') run.say = e.yes ? a[e.i] + ' is bigger than ' + a[e.j] + ', so `a[i] > a[i + 1]` is true. The code swaps them.' : a[e.i] + ' is not bigger than ' + a[e.j] + ', so the code leaves them where they are.';
-        else if (e.t === 'look') run.say = e.yes ? a[e.i] + ' is smaller than ' + a[e.j] + ', so place ' + e.i + ' holds the new smallest: `small = j`.' : a[e.i] + ' is not smaller than ' + a[e.j] + ', so `small` stays at place ' + e.j + '.';
-        else run.say = e.yes ? '`small` is ' + e.j + ' and `i` is ' + e.i + '. They differ, so the code swaps the two pairs.' : 'The smallest pair already stands at place ' + e.i + ': `small` equals `i`, so the code swaps nothing.';
-        draw('[data-yes="' + (yes ? 1 : 0) + '"]');
-        return;
-      }
-      run.tone = '';
-      run.note = '';
-      if (e.t === 'look') run.looks++;
-      if (e.yes && (S.sort === 'bubble' || e.t === 'end')) { t = a[e.i]; a[e.i] = a[e.j]; a[e.j] = t; run.swaps++; }
-      var next = run.res.events[run.k + 1];
-      if (S.sort === 'bubble' ? !next || next.pass !== e.pass : e.t === 'end') passEnds(e);
-      run.k++;
-      if (!next) {
-        run.over = true;
-        run.tone = 'good';
-        S.done[S.sort] = { looks: run.looks, swaps: run.swaps };
-        run.say = 'In order: ' + a.join(', ') + '. This ' + SORTS[S.sort] + ' made ' + many(run.looks, 'look', 'looks') + ' and ' + many(run.swaps, 'swap', 'swaps') + ' in ' + many(run.res.rows.length, 'pass', 'passes') + '.';
-        run.note = '';
-        draw('.labsay');
-        return;
-      }
-      run.say = (run.note ? run.note + ' ' : '') + ask();
-      draw('[data-yes]');
-    }
-
-    function draw(focus) {
-      var el = ui.el, add = ui.add, e = run.over ? null : run.res.events[run.k], bubble = S.sort === 'bubble';
-      box.textContent = '';
-      add(box, el('div', 'how', [el('h2', '', 'Rows of four'), el('p', '', 'A computer cannot see the whole row at once. It can compare two pairs of slippers, which we call one look, and it can swap two pairs. Follow the code: one tap for each look.')]));
-      add(box, el('div', 'ctrl', [
-        choice(ui, 'Sort', [['bubble', 'Bubble'], ['selection', 'Selection']], S.sort, function (v) { S.sort = v; begin('.labsay'); }),
-        choice(ui, 'Row', [[4, '4 pairs'], [6, '6 pairs']], S.size, function (v) { S.size = v; freshRow(); begin('.labsay'); }),
-        button(ui, 'btn ghost small', 'Fresh row', function () { freshRow(); begin('.labsay'); })
-      ]));
-      var say = el('p', 'labsay ' + run.tone, ui.rich(run.say));
-      say.tabIndex = -1;
-      add(box, say);
-      speak(run.say);
-
-      // the row: the pairs in play stand out, and the pairs that are in their place are shaded
-      var done = run.after.length, n = run.a.length;
-      var row = el('ol', 'pairs');
-      run.a.forEach(function (v, i) {
-        var placed = run.over || (bubble ? i >= n - done : i < done);
-        var cls = (placed ? ' placed' : '') + (e && (i === e.i || i === e.j) ? ' look' : '') + (e && !bubble && i === e.j ? ' small' : '');
-        var tag = e && !bubble ? (i === e.j ? 'small' : i === e.i ? (e.t === 'end' ? 'i' : 'j') : '') : e && bubble ? (i === e.i ? 'i' : i === e.j ? 'i + 1' : '') : '';
-        add(row, el('li', cls.trim(), [el('span', 'v', String(v)), el('span', 'i', [el('span', 'vh', ', place '), String(i)]), el('span', 'lh', tag)]));
-      });
-      var wrap = el('div', 'stripwrap', row);
-      wrap.tabIndex = 0;
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-label', 'The row of ' + n + ' pairs, from left to right. The place of each pair is below it');
-      add(box, wrap);
-
-      if (e) {
-        var words = bubble ? ['swap them', 'leave them'] : e.t === 'look' ? ['new smallest', 'no change'] : ['swap them', 'no swap needed'];
-        var acts = el('div', 'acts');
-        [true, false].forEach(function (yes, i) {
-          var b = button(ui, 'btn ghost', words[i], function () { answer(yes); });
-          b.setAttribute('data-yes', yes ? '1' : '0');
-          add(acts, b);
-        });
-        add(box, acts);
-      } else {
-        var other = bubble ? 'selection' : 'bubble';
-        add(box, el('div', 'acts', [
-          button(ui, 'btn', 'Same row, ' + SORTS[other], function () { S.sort = other; begin('.labsay'); }),
-          button(ui, 'btn ghost', 'Fresh row', function () { freshRow(); begin('.labsay'); })
-        ]));
-      }
-
-      var cols = el('div', 'labcols');
-      var left = el('div', 'labcol');
-      add(left, el('p', 'cap', 'So far: ' + many(run.looks, 'look', 'looks') + ', ' + many(run.swaps, 'swap', 'swaps') + (run.slips ? ', ' + many(run.slips, 'slip', 'slips') + ' of yours' : '')));
-      add(left, ui.table(['', 'the row'], [['at the start', S.row.join(' ')]].concat(run.after.map(function (r, i) { return ['after pass ' + (i + 1), r.join(' ')]; }))));
-      add(cols, left);
-      var needles = !e ? [] : bubble ? ['a[i] > a[i + 1]'] : e.t === 'look' ? ['a[j] < a[small]'] : ['small != i'];
-      add(cols, el('div', 'labcol code', listing(ui, bubble ? 'bubble_sort' : 'selection_sort', needles, 'The code, as the book prints it. The line in play is marked')));
-      add(box, cols);
-
-      // this row so far: the two sorts
-      var t = el('table', 't sofar');
-      add(t, el('thead', '', el('tr', '', ['', 'looks', 'swaps'].map(function (h) { return el('th', '', h); }))));
-      var body = el('tbody');
-      ['bubble', 'selection'].forEach(function (s) {
-        var d = S.done[s], tr = el('tr', '', el('th', '', SORTS[s]));
-        if (d) add(tr, [el('td', 'num', String(d.looks)), el('td', 'num', String(d.swaps))]);
-        else {
-          var td = el('td');
-          td.colSpan = 2;
-          if (s === S.sort) add(td, el('span', 'soft', 'in play')); else add(td, button(ui, 'btn link', 'try it', function () { S.sort = s; begin('.labsay'); }));
-          add(tr, td);
-        }
-        add(body, tr);
-      });
-      add(t, body);
-      var b = S.done.bubble, s = S.done.selection, close;
-      if (b && s) close = el('p', 'hand', 'The same row: ' + (b.looks === s.looks ? 'both sorts made ' + many(b.looks, 'look', 'looks') : 'the looks differ') + '. Bubble sort made ' + many(b.swaps, 'swap', 'swaps') + ' and selection sort ' + s.swaps + '.' +
-        (b.swaps > s.swaps ? ' Selection sort swaps at most once in a pass.' : ''));
-      else close = el('p', 'soft', 'Walk both sorts on this row to compare them.');
-      add(box, el('div', 'sofarbox', [el('p', 'cap', 'This row so far: ' + S.row.join(', ')), el('div', 'tbl', t), close]));
-      add(box, el('p', 'soft kindfoot', [ui.link(ui.fresh, 'Fresh questions on sorting'), ' · ', ui.link(ui.back, 'Back to marking my book')]));
-      focusOn(box, focus);
-    }
-    freshRow();
-    begin(null);
+    return out;
   }
 
-  root.SSBD_LABS = {
-    'B2.4.2': { name: 'Lab: the corridor', mount: corridor },
-    'B2.4.3': { name: 'Lab: rows of four', mount: rows }
-  };
-})(window);
+  var LAB = { code: 'B2.4.2', name: 'Lab: the corridor', mount: mount, samples: samples, run: run };
+  if (node) module.exports = LAB; else root.SSBD_LAB = LAB;
+})(typeof window === 'undefined' ? globalThis : window);

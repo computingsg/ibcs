@@ -33,13 +33,13 @@
 // With "keys" it marks one question with the keyboard alone: Tab to each blank, type or choose, Enter to check,
 // Space to tick each point, with a focus ring that can be seen at every step.
 // With "fresh" it tries the fresh questions of every unit (or "fresh B2.4.2" for one unit). For each kind:
-//   8. question No. 1, answered from site/fresh.js, earns every mark; No. 2 shows each trap's hint and gives
+//   8. question No. 1, answered from site/fresh/, earns every mark; No. 2 shows each trap's hint and gives
 //      nothing for wrong answers; three right in a row are counted; the place is kept over a reload; the numbers
 //      go round; a listing opens and changes between Python and Java on the whole page
 //   9. a marked question of the stairs links to the fresh questions of its kind
 // With "cases" it types what tools/cases.json holds for questions whose marking was mended: right answers in more
 // than one form, a common slip and an edge. The page must turn down the blanks that the file names, and no other.
-// With "labs" it walks both labs to the end, with wrong taps on the way, and compares what the page says with
+// With "labs" it walks every lab, or those of the units named (tools/test-labs.js), and the two of Blk 5 to the end, with wrong taps on the way, and compares what the page says with
 // what the searches and sorts do.
 // With "uml" it draws every class box that the pages of Blk 6 print, and objects, names with arrows and single
 // lines, through site/uml.js on a page of the site, in light and in dark, at 900, 390, 360 and 320 px. Each picture
@@ -77,9 +77,10 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');           // the site's root: the workbook is served at /books/
 const DATA = path.join(ROOT, 'books', 'site', 'data');
 const SIMS = require(path.join(ROOT, 'books', 'site', 'sims.js'));
-const FRESH = require(path.join(__dirname, 'fresh-all.js'));
+const FRESH = require(path.join(__dirname, 'fresh-all.js')), USES = require(path.join(__dirname, 'uses.js'));
 const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
+const LONG_CAP = /[.:,?]|(\S+ ){5}/;   // a picture with such a caption has its words under "The diagram in words" or "The chart in words", as in site/book.js and site/uml.js
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const NETWORK = require(path.join(ROOT, 'books', 'site', 'network.js'));
 const ADT = require(path.join(ROOT, 'books', 'site', 'adt.js'));
@@ -346,7 +347,7 @@ async function trapsAndWrongs(page, items, count) {
         const tries = [
           ['joined', x.f.a.map(a => once(a, / /, () => '')).find((v, i) => v !== x.f.a[i])],
           ['split', x.f.a.map(a => once(a, /[!=<>+\-*\/%]=/, m => m[0] + ' ' + m[1])).find((v, i) => v !== x.f.a[i])],
-          ['quoted', x.f.a.map(a => a.replace(/(["'])([^"'\\ ]{2,})\1/, (m, q, inside) => q + inside[0] + ' ' + inside.slice(1) + q)).find((v, i) => v !== x.f.a[i])]];
+          ['quoted', x.f.a.map(a => { let done = false; return a.replace(/(["'])([^"'\\]*)\1/g, (m, q, inside) => done || inside.length < 2 || inside.includes(' ') ? m : (done = true, q + inside[0] + ' ' + inside.slice(1) + q)); }).find((v, i) => v !== x.f.a[i])]];   // a text is read from its first quote to its last, so that code between two texts is not taken for one
         for (const [what, wrong] of tries) {
           if (!wrong || taken(wrong)) continue;
           for (const y of all) await type(page, id, y, right(y.f));
@@ -706,7 +707,7 @@ function umlSame(it, g, where) {
       const words = [['from', m[0]], ['to', m[1]], ['label', l.label == null ? null : l.label]].filter(x => x[1] !== null && x[1] !== undefined);
       if (JSON.stringify(s.words.map(w => [w.at, w.text])) !== JSON.stringify(words)) no(at + ': its words are ' + JSON.stringify(s.words.map(w => [w.at, w.text])) + ', not ' + JSON.stringify(words));
     });
-    if (!d.fold || d.fold.summary !== (it.cap ? it.cap + ' in words' : 'The diagram in words') || !d.fold.after) no('the fold with the diagram in words is missing, or is not headed as its label asks: ' + JSON.stringify(d.fold && d.fold.summary));
+    if (!d.fold || d.fold.summary !== (it.cap && !LONG_CAP.test(it.cap) ? it.cap + ' in words' : 'The diagram in words') || !d.fold.after) no('the fold with the diagram in words is missing, or is not headed as its label asks: ' + JSON.stringify(d.fold && d.fold.summary));
     if (JSON.stringify(d.fold.lines) !== JSON.stringify(UML.inWords(it))) no('the diagram in words reads ' + JSON.stringify(d.fold.lines) + ', not ' + JSON.stringify(UML.inWords(it)));
     if (d.fold.lines.length !== it.rows.length + drawn.length) no('the diagram in words has ' + d.fold.lines.length + ' sentences for ' + it.rows.length + ' rows and ' + drawn.length + ' lines');
   } else if (it.k === 'object') {
@@ -1471,13 +1472,22 @@ async function narrow(page, name) {
   const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
   const COUNTERS = /goatcounter|cloudflareinsights|Failed to load resource/;   // live only: the visit counters, which a test machine may not reach
   const errors = [];
-  const open = async (query, opts) => {
+  const open = async (query, opts, first) => { // first: what to do with the page before it loads anything
     const ctx = await browser.newContext(Object.assign({ viewport: { width: 900, height: 1000 } }, opts || {}));
     const page = await ctx.newPage();
     page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !(LIVE && COUNTERS.test(m.text() + ' ' + (m.location().url || '')))) errors.push(query + ': ' + m.text()); });
     page.on('pageerror', e => errors.push(query + ': pageerror: ' + e.message));
+    if (first) await first(page);
     await page.goto(base + query, { waitUntil: 'networkidle' });
     return page;
+  };
+  // A page loads only the scripts of the site that it needs (site/data/index.json names them). A test that draws with one of them on an empty page asks for it
+  const load = (page, name) => page.evaluate(n => new Promise((done, lost) => { const s = document.createElement('script'); s.src = 'site/' + n + '.js' + /(\?.*)?$/.exec(document.querySelector('script[src*="site/book.js"]').getAttribute('src'))[0]; s.onload = () => done(); s.onerror = () => lost(new Error('site/' + n + '.js did not load')); document.head.appendChild(s); }), name);
+  // A page with data of the test's own, in place of a unit's or a problem set's: the index names the scripts that these data need, as tools/uses.js writes it for the real ones
+  const indexFor = (code, data, fresh) => r => {   // worked out when the page asks, because a test may change its data between two visits
+    const index = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8')), o = index.open.concat(index.parties || []).find(x => x.code === code);
+    o.uses = Object.assign({}, o.uses, { book: USES.inOrder(USES.look(data, new Set())) }, fresh ? { fresh } : {});
+    return r.fulfill({ contentType: 'application/json', body: JSON.stringify(index) });
   };
   const cellOf = async (page, row, n) => (await page.locator('#confirm table.t').first().locator('tr', { hasText: row }).locator('td').nth(n).innerText()).trim();
 
@@ -1794,6 +1804,11 @@ async function narrow(page, name) {
     }
     if (new Set(panels.map(p => p.booklet)).size !== Object.keys(INDEX.booklets).length) throw new Error('home: not every booklet of the index is beside its units');
 
+    // the labs: one link for each, under its block, with the unit that it belongs to
+    const labs = await page.locator('#labs .lablist li').evaluateAll(list => list.map(li => [li.querySelector('a').getAttribute('href'), li.querySelector('a').textContent, li.querySelector('.s').textContent, li.parentNode.previousSibling.textContent]));
+    const held = INDEX.open.filter(o => o.lab).map(o => { const b = blockOf(o.code), name = o.lab.slice(5); return ['?u=' + o.code + '&do=lab', name[0].toUpperCase() + name.slice(1), (b ? plateOf(o.code) + ' ' : '') + titleOf(o.code) + (INDEX.flats.find(f => f[0] === o.code)[3] ? ' HL' : ''), b ? 'Blk ' + b.no + ': ' + b.title : 'The playground: ' + PLACES.playground.title]; });
+    if (labs.length !== held.length || held.some(h => !labs.some(l => l.join('|') === h.join('|')))) throw new Error('home: the list of labs holds ' + labs.length + ', and ' + held.length + ' units have one: ' + JSON.stringify(held.find(h => !labs.some(l => l.join('|') === h.join('|')))));
+
     // with the keyboard: from the box to the line that leads past the picture, and from there to the lists
     await say('');   // no links in the answer of the box
     await page.locator('#code').focus();
@@ -1961,14 +1976,15 @@ async function narrow(page, name) {
     if (!kinds.length) return;
     const data = JSON.parse(fs.readFileSync(path.join(DATA, door.toLowerCase() + '.json'), 'utf8'));
     const count = { questions: 0, blanks: 0, traps: 0, owns: 0, wrongs: 0, nearly: 0, curly: 0, charts: 0 };
-    // a flat with a script of its own: when that script does not load, the page still marks the book, with no second tab
-    if (INDEX.open.find(o => o.code === code).fresh) {
+    // when the script of its fresh questions does not load, the page says so and still marks the book
+    {
       const ctx = await browser.newContext({ viewport: { width: 900, height: 1000 } }), lost = await ctx.newPage(), said = [];
       lost.on('pageerror', e => said.push(e.message));
       await lost.route('**/site/fresh/*.js*', r => r.abort());
       await lost.goto(base + '?u=' + code + '&do=fresh', { waitUntil: 'networkidle' });
-      const left = [await lost.locator('nav.views a').count(), await lost.locator('section.kind').count(), await lost.locator('#confirm').count(), await lost.locator('.btn.check').count()];
-      if (said.length || left[0] > 1 || left[1] || left[2] !== 1 || !left[3]) throw new Error(code + ': without its fresh questions the page shows ' + JSON.stringify(left) + ' ' + said.join(' | '));
+      const left = { kinds: await lost.locator('section.kind').count(), confirm: await lost.locator('#confirm').count(), check: await lost.locator('.btn.check').count(), now: tidy(await lost.locator('nav.views a[aria-current="page"]').innerText()),
+        says: tidy(await lost.locator('#unit > .oops[role="alert"]').innerText().catch(() => '')), undrawn: await lost.locator('#unit p.hand', { hasText: 'The picture did not load' }).count() };
+      if (said.length || left.kinds || left.confirm !== 1 || !left.check || left.now !== 'Mark my book' || !/^The fresh questions did not load\./.test(left.says) || left.undrawn) throw new Error(code + ': without its fresh questions the page shows ' + JSON.stringify(left) + ' ' + said.join(' | '));
       await ctx.close();
     }
     let page = await open('?u=' + code + '&do=fresh');
@@ -1995,7 +2011,7 @@ async function narrow(page, name) {
           chartFits(g, where);
           if (g.texts < shapes) throw new Error(where + ': ' + g.texts + ' pieces of text in a picture of ' + shapes + ' shapes');
           if (g.open !== false) throw new Error(where + ': the chart in words is open before it is asked for');
-          if (g.head !== (c.cap ? c.cap + ' in words' : 'The chart in words')) throw new Error(where + ': the words are headed "' + g.head + '"');
+          if (g.head !== (c.cap && !LONG_CAP.test(c.cap) ? c.cap + ' in words' : 'The chart in words')) throw new Error(where + ': the words are headed "' + g.head + '"');
           const lines = CHART.inWords(c.d);
           if (lines.length !== shapes || JSON.stringify(g.lines) !== JSON.stringify(lines)) throw new Error(where + ': the chart in words has ' + g.lines.length + ' lines, and site/chart.js gives ' + lines.length + ' for its ' + shapes + ' shapes');
         });
@@ -2071,7 +2087,7 @@ async function narrow(page, name) {
         want.forEach((it, i) => { mlSame(it, got[i], where + (i + 1)); mlFits(got[i], where + (i + 1)); });
         count.mlsDrawn = (count.mlsDrawn || 0) + want.length;
       };
-      // No. 1: the answers of site/fresh.js earn every mark
+      // No. 1: the answers of site/fresh/ earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
@@ -2159,7 +2175,9 @@ async function narrow(page, name) {
   }
 
   // ---------- the labs ----------
-  async function labs() {
+  async function labs(codes) {
+    await require('./test-labs.js')(open, codes);
+    if (codes.length && !codes.some(c => c === 'B2.4.2' || c === 'B2.4.3')) return;
     const inBox = async page => page.evaluate(() => { const b = document.querySelector('.labbox'); return !!b && b.contains(document.activeElement); });
     const says = async page => (await page.locator('.labsay').innerText()).trim();
     const cell = async (page, row, col) => (await page.locator('table.sofar tbody tr', { hasText: row }).locator('td').nth(col).innerText()).trim();
@@ -2302,7 +2320,7 @@ async function narrow(page, name) {
   // ---------- the width of a phone ----------
   async function phone() {
     const first = [''];
-    for (const o of INDEX.open) { first.push('?u=' + o.code); if (FRESH.flats().includes(o.code)) first.push('?u=' + o.code + '&do=fresh'); }
+    for (const o of INDEX.open) { first.push('?u=' + o.code); if (FRESH.flats().includes(o.code)) first.push('?u=' + o.code + '&do=fresh'); if (o.lab) first.push('?u=' + o.code + '&do=lab'); }
     for (const p of (INDEX.parties || [])) first.push('?u=' + p.code);
     let count = 0;
     const cuts = [], charts = { drawn: 0, slide: 0, keys: 0 };
@@ -2311,8 +2329,6 @@ async function narrow(page, name) {
       for (let i = 0; i < list.length; i++) {
         const page = await open(list[i], { viewport: { width, height: 800 } });
         await page.waitForTimeout(150);
-        const lab = /^\?u=[^&]+$/.test(list[i]) && await page.evaluate(() => !!(window.SSBD_LABS && window.SSBD_LABS[new URLSearchParams(location.search).get('u')]));
-        if (lab) list.push(list[i] + '&do=lab');
         const wide = await page.evaluate(TOO_WIDE);
         if (wide.length) throw new Error('phone: at ' + width + ' px, "' + (list[i] || 'the landing page') + '" is wider than the screen: ' + wide.join(' · '));
         const cut = await page.evaluate(CODE_CUT);
@@ -2324,7 +2340,7 @@ async function narrow(page, name) {
           if (!chartFits(drawn[c], at)) continue;
           charts.slide++;
           // a frame that slides shows the rest of its chart when it is moved, with the keyboard too
-          const frame = page.locator('figure.fc1:not(.g1) .fcpic').nth(c);
+          const frame = page.locator('figure.fc1:not(.g1):not(.d1):not(.m1) .fcpic').nth(c);
           await frame.focus();
           await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
           await page.waitForTimeout(350);
@@ -2417,6 +2433,7 @@ async function narrow(page, name) {
     blocks.forEach((b, i) => { try { UML.check(b); } catch (e) { throw new Error('uml: sample ' + (i + 1) + ' is not a block that site/uml.js draws: ' + e.message); } });
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'uml');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap');
         wrap.textContent = '';
@@ -2532,6 +2549,7 @@ async function narrow(page, name) {
     blocks.forEach((b, i) => { try { GATES.check(b); } catch (e) { throw new Error('gates: sample ' + (i + 1) + ' is not a block that site/gates.js draws: ' + e.message); } });
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'gates');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap');
         wrap.textContent = '';
@@ -2574,6 +2592,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('gates: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     const box = page.locator(sel(id) + ' [data-fk="0.0.0"]'), digits = page.locator(sel(id) + ' [data-fk="0.1.0"]'), all = col.a.join('');
     for (const [typed, ok, hint, row] of [['A AND (B OR C)', true], ['a and (c or b)', true], ['A \u00b7 (B + C)', true], ['(B+C)A', true], ['(A AND B) OR (A AND C)', false, 'It can be done with fewer.'], ['A AND B OR C', false, 'Test one row: with A = 0, B = 0 and C = 1, yours gives 1. It should give 0.'],
@@ -2634,6 +2653,7 @@ async function narrow(page, name) {
     const { blocks, printed } = networkSamples(), count = { pictures: 0, views: 0, slides: 0, least: 99, contrast: [99, ''] };
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'network');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap');
         wrap.textContent = '';
@@ -2673,6 +2693,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('6');
     await page.locator(sel(id) + ' .btn.check').click();
@@ -2687,6 +2708,7 @@ async function narrow(page, name) {
     const second = await browser.newPage();
     second.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
     await second.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await second.route('**/site/data/index.json*', indexFor(first.code, data));
     await second.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await second.evaluate(() => document.fonts.ready);
     const boxes = typed.map((f, i) => second.locator(sel(id) + ' [data-fk="0.' + i + '.0"]'));
@@ -2717,6 +2739,7 @@ async function narrow(page, name) {
       const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: scheme, hasTouch: touch }), third = await ctx.newPage(), at = 'network: letterboxes at ' + width + ' px: ';
       third.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
       await third.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+      await third.route('**/site/data/index.json*', indexFor(first.code, data));
       await third.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
       await third.evaluate(() => document.fonts.ready);
       const field = k => third.locator(sel(id) + ' .nbox').nth(k), box = (k, v) => field(k).locator('[data-box="' + v + '"]'), line = k => third.locator(sel(id) + ' [data-fk="0.' + k + '.0"]'), hit = l => touch ? l.tap() : l.click(), on = async k => (await field(k).locator('[aria-checked="true"]').evaluateAll(l => l.map(e => e.getAttribute('aria-label').replace('box ', '')))).join(' ');
@@ -2763,6 +2786,7 @@ async function narrow(page, name) {
     all.forEach(it => { count.sorts[it.p] = (count.sorts[it.p] || 0) + 1; });
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'tables');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
         wrap.textContent = ''; wrap.className = 'wrap blk-3';
@@ -2806,6 +2830,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('db: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
     await page.locator(sel(id) + ' .btn.check').click();
@@ -2823,6 +2848,7 @@ async function narrow(page, name) {
     all.forEach(it => { count.sorts[it.p] = (count.sorts[it.p] || 0) + 1; });
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'learning');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
         wrap.textContent = ''; wrap.className = 'wrap blk-4';
@@ -2866,6 +2892,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('ml: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
     await page.locator(sel(id) + ' .btn.check').click();
@@ -2882,6 +2909,7 @@ async function narrow(page, name) {
     const count = { views: 0, slides: 0, least: 99, contrast: [99, ''] };
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'adt');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
         wrap.textContent = ''; wrap.className = 'wrap blk-6';
@@ -2918,6 +2946,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('adt: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
     await page.locator(sel(id) + ' .btn.check').click();
@@ -2933,6 +2962,7 @@ async function narrow(page, name) {
     const count = { views: 0, slides: 0, two: 0, least: 99, contrast: [99, ''] };
     for (const scheme of ['light', 'dark']) {
       const page = await open('', { colorScheme: scheme });
+      await load(page, 'neurons');
       await page.evaluate(list => {
         const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
         wrap.textContent = ''; wrap.className = 'wrap blk-4';
@@ -2970,6 +3000,7 @@ async function narrow(page, name) {
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('nn: pageerror: ' + e.message));
     await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.route('**/site/data/index.json*', indexFor(first.code, data));
     await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
     await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('2');
     await page.locator(sel(id) + ' .btn.check').click();
@@ -2997,6 +3028,7 @@ async function narrow(page, name) {
       page.on('console', m => { if (/^(error|warning)$/.test(m.type()) && !meant(m.text())) errors.push('sql: ' + m.text()); });   // a word about the page's policy would stand here too
       if (before) await page.addInitScript(before);
       await page.route('**/site/data/' + file + '*', json(data));
+      await page.route('**/site/data/index.json*', indexFor(first.code, data, ['sql']));
       await page.route('**/site/data/db-samples.json*', json(S.db));
       for (const [glob, does] of Object.entries(more || {})) await page.route(glob, does);
       await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
@@ -3200,7 +3232,7 @@ async function narrow(page, name) {
     await fr.ctx.close();
     const set = INDEX.parties[0], setFile = set.door.toLowerCase() + '.json', paper = JSON.parse(fs.readFileSync(path.join(DATA, setFile), 'utf8')), pq = paper.questions[0];
     pq.parts = [asPart(S.samples[0].f)]; pq.marks = pq.parts[0].m; pq.parts[0].mk.forEach(mk => { mk.src = [pq.from[0]]; });
-    const ps = await visit(null, { ['**/site/data/' + setFile + '*']: json(paper) });
+    const ps = await visit(null, { ['**/site/data/' + setFile + '*']: json(paper), '**/site/data/index.json*': indexFor(set.code, paper) });
     await ps.page.goto(base + '?u=' + set.code, { waitUntil: 'networkidle' });
     await answer(ps.page, 'q' + pq.q, pq);
     same(await marks(ps.page, 'q' + pq.q), pq.marks + ' of ' + pq.marks + ' marks', 'the marks in a problem set');
@@ -3217,7 +3249,7 @@ async function narrow(page, name) {
   const wanted = code => only ? false : !asked.length || asked.includes(code);
   try {
     for (const o of INDEX.open) if (asked.includes('FRESH') ? !named.length || named.includes(o.code) : !asked.length) await fresh(o.code, o.door);
-    if (asked.includes('LABS') || !asked.length) await labs();
+    if (asked.includes('LABS') || !asked.length) await labs(asked.includes('LABS') ? named : []);
     if (asked.includes('PHONE') || !asked.length) await phone();
     if (asked.includes('UML') || !asked.length) await umlKit();
     if (asked.includes('GATES') || !asked.length) await logicKit();

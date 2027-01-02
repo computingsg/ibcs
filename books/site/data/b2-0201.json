@@ -110,7 +110,7 @@
         },
         {
          "v": 5,
-         "say": "Line 7 is left out, and no line takes a pole away. The row has the six places of line 1."
+         "say": "Line 7 is left out, and no line takes a pole away. How many places did line 1 make?"
         }
        ]
       },
@@ -145,11 +145,11 @@
         },
         {
          "v": "white-eye",
-         "say": "The shama stays now, so the white-eye is at index 2."
+         "say": "The shama stays now, so one more bird stands in front of the white-eye."
         },
         {
          "v": "none",
-         "say": "`tree` has no empty places. Line 8 is left out, so the shama is still at index 1."
+         "say": "`tree` has no empty places. Line 8 is left out: which bird stays in the list?"
         }
        ]
       }
@@ -183,7 +183,7 @@
          "t": [
           {
            "v": 5,
-           "say": "The pole is emptied, not taken away. The row keeps its six places."
+           "say": "The pole is emptied, not taken away."
           }
          ]
         },
@@ -194,11 +194,11 @@
          "t": [
           {
            "v": 3,
-           "say": "Pole 0 is empty now as well: one more than in the first row."
+           "say": "Pole 0 is empty now as well."
           },
           {
            "v": 2,
-           "say": "Count the poles that hold no bird: 0, 1, 3 and 5."
+           "say": "Count every pole that holds no bird, also the one that the dove has just left."
           }
          ]
         },
@@ -209,7 +209,7 @@
          "t": [
           {
            "v": 3,
-           "say": "The list closes up when the dove leaves, so it has one place fewer."
+           "say": "The list closes up when the dove leaves. No empty place stays behind."
           }
          ]
         },
@@ -220,7 +220,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Nothing moves in `poles`. An emptied pole stays where it is, and so does the white-eye."
+           "say": "Nothing moves in `poles`: an emptied pole stays where it is."
           }
          ]
         },
@@ -257,7 +257,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The shama takes pole 0, so one pole fewer is empty."
+           "say": "The shama takes pole 0, which was empty until now."
           }
          ]
         },
@@ -279,7 +279,7 @@
          "t": [
           {
            "v": 5,
-           "say": "Nothing moves in `poles`. The shama goes to pole 0, and the white-eye stays on pole 4."
+           "say": "Nothing moves in `poles`. The shama goes to pole 0."
           }
          ]
         },
@@ -339,7 +339,7 @@
      ]
     },
     {
-     "say": "What the dove's going did to the white-eye's place in each record",
+     "say": "What happened to the white-eye's place in each record when the dove left",
      "m": 1,
      "mk": [
       {
@@ -375,7 +375,7 @@
          "t": [
           {
            "v": 6,
-           "say": "The list had six names, and `append` adds a place for one more."
+           "say": "`append` adds a place at the end of the list."
           }
          ]
         },
@@ -386,7 +386,7 @@
          "t": [
           {
            "v": 7,
-           "say": "The indexes start at 0, so a seventh place would have index 6. Java names the index that the program asked for."
+           "say": "Java names the index that the program asked for. Read that line of the question again."
           }
          ]
         },
@@ -397,11 +397,11 @@
          "t": [
           {
            "v": 7,
-           "say": "The array still has six places. That is why index 6 is out of bounds."
+           "say": "The array did not grow. The length counts the places that it was made with."
           },
           {
            "v": 5,
-           "say": "The length counts the places: six. The last index is 5."
+           "say": "That is the last index. The length counts the places."
           }
          ]
         }
@@ -412,7 +412,7 @@
      "why": "Python stops too: `IndexError: list assignment index out of range`."
     },
     {
-     "say": "The gecko's `append`, and why it is worse than the message",
+     "say": "The gecko's `append`, and why it is worse than an error message",
      "m": 2,
      "mk": [
       {
@@ -424,14 +424,14 @@
          "t": [
           {
            "v": 6,
-           "say": "A Python list does not guard its size. `append` gives it a seventh place, and no message comes."
+           "say": "A Python list does not guard its size: `append` always adds a place."
           }
          ]
         }
        ]
       },
       {
-       "pt": "The message is loud: the program stops, and somebody finds out. The `append` is silent: the record now has seven places and the field has six poles, so the record is wrong and nobody is told."
+       "pt": "With an error message the program stops, and somebody finds out. The `append` gives no message: the record now has seven places and the field has six poles, so the record is wrong and nobody is told."
       }
      ],
      "p": "b",
@@ -469,7 +469,7 @@
           },
           {
            "v": 0,
-           "say": "Only 4 of the 30 places are taken. The others stand empty."
+           "say": "Only 4 of the 30 places are taken."
           }
          ]
         },
@@ -480,7 +480,7 @@
          "t": [
           {
            "v": 26,
-           "say": "Those are the empty places. Every one of the 4 cages gets a place."
+           "say": "Those are the empty places. How many of the 4 cages find no place?"
           }
          ]
         },
@@ -529,7 +529,7 @@
           },
           {
            "v": 15,
-           "say": "All 30 places are taken. The 15 are the cages that do not fit."
+           "say": "When 45 cages come, does any of the 30 places stay empty?"
           }
          ]
         },
@@ -626,7 +626,7 @@
          "t": [
           {
            "v": 3,
-           "say": "A pole does not move when another pole is emptied. The bird stays on pole 4."
+           "say": "A pole does not move when another pole is emptied, and neither does its bird."
           }
          ]
         },
@@ -641,7 +641,7 @@
           },
           {
            "v": 5,
-           "say": "The items move to the front, not to the back: one index lower."
+           "say": "The items move to the front, not to the back."
           }
          ]
         }
@@ -773,11 +773,22 @@
          "a": [
           "values",
           "value",
+          "thevalues",
+          "thevalue",
           "contents",
           "content",
+          "thecontents",
+          "thecontent",
           "items",
+          "item",
+          "theitems",
           "elements",
-          "data"
+          "element",
+          "theelements",
+          "data",
+          "thedata",
+          "birds",
+          "thebirds"
          ],
          "d": "the values",
          "t": [
@@ -797,9 +808,13 @@
          "l": "and what cannot",
          "a": [
           "size",
+          "thesize",
           "length",
+          "thelength",
           "numberofplaces",
-          "capacity"
+          "thenumberofplaces",
+          "capacity",
+          "thecapacity"
          ],
          "d": "the size",
          "t": [
@@ -848,7 +863,7 @@
           "new String[12];"
          ],
          "d": "new String[12]",
-         "exact": true,
+         "code": true,
          "t": [
           {
            "v": "new String[11]",
@@ -863,7 +878,7 @@
            "say": "An array takes square brackets around its size."
           },
           {
-           "v": "[None] * 12",
+           "v": "[None]*12",
            "say": "That is the Python. In Java, `new` makes the array."
           },
           {
@@ -891,7 +906,7 @@
           "new ArrayList<String>();"
          ],
          "d": "new ArrayList<>()",
-         "exact": true,
+         "code": true,
          "t": [
           {
            "v": "new ArrayList<>",
@@ -943,11 +958,11 @@
           },
           {
            "v": 0,
-           "say": "An empty hollow is still a place. The mould keeps all 12."
+           "say": "An empty hollow is still a place."
           },
           {
            "v": 4,
-           "say": "Four is the number of cakes on the plate. The mould keeps its 12 hollows."
+           "say": "That is the number of cakes that were tipped out. `len` counts the places of the mould, also the empty ones."
           }
          ]
         },
@@ -962,7 +977,7 @@
           },
           {
            "v": 8,
-           "say": "Four cakes were tipped out, and the plate has a place for each of them."
+           "say": "The plate has a place only for each cake that is on it."
           }
          ]
         }
@@ -1102,7 +1117,7 @@
        "pt": "**An advantage.** It takes any number of students, and uses a place only for each student who waits."
       },
       {
-       "pt": "**A disadvantage.** One of these: it can keep growing until the memory runs out. When the first student leaves, all the others move up one place, which takes time. It takes some room ahead that it may never use."
+       "pt": "**A disadvantage.** One of these: it can keep growing until the memory runs out. When the first student leaves, all the others move up one place, which takes time. It takes some room ahead that it may never use, or extra memory to keep track of its items."
       }
      ],
      "p": "b",
@@ -1177,7 +1192,7 @@
          "t": [
           {
            "v": 45,
-           "say": "The first cage needs no move. The list moves at cages 2 to 9: 1 + 2 + ... + 8."
+           "say": "The first cage needs no move: there is room for 1. At cage 2 the list moves for the first time, and carries one cage."
           },
           {
            "v": 8,
@@ -1196,15 +1211,15 @@
          "t": [
           {
            "v": 4,
-           "say": "That is the number of moves. Each move carries every cage that is in the list: 1 + 2 + 4 + 8."
+           "say": "That is the number of moves. Each move carries every cage that is in the list at that time."
           },
           {
            "v": 36,
-           "say": "Plan B moves only when its room is full: at cages 2, 3, 5 and 9."
+           "say": "Plan B moves less often: only when its doubled room is full."
           },
           {
            "v": 16,
-           "say": "That is the room at the end. The moves carry 1 + 2 + 4 + 8 cages."
+           "say": "That is the room at the end. Add up the cages that each move carries."
           }
          ]
         }
@@ -1219,7 +1234,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Plan A adds exactly one place for each cage that comes, so nothing stands empty."
+           "say": "Plan A adds exactly one place for each cage that comes."
           }
          ]
         },
@@ -1230,15 +1245,15 @@
          "t": [
           {
            "v": 8,
-           "say": "After the last move the room is 16, and nine cages are in it."
+           "say": "Count the ninth cage too: it takes one of the new places."
           },
           {
            "v": 0,
-           "say": "Doubling leaves room to spare: the room is 16 for nine cages."
+           "say": "Doubling leaves room to spare. How large is the room after the last move?"
           },
           {
            "v": 16,
-           "say": "That is the room. Nine of its places hold a cage."
+           "say": "That is the room. How many of its places hold a cage?"
           }
          ]
         }
@@ -1305,7 +1320,7 @@
             "1",
             "5"
            ],
-           "say": "There is a third. Look at the last column."
+           "say": "There is a third. Read the row of bytes to its end."
           },
           {
            "v": [
@@ -1313,7 +1328,7 @@
             "4",
             "8"
            ],
-           "say": "Those are the lengths before the appends. Give the appends: the 1st, the 5th and one more."
+           "say": "Those are the lengths before the appends. Which append made each jump?"
           }
          ]
         }
@@ -1328,15 +1343,15 @@
          "t": [
           {
            "v": 5,
-           "say": "That is what the list holds. Its room is (120 − 56) ÷ 8."
+           "say": "The room is larger than what the list holds. How many places fit into its bytes now?"
           },
           {
            "v": 4,
-           "say": "That was the room before: (88 − 56) ÷ 8. After the 5th append the list takes 120 bytes."
+           "say": "That was the room before the 5th append. Read the bytes under 5."
           },
           {
            "v": 15,
-           "say": "Take off the 56 bytes of an empty list first: (120 − 56) ÷ 8."
+           "say": "Take off the 56 bytes of an empty list first."
           },
           {
            "v": 64,
@@ -1351,7 +1366,7 @@
          "t": [
           {
            "v": 8,
-           "say": "That is its room. Five doves have been appended."
+           "say": "The list holds only the doves that have been appended so far."
           }
          ]
         }
@@ -1412,7 +1427,7 @@
          "t": [
           {
            "v": 999,
-           "say": "The new name goes in front of all 1,000 names, so every one of them moves."
+           "say": "The new name goes to the very front. Does any name stay in its place?"
           },
           {
            "v": 10,
@@ -1441,7 +1456,7 @@
          "t": [
           {
            "v": 0,
-           "say": "The search needs at most 10 looks. The insert moves 1,000 names."
+           "say": "Compare the two numbers: at most 10 looks, and the names that move."
           }
          ]
         }
@@ -1488,5 +1503,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["record",1],["onemore",2],["mornings",3],["judge",4],["can",5]]
 }

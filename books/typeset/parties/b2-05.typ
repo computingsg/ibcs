@@ -30,7 +30,7 @@
 #let pages = party-pages[
 #title-block()
 #grid(columns: (1fr, 58mm), column-gutter: 7mm, align: (left + horizon, left + horizon),
-  block(above: 1.4em, below: 0.4em)[*The block is 25, and its time capsule is a file.* Each household may add one line to `capsule.txt`. No one may read a message until the block is 50. The questions come from Levels 1 to 5, in no order, and none says which flat it is from.],
+  block(above: 1.4em, below: 0.4em)[*The block turns 25, and its time capsule is a file.* Each household may add one line to `capsule.txt`. No one may read a message until the block is 50. The questions come from Levels 1 to 5, in no order, and none says which flat it is from.],
   notice([Beside the lift], turn: -1deg)[One household, one line. A line ends at Enter, not when you run out of things to say.])
 
 #Q(1)[
@@ -68,7 +68,7 @@
 
 #page-end()
 #Q(3)[
-  The lines below add a household's line. `door` and `words` hold text. The gecko tries two changes. After each one, the six households write again to an empty file, and no error message appears.
+  These lines add a household's line. `door` and `words` hold text. The gecko tries two changes. After each one, the six households write to an empty file in the same order. No error message appears.
   #v(0.5mm)
   #grid(columns: (74mm, 80mm), column-gutter: 1fr,
     listing(D.py_add, lang: "python", title: "Python", size: size),

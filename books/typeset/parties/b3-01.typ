@@ -24,7 +24,7 @@
   notice([On the cup], turn: -1deg)[One scoop, one stick, one candy floss. No stick, no candy floss. A finger is not a stick.])
 
 #Q(1)[
-  The class `Cart` is one cart, as the program sees it. The program under it ends the night.
+  The class `Cart` is the plan for every cart. The program under it runs at the end of the night.
   #v(0.5mm)
   #grid(columns: (86mm, 78mm), column-gutter: 1.6mm,
     listing(D.py_cart, lang: "python", title: "Python", size: size),
@@ -73,7 +73,7 @@
       part("a", m: 2)[With the class, a jump like this can only come from a line inside `Cart`. Explain why. #dotted() #linebreak() #dotted() #linebreak() #dotted()]
     })
   #v(-1.4mm)
-  #part("b", m: 1)[The class is not free. Name one thing that it costs in a program this small. #dotted()]
+  #part("b", m: 1)[A class also has its costs. Name one cost in a program this small. #dotted()]
 ]
 
 #Q(4)[

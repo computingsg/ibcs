@@ -7,8 +7,8 @@ time and by looking at it from other people's points of view.
 
 **What exists today:** the whole course. There is a blueprint of its 112 units, the design of the pages, the booklets of
 the six blocks and of the playground with their 25 problem sets, one typeset sample, and a page on the site for each unit
-and each problem set that marks it. Every unit has fresh questions on the site as well, in 3 to 13 kinds, and Level 4 of
-Blk 5 has two labs.
+and each problem set that marks it. Every unit has fresh questions on the site as well, in 3 to 13 kinds, and 38 units
+have a lab: a learner changes one thing, says what will happen, runs it and compares.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -130,7 +130,6 @@ Blk 5 has two labs.
   selection in six, B2.3.3 loops and B2.3.4 functions and modularization in eight each.
 - [Level 4: Algorithms](booklets/same-same-but-different-blk-5-level-4.pdf): 43 pages. Five units: B2.4.1 Big O, B2.4.2 linear and binary
   search, B2.4.3 bubble sort and selection sort, and for HL B2.4.4 recursion and B2.4.5 tracing recursive algorithms.
-  B2.4.2 and B2.4.3 have a lab each.
 - [Level 5: Files](booklets/same-same-but-different-blk-5-level-5.pdf): 11 pages. One unit of six pages, B2.5.1 reading and writing files.
 - [Level 6: Problems](booklets/same-same-but-different-blk-5-level-6.pdf): 17 pages. Five problem sets: one each for Levels 1 to 4, and the
   set of Level 5, which is the mixed review of the whole block: its questions draw on all five levels, with 19 marks
@@ -219,8 +218,8 @@ for an SL build. Run `node books/tools/check.js` to see the table for each topic
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in A1.3.4, and one script for each unit that runs them (`run_java.py` runs the Java beside the Python) |
 | `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the drawings of lists, trees, hash tables and sets (`lists.typ`, `trees.typ`, `slots.typ` and `circles.typ`), the tables, schemas, joins and diagrams of a database (`tables.typ`), the picture cards of Blk 3, a cube of numbers and its layers (`cards.typ`), the fields of points, trees of questions, curves, matrices and the cut through the block of machine learning (`learning.typ`), neurons, networks, windows over a sheet of numbers and trays with holes (`neurons.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
-| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `make-db.py` makes the rows that typed SQL runs on, `check-sql.js` runs every answer in SQL, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `make-cards.py` draws the picture cards of Blk 3, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
-| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `neurons.js` neurons and networks, sheets of numbers with a window and trays with holes, `tables.js` the tables and diagrams of a database, `learning.js` the fields of dots, trees of questions, curves and matrices of machine learning, `sql.js` runs typed SQL, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
+| `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `make-db.py` makes the rows that typed SQL runs on, `check-sql.js` runs every answer in SQL, `uses.js` works out which scripts each page of the site loads, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `make-cards.py` draws the picture cards of Blk 3, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
+| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `adt.js` lists, trees, hash tables and sets, `neurons.js` neurons and networks, sheets of numbers with a window and trays with holes, `tables.js` the tables and diagrams of a database, `learning.js` the fields of dots, trees of questions, curves and matrices of machine learning, `sql.js` runs typed SQL, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labkit.js` and the scripts in `labs/` are the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets: one for each level that is complete, one for the problem sets of a block, and one for the playground |
 | `sample/` | The built sample pages |
 | `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that unit, and with no code it is the landing page |
@@ -373,10 +372,14 @@ or the address, types what is in the book and presses Check.
   words of 9 px: a chart that still does not fit slides sideways in its frame, the keyboard can reach that
   frame, and a line under it says so. The widest chart of the book, 87 mm, is in view as a whole on a screen
   of 360 px. A chart of more than 96 mm is refused, because a phone would show too little of it at a time.
-- **Labs.** A unit may have a lab, where a learner does what the printed code does, one step at a time.
-  In "the corridor" (B2.4.2) the doors are closed: tap the door that the search reads, then say what the code
-  does next, on doors in order and on the same doors jumbled. In "rows of four" (B2.4.3) there is one tap for
-  each look of a sort. A wrong tap is explained and the walk stays where it is. A lab keeps nothing.
+- **Labs.** 38 units have a lab (`?u=A1.3.3&do=lab`), and the landing page lists them all. In most of them a learner sets
+  one thing with two to four controls, says what will happen, runs it and compares: how long team S waits if the turns get
+  shorter, whether a letter still arrives when a way is closed, how many rows a join gives without its condition. Three to
+  five things "to make happen" lead on, and the last question has no answer on the page. Every run is worked out in the
+  browser, and a second program in Python (`tools/labs/`) has to agree with it. In two labs of Blk 5 a learner does what the
+  printed code does, one step at a time: in "the corridor" (B2.4.2) the doors are closed, and the learner taps the door that
+  the search reads, and in "rows of four" (B2.4.3) there is one tap for each look of a sort. A wrong tap is explained and
+  the walk stays where it is. A lab keeps nothing.
 - **SQL runs on the page.** A learner who types SQL sees what it does with the rows in the book, and "Check" tries it on
   other rows too. SQLite, from `lib/sqljs/` of this site, does that in the browser. It loads only when it is asked for.
 - **Nothing to sign in to.** Answers and marks are kept in the browser (`localStorage`, key `ssbd.v1`) and
@@ -391,11 +394,12 @@ from the plan and its page from the typeset pages, and refuses to write a file t
 What it writes can be checked here:
 
 ```sh
-node books/tools/check-site.js          # the data against the plans; sims.js and fresh.js against the printed Python
+node books/tools/check-site.js          # the data against the plans; sims.js and the fresh questions against the printed Python
 node books/tools/test-site.js           # every open page in a real browser (needs Playwright with Chromium)
 node books/tools/test-site.js B2.4.3    # the marking page of one unit or problem set
 node books/tools/test-site.js fresh     # the fresh questions of every unit ("fresh B2.4.3" for one)
-node books/tools/test-site.js labs      # both labs, walked to the end
+node books/tools/check-labs.js            # every lab against its second program in Python ("check-labs.js A1.3.3" for one)
+node books/tools/test-site.js labs      # every lab, run with guesses until all its goals are reached ("labs A1.3.3" for one)
 node books/tools/test-site.js sql       # typed SQL, run and marked on a page
 node books/tools/test-site.js phone     # every page at 320 and 390 px: nothing is wider than the screen
 SSBD_LIVE=https://computing.sg/ibcs/books/ node books/tools/test-site.js fresh B2.2.2   # the same test on the live pages
@@ -415,11 +419,10 @@ asks a phone for its number pad. The number pad of an iPhone has no minus sign, 
 number among its answers or its traps asks for the full keyboard in all its number boxes, and the test
 checks which keyboard each box asks for.
 
-No fresh question has a stored answer to compare with, so each is answered twice. `fresh.js` works its
+No fresh question has a stored answer to compare with, so each is answered twice. The unit's script in `site/fresh/` works its
 answer out in the browser: with `sims.js` in B2.4, with a few lines of JavaScript beside each kind
-in most others, and by walking the chart with `chart.js` in B1.1.4. The kinds of Blk 1 and of Blk 6 stand in
-`site/fresh/`, one script for each unit, and a page loads only its own. `check-site.js` then makes every question of every kind and hands each to
-`tools/fresh_answers.py` (for a unit with a script of its own, to its file in `tools/fresh/`), which knows nothing of the first way: it reads the printed listings from
+in most others, and by walking the chart with `chart.js` in B1.1.4. Each unit has one script, and a page loads only its own. `check-site.js` then makes every question of every kind and hands each to
+`tools/fresh_answers.py` (outside the playground and Blk 5, to the unit's file in `tools/fresh/`), which knows nothing of the first way: it reads the printed listings from
 `typeset/gen/`, changes the lines that the question changes, and runs them in Python. For a trace it reads
 the variable from the listing as it runs, and for a question that works backwards from an output it runs the
 listing with its lines in every order and finds the one order that prints that output. The listings of B2.1
@@ -435,7 +438,7 @@ turned into the two lines that the book prints for it, and those lines are run. 
 blank. The check also compares the listings that the page
 shows, in Python and in Java, with the printed ones, and each kind's landing, form and dial with the plan of
 its question. It refuses a part whose text boxes differ in width, because a wider box would say which answer is
-the long one: `sameWidth` in `fresh.js` gives them one width. Every number box has one width, whatever its answer. In the browser test, the answers of `fresh.js`
+the long one: `sameWidth` in `fresh.js` gives them one width. Every number box has one width, whatever its answer. In the browser test, the answers of these scripts
 must earn every mark, every trap must bring up its hint, and each lab is walked to the end by a script that
 works out the steps for itself.
 

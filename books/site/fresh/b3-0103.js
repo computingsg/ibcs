@@ -436,9 +436,9 @@
     }
   });
 
-  // Q10: the site's test on values of daily life. Each thing has two cases, and the case decides: the limit of a treadmill can be
+  // Q10: the test of the three facts on values of daily life. Each thing has two cases, and the case decides: the limit of a treadmill can be
   // static in one gym and not in another. Some cases carry a decoy: "every family pays the same" is about one pit, as "every car"
-  // was about one gantry, and a value that changes for all at once still needs one copy only. One of the four rows can be static
+  // was about one charge zone, and a value that changes for all at once still needs one copy only. One of the four rows can be static
   // (18 of 60), or two (24), or three (18). tools/fresh/b3_0103.py keeps the same sentences, each with the values that two objects
   // need: change a sentence in both.
   var THINGS = [
@@ -450,7 +450,7 @@
     ['Kart', 'the top speed', 'go-karts', 'Before each race, the marshal sets one top speed for all the go-karts on the track.', 'Two kinds of go-kart share the track. Those for children stop at 20 km/h, and the others at 50 km/h.'],
     ['TennisTable', 'the minutes of a booking', 'table tennis tables', 'A booking lasts 30 minutes, whichever table of the hall it is for.', 'The table by the door may be booked for 60 minutes at a time, and the other tables for 30.'],
     ['Jar', 'the days between two waterings', 'glass jars', 'The club grows moss in glass jars, as small gardens. All the jars are watered on the same day, once in 14 days.', 'The club grows small gardens in glass jars. The jars with ferns get water every 7 days, and those with a cactus every 30 days.'],
-    ['Pod', 'the minutes until the lamp goes off', 'study pods', 'In every study pod of the library, the lamp goes off 5 minutes after the last movement. The library set this once for all.', 'In a study pod the lamp goes off by itself. Each person who sits down sets the minutes for that pod.'],
+    ['Pod', 'the minutes until the lamp goes off', 'study pods', 'In every study pod of the library, the lamp goes off 5 minutes after the last movement. The library set this once, for all the pods.', 'In a study pod the lamp goes off by itself. Each person who sits down sets the minutes for that pod.'],
     ['Skates', 'the price of hiring a pair', 'pairs of skates', 'At the ice rink, a pair of skates costs the same to hire in every size. On Mondays all the pairs cost less.', 'At the ice rink, hockey skates cost $2 more to hire than figure skates, in every size.']
   ];
   kind('B3.1.3', {
@@ -476,7 +476,7 @@
       return {
         spec: { rows: rows.map(function (x, i) { return [x.thing[0], x.thing[1], line(i)]; }), asked: asked.map(function (i, k) { return [i + 1, many[k]]; }) },
         stem: [
-          P('Use the site\'s test on four classes: does each object need its own copy? If one copy serves all, the value can be static. Read each case to its end.'),
+          P('Use this test on four classes: does each object need its own copy? If one copy serves all, the value can be static. Read each case to its end.'),
           TABLE(['row', 'class', 'the value', 'the case'], rows.map(function (x, i) { return [String(i + 1), '`' + x.thing[0] + '`', x.thing[1], line(i)]; }), null, true)
         ],
         parts: [

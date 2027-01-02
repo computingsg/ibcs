@@ -87,7 +87,7 @@
   #part("b", m: 1)[In round 1, player #blank(w: 9mm) can never be out, however long the music plays. Outline why. #lines(1, gap: 6.4mm)]
   *Try 2.* That line goes back, and the line #k(D.start) moves down: it is now the first line of the body.
   #part("c", m: 1)[Now it prints #blank(w: 8mm), #blank(w: 8mm), #blank(w: 8mm), #blank(w: 8mm) and #blank(w: 8mm), and its last line prints #h(1mm) #count-box(w: 10mm) #h(1mm) #k("left").]
-  #part("d", m: 1)[In round #h(1mm) #count-box(w: 10mm) #h(1mm) it names position #blank(w: 8mm), but only #blank(w: 8mm) players are in the ring.]
+  #part("d", m: 1)[The first round that names a position where nobody stands is round #h(1mm) #count-box(w: 10mm)#h(0.9mm): \ it names position #blank(w: 8mm), and only #blank(w: 8mm) players are in the ring.]
   #soft[In Java, try 2 does not compile: the last line cannot find #k("count").]
 ]
 
@@ -95,8 +95,8 @@
 #Q(3)[
   #grid(columns: (58mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.py_while, lang: "python", title: "Python, from line " + str(D.while_from), size: size, start: D.while_from),
-    [A cousin's loop ends the game when one player is left. For the first page's music it prints the same lines.
-     #part("a", m: 1)[The uncle at the speaker plays two rounds too many: #k("music = " + as-list(D.more)). The first page's program stops in line 2, in Python and in Java, with `count` at #h(1mm) #count-box(w: 10mm) #h(1mm) in pass #h(1mm) #count-box(w: 10mm)#h(0.9mm).]])
+    [A cousin's loop ends the game when one player is left. For the printed music it prints the same lines.
+     #part("a", m: 1)[The uncle at the speaker plays two rounds too many: #k("music = " + as-list(D.more)). The printed program stops in line 2, in Python and in Java, with `count` at #h(1mm) #count-box(w: 10mm) #h(1mm) in pass #h(1mm) #count-box(w: 10mm)#h(0.9mm).]])
   #part("b", m: 1)[Line 2 is not at fault. A pass should start only if #blank(w: 62mm).]
   #part("c", m: 1)[For #k("music = " + as-list(D.few)) the cousin's loop stops with an error at #k("music[n]"), with `n` at #blank(w: 8mm).]
   #part("d", m: 1)[Zhng its test for a list that runs out: #h(1mm) #k("while count > 1") #blank(w: 12mm) #k("n <") #blank(w: 26mm)#k(":")]
@@ -123,7 +123,7 @@
 #Q(5)[
   #grid(columns: (104mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     code-paper(rows: 10, gap: 5.9mm),
-    [The player at position 0 says that position 0 is picked too often. The function #k("zeros(count, music)") plays a game as the first page does and returns how many rounds pick position 0.
+    [The player at position 0 says that position 0 is picked too often. The function #k("zeros(count, music)") plays a game as the printed program does and returns how many rounds pick position 0.
      #part("a", m: 1)[*State* what #k("zeros(" + str(D.test.count) + ", " + as-list(D.test.music) + ")") must return. #h(1mm) #count-box(w: 10mm)]
      #part("b", m: 4)[*Construct* the function on the lines. It must call `pick`.]])
 ]
@@ -154,7 +154,7 @@
       + After the last flat of Level 3, with the flat pages closed. Choosing the idea is part of each question.
       + Learners add up their boxes with a thick edge before any marking. The total checks them without showing an answer.
     ],
-    kp([Play it], [before question 2])[Six learners stand in a ring and pass a pencil case, one player a second, while one learner counts the seconds aloud. Play the first page as printed, then with the gecko's first try. Ask each player what was different.],
+    kp([Play it], [before question 2])[Six learners stand in a ring and pass a pencil case, one player a second, while one learner counts the seconds aloud. Play the game as printed, then with the gecko's first try. Ask each player what was different.],
     kp([For real], [an old problem])[Counting out round a ring until one person is left is the Josephus problem, and the textbook Concrete Mathematics treats it in its first chapter. Flying: every second player is out, and the count goes on from where it stopped. Who of the six is left?]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Source for the fact on this page.* #P.facts.map(x => x.source).join([ #h(2pt)·#h(2pt) ]) #h(4pt) The game, the players and what they take home are invented.] }),
 )

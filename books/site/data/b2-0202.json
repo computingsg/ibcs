@@ -119,7 +119,7 @@
           "16",
           "20"
          ],
-         "say": "Place 16 is the mouth of a chute: the counter slides down to 5."
+         "say": "Place 16 is the mouth of a chute. Where does the chute end?"
         }
        ]
       }
@@ -211,7 +211,7 @@
            "v": [
             "7"
            ],
-           "say": "There is a second 7: the chute from place 17 ends on flat 7."
+           "say": "There is a second 7: look for a chute that ends on flat 7."
           },
           {
            "v": [
@@ -236,11 +236,11 @@
          "t": [
           {
            "v": 0,
-           "say": "At index 17 sits the value 7, because place 17 is the mouth of a chute. No item has the value 17."
+           "say": "Place 17 is the mouth of a chute, so another value sits at index 17. Is there a 17 anywhere in the row of values?"
           },
           {
            "v": 1,
-           "say": "At index 7 sits the value 7."
+           "say": "Read the value at index 7: it is not 17."
           }
          ]
         }
@@ -316,7 +316,7 @@
             "13",
             "19"
            ],
-           "say": "Line 6 changes `place` after every roll. After the first roll `place` is 15, so the next index is 15 + 2."
+           "say": "Line 6 changes `place` after every roll, and the next sum starts from the new place."
           },
           {
            "v": [
@@ -423,11 +423,11 @@
          "t": [
           {
            "v": 3,
-           "say": "Four rolls, so four places were appended. 3 is the last index."
+           "say": "One place is appended for each roll."
           },
           {
            "v": 5,
-           "say": "That was the worked game. This game has four rolls."
+           "say": "That was the worked game. Count the rolls of this one."
           }
          ]
         },
@@ -441,7 +441,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Four items have the indexes 0 to 3. The last index is one less than the length."
+           "say": "The last index is one less than the length."
           },
           {
            "v": 18,
@@ -477,6 +477,7 @@
           "rolls[i]"
          ],
          "d": "rolls[i]",
+         "code": true,
          "t": [
           {
            "v": "i",
@@ -532,11 +533,11 @@
          "t": [
           {
            "v": 5,
-           "say": "Line 5 only takes the next roll. The line after it asks `jump` for an item."
+           "say": "Line 5 only takes the next roll. Which line asks `jump` for an item?"
           },
           {
            "v": 7,
-           "say": "Line 7 is not reached: the line before it cannot find its item."
+           "say": "Line 7 is not reached. Which line asks `jump` for an item?"
           }
          ]
         },
@@ -547,11 +548,11 @@
          "t": [
           {
            "v": 20,
-           "say": "The counter is on 20 and the roll is 1, so line 6 asks for index 21."
+           "say": "That is where the counter stands. Line 6 asks for `place + roll`."
           },
           {
            "v": 1,
-           "say": "That is the roll. Line 6 asks for index `place + roll`, and the counter is on 20."
+           "say": "That is the roll. Line 6 asks for index `place + roll`."
           }
          ]
         },
@@ -562,11 +563,11 @@
          "t": [
           {
            "v": 20,
-           "say": "The length counts the items: places 0 to 20 make 21."
+           "say": "The length counts the items, and place 0 is one of them."
           },
           {
            "v": 22,
-           "say": "The length counts the items: places 0 to 20 make 21."
+           "say": "The length counts the items, and place 0 is one of them."
           }
          ]
         }
@@ -602,11 +603,11 @@
          "t": [
           {
            "v": "<=",
-           "say": "With `<=` the index 21 gets through, and `jump` has no item 21."
+           "say": "With `<=` an index as large as the length gets through, and there is no such item."
           },
           {
            "v": ">",
-           "say": "The move is made only when the index is inside the list: it must be smaller than the length."
+           "say": "The move is made only when the index is inside the list."
           },
           {
            "v": "==",
@@ -614,7 +615,7 @@
           },
           {
            "v": "!=",
-           "say": "That lets index 22 through. The index must be smaller than the length."
+           "say": "That lets every index past the length through."
           }
          ]
         }
@@ -671,7 +672,7 @@
             "5",
             "13"
            ],
-           "say": "A roll is at most 6. Find the index that holds each value: 10 sits at index 1."
+           "say": "A roll is at most 6. Find the index within six places that holds each value."
           },
           {
            "v": [
@@ -701,7 +702,7 @@
          "t": [
           {
            "v": 0,
-           "say": "At each step, only one index within six places holds the next value. Try the last step: 15 sits at indexes 6 and 15, and only 6 is in reach of place 2."
+           "say": "At each step, look for the indexes within six places that hold the next value. Is there ever a choice?"
           }
          ]
         }
@@ -724,7 +725,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Without the stairs it takes four. One staircase saves two of them."
+           "say": "Without a staircase it takes four. One staircase goes most of the way."
           },
           {
            "v": 3,
@@ -745,7 +746,7 @@
             "5",
             "6"
            ],
-           "say": "A 5 first stops on place 5, which has no staircase. The 6 comes first: place 6 goes up to 15."
+           "say": "A 5 first stops on place 5, which has no staircase."
           }
          ]
         }
@@ -782,7 +783,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Row 0 is the top floor, as on paper. Flat 1 is in row 3."
+           "say": "Row 0 is the top floor, as on paper."
           }
          ]
         },
@@ -797,7 +798,7 @@
           },
           {
            "v": 5,
-           "say": "Column 0 is the first item of the row, and row 3 starts with 1."
+           "say": "Column 0 is the first item of the row."
           }
          ]
         }
@@ -889,11 +890,11 @@
          "t": [
           {
            "v": 4,
-           "say": "That is `len(board)`, the number of rows. A row has five flats."
+           "say": "That is `len(board)`, the number of rows. How many flats are in one row?"
           },
           {
            "v": 1,
-           "say": "`board[2]` is a whole row: a list of five flats."
+           "say": "`board[2]` is a whole row, not one flat."
           }
          ]
         }
@@ -956,7 +957,7 @@
             "16",
             "15"
            ],
-           "say": "Every row is read from its index 0. Row 1 starts with 11."
+           "say": "Every row is read from its index 0, also row 1."
           }
          ]
         }
@@ -1006,7 +1007,7 @@
             "2",
             "9"
            ],
-           "say": "Every column is read from row 0. Column 1 starts with 19."
+           "say": "Every column is read from row 0, also column 1."
           }
          ]
         }
@@ -1031,15 +1032,15 @@
          "t": [
           {
            "v": 9,
-           "say": "A loop inside a loop multiplies: 4 rows of 5 flats."
+           "say": "A loop inside a loop multiplies."
           },
           {
            "v": 4,
-           "say": "Line 4 is inside both loops: 4 rows of 5 flats."
+           "say": "Line 4 is inside both loops, so it runs once for every flat."
           },
           {
            "v": 5,
-           "say": "Line 4 is inside both loops: 4 rows of 5 flats."
+           "say": "Line 4 is inside both loops, so it runs once for every flat."
           }
          ]
         },
@@ -1050,15 +1051,15 @@
          "t": [
           {
            "v": 9,
-           "say": "A loop inside a loop multiplies: 5 columns of 4 flats."
+           "say": "A loop inside a loop multiplies."
           },
           {
            "v": 4,
-           "say": "Line 4 is inside both loops: 5 columns of 4 flats."
+           "say": "Line 4 is inside both loops, so it runs once for every flat."
           },
           {
            "v": 5,
-           "say": "Line 4 is inside both loops: 5 columns of 4 flats."
+           "say": "Line 4 is inside both loops, so it runs once for every flat."
           }
          ]
         },
@@ -1166,11 +1167,11 @@
          "t": [
           {
            "v": "1",
-           "say": "The rows are 0 to 3. Flat 1 is `board[3][0]`."
+           "say": "That is `board[3][0]`. Which rows does the board have?"
           },
           {
            "v": "16",
-           "say": "The row comes first. `board[4]` asks for a fifth row, and there are four."
+           "say": "The row comes first. How many rows does the board have?"
           }
          ],
          "w": "long"
@@ -1189,11 +1190,11 @@
          "t": [
           {
            "v": "1",
-           "say": "Java has the rows 0 to 3 as well, so `board[4]` asks for a fifth row."
+           "say": "Java counts the rows in the same way. Is there a row 4?"
           },
           {
            "v": "16",
-           "say": "Java puts the row first as well. `board[4]` asks for a fifth row."
+           "say": "Java puts the row first as well. Is there a row 4?"
           }
          ],
          "w": "long"
@@ -1212,7 +1213,7 @@
          "t": [
           {
            "v": "5",
-           "say": "Row 3 has the columns 0 to 4. Flat 5 is `board[3][4]`."
+           "say": "That is `board[3][4]`. Which columns does row 3 have?"
           }
          ],
          "w": "long"
@@ -1231,7 +1232,7 @@
          "t": [
           {
            "v": "5",
-           "say": "Java has the columns 0 to 4 as well, so `board[3][5]` asks for a sixth flat."
+           "say": "Java counts the columns in the same way. Is there a column 5?"
           }
          ],
          "w": "long"
@@ -1255,11 +1256,11 @@
           },
           {
            "v": "20",
-           "say": "`board[-1]` is the last row, row 3. Its first flat is 1."
+           "say": "`board[-1]` is the last row. What is its first flat?"
           },
           {
            "v": "16",
-           "say": "`board[-1]` is the last row, row 3. Its first flat is 1."
+           "say": "`board[-1]` is the last row. What is its first flat?"
           }
          ],
          "w": "long"
@@ -1278,11 +1279,11 @@
          "t": [
           {
            "v": "1",
-           "say": "That is Python. Java has no index below 0, so the program stops."
+           "say": "That is Python. Java has no index below 0."
           },
           {
            "v": "20",
-           "say": "Java has no index below 0, so the program stops."
+           "say": "Java has no index below 0."
           }
          ],
          "w": "long"
@@ -1321,9 +1322,11 @@
          "k": "text",
          "l": "`len(jump)`",
          "a": [
-          "jump.length"
+          "jump.length",
+          "jump.length;"
          ],
          "d": "jump.length",
+         "code": true,
          "t": [
           {
            "v": "jump.length()",
@@ -1335,7 +1338,7 @@
           },
           {
            "v": "len(jump)",
-           "say": "That is the Python. A Java array keeps its length in `length`."
+           "say": "That is the Python. In Java the name of the array comes first, then a dot."
           }
          ],
          "w": "wide"
@@ -1344,9 +1347,11 @@
          "k": "text",
          "l": "`len(board)`",
          "a": [
-          "board.length"
+          "board.length",
+          "board.length;"
          ],
          "d": "board.length",
+         "code": true,
          "t": [
           {
            "v": "board.length()",
@@ -1367,9 +1372,11 @@
          "k": "text",
          "l": "`len(board[2])`",
          "a": [
-          "board[2].length"
+          "board[2].length",
+          "board[2].length;"
          ],
          "d": "board[2].length",
+         "code": true,
          "t": [
           {
            "v": "board.length",
@@ -1395,21 +1402,23 @@
          "k": "text",
          "l": "`len(trail)`",
          "a": [
-          "trail.size()"
+          "trail.size()",
+          "trail.size();"
          ],
          "d": "trail.size()",
+         "code": true,
          "t": [
           {
            "v": "trail.length",
-           "say": "`trail` is an `ArrayList`, which has `size()`. `length` is for an array."
+           "say": "That is for an array. `trail` is an `ArrayList`: look at line 10 of the first Java listing."
           },
           {
            "v": "trail.length()",
-           "say": "`trail` is an `ArrayList`, which has `size()`."
+           "say": "`trail` is an `ArrayList`: look at line 10 of the first Java listing."
           },
           {
            "v": "trail.size",
-           "say": "A method needs its brackets: `size()`."
+           "say": "A method needs its brackets."
           }
          ],
          "w": "wide"
@@ -1418,13 +1427,17 @@
          "k": "text",
          "l": "`trail[0]`",
          "a": [
-          "trail.get(0)"
+          "trail.get(0)",
+          "trail.get(0);",
+          "trail.getFirst()",
+          "trail.getFirst();"
          ],
          "d": "trail.get(0)",
+         "code": true,
          "t": [
           {
            "v": "trail[0]",
-           "say": "Square brackets are for arrays. An `ArrayList` has `get`."
+           "say": "Square brackets are for arrays. Line 10 of the first Java listing reads the first item of `trail`."
           },
           {
            "v": "trail.get[0]",
@@ -1438,7 +1451,7 @@
          "w": "wide"
         }
        ],
-       "why": "An `ArrayList` has `size()` and `get()`."
+       "why": "An `ArrayList` has `size()` and `get()`. From Java 21 it has `getFirst()` too."
       },
       {
        "f": [
@@ -1447,25 +1460,28 @@
          "l": "`trail.append(place)`",
          "a": [
           "trail.add(place);",
-          "trail.add(place)"
+          "trail.add(place)",
+          "trail.addLast(place);",
+          "trail.addLast(place)"
          ],
          "d": "trail.add(place);",
+         "code": true,
          "t": [
           {
            "v": "trail.append(place);",
-           "say": "An `ArrayList` has `add`, not `append`."
+           "say": "An `ArrayList` has no `append`. Line 7 of the first Java listing adds a place to `trail`."
           },
           {
            "v": "trail.append(place)",
-           "say": "An `ArrayList` has `add`, not `append`."
+           "say": "An `ArrayList` has no `append`. Line 7 of the first Java listing adds a place to `trail`."
           },
           {
            "v": "trail.push(place);",
-           "say": "An `ArrayList` has `add`. `push` belongs to a stack."
+           "say": "`push` belongs to a stack. Line 7 of the first Java listing adds a place to `trail`."
           },
           {
            "v": "trail.push(place)",
-           "say": "An `ArrayList` has `add`. `push` belongs to a stack."
+           "say": "`push` belongs to a stack. Line 7 of the first Java listing adds a place to `trail`."
           }
          ],
          "w": "wide"
@@ -1507,11 +1523,11 @@
          "t": [
           {
            "v": 2,
-           "say": "Blue is at index 1 of `players`: the indexes start at 0."
+           "say": "The indexes of `players` start at 0."
           },
           {
            "v": 0,
-           "say": "Index 0 is red. Blue is at index 1."
+           "say": "Index 0 is red."
           }
          ]
         },
@@ -1522,11 +1538,11 @@
          "t": [
           {
            "v": 2,
-           "say": "Blue is at index 1 of `players`: the indexes start at 0."
+           "say": "The indexes of `players` start at 0."
           },
           {
            "v": 0,
-           "say": "Index 0 is red. Blue is at index 1."
+           "say": "Index 0 is red."
           }
          ]
         },
@@ -1537,7 +1553,7 @@
          "t": [
           {
            "v": 13,
-           "say": "That is where the counter ends. The roll is added to the place."
+           "say": "The roll is what the die shows."
           }
          ]
         }
@@ -1562,7 +1578,7 @@
             "0",
             "0"
            ],
-           "say": "Place 3 is the foot of a staircase: `jump[3]` is 13."
+           "say": "Place 3 is the foot of a staircase."
           },
           {
            "v": [
@@ -1571,7 +1587,7 @@
             "0",
             "0"
            ],
-           "say": "Blue is at index 1, not index 0."
+           "say": "Index 0 is red."
           },
           {
            "v": [
@@ -1580,7 +1596,7 @@
             "13",
             "0"
            ],
-           "say": "Blue is at index 1: the indexes start at 0."
+           "say": "The indexes of `players` start at 0."
           }
          ]
         }
@@ -1606,7 +1622,7 @@
           },
           {
            "v": 1,
-           "say": "Index 1 is blue. Green is at index 2."
+           "say": "Index 1 is blue."
           }
          ]
         },
@@ -1621,7 +1637,7 @@
           },
           {
            "v": 1,
-           "say": "Yellow was at index 3, and it moves down by one."
+           "say": "Yellow moves down by one index, not by two."
           }
          ]
         }
@@ -1644,15 +1660,15 @@
          "t": [
           {
            "v": 1,
-           "say": "Yellow moves down to index 2 of `players`. Whose place is still at index 2 of `places`?"
+           "say": "Yellow moves down one index in `players`. Whose place is still at that index of `places`?"
           },
           {
            "v": 3,
-           "say": "Yellow moves down to index 2 of `players`, and `places[2]` still holds the place of another player."
+           "say": "Yellow moves down one index in `players`, and `places` has not moved."
           },
           {
            "v": 0,
-           "say": "Yellow moves down to index 2 of `players`. Whose place is still at index 2 of `places`?"
+           "say": "Yellow moves down one index in `players`. Whose place is still at that index of `places`?"
           }
          ]
         }
@@ -1762,11 +1778,11 @@
           },
           {
            "v": 24,
-           "say": "That is what the wallet shows. It should show $29."
+           "say": "That is what the wallet shows. What should it show?"
           },
           {
            "v": 29,
-           "say": "That is what the wallet should show. It shows $24."
+           "say": "That is what the wallet should show. What does it show?"
           }
          ]
         }
@@ -1852,7 +1868,7 @@
             "0",
             "3"
            ],
-           "say": "The row comes first: row 3, column 0."
+           "say": "The row comes first."
           },
           {
            "v": [
@@ -1866,7 +1882,7 @@
             "3",
             "2"
            ],
-           "say": "That lamp is off now. It is the one that comes on."
+           "say": "That lamp is off already."
           }
          ]
         },
@@ -1883,7 +1899,7 @@
             "2",
             "3"
            ],
-           "say": "The row comes first: row 3, column 2."
+           "say": "The row comes first."
           },
           {
            "v": [
@@ -1897,7 +1913,7 @@
             "3",
             "0"
            ],
-           "say": "That lamp is on now. It is the one that goes off."
+           "say": "That lamp is on already."
           }
          ]
         }
@@ -1908,7 +1924,7 @@
      "why": "`lamps[3][0] = 0` and `lamps[3][2] = 1`. Only row 3 differs between a 2 and a 3."
     },
     {
-     "say": "The line that puts out the middle lamp of the top row",
+     "say": "The line that turns off the middle lamp of the top row",
      "m": 1,
      "mk": [
       {
@@ -1918,21 +1934,23 @@
          "l": "the line",
          "a": [
           "lamps[0][1]=0",
-          "lamps[0][1]=0;"
+          "lamps[0][1]=0;",
+          "lamps[0][-2]=0"
          ],
          "d": "lamps[0][1] = 0",
+         "code": true,
          "t": [
           {
            "v": "lamps[1][0]=0",
-           "say": "The row comes first: the top row is row 0, and its middle lamp is column 1."
+           "say": "The row comes first, then the column."
           },
           {
            "v": "lamps[0][1]=1",
-           "say": "0 is off. The line must put the lamp out."
+           "say": "1 is on."
           },
           {
            "v": "lamps[1][2]=0",
-           "say": "Count from 0: the top row is row 0, and the middle column is column 1."
+           "say": "Count the rows and the columns from 0."
           },
           {
            "v": "lamps[0][1]==0",
@@ -1973,15 +1991,15 @@
          "t": [
           {
            "v": 9,
-           "say": "r × 3 + c is 3 × 3 + 2."
+           "say": "That is r × 3. Add the column."
           },
           {
            "v": 8,
-           "say": "The row is multiplied by 3, the number of lamps in a row: 3 × 3 + 2."
+           "say": "The row is multiplied by the number of lamps in a row."
           },
           {
            "v": 12,
-           "say": "The column is added as it is: 3 × 3 + 2."
+           "say": "The columns count from 0, so the column is added as it is."
           }
          ]
         },
@@ -1992,11 +2010,11 @@
          "t": [
           {
            "v": 1,
-           "say": "7 ÷ 3 is 2, with 1 left over. The whole part is the row."
+           "say": "Divide 7 by 3. The whole part is the row, and what is left over is the column."
           },
           {
            "v": 3,
-           "say": "Rows are counted from 0: 7 ÷ 3 is 2, with 1 left over."
+           "say": "Rows are counted from 0."
           }
          ]
         },
@@ -2007,11 +2025,11 @@
          "t": [
           {
            "v": 2,
-           "say": "7 ÷ 3 is 2, with 1 left over. What is left over is the column."
+           "say": "What is left over after the division by 3 is the column."
           },
           {
            "v": 0,
-           "say": "7 = 2 × 3 + 1. What is left over is the column."
+           "say": "What is left over after the division by 3 is the column."
           }
          ]
         }
@@ -2026,7 +2044,7 @@
      "m": 2,
      "mk": [
       {
-       "pt": "**Easier with `lamps`.** A job that needs a row or a column, such as putting out a whole row, or showing the digit as it looks."
+       "pt": "**Easier with `lamps`.** A job that needs a row or a column, such as turning off a whole row, or showing the digit as it looks."
       },
       {
        "pt": "**Easier with `run`.** A job that treats every lamp alike, such as counting the lamps that are on with one loop, or sending the lamps down one wire in order."
@@ -2062,7 +2080,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Count the rows, which are the inner lists. There are five."
+           "say": "Count the inner lists: each is one row."
           },
           {
            "v": 18,
@@ -2077,7 +2095,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Row 3 is the fourth row, and it has five flats."
+           "say": "Row 3 is the fourth row."
           }
          ]
         },
@@ -2088,11 +2106,11 @@
          "t": [
           {
            "v": 5,
-           "say": "Row 4 is the last row, `[6]`: one flat."
+           "say": "Row 4 is the last row."
           },
           {
            "v": 6,
-           "say": "That is the value of its only item. `len` counts the items."
+           "say": "That is a value. `len` counts the items."
           }
          ]
         }
@@ -2127,7 +2145,7 @@
             "3",
             "5"
            ],
-           "say": "Row 3 has the columns 0 to 4. The loop stops at column 3, so column 4 is left out."
+           "say": "Count the columns from 0."
           }
          ]
         },
@@ -2151,7 +2169,7 @@
             "4",
             "0"
            ],
-           "say": "`pages[4][0]` is there: it is 6. The next column is not."
+           "say": "That item is there: it is 6."
           },
           {
            "v": [
@@ -2178,31 +2196,33 @@
          "k": "text",
          "l": "line 4",
          "a": [
-          "forcolinrange(len(pages[row])):",
-          "forcolinrange(len(pages[row]))",
-          "forcolinrange(0,len(pages[row])):"
+          "for col in range(len(pages[row])):",
+          "for col in range(len(pages[row]))",
+          "for col in range(0,len(pages[row])):",
+          "for col in range(0,len(pages[row]))"
          ],
          "d": "for col in range(len(pages[row])):",
+         "code": true,
          "t": [
           {
-           "v": "forcolinrange(len(pages[0])):",
+           "v": "for col in range(len(pages[0])):",
            "say": "That is the gecko's line. Row 0 has four flats, and not every row does."
           },
           {
-           "v": "forcolinrange(len(pages)):",
-           "say": "`len(pages)` is the number of rows, 5. Each row needs its own length."
+           "v": "for col in range(len(pages)):",
+           "say": "`len(pages)` is the number of rows. Each row needs its own length."
           },
           {
-           "v": "forcolinrange(5):",
-           "say": "Row 4 has one flat only, so `range(5)` stops the program there. Take the length from the row."
+           "v": "for col in range(5):",
+           "say": "The rows have different lengths. Take the length from the row."
           },
           {
-           "v": "forcolinrange(len(pages[col])):",
-           "say": "The row is `pages[row]`. Its length says how many columns it has."
+           "v": "for col in range(len(pages[col])):",
+           "say": "Which name says which row it is, `row` or `col`?"
           },
           {
-           "v": "forcolinrange(len(row)):",
-           "say": "`row` is a number here, an index. The row itself is `pages[row]`."
+           "v": "for col in range(len(row)):",
+           "say": "`row` is a number here, an index, and a number has no length."
           }
          ],
          "w": "wide"
@@ -2421,11 +2441,11 @@
          "t": [
           {
            "v": 1084,
-           "say": "The first item is 0 steps from the start: 1000 + 20 × 4."
+           "say": "The first item is 0 steps from the start, so item 20 is 20 steps away."
           },
           {
            "v": 1020,
-           "say": "Each `int` takes 4 bytes: 1000 + 20 × 4."
+           "say": "Each `int` takes 4 bytes."
           },
           {
            "v": 1076,
@@ -2461,7 +2481,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Python shows four rows, but a change to one shows in all four. They are one list, in four places."
+           "say": "Python shows four rows, but a change to one shows in all four."
           },
           {
            "v": 5,
@@ -2478,9 +2498,17 @@
          "l": "`grid.append(` ... `)`",
          "a": [
           "[0]*5",
-          "[0,0,0,0,0]"
+          "[0,0,0,0,0]",
+          "5*[0]",
+          "[0 for i in range(5)]",
+          "[0 for _ in range(5)]",
+          "[0 for col in range(5)]",
+          "[0 for c in range(5)]",
+          "[0 for x in range(5)]",
+          "[0 for j in range(5)]"
          ],
          "d": "[0] * 5",
+         "code": true,
          "t": [
           {
            "v": "0",
@@ -2549,22 +2577,22 @@
        "f": [
         {
          "k": "seq",
-         "l": "#01-05 is `block[` ... `][` ... `]`",
+         "l": "#01-04 is `block[` ... `][` ... `]`",
          "a": [
           "0",
-          "4"
+          "3"
          ],
          "t": [
           {
            "v": [
             "1",
-            "5"
+            "4"
            ],
            "say": "People count from 1 and lists from 0: take one off the level and one off the flat."
           },
           {
            "v": [
-            "4",
+            "3",
             "0"
            ],
            "say": "The level comes first, as in the address."
@@ -2572,16 +2600,16 @@
           {
            "v": [
             "0",
-            "5"
+            "4"
            ],
-           "say": "Take one off the flat as well: flat 5 is at index 4."
+           "say": "The flat is counted from 1 too."
           },
           {
            "v": [
             "1",
-            "4"
+            "3"
            ],
-           "say": "Take one off the level as well: Level 1 is at index 0."
+           "say": "The level is counted from 1 too."
           }
          ]
         }
@@ -2624,7 +2652,7 @@
           },
           {
            "v": 2,
-           "say": "`range` stops one short of `len(trail)`, and that is the last index. The loss is at the start."
+           "say": "`range` stops one short of `len(trail)`, and that is the last index."
           }
          ]
         }
@@ -2713,7 +2741,7 @@
          "t": [
           {
            "v": 90,
-           "say": "A loop inside a loop multiplies: 50 × 40."
+           "say": "A loop inside a loop multiplies."
           },
           {
            "v": 20,
@@ -2747,15 +2775,15 @@
          "t": [
           {
            "v": 7000,
-           "say": "Rows times columns: 4,000 × 3,000."
+           "say": "Multiply the rows by the columns."
           },
           {
            "v": 12000,
-           "say": "Count the zeros again: 4,000 × 3,000 is 12 million."
+           "say": "Count the zeros again."
           },
           {
            "v": 1200000,
-           "say": "Count the zeros again: 4,000 × 3,000 is 12 million."
+           "say": "Count the zeros again."
           }
          ]
         }
@@ -2813,5 +2841,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["ask",1],["rolls",2],["past",3],["trail",4],["cells",5],["walks",6],["inside",7],["players",9],["remove",10],["lamps",11],["run",12],["rows",13]]
 }

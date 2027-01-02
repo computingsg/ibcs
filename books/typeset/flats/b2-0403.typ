@@ -89,14 +89,14 @@
         set text(size: 9.4pt)
         grid(columns: (auto, 1fr, auto, auto), row-gutter: 0.4mm, column-gutter: 2mm, align: (left + bottom, left + bottom, right + bottom, left + bottom),
           [(a)], [for 5 pairs], blank(w: 11mm), [swaps],
-          [(b)], [for 10 pairs], blank(w: 11mm), [swaps])
+          [(b)], [for 20 pairs], blank(w: 11mm), [swaps])
         v(-1pt)
         text(size: 8.2pt, fill: soft-ink)[Come back after question 9.]
       }))
   })
 
 #sec([Like this], [a worked example], note: [Cover the notes under the pictures and predict them.])
-The sizes at the door are 40, 28, 43, 34 and 37. A computer cannot see the whole row at once. It can compare two pairs, which we call one *look*, and it can swap two pairs. Two ways to tidy the row use nothing else.
+The sizes at the door are 40, 28, 43, 34 and 37. A computer cannot see the whole row at once. It can only compare two pairs, which we call one *look*, and swap two pairs. Here are two ways to tidy the row.
 #way(1, [Bubble sort], [Walk along the row. When a pair is bigger than the pair on its right, swap the two. \ One walk is a *pass*. After each pass, one more pair is in its place at the end: it is shown in grey.])
 #strip(
   ..D.bubble.steps.enumerate().map(((k, s)) => frame([pass 1, look #(k + 1)], s.row, if s.swap [#s.row.at(s.at) > #s.row.at(s.at + 1): swap] else [#s.row.at(s.at) < #s.row.at(s.at + 1): stay], look: (s.at, s.at + 1))),
@@ -105,7 +105,7 @@ The sizes at the door are 40, 28, 43, 34 and 37. A computer cannot see the whole
   frame([after pass 2], after(2).row, counts(after(2)), done: (3, 4)),
   frame([after pass 3], after(3).row, counts(after(3)), done: (2, 3, 4)),
   frame([after pass 4], after(4).row, counts(after(4)), done: range(5)),
-  after: block(width: 66mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); The row was in order after pass 2, and the walk still went out twice more. *Bubble sort does not look back to check.*])
+  after: block(width: 66mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.2pt); #set par(leading: 0.5em); The row was in order after pass 2, and two more passes followed. *Bubble sort does not look back to check.*])
 #way(2, [Selection sort], [Look along the row for the smallest pair, and swap it into the first place. \ Then do the same with the rest of the row: the second place, the third, and so on.])
 #strip(
   ..D.selection.picks.enumerate().map(((k, p)) => frame([pass #(k + 1): #p.looks look#if p.looks > 1 [s]], p.row,
@@ -163,10 +163,10 @@ Both sorts took 4 + 3 + 2 + 1 = #D.bubble.looks looks. Bubble sort made #D.bubbl
 #page-end()
 #two({
   Q(3)[
-    Now trace selection sort on the same row, by its variables. Pass 1 is done.
+    Trace selection sort on the same row, by its variables. Copy pass 1 from question 1. If a pass makes no swap, write none.
     #block(width: 100%, above: 0.6em, below: 0.3em, table(columns: (11mm, 9mm, 13mm, 25mm, 1fr), rows: (auto,) + (6.6mm,) * 5, align: center + horizon,
       ..thead([pass], [`i`], [`small`], [swap], [the row after the pass]),
-      [1], hand[0], hand[2], hand(size: 9.6pt)[36 and 25], hand(size: 9.6pt)[25 #h(1.4mm) 41 #h(1.4mm) 36 #h(1.4mm) 44 #h(1.4mm) 30 #h(1.4mm) 38],
+      [1], hand[0], hand[2], [], [],
       [2], [], [], [], [], [3], [], [], [], [], [4], [], [], [], [], [5], [], [], [], []))
   ]
   Q(4, parts: true)[
@@ -204,10 +204,10 @@ Both sorts took 4 + 3 + 2 + 1 = #D.bubble.looks looks. Bubble sort made #D.bubbl
 ]
 #Q(6)[
   A classmate deletes #nb("- p") from line 4 of bubble sort. Every walk now goes to the end of the row. \
-  Is the row still sorted correctly? #blank(w: 12mm) #h(1fr) For six pairs, comparisons go up from 15 to #blank(w: 11mm).
+  Is the row still sorted correctly? #blank(w: 12mm) #h(1fr) For six pairs, the comparisons go up to #blank(w: 11mm).
 ]
 #Q(7)[
-  Another classmate decides that the #nb("- 1") in line 4 is a typing slip, and deletes it. \
+  Another classmate thinks that the #nb("- 1") in line 4 is a typing mistake, and deletes it. \
   Sabo this version with the row of question 1. It stops in pass #blank(w: 9mm), when `i` is #blank(w: 9mm). \
   The name of the error in your language: #blank(w: 70mm)
 ]
@@ -220,7 +220,7 @@ Both sorts took 4 + 3 + 2 + 1 = #D.bubble.looks looks. Bubble sort made #D.bubbl
     {
       listing(D.py_stop, lang: "python", title: "Python: bubble sort with a flag", size: size, mark: (4, 8, 9, 10))
       v(-1.5mm)
-      text(size: 8.6pt, fill: soft-ink)[In Java the flag is a `boolean`, and lines 9 and 10 become #nb("if (!swapped) { return; }").]
+      text(size: 8.6pt, fill: soft-ink)[In Java: #nb("boolean swapped"), and #nb("if (!swapped) { return; }").]
     },
     {
       part("a", m: 2)[How many passes does this version make for each row of question 5?
@@ -231,8 +231,8 @@ Both sorts took 4 + 3 + 2 + 1 = #D.bubble.looks looks. Bubble sort made #D.bubbl
   #part("c", m: 1)[Rows C and D each have one pair out of place. Why does only one of them stop early? #lines(2)]
 ]
 #Q(9, parts: true)[
-  #part("a", m: 1)[In question 5, row B made bubble sort swap after every look. So the most swaps for n pairs is #blank(w: 26mm), and for 10 pairs it is #blank(w: 11mm). Now check your guesses.]
-  #part("b", m: 1)[Selection sort needed only 3 swaps for row B. What did each of its swaps do that a swap of bubble sort cannot do? #lines(1)]
+  #part("a", m: 1)[Bubble sort swaps the most when it swaps after every look. So the most swaps for n pairs is #blank(w: 26mm), and for 10 pairs it is #blank(w: 11mm). Now check your guesses.]
+  #part("b", m: 1)[For row B of question 5, selection sort needed far fewer swaps. What did each of them do that a swap of bubble sort cannot do? #lines(1)]
   #part("c", m: 1)[Why can selection sort never need more than n − 1 swaps? #lines(1)]
 ]
 #Q(10, parts: true)[
@@ -276,7 +276,7 @@ Write a row of six sizes that looks easy and is not. Work out each sort's swaps 
    The plain way copies selection sort: bring the biggest to the top, then flip it down to its place, and so on. For this stack that takes #D.prata.plain flips. It can be done in #D.prata.best. \
    My flips: the top #blank(w: 8mm), then the top #blank(w: 8mm), #blank(w: 8mm) and #blank(w: 8mm).
    #v(0.3mm)
-   #text(size: 8.4pt, fill: soft-ink)[In 1979 Bill Gates, who founded Microsoft, was one of the two authors of a research paper on this puzzle. For a tall stack, nobody yet knows the fewest flips that are always enough.]],
+   #text(size: 8.4pt, fill: soft-ink)[In 1979 Bill Gates was one of the two authors of a research paper on this puzzle. For a tall stack, nobody yet knows the fewest flips that are always enough.]],
   prata(D.prata.stack))
 
 #page-end()
@@ -342,7 +342,7 @@ When all four ticks are in the last column, the flat is yours.
 #grid(columns: (1fr, 60mm), column-gutter: 8mm, align: (left + top, left + top),
   {
     sec([Lobang], [exam tips])
-    [- "State the list after each pass" means the whole list, once for every pass, also when nothing moved.
+    [- "State the list after each pass" means the whole list, once for every pass, even when nothing moved.
      - A pass is one whole walk. In a trace, do not stop a pass at its first swap.
      - To compare the two sorts, give numbers: both make #box[n(n − 1) ÷ 2] comparisons, and selection sort makes at most n − 1 swaps.
      - A whole pass of bubble sort with no swap proves that the list is in order, so it can stop. A pass of selection sort with no swap proves nothing: try 1, 3, 2.]

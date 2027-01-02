@@ -594,7 +594,7 @@
     if (it.k === 'diagram') {
       // the same diagram in words, as a flowchart has it: for a reader who cannot see the lines, and for one who
       // would rather read them. A browser that cannot watch the boxes draws no lines: there the words stand open
-      words = h('details', 'fold fcwords', [h('summary', '', it.cap ? it.cap + ' in words' : 'The diagram in words'), h('ol', '', UML.inWords(it).map(function (line) { return h('li', '', line); }))]);
+      words = h('details', 'fold fcwords', [h('summary', '', it.cap && !/[.:,?]|(\S+ ){5}/.test(it.cap) ? it.cap + ' in words' : 'The diagram in words'), h('ol', '', UML.inWords(it).map(function (line) { return h('li', '', line); }))]);
       if (root.ResizeObserver) [].forEach.call(pic.querySelectorAll('.ucls'), watched); else words.open = true;
       fig.appendChild(words);
     }

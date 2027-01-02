@@ -306,7 +306,7 @@
   // What the sixty mix, by the new class: it writes press() again and asks the parent (2 kinds of 8) or does not (1), it writes
   // insert_coin() again (2), or it writes neither, so that both calls run a parent's lines (3).
   kind('B3.2.2', {
-    id: 'tryout', q: 4, land: 2, form: 'Predict', tag: 'the defining feature', keeps: 'what chooses the method', list: range(0, 60),
+    id: 'tryout', q: 4, land: 2, form: 'Predict', tag: 'where the call stands', keeps: 'what chooses the method', list: range(0, 60),
     make: function (r, item) {
       var cls = Object.keys(NEW)[item % 8], K2 = NEW[cls], m = { name: K2.as, cls: K2.base, label: K2.label, coins: 0, plays: 0, left: 0, prizes: 0 };
       var had = cls === 'JammedRide' ? 0 : cls === 'BonusClaw' ? [2, 0, 4, 6, 2, 0, 4, 6][Math.floor(item / 8)] : r.pick([0, 0, 1, 2, 2, 4, 5]), prizes = r.int(1, 8);
@@ -489,7 +489,7 @@
   // What the sixty mix: the method that takes a number stands last (30) or first (30), and Python keeps the last. A call that does
   // not fit it comes first, in the middle or near the end, or never (12), and then Python and Java print the same.
   kind('B3.2.2', {
-    id: 'twice', q: 6, land: 2, form: 'Predict', tag: 'the level of detail', keeps: 'the calls, with and without a number', list: range(0, 60),
+    id: 'twice', q: 6, land: 2, form: 'Predict', tag: 'one name, two `def`s', keeps: 'the calls, with and without a number', list: range(0, 60),
     make: function (r, item) {
       var number = item % 2 === 0, round = Math.floor(item / 2), plan = ['gpbp', 'ggpbp', 'bpgp', 'gpgp', 'gpgpbp', 'gpbgp', 'ggbpgp', 'gpgbp', 'bgpp', 'ggpgp'][round % 10].replace('pp', 'p');
       var m = r.pick(['plain', 'claw', 'chair', 'mini']), o = machine(m), who = m === 'plain' ? 'm' : m, last = null;

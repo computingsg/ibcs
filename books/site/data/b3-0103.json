@@ -486,7 +486,13 @@
          "l": "the attribute that counts the row's coins",
          "a": [
           "sessions",
-          "chair.sessions"
+          "chair.sessions",
+          "thesessionsattribute",
+          "sessionsattribute",
+          "theattributesessions",
+          "thestaticattributesessions",
+          "self.sessions",
+          "chair1.sessions"
          ],
          "d": "Chair.sessions",
          "t": [
@@ -1040,6 +1046,14 @@
            "say": "That name needs a class method. Which name does the worked example write in front?"
           },
           {
+           "v": "class",
+           "say": "Yes, the class. Type its name."
+          },
+          {
+           "v": "the class",
+           "say": "Yes, the class. Type its name."
+          },
+          {
            "v": "sessions",
            "say": "That is the attribute. Which name goes in front of it, before the dot?"
           }
@@ -1292,7 +1306,8 @@
          "l": "Python: in front of `= 0`",
          "a": [
           "Chair.sessions",
-          "Chair.sessions=0"
+          "Chair.sessions=0",
+          "Chair.sessions="
          ],
          "d": "Chair.sessions",
          "code": true,
@@ -1479,7 +1494,14 @@
           "minutes",
           "sessions",
           "chair.minutes",
-          "chair.sessions"
+          "chair.sessions",
+          "minutesandsessions",
+          "sessionsandminutes",
+          "minutesorsessions",
+          "minutes,sessions",
+          "sessions,minutes",
+          "chair.minutesandchair.sessions",
+          "chair.sessionsandchair.minutes"
          ],
          "d": "minutes or sessions",
          "t": [
@@ -1586,7 +1608,9 @@
           "int timeLeft(){",
           "int timeLeft()",
           "public int timeLeft(){",
-          "public int timeLeft()"
+          "public int timeLeft()",
+          "int timeLeft(){}",
+          "public int timeLeft(){}"
          ],
          "d": "int timeLeft() {",
          "code": true,
@@ -1947,7 +1971,22 @@
           "issued",
           "collected",
           "madesofar",
-          "madeinall"
+          "madeinall",
+          "madeintotal",
+          "madealtogether",
+          "createdintotal",
+          "createdsofar",
+          "instantiated",
+          "constructed",
+          "produced",
+          "made,notheld",
+          "made(notheld)",
+          "madeuptonow",
+          "madebefore",
+          "made,evenifletgo",
+          "initialised",
+          "initialized",
+          "printed"
          ],
          "d": "made",
          "t": [
@@ -2041,7 +2080,7 @@
        "f": [
         {
          "k": "num",
-         "l": "dollars that both gantries charge",
+         "l": "dollars that both zones charge",
          "a": 3,
          "t": [
           {
@@ -2082,7 +2121,7 @@
          "t": [
           {
            "v": 0,
-           "say": "Part (a) shows what a static `charge` does to two gantries that should differ."
+           "say": "Part (a) shows what a static `charge` does to two zones that should differ."
           }
          ]
         },
@@ -2091,7 +2130,7 @@
          "l": "the objects of this class are",
          "o": [
           "cars",
-          "gantries",
+          "zones",
           "roads"
          ],
          "a": [
@@ -2100,22 +2139,22 @@
          "t": [
           {
            "v": 0,
-           "say": "The class is `Gantry`. What is one object of it?"
+           "say": "The class is `Zone`. What is one object of it?"
           },
           {
            "v": 2,
-           "say": "The class is `Gantry`. What is one object of it?"
+           "say": "The class is `Zone`. What is one object of it?"
           }
          ]
         }
        ]
       },
       {
-       "pt": "**The test.** The test asks whether each object needs its own copy, and each gantry does: its charge differs from the next gantry's. So `charge` is an instance attribute."
+       "pt": "**The test.** The test asks whether each object needs its own copy, and each zone does: its charge differs from the next zone's. So `charge` is an instance attribute."
       }
      ],
      "p": "b",
-     "why": "\"The same for every car\" is about one gantry."
+     "why": "\"The same for every car\" is about one zone."
     }
    ],
    "tag": "the borderline case",
@@ -2146,7 +2185,11 @@
           "limit",
           "inside",
           "turn.limit",
-          "turn.inside"
+          "turn.inside",
+          "limitandinside",
+          "insideandlimit",
+          "limitorinside",
+          "limit,inside"
          ],
          "d": "LIMIT or inside",
          "t": [
@@ -2605,7 +2648,7 @@
    "m": 0,
    "mk": [
     {
-     "pt": "A static method has no `self` or `this`, so it cannot use `left`. It can use static members only."
+     "pt": "A static method has no `self` or `this`, so it knows no chair whose `left` it could use. On its own it can use static members only."
     }
    ]
   }
@@ -2627,7 +2670,10 @@
          "k": "text",
          "l": "Python took `sessions` for a ... variable",
          "a": [
-          "local"
+          "local",
+          "alocal",
+          "localvariable",
+          "alocalvariable"
          ],
          "d": "local",
          "t": [
@@ -2919,5 +2965,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["chairs",1],["cart",8],["notice",2],["count",4],["before",5],["back",9],["whose",10]]
 }

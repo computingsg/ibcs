@@ -1,4 +1,4 @@
-"""The second answer to a fresh question whose answer is typed SQL (site/fresh.js, K.SQL). For tools/fresh/<flat>.py.
+"""The second answer to a fresh question whose answer is typed SQL (K.SQL of site/fresh.js). For tools/fresh/<flat>.py.
 
     from sql_rows import rows
     def spares(spec):

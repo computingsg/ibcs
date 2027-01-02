@@ -60,7 +60,7 @@
 
      To be sure that no two households bring the same dish, you compare the dishes two at a time: dish 0 with dish 1, dish 0 with dish 2, and so on.
 
-     (a) How many pairs can 8 dishes make? \ (b) Next year 80 households sign up. That is 10 times as many dishes. About how many times as many pairs?],
+     (a) How many pairs can 8 dishes make? \ (b) Next year 16 households sign up. That is twice as many dishes. About how many times as many pairs?],
     { v(1.5mm); sheet }),
   side: {
     v(3.5mm)
@@ -72,7 +72,7 @@
         [(a)], [pairs], blank(w: 13mm),
         [(b)], [times as many], blank(w: 13mm))
       v(-1pt)
-      text(size: 8.2pt, fill: soft-ink)[Come back after question 4.]
+      text(size: 8.2pt, fill: soft-ink)[Come back after the table.]
     })
   })
 
@@ -124,7 +124,7 @@ From 32 dishes to 64, job C grows about #blank(w: 10mm) times.
 #sec([Die die must know], [three facts and one test])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
-    ([Count the worst case.], [Big O describes the most steps that n items can ever need.]),
+    ([Count the worst case], [if no other case is named: the most steps that n items can need.]),
     ([Keep what grows fastest.], [½#n2 − ½n is O(#n2), and 7n + 12 is O(n). Drop the rest.]),
     ([Growth, not seconds.], [Big O says how the work grows with n, not how long one run takes.]),
   ).map(((a, b)) => block(width: 100%, height: 15.2mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.6pt); #set par(leading: 0.55em); *#a* #b]))
@@ -138,7 +138,7 @@ From 32 dishes to 64, job C grows about #blank(w: 10mm) times.
     ..([O(1)], [O(log n)], [O(n)], [O(n log n)], [O(#n2)], [O(#two-n)]).map(x => table.cell(fill: pale, text(weight: 700, size: 9.4pt, x))),
     [its name], [constant], [logarithmic], [linear], [log-linear], [quadratic], [exponential],
     [when n doubles, the steps], [stay the same], [go up by a fixed amount], [double], [a little more than double], [grow 4 times], [are squared],
-    [seen in], [job A], [question 1, loop 2], [job B], [question 9], [job C], [question 10])
+    [seen in], [job A], [a loop of question 1], [job B], [question 9], [job C], [question 10])
 }
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
@@ -164,7 +164,7 @@ From 32 dishes to 64, job C grows about #blank(w: 10mm) times.
 
 #page-end()
 #Q(3, parts: true)[
-  An earlier `has_repeat` began its inner loop at 0 (`range(n)` in Python, `int j = 0` in Java). When `i` and `j` were the same dish, that turn did nothing. The one on the last page begins at `i + 1`. Take 5 dishes with no repeat. For each version, shade one square for every turn of the inner loop, in row `i` and column `j`. Shade the turns that do nothing too.
+  An earlier `has_repeat` began its inner loop at 0 (`range(n)` in Python, `int j = 0` in Java). When `i` and `j` were the same dish, that turn did nothing. The one of job C begins at `i + 1`. Take 5 dishes with no repeat. For each version, shade one square for every turn of the inner loop, in row `i` and column `j`. Shade the turns that do nothing too.
   #v(0.5mm)
   #grid(columns: (auto, auto, 1fr), column-gutter: 6mm, align: (left + top, left + top, left + top),
     shade-grid(5, [before: from 0]),
@@ -172,7 +172,7 @@ From 32 dishes to 64, job C grows about #blank(w: 10mm) times.
     {
       v(2.5mm)
       part("a", m: 1)[Turns for 5 dishes: #blank(w: 11mm) before, #blank(w: 11mm) now.]
-      part("b", m: 1)[For 100 dishes the turns are #num(D.grid.at("100").at(0)) and #num(D.grid.at("100").at(1)). \ For 200 dishes: #blank(w: 17mm) and #blank(w: 17mm).]
+      part("b", m: 1)[For 20 dishes the turns are #num(D.grid.at("20").at(0)) and #num(D.grid.at("20").at(1)). \ For 40 dishes: #blank(w: 17mm) and #blank(w: 17mm).]
       part("c", m: 1)[The loop now does about half the work. Is its Big O better? Give your reason. #ln(1)]
     })
 ]
@@ -216,7 +216,7 @@ Questions 4 to 8 count the worst case.
 
 #page-end()
 #Q(8)[
-  Each graph shows steps against n. Translate: under each graph, write its Big O and one job from this flat that grows like it. Graph 1 is done for you.
+  Each graph shows steps against n. Translate: under each graph, write its Big O and one job or loop of this flat that grows like it. Graph 1 is done for you.
   #v(0.6mm)
   #grid(columns: (1fr, 1fr, 1fr, 1fr), row-gutter: 1.2mm, align: center,
     plot([GRAPH 1], x => 0.92 * x),
@@ -285,7 +285,7 @@ Turn one dial of question 6: change the 12, or let the number of flats on a floo
       text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(5mm)
     notice([Relak one corner], turn: 0.8deg, fill: c.tint)[
-      A yong tau foo stall has 20 items. Each one is in your bowl or not, so there are #two-n bowls with n = 20: 1,048,576 of them. At one bowl a day, trying them all takes more than 2,800 years.
+      A yong tau foo stall has 20 items. Each one is in your bowl or not, so there are #two-n bowls, with n = 20. At one bowl a day, trying them all takes more than 2,800 years.
     ]
   })
 

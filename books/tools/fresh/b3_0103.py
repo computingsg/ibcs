@@ -146,7 +146,7 @@ CASES = {
     'The table by the door may be booked for 60 minutes at a time, and the other tables for 30.': (60, 30),
     'The club grows moss in glass jars, as small gardens. All the jars are watered on the same day, once in 14 days.': (14, 14),
     'The club grows small gardens in glass jars. The jars with ferns get water every 7 days, and those with a cactus every 30 days.': (7, 30),
-    'In every study pod of the library, the lamp goes off 5 minutes after the last movement. The library set this once for all.': (5, 5),
+    'In every study pod of the library, the lamp goes off 5 minutes after the last movement. The library set this once, for all the pods.': (5, 5),
     'In a study pod the lamp goes off by itself. Each person who sits down sets the minutes for that pod.': ('what this person set', 'what that person set'),
     'At the ice rink, a pair of skates costs the same to hire in every size. On Mondays all the pairs cost less.': ('the price', 'the price'),
     'At the ice rink, hockey skates cost $2 more to hire than figure skates, in every size.': ('the price and $2', 'the price'),

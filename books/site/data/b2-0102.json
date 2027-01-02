@@ -108,14 +108,15 @@
         "6:12"
        ],
        "d": "6:12",
+       "code": true,
        "t": [
         {
          "v": "6:11",
-         "say": "A slice stops before its end. To take position 11 too, the end is 12."
+         "say": "A slice stops before its end. The last character of the unit is missing."
         },
         {
          "v": "7:12",
-         "say": "The `#` belongs to the unit. It is at position 6."
+         "say": "The `#` belongs to the unit. Does your slice take it?"
         },
         {
          "v": "6,12",
@@ -135,7 +136,7 @@
        "t": [
         {
          "v": "liftb",
-         "say": "The slice has an end, 18. It takes 18 − 14 = 4 characters."
+         "say": "The slice stops before position 18. Is the b taken?"
         },
         {
          "v": "lif",
@@ -150,11 +151,11 @@
        "t": [
         {
          "v": 26,
-         "say": "That is the last position. The length is one more, because positions start at 0."
+         "say": "That is the last position, and positions start at 0."
         },
         {
          "v": 28,
-         "say": "This line is one character shorter than the line of 07:05."
+         "say": "That is the length of the line of 07:05. Count this one on its own ruler."
         }
        ]
       }
@@ -177,7 +178,7 @@
    ],
    "parts": [
     {
-     "say": "The two slices beside the example",
+     "say": "The two slices after the example",
      "m": 1,
      "mk": [
       {
@@ -186,13 +187,15 @@
          "k": "text",
          "l": "`line[6:11]` gives",
          "a": [
-          "#04-0"
+          "#04-0",
+          "\"#04-0\"",
+          "'#04-0'"
          ],
          "d": "#04-0",
          "t": [
           {
            "v": "#04-02",
-           "say": "A slice stops before its end. Position 11, the last 2, is not taken."
+           "say": "A slice stops before its end. Is position 11 taken?"
           },
           {
            "v": "04-02",
@@ -207,7 +210,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Count them: 11 − 6."
+           "say": "Count the characters in your answer beside it."
           }
          ]
         },
@@ -215,7 +218,9 @@
          "k": "text",
          "l": "`line[7:12]` gives",
          "a": [
-          "04-02"
+          "04-02",
+          "\"04-02\"",
+          "'04-02'"
          ],
          "d": "04-02",
          "t": [
@@ -236,13 +241,14 @@
          "t": [
           {
            "v": 6,
-           "say": "Count them: 12 − 7."
+           "say": "Count the characters in your answer beside it."
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "why": "Both take 5 characters. Moving the end loses the last character, and moving the start loses the first.",
      "can": [
       1
@@ -258,7 +264,9 @@
          "k": "text",
          "l": "`line[14:22]` gives",
          "a": [
-          "slippers"
+          "slippers",
+          "\"slippers\"",
+          "'slippers'"
          ],
          "d": "Slippers",
          "t": [
@@ -268,7 +276,7 @@
           },
           {
            "v": "slipper",
-           "say": "The slice takes positions 14 to 21, and the last s is at position 21."
+           "say": "The slice takes positions 14 to 21. What is at position 21?"
           }
          ]
         },
@@ -279,7 +287,7 @@
          "t": [
           {
            "v": 9,
-           "say": "Count them: 22 − 14."
+           "say": "Count the characters in your answer beside it."
           }
          ]
         },
@@ -287,13 +295,15 @@
          "k": "text",
          "l": "`line[23:]` gives",
          "a": [
-          "gone!"
+          "gone!",
+          "\"gone!\"",
+          "'gone!'"
          ],
          "d": "gone!",
          "t": [
           {
            "v": "gone",
-           "say": "The `!` is a character too, and a slice with no end runs to the end of the line."
+           "say": "A slice with no end runs to the end of the line."
           }
          ]
         },
@@ -304,19 +314,20 @@
          "t": [
           {
            "v": 4,
-           "say": "The `!` is a character too."
+           "say": "A slice with no end runs to the end of the line. Count again."
           }
          ]
         }
        ]
       }
      ],
+     "p": "b",
      "can": [
       1
      ]
     },
     {
-     "say": "Two characters that are easy to miss",
+     "say": "What stands after the unit",
      "m": 1,
      "mk": [
       {
@@ -336,7 +347,7 @@
          "t": [
           {
            "v": 0,
-           "say": "The slice takes two positions, 12 and 13. At position 13 there is a space."
+           "say": "The slice takes positions 12 and 13. What does a grey box stand for?"
           }
          ]
         },
@@ -347,13 +358,14 @@
          "t": [
           {
            "v": 1,
-           "say": "A space is a character too."
+           "say": "Count the characters in your answer beside it."
           }
          ]
         }
        ]
       }
      ],
+     "p": "c",
      "can": [
       0
      ]
@@ -386,7 +398,7 @@
          "t": [
           {
            "v": 7,
-           "say": "Count from 0. The `#` is at position 6."
+           "say": "The first position is 0, not 1."
           }
          ]
         },
@@ -397,11 +409,11 @@
          "t": [
           {
            "v": 12,
-           "say": "`find` gives the first match from the left. The first colon is inside the time."
+           "say": "`find` gives the first match from the left. Is there a colon before that one?"
           },
           {
            "v": 3,
-           "say": "Count from 0. The first colon is at position 2."
+           "say": "The first position is 0, not 1."
           }
          ]
         },
@@ -412,11 +424,11 @@
          "t": [
           {
            "v": 2,
-           "say": "At position 2 the colon has a 0 after it, not a space."
+           "say": "That colon has no space after it."
           },
           {
            "v": 13,
-           "say": "`find` gives the position where the match starts. The colon is at 12, and its space is at 13."
+           "say": "`find` gives the position where the match starts, and this match starts with the colon."
           }
          ]
         }
@@ -431,7 +443,7 @@
          "t": [
           {
            "v": 21,
-           "say": "A capital S and a small s are different characters. The capital S starts the message."
+           "say": "A capital S and a small s are different characters."
           }
          ]
         },
@@ -442,7 +454,7 @@
          "t": [
           {
            "v": 14,
-           "say": "A capital S and a small s are different characters. The first small s ends the word Slippers."
+           "say": "A capital S and a small s are different characters."
           }
          ]
         },
@@ -453,11 +465,11 @@
          "t": [
           {
            "v": 0,
-           "say": "Position 0 is the first character. When there is no match, `find` gives −1."
+           "say": "Position 0 is the first character. What does `find` give when there is no match? Note 1 of the second example says it."
           },
           {
            "v": 28,
-           "say": "When there is no match, `find` gives −1."
+           "say": "What does `find` give when there is no match? Note 1 of the second example says it."
           }
          ]
         }
@@ -510,11 +522,11 @@
          "t": [
           {
            "v": 13,
-           "say": "This unit has six characters, so the colon is at position 12."
+           "say": "That is the position in the line from #10-123. This line has its own ruler."
           },
           {
            "v": 2,
-           "say": "Line 2 looks for a colon with a space after it. The colon at position 2 has a 0 after it."
+           "say": "Line 2 looks for a colon with a space after it. That colon has a 0 after it."
           }
          ]
         },
@@ -530,17 +542,18 @@
          "t": [
           {
            "v": "02-06",
-           "say": "The slice starts at position 6, where the `#` is."
+           "say": "The slice starts at position 6. What is there?"
           },
           {
            "v": "#02-06:",
-           "say": "A slice stops before its end. The colon at position 12 is not taken."
+           "say": "A slice stops before its end. Is the colon taken?"
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "can": [
       1
      ]
@@ -613,13 +626,14 @@
           },
           {
            "v": "floor 2",
-           "say": "`floor` is the text `02`, with its 0."
+           "say": "Line 6 joins `\"floor \"` and the value of `floor`, as it is."
           }
          ]
         }
        ]
       }
      ],
+     "p": "b",
      "can": [
       1,
       2
@@ -642,11 +656,11 @@
          "t": [
           {
            "v": "07:09 #02-06: Check the lift.",
-           "say": "`replace` gives back a new string, and line 7 prints that new string: the unit is now the label."
+           "say": "Line 7 prints the string that `replace` gives back. What stands in the place of the unit there?"
           },
           {
            "v": "floor 02: Check the lift.",
-           "say": "`replace` changes only the piece that matches the unit. The time stays."
+           "say": "`replace` changes only the piece that it looks for. What stood in front of it?"
           }
          ]
         },
@@ -661,7 +675,7 @@
          "t": [
           {
            "v": "Check the lift.",
-           "say": "`upper` gives back the message in capital letters, and line 8 prints that."
+           "say": "Line 8 prints the string that `upper` gives back. What does `upper` do to each letter?"
           },
           {
            "v": "07:09 FLOOR 02: CHECK THE LIFT.",
@@ -672,6 +686,7 @@
        ]
       }
      ],
+     "p": "c",
      "can": [
       2
      ]
@@ -703,7 +718,7 @@
          "t": [
           {
            "v": 0,
-           "say": "Position 0 is the first character. When there is no match, `find` gives −1."
+           "say": "Position 0 is the first character. What does `find` give when there is no match? Note 1 of the second example says it."
           },
           {
            "v": 12,
@@ -711,7 +726,7 @@
           },
           {
            "v": 2,
-           "say": "Line 2 looks for a colon with a space after it. The colon at position 2 has a 1 after it."
+           "say": "Line 2 looks for a colon with a space after it. That colon has a 1 after it."
           }
          ]
         }
@@ -721,7 +736,7 @@
      "p": "a"
     },
     {
-     "say": "The slice `line[6:-1]`",
+     "say": "Line 3, with this `cut`",
      "m": 1,
      "mk": [
       {
@@ -739,15 +754,15 @@
          "t": [
           {
            "v": "#02-06",
-           "say": "There is no marker, so `cut` is −1 and the slice is `line[6:-1]`. It runs to just before the last character."
+           "say": "For that, `cut` must be 12. What is it here?"
           },
           {
            "v": "#02-06 left the chat",
-           "say": "A slice stops before its end. With −1 as the end, the last character is left out."
+           "say": "A slice stops before its end. Is the last character taken?"
           },
           {
            "v": "t",
-           "say": "`line[6:-1]` is a slice, not one position. It runs from position 6 to just before the last character."
+           "say": "Line 3 is a slice, not one position. It starts at position 6."
           }
          ]
         }
@@ -767,7 +782,7 @@
      "p": "c"
     }
    ],
-   "tag": "edge case",
+   "tag": "the line",
    "keeps": "the eight lines of the method"
   },
   {
@@ -824,6 +839,7 @@
           "floor=unit[:3]"
          ],
          "d": "floor = unit[0:3]",
+         "code": true,
          "t": [
           {
            "v": "floor=unit[1:3]",
@@ -862,11 +878,11 @@
          "t": [
           {
            "v": "07:05 floor 04: Slippers gone!",
-           "say": "That is what the right program prints. The faulty line takes the `#` too."
+           "say": "That is what the program printed before the change. Use the line of part (b)."
           },
           {
            "v": "07:05 floor #0: Slippers gone!",
-           "say": "The faulty slice still takes three characters: positions 0, 1 and 2 of the unit."
+           "say": "How many characters does the faulty slice take?"
           }
          ]
         }
@@ -911,11 +927,11 @@
          "t": [
           {
            "v": 3,
-           "say": "`substring` gives a string and needs a start and an end. One position gives one `char`."
+           "say": "One position is given, and one character is wanted."
           },
           {
            "v": 2,
-           "say": "`indexOf` looks for a piece of text and gives its position. Here the position is known."
+           "say": "Here the position is known, and the character is wanted."
           }
          ]
         },
@@ -934,7 +950,7 @@
          "t": [
           {
            "v": 0,
-           "say": "`charAt` takes one position and gives one character."
+           "say": "Two positions are given, and a piece of text is wanted."
           }
          ]
         },
@@ -953,11 +969,11 @@
          "t": [
           {
            "v": 1,
-           "say": "`contains` answers true or false. `find` gives a position."
+           "say": "`find` gives a position. Which of the four words gives a position too?"
           },
           {
            "v": 0,
-           "say": "`charAt` takes a position and gives a character. This goes the other way."
+           "say": "Here the character is known, and its position is wanted."
           }
          ]
         }
@@ -980,7 +996,7 @@
          "t": [
           {
            "v": 2,
-           "say": "`indexOf` gives a position. `in` answers true or false."
+           "say": "`in` answers true or false. Which of the four words does that too?"
           }
          ]
         },
@@ -991,6 +1007,7 @@
           "line.length()-1"
          ],
          "d": "line.length() - 1",
+         "code": true,
          "t": [
           {
            "v": "-1",
@@ -998,7 +1015,7 @@
           },
           {
            "v": "line.length()",
-           "say": "The last position is one less than the length, because positions start at 0."
+           "say": "Positions start at 0, so that is one place past the last character."
           },
           {
            "v": "len(line)-1",
@@ -1060,15 +1077,15 @@
          "t": [
           {
            "v": "NOT ME.",
-           "say": "Line 2 makes a new string in capital letters, but no variable keeps it. `message` still holds the first string."
+           "say": "Does any variable keep the string that line 2 makes?"
           },
           {
            "v": "NOT US.",
-           "say": "Lines 2 and 3 each make a new string, and neither is kept."
+           "say": "Does any variable keep the strings that lines 2 and 3 make?"
           },
           {
            "v": "Not us.",
-           "say": "Line 3 makes a new string, but no variable keeps it."
+           "say": "Does any variable keep the string that line 3 makes?"
           }
          ]
         }
@@ -1097,25 +1114,41 @@
          "k": "text",
          "l": "line 2",
          "a": [
-          "message=message.upper()"
+          "message=message.upper()",
+          "message=\"Not me.\".upper()",
+          "message='Not me.'.upper()",
+          "message=str.upper(message)"
          ],
          "d": "message = message.upper()",
+         "code": true,
          "t": [
           {
            "v": "message.upper()",
-           "say": "That is line 2 as it stands. The new string must be kept: give it to `message`."
+           "say": "That is line 2 as it stands. It makes the new string, and nothing keeps it."
           },
           {
            "v": "message=upper(message)",
            "say": "`upper` is a method of the string, so it comes after a dot: `message.upper()`."
           },
           {
-           "v": "message=\"notme.\"",
+           "v": "message=\"NOT ME.\"",
            "say": "That works for this one message. Use `upper`, so that it works for any message."
           },
           {
-           "v": "message=message.touppercase()",
+           "v": "message=message.toUpperCase()",
            "say": "That is the Java word. In Python it is `upper`."
+          },
+          {
+           "v": "message=message.toUpperCase();",
+           "say": "That is the Java word. In Python it is `upper`, and the line needs no semicolon."
+          },
+          {
+           "v": "message=message.upper",
+           "say": "A call needs its brackets: `()`."
+          },
+          {
+           "v": "print(message.upper())",
+           "say": "That prints the new string, and `message` still holds the first one."
           }
          ]
         }
@@ -1162,7 +1195,7 @@
          "t": [
           {
            "v": 12,
-           "say": "At position 12 the u has a t after it, not `=`."
+           "say": "That u has no `=` after it."
           },
           {
            "v": 34,
@@ -1224,7 +1257,7 @@
          "t": [
           {
            "v": "computing.sg/",
-           "say": "A slice stops before its end. Position 20, the `/`, is not taken."
+           "say": "A slice stops before its end. Is position 20 taken?"
           },
           {
            "v": "/computing.sg",
@@ -1308,7 +1341,7 @@
          "t": [
           {
            "v": "a1-034",
-           "say": "Way 1 joins five pieces: `A1`, `-0`, `3`, `0` and `4`."
+           "say": "Way 1 joins five pieces. One of them is missing here."
           }
          ]
         },
@@ -1369,42 +1402,70 @@
          "k": "num",
          "l": "`moon`: the start",
          "a": 0,
+         "lo": 0,
+         "hi": 0,
+         "d": "0 (−8 is right too)",
          "t": [
           {
            "v": 1,
-           "say": "Count from 0. The m is at position 0."
+           "say": "That is the first o. Where does the count start?"
           }
+         ],
+         "also": [
+          [
+           -8,
+           -8
+          ]
          ]
         },
         {
          "k": "num",
          "l": "`moon`: the end",
          "a": 4,
+         "lo": 4,
+         "hi": 4,
+         "d": "4 (−4 is right too)",
          "t": [
           {
            "v": 3,
-           "say": "A slice stops before its end. To take positions 0 to 3, the end is 4."
+           "say": "A slice stops before its end. With 3 as its end, the n is not taken."
           }
+         ],
+         "also": [
+          [
+           -4,
+           -4
+          ]
          ]
         },
         {
          "k": "num",
          "l": "`cake`: the start",
          "a": 4,
+         "lo": 4,
+         "hi": 4,
+         "d": "4 (−4 is right too)",
          "t": [
           {
            "v": 5,
-           "say": "Count from 0. The c is at position 4."
+           "say": "That is the a. The c is missing."
           },
           {
            "v": 3,
-           "say": "Position 3 is the n."
+           "say": "That is the n."
           }
+         ],
+         "also": [
+          [
+           -4,
+           -4
+          ]
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "can": [
       1
      ]
@@ -1419,26 +1480,44 @@
          "k": "num",
          "l": "`on`: the start",
          "a": 2,
+         "lo": 2,
+         "hi": 2,
+         "d": "2 (−6 is right too)",
          "t": [
           {
            "v": 1,
-           "say": "Position 1 is the first o. The word `on` starts at the second o."
+           "say": "That is the first o. Which o has the n after it?"
           },
           {
            "v": 3,
-           "say": "Position 3 is the n."
+           "say": "That is the n. The o is missing."
           }
+         ],
+         "also": [
+          [
+           -6,
+           -6
+          ]
          ]
         },
         {
          "k": "num",
          "l": "`on`: the end",
          "a": 4,
+         "lo": 4,
+         "hi": 4,
+         "d": "4 (−4 is right too)",
          "t": [
           {
            "v": 3,
-           "say": "A slice stops before its end. To take position 3, the end is 4."
+           "say": "A slice stops before its end. With 3 as its end, the n is not taken."
           }
+         ],
+         "also": [
+          [
+           -4,
+           -4
+          ]
          ]
         },
         {
@@ -1451,11 +1530,11 @@
          "t": [
           {
            "v": 7,
-           "say": "Count from 0: m, o, o, n, c, a, k. Position 7 is the e."
+           "say": "That is the letter after the k."
           },
           {
            "v": 5,
-           "say": "Position 5 is the a."
+           "say": "That is the letter in front of the k."
           }
          ],
          "also": [
@@ -1468,6 +1547,7 @@
        ]
       }
      ],
+     "p": "b",
      "can": [
       1
      ]
@@ -1482,15 +1562,24 @@
          "k": "num",
          "l": "`make`: the gap",
          "a": 5,
+         "lo": 5,
+         "hi": 5,
+         "d": "5 (−3 is right too)",
          "t": [
           {
            "v": 6,
-           "say": "`word[6:]` is `ke`. The a is at position 5."
+           "say": "That gives `mke`."
           },
           {
            "v": 4,
-           "say": "`word[4:]` is `cake`, so that would give `mcake`."
+           "say": "That gives `mcake`."
           }
+         ],
+         "also": [
+          [
+           -3,
+           -3
+          ]
          ]
         },
         {
@@ -1503,7 +1592,7 @@
          "t": [
           {
            "v": 5,
-           "say": "Position 5 is the a. The c is at position 4."
+           "say": "Then the word starts with an a."
           }
          ],
          "also": [
@@ -1523,7 +1612,7 @@
          "t": [
           {
            "v": 7,
-           "say": "Position 7 is the e. The k is at position 6."
+           "say": "Then the word ends with an e."
           }
          ],
          "also": [
@@ -1536,6 +1625,7 @@
        ]
       }
      ],
+     "p": "c",
      "why": "`word[0] + word[5:]` is m and `ake`. `word[4] + word[1:3] + word[6]` is c, `oo` and k.",
      "can": [
       0
@@ -1593,7 +1683,7 @@
           },
           {
            "v": 13,
-           "say": "Count the space and the `!` too: Slippers gone! has 14 characters."
+           "say": "Count the space and the `!` too."
           },
           {
            "v": 2,
@@ -1657,7 +1747,7 @@
           },
           {
            "v": "#10-123 x12",
-           "say": "Found them! has 11 characters, with its space and its `!`."
+           "say": "Count the characters of this message again, with its space and its `!`."
           },
           {
            "v": "#10-123x11",
@@ -1686,7 +1776,7 @@
          "t": [
           {
            "v": 0,
-           "say": "When there is no match, `find` gives −1, not 0."
+           "say": "Position 0 is the first character. What does `find` give when there is no match? Note 1 of the second example says it."
           },
           {
            "v": 12,
@@ -1933,6 +2023,7 @@
           "str()"
          ],
          "d": "str(9)",
+         "code": true,
          "t": [
           {
            "v": "int",
@@ -1974,7 +2065,7 @@
          "t": [
           {
            "v": 6,
-           "say": "Position 6 is the seventh character: it looks at positions 0 to 6."
+           "say": "That is the position. How many characters stand there and in front of it?"
           },
           {
            "v": 28,
@@ -1996,5 +2087,6 @@
    "page": 15,
    "parts": []
   }
- ]
+ ],
+ "kinds": [["slice",1],["find",2],["bot",3],["nomark",4],["keep",7],["gostan",10]]
 }

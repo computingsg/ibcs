@@ -217,7 +217,7 @@ def java_headers(line):
     for word in ('', 'public '):
         head = f"{word}{back} {name}({', '.join(f'{t} {n}' for n, t in goes_in)})"
         assert line_of_java(head + ' {') == line, head
-        out += [head + ' {', head]
+        out += [head + ' {', head, head + ' {}']
     return out
 
 
@@ -228,12 +228,12 @@ def line_of_java(header):
 
 
 def python_headers(line):
-    """Each way to write the Python header of a line. Each one is run, and the method says what it takes."""
+    """Each way to write the Python header of a line: with the name as Python writes it, or as the box prints it. Each one
+    is run, and the method says what it takes."""
     name, goes_in, back = parts_of(line)
-    spelled = re.sub('[A-Z]', lambda m: '_' + m.group().lower(), name)
-    assert uml_model.camel(spelled) == name
     out = []
-    for hints, told in itertools.product((False, True) if goes_in else (False,), (False, True)):
+    for spelled, hints, told in itertools.product(dict.fromkeys((re.sub('[A-Z]', lambda m: '_' + m.group().lower(), name), name)), (False, True) if goes_in else (False,), (False, True)):
+        assert uml_model.camel(spelled) == name
         inside = ['self'] + [n + (': ' + PYTHON[t].__name__ if hints else '') for n, t in goes_in]
         head = f"def {spelled}({', '.join(inside)})" + (f" -> {PYTHON[back].__name__ if PYTHON[back] else 'None'}" if told else '')
         space = {}

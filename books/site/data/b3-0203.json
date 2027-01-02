@@ -718,14 +718,14 @@
      "rule": "One mark for the five cells of `m.insert_coin()` and `m.get_label()`, and one for the three cells of `m.press()`."
     },
     {
-     "say": "How often lines of `Machine` run in the whole round",
+     "say": "How often the `press()` and the constructor of `Machine` ran",
      "m": 2,
      "mk": [
       {
        "f": [
         {
          "k": "num",
-         "l": "times that lines of `Machine` run for the call `m.press()`",
+         "l": "in the whole round, times that the `press()` of `Machine` itself ran",
          "a": 0,
          "t": [
           {
@@ -744,20 +744,20 @@
        "f": [
         {
          "k": "num",
-         "l": "times that the constructor of `Machine` runs",
+         "l": "while the three machines were built, times that the constructor of `Machine` ran",
          "a": 3,
          "t": [
           {
            "v": 0,
-           "say": "No plain machine is built, true. What does the first line of the constructor of each kind call?"
+           "say": "No plain machine was built, true. What does the first line of the constructor of each kind call?"
           },
           {
            "v": 1,
-           "say": "That constructor runs once for each object whose own constructor calls it. Which constructors of the round do that?"
+           "say": "That constructor runs once for each object whose own constructor calls it. Which of the three constructors do that?"
           },
           {
            "v": 4,
-           "say": "Each object runs that constructor once, when it is built. Does the round build a plain machine too?"
+           "say": "Each object runs that constructor once, when it is built. Was a plain machine built too?"
           }
          ]
         }
@@ -765,7 +765,7 @@
       }
      ],
      "p": "b",
-     "why": "No lines of `Machine` run for `press()`: it has none in Java and only `pass` in Python, and no kind calls it. Each kind's constructor calls the constructor of `Machine` once."
+     "why": "No kind calls the `press()` of `Machine`: it has no lines in Java, and only `pass` in Python. Each kind's constructor calls the constructor of `Machine` once. In their own `press()`, the claw and the chair do call `get_coins()`, which is another method of `Machine`."
     }
    ],
    "tag": "the object that `m` names",
@@ -963,6 +963,22 @@
           {
            "v": "1,None",
            "say": "Nearly. What does `print` put between two values?"
+          },
+          {
+           "v": "1 none",
+           "say": "Nearly. Look at the capital letters: how does Python write that word?"
+          },
+          {
+           "v": "1 NONE",
+           "say": "Nearly. Look at the capital letters: how does Python write that word?"
+          },
+          {
+           "v": "1 null",
+           "say": "That is the word of Java. Which word does Python have for it?"
+          },
+          {
+           "v": "\"1 None\"",
+           "say": "Nearly. `print` shows no quotes."
           },
           {
            "v": "0 None",
@@ -1414,7 +1430,9 @@
           "abstract class MoneyBox{",
           "abstract class MoneyBox",
           "public abstract class MoneyBox{",
-          "public abstract class MoneyBox"
+          "public abstract class MoneyBox",
+          "abstract public class MoneyBox{",
+          "abstract public class MoneyBox"
          ],
          "d": "abstract class MoneyBox {",
          "code": true,
@@ -1464,7 +1482,9 @@
          "a": [
           "public abstract int open();",
           "abstract public int open();",
-          "abstract int open();"
+          "abstract int open();",
+          "protected abstract int open();",
+          "abstract protected int open();"
          ],
          "d": "public abstract int open();",
          "code": true,
@@ -1579,6 +1599,10 @@
           {
            "v": "Override",
            "say": "Nearly. The line starts with a sign."
+          },
+          {
+           "v": "@override",
+           "say": "Nearly. In Java a capital letter and a small one are two letters."
           },
           {
            "v": "@Overrides",
@@ -2338,5 +2362,6 @@
    ]
   }
  ],
- "hl": true
+ "hl": true,
+ "kinds": [["calls",3],["lines",2],["left",4],["mark",5],["message",6],["button",7],["typed",8]]
 }

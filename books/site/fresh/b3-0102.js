@@ -76,7 +76,7 @@
       p.jv.push('System.out.println(a.coins + " " + a.tickets);');
       var prints = longBoxes(seen.map(function (s, k) {
         var wrong = refused(s)
-          ? [[s.grams + ' g', s.before.paid ? 'A coin is waiting at this line. `weigh` tests one thing more before it gives a ticket.' : k ? 'Has a coin gone in since the last ticket came out? Follow `paid` down to this line.' : 'Has a coin gone in before this line?'],
+          ? [[s.grams + ' g', s.before.paid ? 'A coin is waiting at this line. `weigh` tests one more thing before it gives a ticket.' : k ? 'Has a coin gone in since the last ticket came out? Follow `paid` down to this line.' : 'Has a coin gone in before this line?'],
             ['none', 'The method always hands back some text: read its two `return` lines.']]
           : [['No ticket', 'Follow `paid` down to this line, and count the tickets on the roll.']];
         seen.forEach(function (o) { if (o !== s) wrong.push([o.grams + ' g', 'That is the weight of another line. Which number does this line hand in?']); });
@@ -363,11 +363,15 @@
   var GIVES = { int: 'it gives back a whole number', String: 'it gives back some text', boolean: 'it gives back true or false', 'void': 'it gives nothing back' };
   function takes(m) { return TAKES[m.params.map(function (x) { return x[1]; }).join(',')]; }
   function javaHead(m, type, names) { return (type == null ? m.type : type) + ' ' + m.name + '(' + m.params.map(names || function (x) { return x[1] + ' ' + x[0]; }).join(', ') + ')'; }
-  function pythonHead(m, hinted, back) { return 'def ' + snake(m.name) + '(' + ['self'].concat(m.params.map(function (x) { return x[0] + (hinted ? ': ' + PYTHON_TYPE[x[1]] : ''); })).join(', ') + ')' + (back ? ' -> ' + PYTHON_TYPE[m.type] : ''); }
-  function javaForms(m) { return [javaHead(m) + ' {', javaHead(m), 'public ' + javaHead(m) + ' {', 'public ' + javaHead(m)]; }
+  function pythonHead(m, hinted, back, name) { return 'def ' + (name || snake(m.name)) + '(' + ['self'].concat(m.params.map(function (x) { return x[0] + (hinted ? ': ' + PYTHON_TYPE[x[1]] : ''); })).join(', ') + ')' + (back ? ' -> ' + PYTHON_TYPE[m.type] : ''); }
+  function javaForms(m) { return [javaHead(m) + ' {', javaHead(m), javaHead(m) + ' {}', 'public ' + javaHead(m) + ' {', 'public ' + javaHead(m), 'public ' + javaHead(m) + ' {}']; }
+  // the name stands as Python writes it, or as the box prints it
   function pythonForms(m) {
     var out = [];
-    [false, true].forEach(function (hinted) { if (hinted && !m.params.length) return; [false, true].forEach(function (back) { out.push(pythonHead(m, hinted, back) + ':', pythonHead(m, hinted, back)); }); });
+    [snake(m.name), m.name].forEach(function (name, i) {
+      if (i && name === snake(name)) return;
+      [false, true].forEach(function (hinted) { if (hinted && !m.params.length) return; [false, true].forEach(function (back) { out.push(pythonHead(m, hinted, back, name) + ':', pythonHead(m, hinted, back, name)); }); });
+    });
     return out;
   }
   // slips in a Java header. each stands with its brace and without
@@ -389,9 +393,11 @@
   }
   function pythonSlips(m) {
     var out = [], sn = snake(m.name), names = m.params.map(function (x) { return x[0]; }), put = function (head, say) { out.push([head + ':', say], [head, say]); };
-    put('def ' + sn + '(' + names.join(', ') + ')', 'A method of a Python class takes `self` first.');
-    if (names.length) put('def ' + sn + '(self)', 'The box shows what goes in. In Python it stands after `self`.');
-    if (sn !== m.name) put('def ' + m.name + '(' + ['self'].concat(names).join(', ') + ')', 'Python writes a name of two words with an underscore, as `insert_coin` in the worked example.');
+    (sn === m.name ? [sn] : [sn, m.name]).forEach(function (name) {
+      put('def ' + name + '(' + names.join(', ') + ')', 'A method of a Python class takes `self` first.');
+      if (names.length) put('def ' + name + '(self)', 'The box shows what goes in. In Python it stands after `self`.');
+    });
+    if (sn !== m.name) put('def ' + m.name.toLowerCase() + '(' + ['self'].concat(names).join(', ') + ')', 'Nearly. Copy the name as the box prints it, or write it with an underscore, as `insert_coin` in the worked example.');
     if (names.length) put('def ' + sn + '(self, ' + m.params.map(function (x) { return x[1] + ' ' + x[0]; }).join(', ') + ')', 'Python writes no type before a name. The box keeps the types.');
     return out;
   }
@@ -419,7 +425,7 @@
           UML(set.slice(0, 2).map(function (m) { return { k: 'line', m: drawn(m) }; }))
         ],
         parts: [
-          part('The header of each method, in your language', heads.map(function (f) { return [f]; }), { why: 'Python: `self` first, no types, and names with an underscore. Java: the type that comes back first, then the name, then each parameter with its type. A missing colon or brace costs no mark.' }),
+          part('The header of each method, in your language', heads.map(function (f) { return [f]; }), { why: 'Python: `self` first, and no types. The name as the box prints it earns the mark too. Java: the type that comes back first, then the name, then each parameter with its type. A missing colon or brace costs no mark.' }),
           part('The line of the box for a third method. Its Java header is `' + javaHead(back) + ' {`', [[typedMember('its line of the box', back, { type: 'The Java header starts with the type that comes back. Read it again.', into: function (x) { return 'The Java header gives a type for `' + x + '`. Read it again.'; }, sign: 'This Java header has no keyword in front. Which sign do these pages draw for that?' })]]),
           part('Who tells this about `' + about.name + '`: its line in the box, or only its code?', [says.map(function (x) {
             return pick(x, ['the box', 'only the code'], x === about.code ? 'only the code' : 'the box', [x === about.code ? ['the box', 'A box shows names and types. Which of them says this?'] : ['only the code', 'Read its line again: what stands in the brackets, and what stands after them?']]);

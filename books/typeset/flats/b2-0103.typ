@@ -48,7 +48,7 @@
 #opener(
   before: (("B2.1.1", [data types]), ("B2.3.3", [loops])),
   story: [The site crashes a calculator, in lesson B2.1.3.],
-  agak: [After the festive visits, a boy of seven types what was in each packet into a file, one packet on a line. A program will add the lines.
+  agak: [After the festive visits, a boy of seven has some packets with money in them. He types each amount into a file, one packet on a line. A program will add the lines.
 
     #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + top, left + top),
       sheet(D.file),
@@ -102,7 +102,7 @@ The boy changes line 3 of the file to `20`, and runs both programs again.
   ..(
     (1, [A failed line jumps.], [When line 6 fails, the rest of the `try` is skipped. Line 7 does not run for that line of the file.]),
     (2, [The type must match.], [#k("except ValueError") catches a `ValueError` only. Another type still stops the program.]),
-    (3, [`finally` always runs.], [After a good line, after a bad line, and even when the program is about to stop.]),
+    (3, [`finally` always runs.], [After a good line, and after a bad line. Question 5 shows one more case.]),
   ).map(((n, a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #num(n)*#a* #b]))
 #v(-0.6mm)
 #text(size: 9.4pt)[The program says 24, and the boy got \$54. Only `skipped 3` warns him that the total is not complete.]
@@ -110,11 +110,11 @@ The boy changes line 3 of the file to `20`, and runs both programs again.
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1)[
-  Write what each call gives. Where `int` cannot read the text, write VE for `ValueError`.
+  Write what each call gives, or VE where it raises a `ValueError`. One mark for each letter.
   #v(-0.8mm)
-  #grid(columns: (auto, 14mm, auto, 14mm, auto, 14mm), column-gutter: 2mm, row-gutter: 1mm, align: left + bottom,
-    k("int(\" 20 \")"), blank(w: 12mm), k("int(\"2 0\")"), blank(w: 12mm), k("int(\"020\")"), blank(w: 12mm),
-    k("int(\"20.50\")"), blank(w: 12mm), k("int(\"-5\")"), blank(w: 12mm), k("int(\"1,000\")"), blank(w: 12mm))
+  #grid(columns: (4.6mm, auto, 16mm, 4.6mm, auto, 16mm, 4.6mm, auto, 14mm), column-gutter: 1.6mm, row-gutter: 1mm, align: left + bottom,
+    [(a)], k("int(\" 20 \")"), blank(w: 12mm), [(b)], k("int(\"020\")"), blank(w: 12mm), [(c)], k("int(\"-5\")"), blank(w: 12mm),
+    [], k("int(\"2 0\")"), blank(w: 12mm), [], k("int(\"20.50\")"), blank(w: 12mm), [], k("int(\"1,000\")"), blank(w: 12mm))
 ]
 #Q(2, parts: true)[
   Four things go wrong for the program that adds the packets. Each is an unexpected *input*, an unavailable *resource*, or an error in the *logic* of the program.
@@ -145,7 +145,7 @@ The boy changes line 3 of the file to `20`, and runs both programs again.
       [The last line prints #blank(w: 34mm)]
     })
   #part("a", m: 2)[Fill in the table and the last line.]
-  #part("b", m: 1)[Which line raises no exception, and is surely wrong? What should the program test? #ln(1)]
+  #part("b", m: 1)[Which line of the file is wrong but raises no exception? What must the program test? #ln(1)]
 ]
 
 #page-end()
@@ -159,7 +159,7 @@ Questions 4 to 7 change the Python of the second worked example. The file is the
     listing(D.py_outside, lang: "python", size: 7.6pt),
     {
       part("a", m: 1)[The program prints #blank(w: 22mm).]
-      part("b", m: 1)[#blank(w: 10mm) lines of the file are never read.]
+      part("b", m: 1)[The loop never reaches #blank(w: 10mm) lines of the file.]
       part("c", m: 1)[When is this place for the `try` the better one? #ln(2)]
     })
 ]
@@ -200,7 +200,7 @@ Questions 4 to 7 change the Python of the second worked example. The file is the
 #page-end()
 #land(3)
 #Q(8)[
-  A tin of sweets waits for the children who visit. Trace the program three times, and write what the screen shows.
+  A tin of sweets waits for the children who visit. Trace the program three times, and write what the screen shows. One mark for each letter.
   #v(0.3mm)
   #grid(columns: (70mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     listing(D.py_sweets, lang: "python", size: 7.6pt),
@@ -208,11 +208,11 @@ Questions 4 to 7 change the Python of the second worked example. The file is the
       set text(size: 9pt)
       grid(columns: (1fr, 1fr, 1fr), column-gutter: 3.5mm, align: left + top,
         ..(
-          ([RUN 1], [as it is printed]),
-          ([RUN 2], [line 2 is #k("children = 0")]),
-          ([RUN 3], [line 2 is #k("children = \"five\""), and line 5 raises a `TypeError`]),
-        ).map(((a, b)) => {
-          cond(a, weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)
+          ([a], [RUN 1], [as it is printed]),
+          ([b], [RUN 2], [line 2 is #k("children = 0")]),
+          ([c], [RUN 3], [line 2 is #k("children = \"five\""), and line 5 raises a `TypeError`]),
+        ).map(((n, a, b)) => {
+          [(#n) #h(0.6mm) #cond(a, weight: 700, size: 7.6pt, fill: c.deep, track: 0.08em)]
           linebreak()
           box(height: 12.6mm, align(top, { set par(leading: 0.45em); text(size: 8.4pt, b) }))
           ln(4)
@@ -266,11 +266,11 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
 
 #sec([Knock next door], [other points of view], note: [The same idea looks different from each flat. Knock on at least two doors.])
 #K(3)[Test the second worked example at its edges. (a) The file is empty: #k("lines = []"). What does the screen show? (b) Write a file of three lines that ends with a total of 0 and #k("skipped 3").][#ln(2)]
-#K(4)[The boy sees 24 and #k("skipped 3"). He got \$54. Does the program work for him? Zhng what the `except` part prints, so that he can fix the file himself.][#ln(2)]
+#K(4)[The boy sees 24 and #k("skipped 3"). He got \$54. Does the program work for him? Zhng the `except` part: what should it print, so that he can fix the file himself?][#ln(2)]
 
 #page-end()
 #sec([Knock next door], [one more door])
-#K(5)[A bank takes bookings for festive notes online. One night's file has 5,000 bookings, and about 1 line in 100 cannot be read. The boss says: "Leave the handler out. When the program stops, somebody fixes the line and runs it again." Can or not? About how many times must somebody fix and run?][#ln(2)]
+#K(5)[Before the festive season, a bank takes bookings for new banknotes online. One night's file has 5,000 bookings, and about 1 line in 100 cannot be read. The boss says: "Leave the handler out. When the program stops, somebody fixes the line and runs it again." Can or not? About how many times must somebody fix and run?][#ln(2)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
 #chute([After the `except` part runs, the program goes back and finishes the `try`.], [#k("except ValueError:") catches every exception.], [The `finally` part runs only when an exception was raised.])
@@ -315,7 +315,7 @@ Turn the dial of question 3: write a file of four lines, with one line that the 
       + Homework: Landing 2, marked on the site.
       + Lesson: Landing 3 in pairs, two doors, then Landing 4 in 14 minutes.
     ]
-    kp([Play it out], [before question 3])[Six pupils hold the six lines of the boy's file on cards. One pupil is the program, and walks along the row with the total on a small board. At a card that `int` cannot read, the class calls out the name of the exception. The program steps to the `except` corner, adds 1 to `skipped`, and may not go back. After every card, good or bad, it touches the `finally` wall and says the total.]
+    kp([Play it out], [before question 3])[Six pupils hold the six lines of the boy's file on cards. One pupil is the program, and walks along the row with the total on a small board. At a card that `int` cannot read, the class calls out the name of the exception. The program steps to the `except` corner, adds 1 to `skipped`, and may not go back to that card. After every card, good or bad, it touches the `finally` wall and says the total.]
     kp([Two speeds], [same flat])[*More time:* trace the second worked example aloud for the boy's file, with a finger on lines 6, 7, 9 and 11. \ *Flying:* in Java, #k("new Scanner(new File(\"packets.txt\"))") does not compile until the program catches `FileNotFoundException` or declares it. Why might a language insist on a handler?]
     kp([Sources], [for the facts])[#F.map.facts.map(x => x.source).join([ \ ])]
   })

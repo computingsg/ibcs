@@ -82,7 +82,7 @@ def all_pairs(n):
     return full, later
 
 
-grid = {str(n): all_pairs(n) for n in (5, 100, 200)}
+grid = {str(n): all_pairs(n) for n in (5, 20, 40)}
 assert grid['5'] == (25, 10)
 
 

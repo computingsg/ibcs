@@ -653,10 +653,24 @@
           "nothing",
           "none",
           "void",
-          "novalue"
+          "novalue",
+          "nothingatall",
+          "novalues",
+          "novalueatall",
+          "nothing(none)",
+          "none(nothing)",
+          "nothing,none",
+          "void(nothing)",
+          "nothing(void)",
+          "noreturnvalue",
+          "-"
          ],
          "d": "nothing",
          "t": [
+          {
+           "v": "null",
+           "say": "`null` would be a value. What comes back when a method has no `return` line?"
+          },
           {
            "v": "180",
            "say": "Read the method: does it have a `return` line?"
@@ -711,10 +725,24 @@
           "nothing",
           "none",
           "void",
-          "novalue"
+          "novalue",
+          "nothingatall",
+          "novalues",
+          "novalueatall",
+          "nothing(none)",
+          "none(nothing)",
+          "nothing,none",
+          "void(nothing)",
+          "nothing(void)",
+          "noreturnvalue",
+          "-"
          ],
          "d": "nothing",
          "t": [
+          {
+           "v": "null",
+           "say": "`null` would be a value. What comes back when a method has no `return` line?"
+          },
           {
            "v": "60",
            "say": "Read the method: does it have a `return` line?"
@@ -770,7 +798,11 @@
          "k": "text",
          "l": "`pony.is_running()`: it hands back",
          "a": [
-          "true"
+          "true",
+          "abooleantrue",
+          "booleantrue",
+          "thevaluetrue",
+          "truevalue"
          ],
          "d": "True (true in Java)",
          "t": [
@@ -868,7 +900,9 @@
           "pony.left",
           "print(pony.left)",
           "System.out.println(pony.left);",
-          "System.out.println(pony.left)"
+          "System.out.println(pony.left)",
+          "pony.left;",
+          "print(pony.left);"
          ],
          "d": "pony.left",
          "code": true,
@@ -1018,7 +1052,13 @@
          "k": "text",
          "l": "before the dot they name the",
          "a": [
-          "class"
+          "class",
+          "theclass",
+          "classname",
+          "nameoftheclass",
+          "classitself",
+          "classride",
+          "rideclass"
          ],
          "d": "class",
          "t": [
@@ -1046,7 +1086,15 @@
          "l": "where there must stand an",
          "a": [
           "object",
-          "instance"
+          "instance",
+          "anobject",
+          "objectname",
+          "object'sname",
+          "objectsname",
+          "objectofride",
+          "objectoftheclass",
+          "objectitself",
+          "objectoftheclassride"
          ],
          "d": "object",
          "t": [
@@ -1109,6 +1157,10 @@
            "say": "The line has a space between its two numbers, and no comma."
           },
           {
+           "v": "90, 2",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
            "v": "90 1",
            "say": "Both coins go in. Count the calls of `insert_coin`."
           },
@@ -1138,6 +1190,10 @@
           },
           {
            "v": "80,2",
+           "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "80, 2",
            "say": "The line has a space between its two numbers, and no comma."
           },
           {
@@ -1347,7 +1403,11 @@
           "Ride(String tune,int seconds,int coins){",
           "Ride(String tune,int seconds,int coins)",
           "public Ride(String tune,int seconds,int coins){",
-          "public Ride(String tune,int seconds,int coins)"
+          "public Ride(String tune,int seconds,int coins)",
+          "Ride(String tune,int seconds,int coins){}",
+          "public Ride(String tune,int seconds,int coins){}",
+          "def __init__(self,tune:str,seconds:int,coins:int):",
+          "def __init__(self,tune:str,seconds:int,coins:int)"
          ],
          "d": "Python: def __init__(self, tune, seconds, coins): · Java: Ride(String tune, int seconds, int coins) {",
          "code": true,
@@ -1458,7 +1518,7 @@
           }
          ],
          "w": "wide",
-         "in": "ppjjjj",
+         "in": "ppjjjjjjpp",
          "prog": "ride"
         }
        ]
@@ -1663,10 +1723,23 @@
           "nothing",
           "none",
           "void",
-          "novalue"
+          "novalue",
+          "nothingatall",
+          "novalues",
+          "novalueatall",
+          "nothing(none)",
+          "none(nothing)",
+          "nothing,none",
+          "void(nothing)",
+          "nothing(void)",
+          "noreturnvalue"
          ],
          "d": "nothing",
          "t": [
+          {
+           "v": "null",
+           "say": "`null` would be a value, and the constructor has no `return` line at all. What does it hand back?"
+          },
           {
            "v": "self",
            "say": "That is what the classmate tried, and both languages refuse it. The constructor only fills the new object in. What does it hand back, then?"
@@ -1730,7 +1803,17 @@
           "boat",
           "theboat",
           "bumboat",
-          "thebumboat"
+          "thebumboat",
+          "boatobject",
+          "theboatobject",
+          "theobjectboat",
+          "theobjectthatboatholds",
+          "theobjectthatthenameboatholds",
+          "theobjectofboat",
+          "theboatride",
+          "theboatitself",
+          "boatitself",
+          "thebumboatobject"
          ],
          "d": "boat",
          "t": [
@@ -1798,7 +1881,16 @@
           "dot",
           ".",
           "fullstop",
-          "period"
+          "period",
+          "thedot",
+          "adot",
+          "point",
+          "thepoint",
+          "thefullstop",
+          "afullstop",
+          "dot(.)",
+          "dotsign",
+          "dotinthecall"
          ],
          "d": "dot",
          "t": [
@@ -1872,7 +1964,9 @@
          "a": [
           "self.left=self.left+self.seconds",
           "self.left+=self.seconds",
-          "self.left=self.seconds+self.left"
+          "self.left=self.seconds+self.left",
+          "self.left=self.left+self.seconds;",
+          "self.left+=self.seconds;"
          ],
          "d": "self.left = self.left + self.seconds",
          "code": true,
@@ -1923,7 +2017,12 @@
          "k": "text",
          "l": "the kind of name",
          "a": [
-          "local"
+          "local",
+          "alocal",
+          "localvariable",
+          "alocalvariable",
+          "localname",
+          "alocalname"
          ],
          "d": "local",
          "t": [
@@ -2206,6 +2305,10 @@
           {
            "v": "5,4",
            "say": "The line has a space between its two numbers, and no comma."
+          },
+          {
+           "v": "5, 4",
+           "say": "The line has a space between its two numbers, and no comma."
           }
          ],
          "w": "long"
@@ -2244,7 +2347,26 @@
           "oneobject",
           "theverysameobject",
           "oneandthesameobject",
-          "sameobject"
+          "sameobject",
+          "thesameinstance",
+          "sameinstance",
+          "oneandthesameinstance",
+          "thesamereference",
+          "samereference",
+          "thesameaddress",
+          "thesamememoryaddress",
+          "thesameplaceinmemory",
+          "thesamelocationinmemory",
+          "thesamememorylocation",
+          "thesameobjectinmemory",
+          "thesamesingleobject",
+          "exactlythesameobject",
+          "theexactsameobject",
+          "thesameoneobject",
+          "referencestothesameobject",
+          "areferencetothesameobject",
+          "thesamething",
+          "thesameone"
          ],
          "d": "the same object",
          "t": [
@@ -2748,7 +2870,29 @@
           "oneobject",
           "thesamepail",
           "onepail",
-          "theredpail"
+          "theredpail",
+          "sameobject",
+          "samepail",
+          "redpail",
+          "red'spail",
+          "thebrother'spail",
+          "brother'spail",
+          "hispail",
+          "thesamepailobject",
+          "oneandthesamepail",
+          "oneandthesameobject",
+          "theverysameobject",
+          "theverysamepail",
+          "exactlythesameobject",
+          "thesameredpail",
+          "thesamething",
+          "thesameone",
+          "thesameinstance",
+          "theredpailobject",
+          "thepailofred",
+          "theobjectofred",
+          "theobjectthatredholds",
+          "thesamereference"
          ],
          "d": "the same object",
          "t": [
@@ -2864,7 +3008,10 @@
           "if(ride.isRunning()){",
           "if(ride.isRunning())",
           "if(ride.isRunning()==true){",
-          "if(ride.isRunning()==true)"
+          "if(ride.isRunning()==true)",
+          "if ride.is_running()is True:",
+          "if ride.is_running()is True",
+          "if(ride.is_running()):"
          ],
          "d": "Python: if ride.is_running(): · Java: if (ride.isRunning()) {",
          "code": true,
@@ -2911,19 +3058,19 @@
           },
           {
            "v": "if ride.left>0:",
-           "say": "That works. The question asks for `is_running()`: let the ride answer for itself."
+           "say": "That works. The question asks for `is_running()`: ask the ride itself."
           },
           {
            "v": "if ride.left>0",
-           "say": "That works. The question asks for `is_running()`: let the ride answer for itself."
+           "say": "That works. The question asks for `is_running()`: ask the ride itself."
           },
           {
            "v": "if(ride.left>0){",
-           "say": "That works. The question asks for `isRunning()`: let the ride answer for itself."
+           "say": "That works. The question asks for `isRunning()`: ask the ride itself."
           },
           {
            "v": "if(ride.left>0)",
-           "say": "That works. The question asks for `isRunning()`: let the ride answer for itself."
+           "say": "That works. The question asks for `isRunning()`: ask the ride itself."
           },
           {
            "v": "if(ride.is_running()){",
@@ -2943,7 +3090,7 @@
           }
          ],
          "w": "wide",
-         "in": "ppppjjjj",
+         "in": "ppppjjjjppp",
          "prog": "loop"
         },
         {
@@ -2955,7 +3102,11 @@
           "total=total+1;",
           "total+=1;",
           "total++;",
-          "total++"
+          "total++",
+          "total=1+total",
+          "total=1+total;",
+          "++total;",
+          "++total"
          ],
          "d": "Python: total = total + 1 · Java: total = total + 1;",
          "code": true,
@@ -3010,7 +3161,7 @@
           }
          ],
          "w": "wide",
-         "in": "bbjjjj",
+         "in": "bbjjjjbjjj",
          "prog": "loop"
         }
        ]
@@ -3058,7 +3209,8 @@
          "k": "text",
          "l": "`best =`",
          "a": [
-          "ride"
+          "ride",
+          "ride;"
          ],
          "d": "ride",
          "code": true,
@@ -3094,7 +3246,10 @@
          "k": "text",
          "l": "`best` and this name hold one object",
          "a": [
-          "pony"
+          "pony",
+          "thepony",
+          "ponyride",
+          "theponyride"
          ],
          "d": "pony",
          "t": [
@@ -3228,7 +3383,16 @@
          "l": "`int months;`",
          "a": [
           "none",
-          "None"
+          "None",
+          "NONE",
+          "\"none\"",
+          "nothing",
+          "Nothing",
+          "no line",
+          "No line",
+          "no line in Python",
+          "not needed",
+          "-"
          ],
          "d": "none",
          "code": true,
@@ -3261,7 +3425,9 @@
          "l": "`Betta(String colour, int months) {`",
          "a": [
           "def __init__(self,colour,months):",
-          "def __init__(self,colour,months)"
+          "def __init__(self,colour,months)",
+          "def __init__(self,colour:str,months:int):",
+          "def __init__(self,colour:str,months:int)"
          ],
          "d": "def __init__(self, colour, months):",
          "code": true,
@@ -3318,7 +3484,9 @@
          "l": "`void grow() {`",
          "a": [
           "def grow(self):",
-          "def grow(self)"
+          "def grow(self)",
+          "def grow(self)->None:",
+          "def grow(self)->None"
          ],
          "d": "def grow(self):",
          "code": true,
@@ -3935,7 +4103,12 @@
          "l": "before the dot there stands no",
          "a": [
           "object",
-          "instance"
+          "instance",
+          "anobject",
+          "rideobject",
+          "realobject",
+          "objectoftheclass",
+          "objectofride"
          ],
          "d": "object",
          "t": [
@@ -3995,7 +4168,47 @@
           "itsargument",
           "theparameter",
           "itsparameter",
-          "thatpassedisnotbelow0"
+          "thatpassedisnotbelow0",
+          "passeditself",
+          "thevalueofpassed",
+          "valueofpassed",
+          "thepassedvalue",
+          "thevaluepassed",
+          "thevaluepassedin",
+          "thenumberpassedin",
+          "thenumberpassed",
+          "thesecondspassed",
+          "thesecondspassedin",
+          "itsinput",
+          "theinput",
+          "input",
+          "inputs",
+          "theinputvalue",
+          "theargumentpassed",
+          "passedfirst",
+          "ifpassedisnegative",
+          "whetherpassedisnegative",
+          "ifpassedispositive",
+          "whetherpassedispositive",
+          "ifpassedisbelow0",
+          "whetherpassedisbelow0",
+          "ifpassedisabove0",
+          "whetherpassedisabove0",
+          "thatpassedisnotnegative",
+          "thatpassedisabove0",
+          "thatpassedisn'tnegative",
+          "ifpassed<0",
+          "passed<0",
+          "passed>0",
+          "passed>=0",
+          "negativenumbers",
+          "negativevalues",
+          "fornegativenumbers",
+          "fornegativevalues",
+          "anegativenumber",
+          "anegativevalue",
+          "fornegativeinput",
+          "negativeinput"
          ],
          "d": "passed",
          "t": [
@@ -4037,7 +4250,11 @@
          "k": "text",
          "l": "the plan of rooms is the",
          "a": [
-          "class"
+          "class",
+          "aclass",
+          "theclass",
+          "classbox",
+          "classdiagram"
          ],
          "d": "class",
          "t": [
@@ -4057,7 +4274,11 @@
          "l": "one flat is an",
          "a": [
           "object",
-          "instance"
+          "instance",
+          "anobject",
+          "aninstance",
+          "objectoftheclass",
+          "instanceoftheclass"
          ],
          "d": "object",
          "t": [
@@ -4080,18 +4301,21 @@
          "k": "text",
          "l": "what fills it is its",
          "a": [
-          "state"
+          "state",
+          "values",
+          "thevalues",
+          "ownvalues",
+          "attributevalues",
+          "valuesofitsattributes",
+          "thevaluesofitsattributes",
+          "data",
+          "itsstate",
+          "statevalues",
+          "contents",
+          "content"
          ],
          "d": "state",
          "t": [
-          {
-           "v": "values",
-           "say": "Yes. This flat has one word for all the values of an object at one moment."
-          },
-          {
-           "v": "data",
-           "say": "Yes. This flat has one word for all the values of an object at one moment."
-          },
           {
            "v": "attributes",
            "say": "The attributes are the same in every flat: twelve rooms. What differs from flat to flat?"
@@ -4130,7 +4354,17 @@
          "a": [
           "plan",
           "class",
-          "drawing"
+          "drawing",
+          "theplan",
+          "aplan",
+          "blueprint",
+          "design",
+          "floorplan",
+          "template",
+          "planofrooms",
+          "sketch",
+          "diagram",
+          "paperplan"
          ],
          "d": "plan",
          "t": [
@@ -4213,7 +4447,11 @@
           "Ride(String tune,int seconds){",
           "Ride(String tune,int seconds)",
           "public Ride(String tune,int seconds){",
-          "public Ride(String tune,int seconds)"
+          "public Ride(String tune,int seconds)",
+          "Ride(String tune,int seconds){}",
+          "public Ride(String tune,int seconds){}",
+          "def __init__(self,tune:str,seconds:int):",
+          "def __init__(self,tune:str,seconds:int)"
          ],
          "d": "Python: def __init__(self, tune, seconds): · Java: Ride(String tune, int seconds) {",
          "code": true,
@@ -4458,7 +4696,10 @@
          "k": "text",
          "l": "the kind of key",
          "a": [
-          "primary"
+          "primary",
+          "aprimary",
+          "primarykey",
+          "theprimary"
          ],
          "d": "primary",
          "t": [
@@ -4513,7 +4754,51 @@
           "file",
           "disk",
           "database",
-          "thedisk"
+          "thedisk",
+          "atextfile",
+          "textfile",
+          "thefile",
+          "files",
+          "acsvfile",
+          "csvfile",
+          "harddisk",
+          "aharddisk",
+          "theharddisk",
+          "harddrive",
+          "aharddrive",
+          "theharddrive",
+          "hdd",
+          "anhdd",
+          "ssd",
+          "anssd",
+          "thessd",
+          "asolidstatedrive",
+          "solidstatedrive",
+          "thecloud",
+          "cloud",
+          "cloudstorage",
+          "usbstick",
+          "ausbstick",
+          "ausbdrive",
+          "usbdrive",
+          "flashdrive",
+          "aflashdrive",
+          "flashmemory",
+          "thedatabase",
+          "adatabasetable",
+          "nonvolatilememory",
+          "non-volatilememory",
+          "nonvolatilestorage",
+          "non-volatilestorage",
+          "permanentstorage",
+          "externalstorage",
+          "persistentstorage",
+          "astoragedevice",
+          "storagedevice",
+          "storage",
+          "asecondarystoragedevice",
+          "afileondisk",
+          "afileonthedisk"
          ],
          "d": "a file (secondary storage)",
          "t": [
@@ -4524,6 +4809,10 @@
           {
            "v": "memory",
            "say": "The main memory forgets when the power goes. Which kind of store keeps what is written to it?"
+          },
+          {
+           "v": "rom",
+           "say": "A program cannot write its takings to ROM. Which kind of store can it write to?"
           }
          ],
          "w": "long"
@@ -4548,7 +4837,10 @@
        "k": "text",
        "l": "in Java the pony calls itself",
        "a": [
-        "this"
+        "this",
+        "\"this\"",
+        "'this'",
+        "this."
        ],
        "d": "this",
        "t": [
@@ -4577,5 +4869,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["rides",1],["order",4],["boxes",5],["noself",8],["moves",10],["fish",9],["pails",11],["row",12]]
 }

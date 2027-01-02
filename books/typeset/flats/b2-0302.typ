@@ -78,7 +78,7 @@
 #opener(
   before: (("B2.1.1", [variables]), ("B2.3.1", [sequence])),
   story: [The site prices cinema tickets by age, card and day, in lesson B2.3.2.],
-  agak: [Once a year, pupils take a fitness test with six stations. One station is sit-ups: as many as you can in one minute. A table turns the count into a grade from A to E. Each age has its own table, and so have girls and boys. This flat uses the table for boys aged 16.
+  agak: [Pupils take a fitness test with six stations. One station is sit-ups: as many as you can in one minute. A table turns the count into a grade from A to E. Each age has two tables, one for girls and one for boys. This flat uses the table for boys aged 16.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -104,11 +104,11 @@ A boy does #D.count sit-ups. The table is a ruler with five cuts, and the progra
 #tint-note([Your turn])[Another boy does 36 sit-ups. The program asks #blank(w: 9mm) tests, and prints #blank(w: 9mm) #blank(w: 9mm).]
 
 #page-end()
-#sec([Die die must know], [three facts and five words], note: [The numbers are the ones beside the listings.])
+#sec([Die die must know], [three facts and six phrases], note: [The numbers are the ones beside the listings.])
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     (1, [The first true test wins.], [Its branch runs, and every test below it is skipped.]),
-    (2, [A test leans on the tests above.], [#k("situps >= 40") is asked only when #k("situps > 42") was false.]),
+    (2, [A test depends on the tests above it.], [#k("situps >= 40") is asked only when #k("situps > 42") was false.]),
     (3, [`else` has no test.], [It takes every count that is left: 30, and 0, and −7 too.]),
   ).map(((n, a, b)) => block(width: 100%, height: 15.4mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #num(n)*#a* #b]))
 #block(width: 100%, above: 0.8em, below: 0.7em, {
@@ -150,7 +150,7 @@ A boy does #D.count sit-ups. The table is a ruler with five cuts, and the progra
 #Q(3, parts: true)[
   The gecko changes every `elif` to `if`, in four places. In Java it takes out each `else` that stands before an `if`. The last `else` stays where it is. The program still runs.
   #part("a", m: 2)[For the best in the school it prints #k("45") #blank(w: 12mm). It also prints #k("38") #blank(w: 12mm) and #k("30") #blank(w: 12mm).]
-  #part("b", m: 1)[Now every `if` is asked. Which true test decides the grade, the first or the last? #blank(w: 18mm)]
+  #part("b", m: 1)[Which true test decides the grade now, the first or the last? #blank(w: 18mm)]
   #part("c", m: 1)[For a count of 45, the printed program asks 1 test. The gecko's program asks #blank(w: 9mm).]
 ]
 
@@ -175,15 +175,15 @@ A boy does #D.count sit-ups. The table is a ruler with five cuts, and the progra
   #block(width: 100%, above: 0.6em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     grid(columns: (1fr, 1fr), column-gutter: 6mm, align: (left + top, left + top),
-      ruled((1fr, 14mm, 16mm), ([to the pull-up bar?], [can], [cannot]), D.pupils.slice(0, 3).map(p => (pupil(p), tick-box, tick-box)).flatten(), row-h: 5.6mm),
-      ruled((1fr, 14mm, 16mm), ([to the pull-up bar?], [can], [cannot]), D.pupils.slice(3).map(p => (pupil(p), tick-box, tick-box)).flatten(), row-h: 5.6mm))
+      ruled((1fr, 14mm, 16mm), ([to the pull-up bar?], [yes], [no]), D.pupils.slice(0, 3).map(p => (pupil(p), tick-box, tick-box)).flatten(), row-h: 5.6mm),
+      ruled((1fr, 14mm, 16mm), ([to the pull-up bar?], [yes], [no]), D.pupils.slice(3).map(p => (pupil(p), tick-box, tick-box)).flatten(), row-h: 5.6mm))
   })
   #part("a", m: 2)[Tick one box for each of the five pupils.]
   #part("b", m: 1)[A classmate writes `or` in place of `and`. How many of the five go to the pull-up bar now? #blank(w: 9mm)]
   #part("c", m: 1)[The other bar's test is #k("not (boy and age >= 15)"). With no brackets: #k("not boy") #blank(w: 12mm) #k("age < 15")]
 ]
 #Q(7, parts: true)[
-  Two programs have the same five lines. In program 2, the last two lines are set in less.
+  Two programs have the same five lines. In program 2, the last two lines are indented less.
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, grid(columns: (55mm, 55mm, 1fr), column-gutter: 4mm, align: (left + top, left + top, left + horizon),
     listing(D.py_nested_a, lang: "python", title: "Program 1", size: 7.2pt),
     listing(D.py_nested_b, lang: "python", title: "Program 2", size: 7.2pt),
@@ -253,7 +253,7 @@ Make a table of four bands for something your class can count in a minute: star 
 ]
 
 #sec([Knock next door], [other points of view], note: [The same test looks different from each flat. Knock on at least two doors.])
-#K(4)[A teacher types 400 for a boy who did 40. What does the program on the first page print? #blank(w: 16mm) #h(1mm) Nobody does 400 sit-ups in a minute. Write a first test that catches a count that cannot be right, and say what the screen should tell the teacher.][#ln(2)]
+#K(4)[A teacher types 400 for a boy who did 40. What does the program of the worked example print? #blank(w: 16mm) #h(1mm) Nobody does 400 sit-ups in a minute. Write a first test that catches a count that cannot be right, and say what the screen should tell the teacher.][#ln(2)]
 #K(6)[A girl of 16 gets an A for more than 30 sit-ups, and a boy of 16 for more than 42. Is a table for each age, for girls and for boys, fairer than one table for all? Give a reason. And a boy with his arm in a cast cannot do pull-ups: the program gives him “none” and 0 points. What should it give?][#ln(2)]
 
 #page-end()
@@ -268,7 +268,7 @@ Make a table of four bands for something your class can count in a minute: star 
     sec([Letterbox], [mail from other flats])
     M("A1.2.3")[An AND gate has two inputs: 1 for “is a boy” and 0 for “is 15 or older”. Its output is #blank(w: 9mm). An OR gate with the same inputs gives #blank(w: 9mm).]
     v(1.2mm)
-    M("B1.1.4")[In a flowchart, each test is a diamond with two ways out. How many diamonds does the chain of the first page need? #blank(w: 9mm)]
+    M("B1.1.4")[In a flowchart, each test is a diamond with two ways out. How many diamonds does the chain of the worked example need? #blank(w: 9mm)]
     v(1.2mm)
     M("B2.1.4")[A tester tries 45, 35 and 12 on the program of question 4. All three grades come out right. Write one count that shows its fault. #blank(w: 12mm)]
     v(1.2mm)
@@ -307,6 +307,6 @@ Make a table of four bands for something your class can count in a minute: star 
       + Lesson: Landing 3 in pairs, two doors, then Landing 4 in 15 minutes.
     ]
     kp([Play it out], [before the listings])[Five pupils stand in a row as the gates, with cards: more than 42, at least 40, 37, 34 and 31. A sixth is the else. A pupil with a count walks along and stops at the first gate that says yes. Then two gates change places, as in question 4: which grade can nobody get?]
-    kp([Two speeds], [same flat])[*More time:* walk three counts through the gates of the first page before question 1. \ *Flying:* in the long chain of question 5, change every #k("elif") to #k("if"). A count of 41 passes the test for B, and yet the program prints #k("41 none"). Find the line that does it. Then write the points of question 11 with #k("match") in Python and #k("switch") in Java.]
+    kp([Two speeds], [same flat])[*More time:* walk three counts through the gates of the worked example before question 1. \ *Flying:* in the long chain of question 5, change every #k("elif") to #k("if"). A count of 41 passes the test for B, and yet the program prints #k("41 none"). Find the line that does it. Then write the points of question 11 with #k("match") in Python and #k("switch") in Java.]
   },
   foot: kp([Sources], [for the facts])[#text(size: 8.6pt, F.map.facts.map(x => x.source).join([ #h(2pt)·#h(2pt) ]))])

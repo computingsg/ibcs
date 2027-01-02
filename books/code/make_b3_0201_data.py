@@ -132,7 +132,7 @@ assert all(sum(row in PY['alone'][kind] for row in shared) == len(shared) for ki
 copies = {'alone': len(KINDS), 'family': sum('def get_label' in row for name in ['Machine'] + KINDS for row in PY['family'][name])}
 assert copies['family'] == 1
 
-# ---------- question 1: three objects, four calls ----------
+# ---------- question 1: three objects, three calls ----------
 MADE = [['plain', 'Machine("M0")'], ['claw', 'Claw("M2", 8)'], ['rocket', 'Ride("M1", "Rasa Sayang", 60)']]
 CALLS = ['insert_coin()', 'press()', 'get_left()']
 made = python_until(family_py + [''] + [f'{name} = {how}' for name, how in MADE])

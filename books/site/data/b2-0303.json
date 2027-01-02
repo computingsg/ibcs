@@ -1253,14 +1253,40 @@
          "l": "the test",
          "a": [
           "made==60",
+          "made==60:",
+          "if made==60",
+          "if made==60:",
           "made>=60",
-          "ifmade==60",
-          "ifmade==60:",
+          "made>=60:",
+          "if made>=60",
+          "if made>=60:",
           "made>59",
+          "made>59:",
+          "if made>59",
+          "if made>59:",
           "60==made",
-          "notmade<60"
+          "60==made:",
+          "if 60==made",
+          "if 60==made:",
+          "60<=made",
+          "60<=made:",
+          "if 60<=made",
+          "if 60<=made:",
+          "not made<60",
+          "not made<60:",
+          "if not made<60",
+          "if not made<60:",
+          "not(made<60)",
+          "not(made<60):",
+          "if not(made<60)",
+          "if not(made<60):",
+          "(made==60)",
+          "if(made==60)",
+          "if(made==60):",
+          "if(made==60){"
          ],
          "d": "made == 60",
+         "code": true,
          "t": [
           {
            "v": "made=60",
@@ -1307,7 +1333,7 @@
    "parts": [
     {
      "say": "Can the body run no times at all?",
-     "m": 3,
+     "m": 2,
      "mk": [
       {
        "f": [
@@ -1401,7 +1427,15 @@
          ]
         }
        ]
-      },
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first three loops, and one for the last two."
+    },
+    {
+     "say": "A value of `orders` for which its loop runs no times",
+     "m": 1,
+     "mk": [
       {
        "f": [
         {
@@ -1409,12 +1443,26 @@
          "l": "`orders =`",
          "a": [
           "[]",
+          "orders=[]",
           "list()",
+          "orders=list()",
           "()",
+          "orders=()",
+          "tuple()",
+          "orders=tuple()",
           "\"\"",
-          "''"
+          "orders=\"\"",
+          "''",
+          "orders=''",
+          "{}",
+          "orders={}",
+          "set()",
+          "orders=set()",
+          "range(0)",
+          "orders=range(0)"
          ],
          "d": "[]",
+         "code": true,
          "t": [
           {
            "v": "x",
@@ -1425,7 +1473,7 @@
            "say": "There is such a value. A list may have nothing in it, and then the loop has nothing to visit."
           },
           {
-           "v": "none",
+           "v": "None",
            "say": "`None` is not a list: Python stops with an error when a loop tries to visit it. Which list has nothing in it?"
           },
           {
@@ -1443,13 +1491,17 @@
           {
            "v": "[\"\"]",
            "say": "That list has one item, an empty string. So the loop runs once."
+          },
+          {
+           "v": "\" \"",
+           "say": "That string has one character, a space. So the loop runs once."
           }
          ]
         }
        ]
       }
      ],
-     "rule": "One mark for the first three loops, one for the last two, and one for the value of `orders`."
+     "p": "b"
     }
    ],
    "tag": "the kind of loop",
@@ -1840,55 +1892,74 @@
          "k": "text",
          "l": "`for tin in range(3):`",
          "a": [
-          "for(inttin=0;tin<3;tin++){",
-          "for(inttin=0;tin<3;tin++)",
-          "for(inttin=0;tin<3;++tin){",
-          "for(inttin=0;tin<3;++tin)",
-          "for(inttin=0;tin<3;tin+=1){",
-          "for(inttin=0;tin<3;tin+=1)",
-          "for(inttin=0;tin<3;tin=tin+1){",
-          "for(inttin=0;tin<3;tin=tin+1)",
-          "for(inttin=0;tin<=2;tin++){",
-          "for(inttin=0;tin<=2;tin++)",
-          "for(inttin=0;tin<=2;++tin){",
-          "for(inttin=0;tin<=2;++tin)",
-          "for(inttin=0;tin<=2;tin+=1){",
-          "for(inttin=0;tin<=2;tin+=1)",
-          "for(inttin=0;tin<=2;tin=tin+1){",
-          "for(inttin=0;tin<=2;tin=tin+1)"
+          "for(int tin=0;tin<3;tin++){",
+          "for(int tin=0;tin<3;tin++)",
+          "for(int tin=0;tin<3;++tin){",
+          "for(int tin=0;tin<3;++tin)",
+          "for(int tin=0;tin<3;tin+=1){",
+          "for(int tin=0;tin<3;tin+=1)",
+          "for(int tin=0;tin<3;tin=tin+1){",
+          "for(int tin=0;tin<3;tin=tin+1)",
+          "for(int tin=0;tin<=2;tin++){",
+          "for(int tin=0;tin<=2;tin++)",
+          "for(int tin=0;tin<=2;++tin){",
+          "for(int tin=0;tin<=2;++tin)",
+          "for(int tin=0;tin<=2;tin+=1){",
+          "for(int tin=0;tin<=2;tin+=1)",
+          "for(int tin=0;tin<=2;tin=tin+1){",
+          "for(int tin=0;tin<=2;tin=tin+1)",
+          "for(int tin=0;tin!=3;tin++){",
+          "for(int tin=0;tin!=3;tin++)",
+          "for(int tin=0;tin!=3;++tin){",
+          "for(int tin=0;tin!=3;++tin)",
+          "for(int tin=0;tin!=3;tin+=1){",
+          "for(int tin=0;tin!=3;tin+=1)",
+          "for(int tin=0;tin!=3;tin=tin+1){",
+          "for(int tin=0;tin!=3;tin=tin+1)",
+          "for(int tin=0;3>tin;tin++){",
+          "for(int tin=0;3>tin;tin++)",
+          "for(int tin=0;3>tin;++tin){",
+          "for(int tin=0;3>tin;++tin)",
+          "for(int tin=0;3>tin;tin+=1){",
+          "for(int tin=0;3>tin;tin+=1)",
+          "for(int tin=0;3>tin;tin=tin+1){",
+          "for(int tin=0;3>tin;tin=tin+1)",
+          "for(var tin=0;tin<3;tin++){",
+          "for(var tin=0;tin<3;tin++)"
          ],
          "d": "for (int tin = 0; tin < 3; tin++) {",
+         "code": true,
          "t": [
           {
-           "v": "for(inttin=1;tin<=3;tin++){",
+           "v": "for(int tin=1;tin<=3;tin++){",
            "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
           },
           {
-           "v": "for(inttin=1;tin<=3;tin++)",
+           "v": "for(int tin=1;tin<=3;tin++)",
            "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
           },
           {
-           "v": "for(inttin=1;tin<4;tin++){",
+           "v": "for(int tin=1;tin<4;tin++){",
            "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
           },
           {
-           "v": "for(inttin=1;tin<4;tin++)",
+           "v": "for(int tin=1;tin<4;tin++)",
            "say": "That makes three passes, but `tin` takes 1, 2 and 3. `range(3)` gives 0, 1 and 2."
           },
           {
-           "v": "for(inttin=0;tin<=3;tin++){",
+           "v": "for(int tin=0;tin<=3;tin++){",
            "say": "That makes four passes: 0, 1, 2 and 3. `range(3)` stops before 3."
           },
           {
-           "v": "for(inttin=0;tin<=3;tin++)",
+           "v": "for(int tin=0;tin<=3;tin++)",
            "say": "That makes four passes: 0, 1, 2 and 3. `range(3)` stops before 3."
           },
           {
-           "v": "for(inttin=1;tin<3;tin++){",
+           "v": "for(int tin=1;tin<3;tin++){",
            "say": "That makes two passes. `range(3)` starts at 0."
           },
           {
-           "v": "for(inttin=1;tin<3;tin++)",
+           "v": "for(int tin=1;tin<3;tin++)",
            "say": "That makes two passes. `range(3)` starts at 0."
           },
           {
@@ -1900,15 +1971,15 @@
            "say": "Java needs the type when the variable is made: `int tin = 0`."
           },
           {
-           "v": "for(inttin=0,tin<3,tin++){",
+           "v": "for(int tin=0,tin<3,tin++){",
            "say": "The three parts of the header are split by semicolons."
           },
           {
-           "v": "for(inttin=0,tin<3,tin++)",
+           "v": "for(int tin=0,tin<3,tin++)",
            "say": "The three parts of the header are split by semicolons."
           },
           {
-           "v": "fortininrange(3):",
+           "v": "for tin in range(3):",
            "say": "That is the Python. Java puts the header in brackets: a start, a test and a step, with semicolons between them."
           }
          ],
@@ -1922,59 +1993,70 @@
          "k": "text",
          "l": "`for second in range(0, 60, 15):`",
          "a": [
-          "for(intsecond=0;second<60;second+=15){",
-          "for(intsecond=0;second<60;second+=15)",
-          "for(intsecond=0;second<60;second=second+15){",
-          "for(intsecond=0;second<60;second=second+15)",
-          "for(intsecond=0;second<=45;second+=15){",
-          "for(intsecond=0;second<=45;second+=15)",
-          "for(intsecond=0;second<=45;second=second+15){",
-          "for(intsecond=0;second<=45;second=second+15)",
-          "for(intsecond=0;second<=59;second+=15){",
-          "for(intsecond=0;second<=59;second+=15)",
-          "for(intsecond=0;second<=59;second=second+15){",
-          "for(intsecond=0;second<=59;second=second+15)"
+          "for(int second=0;second<60;second+=15){",
+          "for(int second=0;second<60;second+=15)",
+          "for(int second=0;second<60;second=second+15){",
+          "for(int second=0;second<60;second=second+15)",
+          "for(int second=0;second<=45;second+=15){",
+          "for(int second=0;second<=45;second+=15)",
+          "for(int second=0;second<=45;second=second+15){",
+          "for(int second=0;second<=45;second=second+15)",
+          "for(int second=0;second<=59;second+=15){",
+          "for(int second=0;second<=59;second+=15)",
+          "for(int second=0;second<=59;second=second+15){",
+          "for(int second=0;second<=59;second=second+15)",
+          "for(int second=0;second!=60;second+=15){",
+          "for(int second=0;second!=60;second+=15)",
+          "for(int second=0;second!=60;second=second+15){",
+          "for(int second=0;second!=60;second=second+15)",
+          "for(int second=0;60>second;second+=15){",
+          "for(int second=0;60>second;second+=15)",
+          "for(int second=0;60>second;second=second+15){",
+          "for(int second=0;60>second;second=second+15)",
+          "for(var second=0;second<60;second+=15){",
+          "for(var second=0;second<60;second+=15)"
          ],
          "d": "for (int second = 0; second < 60; second += 15) {",
+         "code": true,
          "t": [
           {
-           "v": "for(intsecond=0;second<60;second++){",
+           "v": "for(int second=0;second<60;second++){",
            "say": "The step is 15, not 1: `second += 15`."
           },
           {
-           "v": "for(intsecond=0;second<60;second++)",
+           "v": "for(int second=0;second<60;second++)",
            "say": "The step is 15, not 1: `second += 15`."
           },
           {
-           "v": "for(intsecond=0;second<=60;second+=15){",
+           "v": "for(int second=0;second<=60;second+=15){",
            "say": "That makes five passes, because 60 is taken too. `range` stops before 60."
           },
           {
-           "v": "for(intsecond=0;second<=60;second+=15)",
+           "v": "for(int second=0;second<=60;second+=15)",
            "say": "That makes five passes, because 60 is taken too. `range` stops before 60."
           },
           {
-           "v": "for(intsecond=0;second<60;second+15){",
+           "v": "for(int second=0;second<60;second+15){",
            "say": "`second + 15` works a value out and stores nothing. The step must change the variable: `second += 15`."
           },
           {
-           "v": "for(intsecond=0;second<60;second+15)",
+           "v": "for(int second=0;second<60;second+15)",
            "say": "`second + 15` works a value out and stores nothing. The step must change the variable: `second += 15`."
           },
           {
-           "v": "for(intsecond=0;second<60;second=+15){",
+           "v": "for(int second=0;second<60;second=+15){",
            "say": "`=+ 15` stores plus 15 in the variable every time. The step is `+= 15`."
           },
           {
-           "v": "for(intsecond=0;second<60;second=+15)",
+           "v": "for(int second=0;second<60;second=+15)",
            "say": "`=+ 15` stores plus 15 in the variable every time. The step is `+= 15`."
           },
           {
-           "v": "for(intsecond=15;second<60;second+=15){",
+           "v": "for(int second=15;second<60;second+=15){",
            "say": "The count starts at 0."
           },
           {
-           "v": "for(intsecond=15;second<60;second+=15)",
+           "v": "for(int second=15;second<60;second+=15)",
            "say": "The count starts at 0."
           },
           {
@@ -1986,7 +2068,7 @@
            "say": "Java needs the type when the variable is made: `int second = 0`."
           },
           {
-           "v": "forsecondinrange(0,60,15):",
+           "v": "for second in range(0,60,15):",
            "say": "That is the Python. Java puts the header in brackets: a start, a test and a step, with semicolons between them."
           }
          ],
@@ -2000,40 +2082,22 @@
          "k": "text",
          "l": "`for item in plate:`",
          "a": [
-          "for (String item : plate) {",
-          "for (String item : plate){",
-          "for (String item : plate)",
-          "for (String item: plate) {",
-          "for (String item: plate){",
-          "for (String item: plate)",
-          "for (String item :plate) {",
-          "for (String item :plate){",
-          "for (String item :plate)",
-          "for (String item:plate) {",
-          "for (String item:plate){",
-          "for (String item:plate)",
-          "for(String item : plate) {",
-          "for(String item : plate){",
-          "for(String item : plate)",
-          "for(String item: plate) {",
-          "for(String item: plate){",
-          "for(String item: plate)",
-          "for(String item :plate) {",
-          "for(String item :plate){",
-          "for(String item :plate)",
-          "for(String item:plate) {",
           "for(String item:plate){",
-          "for(String item:plate)"
+          "for(String item:plate)",
+          "for(var item:plate){",
+          "for(var item:plate)",
+          "for(final String item:plate){",
+          "for(final String item:plate)"
          ],
          "d": "for (String item : plate) {",
-         "exact": true,
+         "code": true,
          "t": [
           {
-           "v": "for (item : plate) {",
+           "v": "for(item:plate){",
            "say": "Java needs the type of the loop variable: `String item`."
           },
           {
-           "v": "for (String item in plate) {",
+           "v": "for(String item in plate){",
            "say": "Java writes a colon where Python writes `in`."
           },
           {
@@ -2041,15 +2105,15 @@
            "say": "That is the Python. Java puts the header in brackets, with the type of the variable and a colon."
           },
           {
-           "v": "for (int item : plate) {",
+           "v": "for(int item:plate){",
            "say": "`plate` is a list of strings, so each item is a `String`."
           },
           {
-           "v": "for (String item; plate) {",
+           "v": "for(String item;plate){",
            "say": "One colon stands between the variable and the list, not a semicolon."
           },
           {
-           "v": "for (String item = plate) {",
+           "v": "for(String item=plate){",
            "say": "A colon stands between the variable and the list."
           }
          ],
@@ -2815,20 +2879,22 @@
          "k": "text",
          "l": "start",
          "a": [
-          "wafer=1"
+          "wafer=1",
+          "wafer=1;"
          ],
          "d": "wafer = 1",
+         "code": true,
          "t": [
           {
            "v": "wafer=0",
            "say": "The Java header starts the count at 1."
           },
           {
-           "v": "intwafer=1",
+           "v": "int wafer=1",
            "say": "That is Java. Python needs no type."
           },
           {
-           "v": "intwafer=1;",
+           "v": "int wafer=1;",
            "say": "That is Java. Python needs no type."
           }
          ],
@@ -2839,12 +2905,22 @@
          "l": "test: `while` ... `:`",
          "a": [
           "wafer<5",
-          "wafer<=4",
-          "wafer!=5",
           "wafer<5:",
-          "wafer<=4:"
+          "while wafer<5:",
+          "wafer<=4",
+          "wafer<=4:",
+          "while wafer<=4:",
+          "wafer!=5",
+          "wafer!=5:",
+          "while wafer!=5:",
+          "5>wafer",
+          "5>wafer:",
+          "while 5>wafer:",
+          "(wafer<5)",
+          "while(wafer<5):"
          ],
          "d": "wafer < 5",
+         "code": true,
          "t": [
           {
            "v": "wafer<=5",
@@ -2871,10 +2947,17 @@
          "a": [
           "wafer=wafer+1",
           "wafer+=1",
-          "wafer=1+wafer"
+          "wafer=1+wafer",
+          "wafer=wafer+1;",
+          "wafer+=1;"
          ],
          "d": "wafer = wafer + 1",
+         "code": true,
          "t": [
+          {
+           "v": "++wafer",
+           "say": "In Python, `++wafer` changes nothing. Write `wafer = wafer + 1`, or `wafer += 1`."
+          },
           {
            "v": "wafer++",
            "say": "Python has no `++`. Write `wafer = wafer + 1`, or `wafer += 1`."
@@ -2973,14 +3056,15 @@
        "f": [
         {
          "k": "pick",
-         "l": "the listing that is a cycle of cycles",
+         "l": "the worked example that is a cycle of cycles",
          "o": [
-          "the stove with a count",
+          "one bowl, by hand",
+          "the same stove, with a count",
           "the three tins",
           "toast, then look"
          ],
          "a": [
-          1
+          2
          ],
          "t": [
           {
@@ -2988,7 +3072,11 @@
            "say": "That listing has one loop. A cycle of cycles is a loop inside a loop."
           },
           {
-           "v": 2,
+           "v": 1,
+           "say": "That listing has one loop. A cycle of cycles is a loop inside a loop."
+          },
+          {
+           "v": 3,
            "say": "That listing has one loop. A cycle of cycles is a loop inside a loop."
           }
          ]
@@ -2999,7 +3087,7 @@
        "f": [
         {
          "k": "pick",
-         "l": "the part of a `while` loop that the ring of tape lacked",
+         "l": "the part of a `while` loop that a ring of tape lacks",
          "o": [
           "a body",
           "a test",
@@ -3102,7 +3190,7 @@
          "t": [
           {
            "v": 1,
-           "say": "The `print` is not set in, so it runs once, after the loop."
+           "say": "The `print` is not indented, so it runs once, after the loop."
           }
          ]
         }
@@ -3377,13 +3465,14 @@
  ],
  "relak": [
   {
-   "say": "\"While stocks last\": the body of that loop, and the line that says \"broken ones are free\"",
+   "say": "\"While stocks last\": the test of that loop, and its body",
    "m": 0,
    "mk": [
     {
-     "pt": "The body: sell one. The test: is there stock left? \"Broken ones are free\" is the `continue` of question 13: a broken wafer is skipped and not counted."
+     "pt": "**The test:** is there stock left? **The body:** sell one."
     }
    ]
   }
- ]
+ ],
+ "kinds": [["bowl",1],["test",2],["loop",3],["header",4],["line",5],["second",6],["runs",7],["place",8],["stove",9],["java",10],["half",11],["knot",12],["word",13]]
 }

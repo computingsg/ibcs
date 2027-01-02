@@ -231,7 +231,7 @@
       return {
         spec: { prizes: prizes, coins: coins, line: py[line - 1], open: 'claw.' + what + ' = ' + n, plays: q, last: last },
         stem: [
-          P('The gecko is back, and line ' + line + ' is its own. First it meets an open class, as in the earlier flats: `self.' + what + '` in Python, no `private` in Java. There its line is `claw.' + what + ' = ' + n + '`. Then it meets the printed class, with private attributes, and writes the line that you see here.'),
+          P('The gecko is back, and it has added line ' + line + '. First it meets an open class, as in the earlier flats: `self.' + what + '` in Python, no `private` in Java. There its line is `claw.' + what + ' = ' + n + '`. Then it meets the printed class, with private attributes, and writes the line that you see here.'),
           CODE('claw', THE_CLASS),
           both(py, jv, 'The gecko\'s program for the private class', [line], [line])
         ],
@@ -497,11 +497,11 @@
   // code, and one of the forms is the gap: the line of the attribute, the getter's first line, or the line inside the getter
   var MEMBERS = { // class: [Python name, type, first value or null when the constructor is given it, in words, the question to the getter]
     Chair: [['label', 'String', null, 'The constructor takes `label` and keeps it inside.', 'Anybody may ask for the label.'], ['minutes_left', 'int', '0', 'The minutes left stay inside.\nThey start at 0.', 'Anybody may ask how many minutes are left.'],
-      ['sessions', 'int', '0', 'The count of sessions stays inside.\nIt starts at 0.', 'Anybody may ask how many sessions there were.'], ['clean', 'boolean', 'true', 'Whether the chair is clean stays inside.\nIt starts as true.', 'Anybody may ask whether the chair is clean.']],
+      ['sessions', 'int', '0', 'The count of sessions stays inside.\nIt starts at 0.', 'Anybody may ask how many sessions there were.'], ['clean', 'boolean', 'true', 'Only the class knows whether the chair is clean.\nThe value starts as true.', 'Anybody may ask whether the chair is clean.']],
     Ride: [['tune', 'String', null, 'The constructor takes `tune` and keeps it inside.', 'Anybody may ask which tune the ride plays.'], ['seconds', 'int', null, 'The constructor takes `seconds` and keeps it inside.', 'Anybody may ask how many seconds a trip lasts.'],
-      ['trips', 'int', '0', 'The count of trips stays inside.\nIt starts at 0.', 'Anybody may ask how many trips there were.'], ['in_repair', 'boolean', 'false', 'Whether the ride is in repair stays inside.\nIt starts as false.', 'Anybody may ask whether the ride is in repair.']],
+      ['trips', 'int', '0', 'The count of trips stays inside.\nIt starts at 0.', 'Anybody may ask how many trips there were.'], ['in_repair', 'boolean', 'false', 'Only the class knows whether the ride is in repair.\nThe value starts as false.', 'Anybody may ask whether the ride is in repair.']],
     Weigher: [['place', 'String', null, 'The constructor takes `place` and keeps it inside.', 'Anybody may ask where the machine stands.'], ['paper', 'int', null, 'The constructor takes `paper` and keeps it inside.', 'Anybody may ask how much paper there is.'],
-      ['tickets', 'int', '0', 'The count of tickets stays inside.\nIt starts at 0.', 'Anybody may ask how many tickets were printed.'], ['switched_on', 'boolean', 'true', 'Whether the machine is switched on stays inside.\nIt starts as true.', 'Anybody may ask whether the machine is switched on.']]
+      ['tickets', 'int', '0', 'The count of tickets stays inside.\nIt starts at 0.', 'Anybody may ask how many tickets were printed.'], ['switched_on', 'boolean', 'true', 'Only the class knows whether the machine is switched on.\nThe value starts as true.', 'Anybody may ask whether the machine is switched on.']]
   };
   function forms(m) { // every form of one member
     var py = m[0], jv = py.replace(/_(\w)/g, function (x, c) { return c.toUpperCase(); }), big = jv.charAt(0).toUpperCase() + jv.slice(1), bool = m[1] === 'boolean', v = m[2];
@@ -511,12 +511,14 @@
       headPy: 'def ' + get + '(self):', headJv: 'public ' + m[1] + ' ' + getJ + '() {', headBox: '+ ' + getJ + '() : ' + m[1],
       backPy: 'return self.__' + py, backJv: 'return ' + jv + ';' };
   }
+  var NEARLY = 'Nearly. Copy the name as the class box prints it, or write it with an underscore between two words.';
   function typedLine(l, sets, wrong, shown) { var f = K.typedLine(l, sets, wrong, shown); f.w = 'line'; return f; }   // one width for every line of a class box
   function gapField(l, gap, m) {
     var f = forms(m), alone = function (b) { b.alone = true; b.w = 'wide'; return b; }, two = function (a, b) { return 'Python: ' + a + ' \u00b7 Java: ' + b; }, other = f.type === 'int' ? 'String' : 'int', wrong;
     if (gap === 'attr') {
       var right = [f.attrPy, 'self.__' + f.py + ': ' + f.hint + ' = ' + f.value, f.attrJv, f.attrJv.slice(0, -1)];
       if (/^(0|false)$/.test(m[2])) right.push('private ' + f.type + ' ' + f.jv + ';', 'private ' + f.type + ' ' + f.jv);   // Java starts it at 0 or false by itself
+      if (f.py !== f.jv) right.push('self.__' + f.jv + ' = ' + (m[2] === null ? f.jv : f.value), 'self.__' + f.jv + ': ' + f.hint + ' = ' + (m[2] === null ? f.jv : f.value));   // the name as the box prints it
       wrong = [
         ['self.' + f.py + ' = ' + f.value, 'That attribute is open to every line outside. How does Python mark a name as private?'],
         ['self._' + f.py + ' = ' + f.value, 'One underscore is only a hint to readers. Which mark makes Python keep the attribute under a longer name?'],
@@ -531,24 +533,24 @@
         ['this.' + f.jv + ' = ' + f.jv + ';', 'That line gives the first value. Which line of the Java class says that the attribute is private?'],
         [f.attrBox, 'That is the line of the class box. This gap takes the line of your language.']
       ];
-      if (f.py !== f.jv) wrong.push(['self.__' + f.jv + ' = ' + (m[2] === null ? f.jv : f.value), 'Python writes names in small letters, with an underscore between two words.']);
+      if (f.py !== f.jv) wrong.push(['self.' + f.jv + ' = ' + f.value, 'That attribute is open to every line outside. How does Python mark a name as private?'], ['self.__' + f.jv.toLowerCase() + ' = ' + f.value, NEARLY]);
       if (m[2] === null) wrong.push(['private final ' + f.attrJv.slice(8), '`final` says more than the owner asked for. Leave it out.']);
       if (f.type === 'boolean') wrong.push(['self.__' + f.py + ' = ' + m[2], 'Python writes its two truth values with a capital letter.'], ['private boolean ' + f.jv + ' = ' + f.value + ';', 'Java writes its two truth values in small letters.']);
       if (m[2] === 'true') wrong.push(['private boolean ' + f.jv + ';', 'A `boolean` attribute starts as `false` by itself. Which value does the owner want?']);
       return alone(typedCode(l, right, wrong.filter(function (w) { return w[1]; }), two(f.attrPy, f.attrJv)));
     }
-    if (gap === 'head') return alone(typedCode(l, [f.headPy, f.headPy.slice(0, -1) + ' -> ' + f.hint + ':', f.headJv, f.headJv.slice(0, -2)], [
-      ['def ' + f.get + '(self)', 'In Python the first line of a method ends with a colon.'], ['def ' + f.get + '():', 'In Python every method has `self` in its brackets.'],
-      ['def ' + f.getJ + '(self):', 'Python writes names in small letters, with an underscore between two words.'], [f.get + '(self):', 'Which word starts a method in Python?'],
+    if (gap === 'head') return alone(typedCode(l, [f.headPy, f.headPy.slice(0, -1) + ' -> ' + f.hint + ':', 'def ' + f.getJ + '(self):', 'def ' + f.getJ + '(self) -> ' + f.hint + ':', f.headJv, f.headJv.slice(0, -2), f.headJv + '}'], [
+      ['def ' + f.get + '():', 'In Python every method has `self` in its brackets.'], ['def ' + f.getJ + '():', 'In Python every method has `self` in its brackets.'],
+      ['def ' + f.getJ.toLowerCase() + '(self):', NEARLY], [f.get + '(self):', 'Which word starts a method in Python?'],
       ['def ' + f.py + '(self):', 'That is the name of the attribute without its underscores. The class box gives the method another name.'],
       ['public ' + f.getJ + '() {', 'A method that hands a value back says its type. Where does Java write it?'], ['public void ' + f.getJ + '() {', '`void` says that nothing comes back. Read the type after the colon in the class box.'],
       ['private ' + f.headJv.slice(7), 'Anybody may ask. Which keyword stands for the plus sign of the class box?'], [f.headJv.slice(7), 'Anybody may ask. Which keyword stands for the plus sign of the class box?'],
       ['public ' + other + ' ' + f.getJ + '() {', 'Read the type after the colon in the class box.'], [f.headBox, 'That is the line of the class box. This gap takes the line of your language.']
     ], two(f.headPy, f.headJv)));
-    if (gap === 'back') return alone(typedCode(l, [f.backPy, f.backJv, 'return this.' + f.jv + ';'], [
+    if (gap === 'back') return alone(typedCode(l, [f.backPy, 'return self.__' + f.jv, f.backJv, 'return this.' + f.jv + ';'], [
       ['return self.' + f.py, 'Under which name does the class keep this attribute? Count the underscores.'], ['return self._' + f.py, 'Count the underscores of a private attribute.'],
       ['return __' + f.py, 'The attribute belongs to the object, so `self.` stands in front of it.'], ['return ' + f.py, 'In Python the attribute belongs to the object: what stands in front of its name?' + (f.py === f.jv ? ' In Java the line ends with a semicolon.' : '')],
-      f.py === f.jv ? null : ['return ' + f.jv, 'In Java the line ends with a semicolon.'], f.py === f.jv ? null : ['return self.__' + f.jv, 'Python writes names in small letters, with an underscore between two words.'],
+      f.py === f.jv ? null : ['return ' + f.jv, 'In Java the line ends with a semicolon.'], f.py === f.jv ? null : ['return self.__' + f.jv.toLowerCase(), NEARLY],
       ['self.__' + f.py, 'That names the value. Which word hands it back?'], ['print(self.__' + f.py + ')', 'Printing shows the value on the screen. A getter hands it back to the line that called it.'],
       ['return self.__' + f.py + '()', 'Brackets call a method. This is an attribute.'], ['System.out.println(' + f.jv + ');', 'Printing shows the value on the screen. A getter hands it back to the line that called it.']
     ], two(f.backPy, f.backJv)));

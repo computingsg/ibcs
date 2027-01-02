@@ -216,10 +216,15 @@
         "plural(lifts,'lift')"
        ],
        "d": "plural(2, \"lift\")",
+       "code": true,
        "t": [
         {
          "v": "plural",
          "say": "Yes, a call of `plural`. Write it with its two arguments."
+        },
+        {
+         "v": "plural(2,lift)",
+         "say": "The second argument is a text, so it keeps its quotes."
         },
         {
          "v": "notice(2,1)",
@@ -706,7 +711,7 @@
        "f": [
         {
          "k": "text",
-         "l": "the first page",
+         "l": "the office",
          "a": [
           "0lifts",
           "\"0lifts\"",
@@ -770,7 +775,7 @@
      "p": "a"
     },
     {
-     "say": "The cousin whose body hands back the first page's text for every `n`",
+     "say": "The cousin whose body hands back the office's text for every `n`",
      "m": 1,
      "mk": [
       {
@@ -818,7 +823,7 @@
       }
      ],
      "p": "b",
-     "why": "The first page asks whether `n` is 1. Cousin 2 asks whether it is more than 1, which treats 0 and −3 like 1."
+     "why": "The office's body asks whether `n` is 1. Cousin 2 asks whether it is more than 1, which treats 0 and −3 like 1."
     },
     {
      "say": "Cousin 1's body goes into the program",
@@ -828,7 +833,7 @@
        "f": [
         {
          "k": "num",
-         "l": "lines of `notice` to change",
+         "l": "lines of `notice` that change",
          "a": 0,
          "t": [
           {
@@ -843,7 +848,7 @@
         },
         {
          "k": "text",
-         "l": "as the ... of `plural` is the same",
+         "l": "because the ... of `plural` is the same",
          "a": [
           "header",
           "interface",
@@ -1067,7 +1072,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Line 4 is where the wrong value was used. The slip was made where the two arguments were passed."
+           "say": "Line 4 is where the wrong value was used. The mistake was made where the two arguments were passed."
           },
           {
            "v": 11,
@@ -1167,26 +1172,29 @@
          "k": "text",
          "l": "the header, in Python or in Java",
          "a": [
-          "defnotice(block,lifts,hours):",
-          "staticstringnotice(intblock,intlifts,inthours){",
-          "staticstringnotice(intblock,intlifts,inthours){",
-          "staticstringnotice(intblock,intlifts,inthours)",
-          "publicstaticstringnotice(intblock,intlifts,inthours){",
-          "publicstaticstringnotice(intblock,intlifts,inthours){",
-          "publicstaticstringnotice(intblock,intlifts,inthours)"
+          "def notice(block,lifts,hours):",
+          "def notice(block:int,lifts:int,hours:int):",
+          "def notice(block:int,lifts:int,hours:int)->str:",
+          "static String notice(int block,int lifts,int hours){",
+          "static String notice(int block,int lifts,int hours)",
+          "public static String notice(int block,int lifts,int hours){",
+          "public static String notice(int block,int lifts,int hours)",
+          "private static String notice(int block,int lifts,int hours){",
+          "private static String notice(int block,int lifts,int hours)"
          ],
          "d": "def notice(block, lifts, hours):",
+         "code": true,
          "t": [
           {
-           "v": "defnotice(lifts,hours,block):",
+           "v": "def notice(lifts,hours,block):",
            "say": "The question puts `block` in front of the other two. Arguments go in by position, so the order in the header counts."
           },
           {
-           "v": "defnotice(lifts,hours):",
+           "v": "def notice(lifts,hours):",
            "say": "That is the old header. Add the third parameter, in front."
           },
           {
-           "v": "defnotice(block,lifts,hours)",
+           "v": "def notice(block,lifts,hours)",
            "say": "A Python header ends with a colon."
           },
           {
@@ -1198,12 +1206,20 @@
            "say": "A Python header starts with `def`."
           },
           {
-           "v": "staticstringnotice(block,lifts,hours){",
+           "v": "static String notice(block,lifts,hours){",
            "say": "Java needs the type of every parameter. Here each one is an `int`."
+          },
+          {
+           "v": "String notice(int block,int lifts,int hours){",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "String notice(int block,int lifts,int hours)",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
           }
          ],
          "w": "wide",
-         "in": "pjjjjjj",
+         "in": "pppjjjjjj",
          "prog": "notice"
         }
        ]
@@ -1213,7 +1229,7 @@
      "why": "In Java: `static String notice(int block, int lifts, int hours) {`"
     },
     {
-     "say": "The start of its last line. Here the spaces and the capital letter count",
+     "say": "The start of its last line. The spaces inside the quotes count",
      "m": 1,
      "mk": [
       {
@@ -1222,28 +1238,29 @@
          "k": "text",
          "l": "`return` ... `+ what`",
          "a": [
-          "\"Blk \" + str(block) + \": \"",
           "\"Blk \"+str(block)+\": \"",
-          "'Blk ' + str(block) + ': '",
           "'Blk '+str(block)+': '",
           "f\"Blk {block}: \"",
           "f'Blk {block}: '",
-          "\"Blk \" + block + \": \"",
+          "\"Blk {}: \".format(block)",
+          "'Blk {}: '.format(block)",
+          "\"Blk %d: \"%block",
+          "'Blk %d: '%block",
           "\"Blk \"+block+\": \""
          ],
          "d": "\"Blk \" + str(block) + \": \"",
-         "exact": true,
+         "code": true,
          "t": [
           {
-           "v": "\"Blk\" + str(block) + \":\"",
+           "v": "\"Blk\"+str(block)+\":\"",
            "say": "The notice has a space after `Blk` and after the colon. Each must stand inside its quotes."
           },
           {
-           "v": "\"Blk \" + str(block) + \":\"",
+           "v": "\"Blk \"+str(block)+\":\"",
            "say": "A space follows the colon in the notice. It must stand inside the quotes."
           },
           {
-           "v": "\"Blk\" + str(block) + \": \"",
+           "v": "\"Blk\"+str(block)+\": \"",
            "say": "A space follows `Blk` in the notice. It must stand inside the quotes."
           },
           {
@@ -1251,16 +1268,16 @@
            "say": "That works for Blk 14 only. Use the parameter `block`."
           },
           {
-           "v": "\"Blk \" + str(block)",
+           "v": "\"Blk \"+str(block)",
            "say": "The colon and the space after it are missing: `\": \"`."
           },
           {
-           "v": "\"Blk\" + block + \":\"",
+           "v": "\"Blk\"+block+\":\"",
            "say": "The notice has a space after `Blk` and after the colon. Each must stand inside its quotes."
           }
          ],
          "w": "wide",
-         "in": "ppppppjj",
+         "in": "ppppppppj",
          "prog": "notice"
         }
        ]
@@ -1281,10 +1298,12 @@
          "a": [
           "notice(14,1,2)",
           "print(notice(14,1,2))",
+          "notice(block=14,lifts=1,hours=2)",
           "notice(14,1,2);",
-          "system.out.println(notice(14,1,2));"
+          "System.out.println(notice(14,1,2));"
          ],
          "d": "notice(14, 1, 2)",
+         "code": true,
          "t": [
           {
            "v": "notice(1,2,14)",
@@ -1299,12 +1318,16 @@
            "say": "The notice is for 1 lift and 2 hours, in that order."
           },
           {
-           "v": "notice(blk14,1,2)",
+           "v": "notice(\"Blk 14\",1,2)",
            "say": "The block is passed as a number: 14. The function adds the word."
+          },
+          {
+           "v": "notice(\"14\",1,2)",
+           "say": "The block is a number, so it needs no quotes."
           }
          ],
          "w": "long",
-         "in": "bpjj",
+         "in": "bppjj",
          "prog": "notice"
         },
         {
@@ -1343,7 +1366,7 @@
    "parts": [
     {
      "say": "Five other ends for the program: one lift, two hours",
-     "m": 3,
+     "m": 2,
      "mk": [
       {
        "f": [
@@ -1462,7 +1485,16 @@
          ]
         }
        ]
-      },
+      }
+     ],
+     "p": "a",
+     "why": "Row 2 prints `2 lifts closed for 1 hour`. Row 4 prints `1 lifts closed for 2 hours`. In Java, rows 3 and 4 do not compile.",
+     "rule": "One mark for rows 1 to 3, and one for rows 4 and 5."
+    },
+    {
+     "say": "The row that is how the office's notice went wrong",
+     "m": 1,
+     "mk": [
       {
        "f": [
         {
@@ -1504,8 +1536,7 @@
        ]
       }
      ],
-     "why": "Row 2 prints `2 lifts closed for 1 hour`. Row 4 prints `1 lifts closed for 2 hours`. In Java, rows 3 and 4 do not compile.",
-     "rule": "One mark for rows 1 to 3, one for rows 4 and 5, and one for the last line."
+     "p": "b"
     }
    ],
    "tag": "the call",
@@ -1636,7 +1667,7 @@
    ],
    "parts": [
     {
-     "say": "Three Python headers, written in Java. Here the capital letters and the spaces count",
+     "say": "Three Python headers, written in Java. The capital letters count",
      "m": 3,
      "mk": [
       {
@@ -1645,34 +1676,54 @@
          "k": "text",
          "l": "`def minutes(hours):`, number in, number back",
          "a": [
-          "static int minutes(int hours) {",
           "static int minutes(int hours){",
           "static int minutes(int hours)",
-          "public static int minutes(int hours) {",
           "public static int minutes(int hours){",
-          "public static int minutes(int hours)"
+          "public static int minutes(int hours)",
+          "private static int minutes(int hours){",
+          "private static int minutes(int hours)"
          ],
          "d": "static int minutes(int hours) {",
-         "exact": true,
+         "code": true,
          "t": [
           {
-           "v": "static void minutes(int hours) {",
+           "v": "static void minutes(int hours){",
            "say": "A number comes back, so the type in front is `int`. `void` is for nothing."
           },
           {
-           "v": "static String minutes(int hours) {",
+           "v": "static void minutes(int hours)",
+           "say": "A number comes back, so the type in front is `int`. `void` is for nothing."
+          },
+          {
+           "v": "static String minutes(int hours){",
            "say": "A number comes back, so the type in front is `int`."
           },
           {
-           "v": "static int minutes(hours) {",
+           "v": "static String minutes(int hours)",
+           "say": "A number comes back, so the type in front is `int`."
+          },
+          {
+           "v": "static int minutes(hours){",
            "say": "Java needs the type of every parameter. Here: `int hours`."
           },
           {
-           "v": "static int minutes(String hours) {",
+           "v": "static int minutes(hours)",
+           "say": "Java needs the type of every parameter. Here: `int hours`."
+          },
+          {
+           "v": "static int minutes(String hours){",
            "say": "A number goes in, so the parameter is an `int`."
           },
           {
-           "v": "int minutes(int hours) {",
+           "v": "static int minutes(String hours)",
+           "say": "A number goes in, so the parameter is an `int`."
+          },
+          {
+           "v": "int minutes(int hours){",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "int minutes(int hours)",
            "say": "The functions of this flat start with `static`, as the header of `plural` does."
           },
           {
@@ -1690,34 +1741,54 @@
          "k": "text",
          "l": "`def label(block):`, number in, text back",
          "a": [
-          "static String label(int block) {",
           "static String label(int block){",
           "static String label(int block)",
-          "public static String label(int block) {",
           "public static String label(int block){",
-          "public static String label(int block)"
+          "public static String label(int block)",
+          "private static String label(int block){",
+          "private static String label(int block)"
          ],
          "d": "static String label(int block) {",
-         "exact": true,
+         "code": true,
          "t": [
           {
-           "v": "static int label(int block) {",
+           "v": "static int label(int block){",
            "say": "A text comes back, so the type in front is `String`."
           },
           {
-           "v": "static void label(int block) {",
+           "v": "static int label(int block)",
+           "say": "A text comes back, so the type in front is `String`."
+          },
+          {
+           "v": "static void label(int block){",
            "say": "A text comes back, so the type in front is `String`. `void` is for nothing."
           },
           {
-           "v": "static String label(String block) {",
+           "v": "static void label(int block)",
+           "say": "A text comes back, so the type in front is `String`. `void` is for nothing."
+          },
+          {
+           "v": "static String label(String block){",
            "say": "A number goes in, so the parameter is an `int`."
           },
           {
-           "v": "static String label(block) {",
+           "v": "static String label(String block)",
+           "say": "A number goes in, so the parameter is an `int`."
+          },
+          {
+           "v": "static String label(block){",
            "say": "Java needs the type of every parameter. Here: `int block`."
           },
           {
-           "v": "String label(int block) {",
+           "v": "static String label(block)",
+           "say": "Java needs the type of every parameter. Here: `int block`."
+          },
+          {
+           "v": "String label(int block){",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "String label(int block)",
            "say": "The functions of this flat start with `static`, as the header of `plural` does."
           },
           {
@@ -1735,34 +1806,54 @@
          "k": "text",
          "l": "`def warn(block):`, number in, nothing back",
          "a": [
-          "static void warn(int block) {",
           "static void warn(int block){",
           "static void warn(int block)",
-          "public static void warn(int block) {",
           "public static void warn(int block){",
-          "public static void warn(int block)"
+          "public static void warn(int block)",
+          "private static void warn(int block){",
+          "private static void warn(int block)"
          ],
          "d": "static void warn(int block) {",
-         "exact": true,
+         "code": true,
          "t": [
           {
-           "v": "static int warn(int block) {",
+           "v": "static int warn(int block){",
            "say": "Nothing comes back, so the type in front is `void`."
           },
           {
-           "v": "static String warn(int block) {",
+           "v": "static int warn(int block)",
            "say": "Nothing comes back, so the type in front is `void`."
           },
           {
-           "v": "static warn(int block) {",
+           "v": "static String warn(int block){",
+           "say": "Nothing comes back, so the type in front is `void`."
+          },
+          {
+           "v": "static String warn(int block)",
+           "say": "Nothing comes back, so the type in front is `void`."
+          },
+          {
+           "v": "static warn(int block){",
            "say": "Java needs a word in front even when nothing comes back: `void`."
           },
           {
-           "v": "static void warn(block) {",
+           "v": "static warn(int block)",
+           "say": "Java needs a word in front even when nothing comes back: `void`."
+          },
+          {
+           "v": "static void warn(block){",
            "say": "Java needs the type of every parameter. Here: `int block`."
           },
           {
-           "v": "void warn(int block) {",
+           "v": "static void warn(block)",
+           "say": "Java needs the type of every parameter. Here: `int block`."
+          },
+          {
+           "v": "void warn(int block){",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "void warn(int block)",
            "say": "The functions of this flat start with `static`, as the header of `plural` does."
           },
           {
@@ -1792,7 +1883,7 @@
    ],
    "parts": [
     {
-     "say": "The two gaps of `dry`. In the second, the spaces count",
+     "say": "The two gaps of `dry`. In the second, the spaces inside the quotes count",
      "m": 2,
      "mk": [
       {
@@ -1802,9 +1893,14 @@
          "l": "`if` ... `:`",
          "a": [
           "first==last",
-          "last==first"
+          "last==first",
+          "(first==last)",
+          "first==last:",
+          "if first==last:",
+          "if first==last"
          ],
          "d": "first == last",
+         "code": true,
          "t": [
           {
            "v": "first=last",
@@ -1819,7 +1915,7 @@
            "say": "That works for Blk 12 only. Compare the two parameters."
           },
           {
-           "v": "firstislast",
+           "v": "first is last",
            "say": "Compare two numbers with `==`."
           }
          ],
@@ -1833,38 +1929,36 @@
          "k": "text",
          "l": "`return text +` ...",
          "a": [
-          "\" to \" + str(last)",
           "\" to \"+str(last)",
-          "' to ' + str(last)",
           "' to '+str(last)",
           "f\" to {last}\"",
-          "f' to {last}'"
+          "f' to {last}'",
+          "\" to {}\".format(last)",
+          "' to {}'.format(last)",
+          "\" to %d\"%last",
+          "' to %d'%last"
          ],
          "d": "\" to \" + str(last)",
-         "exact": true,
+         "code": true,
          "t": [
-          {
-           "v": "\" to \" + last",
-           "say": "In Python, `+` cannot join a text and a number. Turn the number into text first: `str(last)`."
-          },
           {
            "v": "\" to \"+last",
            "say": "In Python, `+` cannot join a text and a number. Turn the number into text first: `str(last)`."
           },
           {
-           "v": "\"to\" + str(last)",
+           "v": "\"to\"+str(last)",
            "say": "The text needs a space on each side of `to`, inside the quotes."
           },
           {
-           "v": "\" to\" + str(last)",
+           "v": "\" to\"+str(last)",
            "say": "The text needs a space on each side of `to`, inside the quotes."
           },
           {
-           "v": "\"to \" + str(last)",
+           "v": "\"to \"+str(last)",
            "say": "The text needs a space on each side of `to`, inside the quotes."
           },
           {
-           "v": "\" to \" + str(first)",
+           "v": "\" to \"+str(first)",
            "say": "The first block is in `text` already. Which block ends the row?"
           },
           {
@@ -1894,10 +1988,18 @@
          "k": "text",
          "l": "the call",
          "a": [
-          "dry(3,1)"
+          "dry(3,1)",
+          "print(dry(3,1))",
+          "dry(first=3,last=1)",
+          "dry(3,1);"
          ],
          "d": "dry(3, 1)",
+         "code": true,
          "t": [
+          {
+           "v": "dry(\"3\",\"1\")",
+           "say": "The two blocks are numbers, so they need no quotes."
+          },
           {
            "v": "dry(1,3)",
            "say": "That call hands back \"No water at Blk 1 to 3\". The function joins its arguments in the order of the call."
@@ -2144,30 +2246,31 @@
          "k": "text",
          "l": "the line",
          "a": [
-          "fromfoggingimportfog",
-          "importfogging",
-          "fromfoggingimport*"
+          "from fogging import fog",
+          "import fogging",
+          "from fogging import*"
          ],
          "d": "from fogging import fog",
+         "code": true,
          "t": [
           {
-           "v": "importfog",
+           "v": "import fog",
            "say": "The file is `fogging.py`, and the function in it is `fog`. `import` takes the name of the file."
           },
           {
-           "v": "fromfogimportfogging",
+           "v": "from fog import fogging",
            "say": "The file comes after `from`, and the function after `import`."
           },
           {
-           "v": "importfogging.py",
+           "v": "import fogging.py",
            "say": "Leave out the `.py`: the line names the module."
           },
           {
-           "v": "fromfogging.pyimportfog",
+           "v": "from fogging.py import fog",
            "say": "Leave out the `.py`: the line names the module."
           },
           {
-           "v": "fromwordsimportplural",
+           "v": "from words import plural",
            "say": "That line is for the other module. This one is `fogging.py`, with the function `fog`."
           }
          ],
@@ -2702,18 +2805,19 @@
          "k": "text",
          "l": "the header of the new function, in Python or Java",
          "a": [
-          "defblocks(first,last):",
-          "staticstringblocks(intfirst,intlast){",
-          "staticstringblocks(intfirst,intlast){",
-          "staticstringblocks(intfirst,intlast)",
-          "publicstaticstringblocks(intfirst,intlast){",
-          "publicstaticstringblocks(intfirst,intlast){",
-          "publicstaticstringblocks(intfirst,intlast)"
+          "def blocks(first,last):",
+          "static String blocks(int first,int last){",
+          "static String blocks(int first,int last)",
+          "public static String blocks(int first,int last){",
+          "public static String blocks(int first,int last)",
+          "private static String blocks(int first,int last){",
+          "private static String blocks(int first,int last)"
          ],
          "d": "def blocks(first, last):",
+         "code": true,
          "t": [
           {
-           "v": "defblocks(first,last)",
+           "v": "def blocks(first,last)",
            "say": "A Python header ends with a colon."
           },
           {
@@ -2721,12 +2825,20 @@
            "say": "That is a call. A Python header starts with `def` and ends with a colon."
           },
           {
-           "v": "defblocks():",
+           "v": "def blocks():",
            "say": "The function needs the two block numbers: two parameters."
           },
           {
-           "v": "defdry(first,last):",
+           "v": "def dry(first,last):",
            "say": "That is the header of `dry`. The new function has a name of its own."
+          },
+          {
+           "v": "String blocks(int first,int last){",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
+          },
+          {
+           "v": "String blocks(int first,int last)",
+           "say": "The functions of this flat start with `static`, as the header of `plural` does."
           }
          ],
          "w": "wide"
@@ -2964,7 +3076,7 @@
        ]
       },
       {
-       "pt": "**No reason to type them by hand again.** One fix in the function mends all 42 as well. By hand, the same slip can be made 42 times, in 42 ways.",
+       "pt": "**No reason to type them by hand again.** One fix in the function mends all 42 as well. By hand, the same mistake can be made 42 times, in 42 ways.",
        "f": [
         {
          "k": "num",
@@ -3364,7 +3476,7 @@
  ],
  "relak": [
   {
-   "say": "The notice that would still get a red circle, and what the uncle would write beside it",
+   "say": "A notice that still needs the red pen, and what the uncle would write beside it",
    "m": 0,
    "mk": [
     {
@@ -3372,5 +3484,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["call",1],["print",2],["body",3],["args",4],["tries",5],["third",6],["ends",7],["scope",8],["java",9],["back",10],["alias",11],["once",12],["caller",13]]
 }

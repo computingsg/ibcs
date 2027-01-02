@@ -52,7 +52,7 @@
    "why": "7 + 6 + 5 + 4 + 3 + 2 + 1 = 28. Dish 0 meets 7 others, dish 1 meets 6 more, and so on."
   },
   {
-   "say": "Ten times the dishes: how many times the pairs?",
+   "say": "Twice the dishes: how many times the pairs?",
    "m": 0,
    "mk": [
     {
@@ -60,15 +60,15 @@
       {
        "k": "num",
        "l": "your guess",
-       "a": 113,
-       "d": "about 100",
+       "a": 4,
+       "d": "about 4",
        "guess": true
       }
      ]
     }
    ],
    "p": "b",
-   "why": "80 dishes make 3,160 pairs. That is 113 times as many as 28, so about 100 times and not 10 times."
+   "why": "16 dishes make 120 pairs. That is 4.3 times as many as 28, so about 4 times and not twice as many."
   }
  ],
  "turn": [
@@ -85,7 +85,7 @@
        "t": [
         {
          "v": 64,
-         "say": "Job A reads one dish, however long the list is."
+         "say": "Job A does not walk along the list. What does it read?"
         }
        ]
       },
@@ -101,11 +101,11 @@
        "t": [
         {
          "v": 4096,
-         "say": "Job C does not compare a dish with itself or with the dishes before it: 64 × 63 ÷ 2."
+         "say": "Job C does not compare a dish with itself, or with the dishes before it."
         },
         {
          "v": 4032,
-         "say": "Each pair is compared once, not twice: 64 × 63 ÷ 2."
+         "say": "Job C compares each pair once, not twice."
         }
        ]
       }
@@ -165,7 +165,7 @@
          "t": [
           {
            "v": 32,
-           "say": "`i` starts at 1, so the loop turns n − 1 times."
+           "say": "Look at the filled box: for n = 16 the loop turns 15 times. Where does `i` start?"
           }
          ]
         },
@@ -176,7 +176,7 @@
          "t": [
           {
            "v": 64,
-           "say": "`i` starts at 1, so the loop turns n − 1 times."
+           "say": "Look at the filled box: for n = 16 the loop turns 15 times. Where does `i` start?"
           }
          ]
         },
@@ -187,7 +187,7 @@
          "t": [
           {
            "v": 1000000,
-           "say": "`i` starts at 1, so the loop turns n − 1 times."
+           "say": "Look at the filled box: for n = 16 the loop turns 15 times. Where does `i` start?"
           }
          ]
         }
@@ -219,7 +219,7 @@
          "t": [
           {
            "v": 19,
-           "say": "Nineteen doublings give 524,288. That is still below 1,000,000, so the loop turns once more."
+           "say": "Nineteen doublings give 524,288. Is that still below 1,000,000?"
           }
          ]
         }
@@ -266,7 +266,7 @@
          "t": [
           {
            "v": 2,
-           "say": "Each time n doubled, loop 2 turned only once more. That is the mark of O(log n)."
+           "say": "Each time n doubled, loop 2 turned only once more. Look for that in the table of the doubling test."
           }
          ]
         }
@@ -334,7 +334,7 @@
          "t": [
           {
            "v": 20,
-           "say": "The turns where `i` and `j` are the same dish do nothing, but they still happen. Count 5 rows of 5."
+           "say": "Before: the turns where `i` and `j` are the same dish do nothing, but they still happen. Count them too."
           }
          ]
         },
@@ -345,7 +345,7 @@
          "t": [
           {
            "v": 15,
-           "say": "That is 5 + 4 + 3 + 2 + 1. Row 0 has only 4 squares, because dish 0 is compared with dishes 1 to 4."
+           "say": "Now: that is 5 + 4 + 3 + 2 + 1. How many squares does row 0 have when `j` starts at `i + 1`?"
           }
          ]
         }
@@ -382,7 +382,7 @@
      ]
     },
     {
-     "say": "Turns for 200 dishes",
+     "say": "Turns for 40 dishes",
      "m": 1,
      "mk": [
       {
@@ -390,27 +390,31 @@
         {
          "k": "num",
          "l": "before",
-         "a": 40000,
+         "a": 1600,
          "t": [
           {
-           "v": 20000,
-           "say": "Twice the dishes does not mean twice the turns. The count is n × n."
+           "v": 800,
+           "say": "Before: twice the dishes does not mean twice the turns. Think of the square for 40 dishes. How many rows and columns does it have?"
           }
          ]
         },
         {
          "k": "num",
          "l": "now",
-         "a": 19900,
+         "a": 780,
          "t": [
           {
-           "v": 9900,
-           "say": "Twice the dishes does not mean twice the turns. The count is n(n − 1) ÷ 2."
+           "v": 380,
+           "say": "Now: twice the dishes does not mean twice the turns. The worked example gives the rule for job C."
+          },
+          {
+           "v": 800,
+           "say": "Now: no dish is compared with itself. Take those turns away before you halve."
           }
          ]
         }
        ],
-       "why": "200 × 200 = 40,000, and 200 × 199 ÷ 2 = 19,900. Each is about 4 times the count for 100 dishes."
+       "why": "40 × 40 = 1,600, and 40 × 39 ÷ 2 = 780. Each is about 4 times the count for 20 dishes."
       }
      ],
      "p": "b",
@@ -423,7 +427,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "No. Both counts grow about 4 times when n doubles (10,000 to 40,000 and 4,950 to 19,900), so both are O(n²). Half the work is a constant factor, and Big O drops constants."
+       "pt": "No. Both counts grow about 4 times when n doubles (400 to 1,600 and 190 to 780), so both are O(n²). Half the work is a constant factor, and Big O drops constants."
       }
      ],
      "p": "c",
@@ -521,7 +525,7 @@
          "t": [
           {
            "v": 10,
-           "say": "The list grew 10 times. The pairs grew about 10 × 10 times."
+           "say": "The list grew 10 times. Divide one of your counts by the count before it."
           }
          ]
         }
@@ -583,7 +587,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Two loops give O(n²) only when one is inside the other. These two run one after the other."
+           "say": "Look at your count for n dishes. What happens to it when n doubles?"
           }
          ]
         }
@@ -649,7 +653,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The inner loop always turns 12 times. It does not grow with n."
+           "say": "Look at your count of knocks. What happens to it when n doubles?"
           }
          ]
         }
@@ -969,7 +973,7 @@
          "t": [
           {
            "v": 1024,
-           "say": "A walk along 1,024 dishes compares each dish with the next one. That makes 1,023 pairs."
+           "say": "The walk compares each dish with the next one. Does the last dish have a next one?"
           }
          ]
         },
@@ -1062,7 +1066,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "Each round doubles the number, so one more round means twice as many people. n² only grows about 4 times when n itself doubles.",
+       "pt": "Each round doubles the number, so one more round means twice as many people. n² grows only 4 times when n itself doubles.",
        "f": [
         {
          "k": "num",
@@ -1146,7 +1150,7 @@
          "t": [
           {
            "v": 10,
-           "say": "Ten times the forms means about 10 × 10 times the comparisons."
+           "say": "Ten times the forms is not ten times the comparisons. Work out n(n − 1) ÷ 2 for both."
           }
          ]
         }
@@ -1442,7 +1446,7 @@
          "t": [
           {
            "v": 20000,
-           "say": "Twice the dishes needs about 4 times the comparisons. The new computer only makes twice as many."
+           "say": "Test it. How many comparisons do 10,000 dishes need, and how many do 20,000?"
           }
          ]
         }
@@ -1464,5 +1468,6 @@
    "parts": [],
    "hl": true
   }
- ]
+ ],
+ "kinds": [["turns",1],["lucky",2],["predict",4],["gostan",7],["joined",5]]
 }

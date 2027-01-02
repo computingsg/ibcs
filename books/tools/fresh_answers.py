@@ -1,10 +1,10 @@
-"""The answers to the fresh questions of site/fresh.js, worked out again from the printed code.
+"""The answers to the fresh questions of site/fresh/, worked out again from the printed code.
 
-site/fresh.js makes each question from its number. It takes its answers from site/sims.js (B2.4) or from a
+The script of a unit makes each question from its number. It takes its answers from site/sims.js (B2.4) or from a
 few lines of JavaScript beside each kind (B2.1, B2.2, B2.3 and B2.5, and B1). For each question it
 also gives a "spec": the few facts that set the question, such as a corridor and a target. answers(spec) returns
 what each blank of that question should hold, in the order of the blanks, and tools/check-site.js compares the
-two. Nothing here reads fresh.js or sims.js. Every answer comes from running the lines that the pages print
+two. Nothing here reads those scripts or sims.js. Every answer comes from running the lines that the pages print
 (tools/printed.py), or the lines that the question itself shows. A unit of the playground (B1) prints no code: there the model
 that the unit's pages were made from (books/code) answers the question again.
 
@@ -816,7 +816,7 @@ def pauses(spec):
     return [len(at9), at9[0]['level'], at9[-1]['level'], [str(n) for n in ran[first + 1:first + 4]], len(at6), at6[-1]['level']]
 
 
-# changes that a helper might make to one line of the mended function, by line number. site/fresh.js holds the same list
+# changes that a helper might make to one line of the mended function, by line number. site/fresh/b2-0104.js holds the same list
 HELPERS = {
     2: ['level = 1'],
     3: ['best = 1'],
@@ -2660,13 +2660,19 @@ def say_forms(name, f, v):
 
     def opened(form, mode):
         space = {}
-        exec(form, space)
-        if mode == 'r':
-            got = space['reader'].readline()
-            space['reader'].close()
-            return got == 'a\n'
-        space['writer'].write('x\n')
-        space['writer'].close()
+        if form.startswith('with '):        # the way that closes the file by itself: its block does the work
+            exec(form + ('\n    got = reader.readline()' if mode == 'r' else "\n    writer.write('x\\n')"), space)
+            if mode == 'r':
+                return space['got'] == 'a\n' and space['reader'].closed
+            assert space['writer'].closed, form
+        else:
+            exec(form, space)
+            if mode == 'r':
+                got = space['reader'].readline()
+                space['reader'].close()
+                return got == 'a\n'
+            space['writer'].write('x\n')
+            space['writer'].close()
         with open(f, newline='') as file:
             return file.read() == ('x\n' if mode == 'w' else 'a\nb\nx\n')
 
@@ -2687,21 +2693,28 @@ def say_forms(name, f, v):
         space['reader'].readline()
         exec(form, space)
         space['reader'].close()
-        return space[v] == 'b\n'
+        return space[v] == ('b' if 'strip' in form else 'b\n')      # with its line end, or stripped of it
 
     if name == 'openRead':
-        return both('reader = open("%s", "r")' % f) + both('reader = open("%s")' % f), java('reader = new BufferedReader(new FileReader("%s"));' % f, 'BufferedReader'), lambda form: opened(form, 'r')
+        return (both('reader = open("%s", "r")' % f) + both('reader = open("%s")' % f) + both('with open("%s", "r") as reader:' % f) + both('with open("%s") as reader:' % f),
+                java('reader = new BufferedReader(new FileReader("%s"));' % f, 'BufferedReader') + ['try (BufferedReader reader = new BufferedReader(new FileReader("%s"))) {' % f], lambda form: opened(form, 'r'))
     if name == 'openWrite':
-        return both('writer = open("%s", "w")' % f), java('writer = new FileWriter("%s");' % f, 'FileWriter') + java('writer = new FileWriter("%s", false);' % f, 'FileWriter'), lambda form: opened(form, 'w')
+        return (both('writer = open("%s", "w")' % f) + both('with open("%s", "w") as writer:' % f),
+                java('writer = new FileWriter("%s");' % f, 'FileWriter') + java('writer = new FileWriter("%s", false);' % f, 'FileWriter') + ['try (FileWriter writer = new FileWriter("%s")) {' % f], lambda form: opened(form, 'w'))
     if name == 'openAdd':
-        return both('writer = open("%s", "a")' % f), java('writer = new FileWriter("%s", true);' % f, 'FileWriter'), lambda form: opened(form, 'a')
+        return (both('writer = open("%s", "a")' % f) + both('with open("%s", "a") as writer:' % f),
+                java('writer = new FileWriter("%s", true);' % f, 'FileWriter') + ['try (FileWriter writer = new FileWriter("%s", true)) {' % f], lambda form: opened(form, 'a'))
     if name == 'read':
-        return ['%s = reader.readline()' % v], java('%s = reader.readLine();' % v, 'String'), read
+        line = '%s = reader.readline()' % v
+        return [line, line + '.strip()', line + '.rstrip()'] + both(line + '.rstrip("\\n")'), java('%s = reader.readLine();' % v, 'String'), read
     if name == 'writeNumber':
-        return both('writer.write(str(%s) + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v), ['writer.write(%s + "\\n");' % v], lambda form: written(form, 7, '7\n')   # without its semicolon the Java would be Python that stops
+        return (both('writer.write(str(%s) + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + ['print(%s, file=writer)' % v],
+                ['writer.write(%s + "\\n");' % v, 'writer.write(String.valueOf(%s) + "\\n");' % v, 'writer.write(Integer.toString(%s) + "\\n");' % v, 'writer.write("" + %s + "\\n");' % v,
+                 'writer.write(%s + System.lineSeparator());' % v, 'writer.append(%s + "\\n");' % v], lambda form: written(form, 7, '7\n'))   # without its semicolon the first Java line would be Python that stops
     if name == 'writeText':
         # in Java a text plus the character '\n' is a text too, so single quotes do for the line end there
-        return both('writer.write(%s + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + both('writer.write(str(%s) + "\\n")' % v), ['writer.write(%s + "\\n");' % v, "writer.write(%s + '\\n');" % v], lambda form: written(form, 'ok', 'ok\n')
+        return (both('writer.write(%s + "\\n")' % v) + both('writer.write(f"{%s}\\n")' % v) + both('writer.write(str(%s) + "\\n")' % v) + ['print(%s, file=writer)' % v],
+                ['writer.write(%s + "\\n");' % v, "writer.write(%s + '\\n');" % v, 'writer.write(%s + System.lineSeparator());' % v, 'writer.append(%s + "\\n");' % v], lambda form: written(form, 'ok', 'ok\n'))
     if name in ('closeWriter', 'closeReader'):
         who = 'writer' if name == 'closeWriter' else 'reader'
         return [who + '.close()'], [who + '.close();'], lambda form: closed(form, who)
@@ -3102,7 +3115,7 @@ def round_113(spec):
     return [orders[0], [str(m) for m in mins[0]], orders[1], [str(m) for m in mins[1]], changes[0], changes[1], mins[0][-1] - mins[1][-1], waits]
 
 
-# Each fault of a fresh question 9 and the one part to open for it. The page holds its own copy of this list (FAULTS113 in site/fresh.js):
+# Each fault of a fresh question 9 and the one part to open for it. The page holds its own copy of this list (FAULTS113 in site/fresh/b1-0103.js):
 # the two were typed apart, and a fault that the two lists send to different parts fails here.
 FAULTS_113 = {
     'A Report screen': [

@@ -1,5 +1,5 @@
-/* Every kind of fresh question, for the checks: site/fresh.js with the script of each flat that has its own in
-   site/fresh/. In a browser a page loads only the script of the flat that it shows. */
+/* Every kind of fresh question, for the checks: the kit, site/fresh.js, with the script of every unit in site/fresh/.
+   In a browser a page of fresh questions loads the kit and the script of its own unit. */
 'use strict';
 const fs = require('fs');
 const path = require('path');

@@ -147,7 +147,9 @@
       }
       if numbers and s.kind != "dot" and id.match(regex("^\d+$")) != none {
         let n = text(font: "Fira Sans", weight: 700, size: 6.3pt, fill: deep, id)
-        if s.kind == "ask" { at(s.x - s.w * 0.27 - 5.4, s.y - s.h * 0.27 - 2.9, box(width: 5mm, align(right, n))) } else { at(lx - 5.6, ty + 0.1, box(width: 5mm, align(right, n))) }
+        // an arrow that comes in from the left ends at half the height of its box: the number then stands above the arrowhead
+        let met = routes.any(r => { let (q, z) = (r.pts.at(r.pts.len() - 2), r.pts.last()); same(z.at(0), lx) and same(z.at(1), s.y) and same(q.at(1), z.at(1)) and q.at(0) < z.at(0) })
+        if s.kind == "ask" { at(s.x - s.w * 0.27 - 5.4, s.y - s.h * 0.27 - 2.9, box(width: 5mm, align(right, n))) } else { at(lx - 5.6, if met { s.y - 3.2 } else { ty + 0.1 }, box(width: 5mm, align(right, n))) }
       }
     }
   })

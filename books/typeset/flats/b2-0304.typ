@@ -198,7 +198,7 @@ The new function `chop` prints, and has no `return`. Its call stands alone as a 
   set text(size: 9.4pt)
   table(columns: (30mm, 1fr, 52mm), align: left + horizon, inset: (x: 4pt, y: 3.1pt),
     stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
-    ..thead([the word], [what it means], [on the first page]),
+    ..thead([the word], [what it means], [in the first listing]),
     [parameter], [a name in the header, which waits for a value], [#k("n") #h(1.5mm) #k("word") #h(1.5mm) #k("lifts") #h(1.5mm) #k("hours")],
     [argument], [a value in a call, worked out before the call starts], [#k("1") and #k("2") in #k("notice(1, 2)")],
     [return value], [what a call hands back to the line that made it], [#k(val(D.film.at(2).back)) #h(1.5mm) #k(val(D.film.at(4).back))],
@@ -236,9 +236,9 @@ The new function `chop` prints, and has no `return`. Its call stands alone as a 
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, grid(columns: (62mm, 77mm), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.py_cousin_1.slice(1), lang: "python", title: "Cousin 1, lines 2 to 5", size: 7.2pt, start: 2),
     listing(D.py_cousin_2.slice(1), lang: "python", title: "Cousin 2, lines 2 to 4", size: 7.2pt, start: 2)))
-  #part("a", m: 1)[#k("plural(0, \"lift\")") hands back: #h(1mm) first page #blank(w: 16mm) #h(2mm) cousin 1 #blank(w: 16mm) #h(2mm) cousin 2 #blank(w: 16mm)]
-  #part("b", m: 1)[Cousin #blank(w: 8mm) hands back the first page's text for every `n`. The other differs when `n` is #blank(w: 9mm).]
-  #part("c", m: 1)[Lines of `notice` to change for cousin 1's body: #blank(w: 8mm), as the #blank(w: 15mm) of `plural` is the same.]
+  #part("a", m: 1)[#k("plural(0, \"lift\")") hands back: #h(1mm) the office #blank(w: 16mm) #h(2mm) cousin 1 #blank(w: 16mm) #h(2mm) cousin 2 #blank(w: 16mm)]
+  #part("b", m: 1)[Cousin #blank(w: 8mm) hands back the office's text for every `n`. The other differs when `n` is #blank(w: 9mm).]
+  #part("c", m: 1)[With cousin 1’s body, #blank(w: 8mm) lines of `notice` change: the #blank(w: 15mm) of `plural` is the same.]
 ]
 #land(2)
 #Q(4)[
@@ -273,14 +273,15 @@ The new function `chop` prints, and has no `return`. Its call stands alone as a 
   #part("b", m: 1)[Its last line now starts with #k("return") #blank(w: 56mm) #k("+ what")]
   #part("c", m: 1)[The call for the notice above: #blank(w: 36mm) #h(3mm) Lines of `plural` that change: #blank(w: 9mm)]
 ]
-#Q(7)[
-  One lift is closed for two hours. Each row is another end for the Python program, in place of lines #D.at.main and #(D.at.main + 1). Tick one box in each row.
+#Q(7, parts: true)[
+  One lift is closed for two hours. Each row is another end for the Python program, in place of lines #D.at.main and #(D.at.main + 1).
   #block(width: 100%, above: 0.6em, below: 0.5em, breakable: false, {
     set text(size: 9.4pt)
     ruled((8mm, 1fr, 21mm, 21mm, 21mm), ([row], [the last lines of the program], [the right notice], [a wrong notice], [it stops]),
       D.rows.enumerate().map(((i, r)) => ([#(i + 1)], align(left, r.map(x => k(x)).join(h(3.5mm))), tick-box, tick-box, tick-box)).flatten(), row-h: 5.7mm, first: center)
   })
-  One row is how the office's notice went wrong: the number came from a form, as text. It is row #blank(w: 8mm), and in it the test #k("n == 1") is #blank(w: 14mm). \
+  #part("a", m: 2)[Tick one box in each row.]
+  #part("b", m: 1)[One row is how the office's notice went wrong: the number came from a form, as text. It is row #blank(w: 8mm), and in it the test #k("n == 1") is #blank(w: 14mm).]
   #small-note[In Java, a call with too few arguments, or with text where a number is expected, does not compile.]
 ]
 #Q(8, parts: true)[
@@ -361,10 +362,10 @@ The new function `chop` prints, and has no `return`. Its call stands alone as a 
   #grid(columns: (60mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     listing(D.py_bulky, lang: "python", size: 7.6pt),
     [#part("a", m: 1)[State the output of this program. #blank(w: 14mm)]
-     #part("b", m: 2)[Identify one parameter and one argument in this program. \ parameter #blank(w: 18mm) #h(3mm) argument #blank(w: 18mm)]
-     #part("c", m: 2)[The office raises the limit from #D.free_items items to 4. Explain one benefit of having the rule inside a function. #ln(2)]])
+     #part("b", m: 2)[Identify one parameter and one argument. \ parameter #blank(w: 18mm) #h(3mm) argument #blank(w: 18mm)]
+     #part("c", m: 2)[Next year the office raises the limit from #D.free_items items to 4. Explain one benefit of having the rule in a function. #ln(2)]])
   #part("d", m: 3)[Construct a function #k("free(items)") that returns the number of items taken away without charge: 2 for 2 items, and #D.free_items for 7 items. #v(0.6mm) #code-paper(rows: 7, gap: 6.8mm)]
-  #part("e", m: 2)[State two calls of `fee` that test the edge of the rule, and the value that each must return. \ #k("fee(") #blank(w: 9mm) #k(")") must return #blank(w: 12mm) #h(6mm) #k("fee(") #blank(w: 9mm) #k(")") must return #blank(w: 12mm)]
+  #part("e", m: 2)[State two calls of the printed `fee` that test the edge of its rule, and what each must return. \ #k("fee(") #blank(w: 9mm) #k(")") must return #blank(w: 12mm) #h(6mm) #k("fee(") #blank(w: 9mm) #k(")") must return #blank(w: 12mm)]
 ]
 
 #sec([Jio a friend], [set your own question])
@@ -396,7 +397,7 @@ Write a rule from home or school as a function with one parameter and a `return`
   {
     set text(size: 9.3pt)
     set par(leading: 0.56em)
-    [The uncle with the red pen has read every notice in this flat. \ Which one would still get a circle? And what would he write beside it?]
+    [The uncle with the red pen has read every notice in this flat. \ Find one that still needs his pen. What would he write beside it?]
   })
 
 #page-end()

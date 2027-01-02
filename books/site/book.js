@@ -4,8 +4,10 @@
    With ?u=B2.4.2 it draws the page of that unit from site/data/<door>.json: the learner marks the work
    in the book, and the answers and marks stay in this browser (localStorage, key ssbd.v1). They are not sent anywhere.
    No answer is shown before an attempt. That is a nudge and not a lock: the data files are public.
-   With &do=fresh the page of a unit gives fresh questions of each kind (site/fresh.js makes them), and with
-   &do=lab it opens the unit's lab (site/labs.js). Both are marked by the same code as the book's questions.
+   With &do=fresh the page of a unit gives fresh questions of each kind (site/fresh/ makes them, with the kit site/fresh.js), and
+   with &do=lab it opens the unit's lab (site/labs/, with site/labkit.js). Both are marked by the same code as the book's questions.
+   The landing page loads only site/places.js and this script. What a page needs beyond that, such as the script that draws its
+   networks, is named for it in site/data/index.json, and comes before the page is drawn.
    SQL that a learner types is run by a small database in a worker (site/sql.js) and marked by what it gives.
    In the code and in the data files a unit has the kind "flat" and a problem set the kind "party". <door> is the old
    door code of a unit, such as b2-0402. It names the data file and the marks that a browser keeps, and no page shows it. */
@@ -217,7 +219,7 @@
     }
     return out;
   }
-  function loose(t) { return t.toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/\u2212/g, '-').replace(/÷/g, '/'); }
+  function loose(t) { return t.toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/²/g, '^2').replace(/[\u2212\u2013\u2014]/g, '-').replace(/÷/g, '/'); }   // a phone may put a dash where a minus sign is meant
   function norm(f, raw) { // what the learner typed, in the form that the answers are kept in
     var t = String(raw == null ? '' : raw).trim().replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'"); // a phone types curly quotes
     if (t === '') return null;
@@ -227,7 +229,7 @@
       return /^-?(\d+|\d{1,3}(,\d{3})+|\d{1,3}(\s\d{3})+)?(\.\d+)?$/.test(t) && /\d/.test(t) ? parseFloat(t.replace(/[\s,]/g, '')) : NaN;
     }
     if (f.k === 'pick') return parseInt(t, 10);
-    if (f.k === 'text' && f.bool) return window.SSBD_GATES ? window.SSBD_GATES.typed(f, t) : loose(t);   // an expression of logic: in words, however it was typed
+    if (f.k === 'text' && f.bool) return window.SSBD_GATES ? window.SSBD_GATES.typed(f, t) : t.toUpperCase().replace(/\s+/g, ' ');   // an expression of logic: in words, however it was typed
     if (f.k === 'text' && (f.v4 || f.v6)) return window.SSBD_NETWORK ? window.SSBD_NETWORK.typed(f, t) : loose(t);   // an address of a network: in one form, however it was typed
     if (f.k === 'text' && f.code) return codeForm(f.uml && window.SSBD_UML ? window.SSBD_UML.plain(t) : t);   // a line of code, or of a class box (uml): capital letters count, and so do the spaces that code needs
     if (f.k === 'text' && f.exact) return t.replace(/\s+/g, ' '); // capital letters and spaces count: a run of spaces is one space
@@ -242,7 +244,7 @@
     if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every(function (x, i) { return String(x).toLowerCase() === String(b[i]).toLowerCase(); });
     return a === b;
   }
-  var WHOLE = 'The answer here is a whole number.';
+  var WHOLE = 'The answer here is a whole number.', UNJUDGED = 'This check did not load. Load the page again.';
   var COMMAS = 'Check the commas. One stands before each group of three digits, as in 1,250. You may leave them out.';
   function sorted(row) { // a row whose order does not count: capital letters must not change the order
     return row.map(function (x) { return String(x).toLowerCase(); }).sort();
@@ -276,6 +278,7 @@
     if (!ok && !hint && f.code && f.a.some(function (a) { return a.replace(/\s+/g, '') === v.replace(/\s+/g, ''); })) hint = f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE;   // only spaces differ
     if (!ok && !hint && f.code) (f.t || []).forEach(function (t) { if (!hint && loose(t.v) === loose(v)) hint = t.say; });   // a trap of a line of code is also met without its capital letters
     if (!ok && !hint && f.uml && window.SSBD_UML && !window.SSBD_UML.parse(String(raw))) hint = window.SSBD_UML.NOT_A_LINE;   // not a line of a class box at all: say how a line reads
+    if (!ok && !hint && (f.bool || f.v4 || f.v6 || f.nest)) hint = UNJUDGED;   // the script that judges it did not come (see above): the page knows the model answer, and no other
     if (!ok && !hint && f.k === 'seq' && /\d,\d{3}(?!\d)/.test(String(raw)) && f.a.some(function (x) { return /^-?\d{4,}$/.test(x); })) hint = 'In a row, type a long number without its comma: 5000, not 5,000.';
     return { ok: ok, hint: hint };
   }
@@ -311,7 +314,7 @@
     var row = v.map(Number);
     if (row.length !== f.n || row.some(function (x) { return isNaN(x); })) return { ok: false, hint: f.n === 1 ? 'Type one whole number.' : 'Type ' + f.n + ' numbers, with a space after each.' };
     var sim = window.SSBD_SIMS && window.SSBD_SIMS[f.sim];
-    if (!sim) return { ok: false, hint: 'This check did not load. Load the page again.' };
+    if (!sim) return { ok: false, hint: UNJUDGED };
     var out = sim(row);
     var tell = f.tell.replace(/\{(\w+)\}/g, function (m, k) { return out[k]; });
     var ok = Object.keys(f.want).every(function (k) { return out[k] === f.want[k]; });
@@ -799,19 +802,24 @@
       box.className = 'umwrap';
       add(box, umls(b));
     } else if (b.t === 'gates') {   // circuits, truth tables, Karnaugh maps, human gates: site/gates.js draws them
-      add(box, window.SSBD_GATES ? window.SSBD_GATES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_GATES ? window.SSBD_GATES.draw(b, watchFrame) : undrawn('gates'));
     } else if (b.t === 'network') {   // maps of networks, ladders of messages, labels, bits, letterboxes: site/network.js draws them
-      add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : undrawn('network'));
     } else if (b.t === 'adt') {       // lists, arrays, trees, hash tables, sets as circles: site/adt.js draws them
-      add(box, window.SSBD_ADT ? window.SSBD_ADT.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_ADT ? window.SSBD_ADT.draw(b, watchFrame) : undrawn('adt'));
     } else if (b.t === 'nn') {        // neurons and networks, sheets of numbers with a window, trays with holes: site/neurons.js draws them
-      add(box, window.SSBD_NEURONS ? window.SSBD_NEURONS.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_NEURONS ? window.SSBD_NEURONS.draw(b, watchFrame) : undrawn('neurons'));
     } else if (b.t === 'db') {        // tables with their keys, schemas, joins, diagrams of entities: site/tables.js draws them
-      add(box, window.SSBD_TABLES ? window.SSBD_TABLES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_TABLES ? window.SSBD_TABLES.draw(b, watchFrame) : undrawn('tables'));
     } else if (b.t === 'ml') {        // dots, trees of questions, tables of hits and misses, curves, the cut through Blk 31: site/learning.js draws them
-      add(box, window.SSBD_LEARNING ? window.SSBD_LEARNING.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+      add(box, window.SSBD_LEARNING ? window.SSBD_LEARNING.draw(b, watchFrame) : undrawn('learning'));
     }
     return box;
+  }
+  // the script that draws a picture did not come, or site/data/index.json does not name it for this page (tools/uses.js writes that list)
+  function undrawn(name) {
+    if (window.console) console.error('site/' + name + '.js is not there, and a picture on this page needs it');
+    return el('p', 'hand', 'The picture did not load. Load the page again.');
   }
   // one flowchart or more, side by side where there is room. Under each picture, the same chart in words:
   // a reader who cannot see the picture gets every box and where its arrows lead.
@@ -828,6 +836,7 @@
   function watchFrame(frame) { if (frames) frames.observe(frame); else frame.tabIndex = 0; }
   function flowcharts(b) {
     var CH = window.SSBD_CHART, row = el('div', 'fcs');
+    if (!CH) return undrawn('chart');
     b.charts.forEach(function (c) {
       var fig = el('figure', 'fc1'), frame = el('div', 'fcpic', CH.draw(c.d, { numbers: c.numbers !== false, label: c.cap }));
       if (c.cap) add(fig, el('figcaption', 'fctag', c.cap));
@@ -837,7 +846,7 @@
       add(fig, el('p', 'fcslide', 'Slide the chart sideways to see the rest of it.'));
       watchFrame(frame);
       var words = el('details', 'fold fcwords');
-      add(words, el('summary', '', c.cap ? c.cap + ' in words' : 'The chart in words'));
+      add(words, el('summary', '', c.cap && !/[.:,?]|(\S+ ){5}/.test(c.cap) ? c.cap + ' in words' : 'The chart in words'));
       add(words, el('ol', '', CH.inWords(c.d).map(function (line) { return el('li', '', line); })));
       add(fig, words);
       add(row, fig);
@@ -847,7 +856,7 @@
   // Class boxes, object boxes, and names with arrows to their objects: site/uml.js draws them as text, and lets
   // a picture that is wider than its place slide sideways in its frame, as a flowchart does.
   function umls(b) {
-    return window.SSBD_UML ? window.SSBD_UML.draw(b) : el('p', 'hand', 'The picture did not load. Load the page again.');
+    return window.SSBD_UML ? window.SSBD_UML.draw(b) : undrawn('uml');
   }
   // a row of doors, pairs or items, each with its index below it.
   // "chars" is a string on a ruler: one character in each box, a grey box for a space, the position below.
@@ -1015,16 +1024,16 @@
   }
 
   // ---------- the page of a unit ----------
-  function flatPage(root, d, view) {
+  // view: '' for the book, 'fresh' or 'lab'. lost: the fresh questions were asked for, and did not come
+  function flatPage(root, d, view, lost) {
     var fs = flatState(d.door);
     var here = P.building(d.code), w = P.word(d.code);   // the block or the playground, and what a unit is called there
     var units = [];      // every item on the page
     var tallies = [];    // functions that redraw a number when marks change
-    var kinds = window.SSBD_FRESH ? window.SSBD_FRESH.kinds(d.code) : [];   // the kinds of fresh question for this unit
-    var lab = window.SSBD_LABS && window.SSBD_LABS[d.code];
-    if ((view === 'fresh' && !kinds.length) || (view === 'lab' && !lab)) view = '';
+    var kinds = view === 'fresh' ? window.SSBD_FRESH.kinds(d.code) : (d.kinds || []).map(function (k) { return { id: k[0], q: k[1], p: k[2] || '' }; });   // the kinds of fresh question for this unit. To link to them, the page needs no more than their names
+    var lab = P.isOpen(d.code).lab || '';   // the name of the unit's lab
     root.className = 'wrap ' + P.id(here);
-    document.title = P.plate(d.code) + (here.no ? ' ' : ': ') + d.title + (view === 'fresh' ? ' · Fresh questions' : view === 'lab' ? ' · ' + lab.name : '') + ' · Workbook';
+    document.title = P.plate(d.code) + (here.no ? ' ' : ': ') + d.title + (view === 'fresh' ? ' · Fresh questions' : view === 'lab' ? ' · ' + lab : '') + ' · Workbook';
 
     function unit(id, item, head) {
       var u = {
@@ -1064,7 +1073,7 @@
     if (kinds.length || lab) {
       var views = el('nav', 'views');
       views.setAttribute('aria-label', 'What to do in this ' + w);
-      [['', 'Mark my book'], kinds.length ? ['fresh', 'Fresh questions'] : null, lab ? ['lab', lab.name] : null].forEach(function (v) {
+      [['', 'Mark my book'], kinds.length ? ['fresh', 'Fresh questions'] : null, lab ? ['lab', lab] : null].forEach(function (v) {
         if (!v) return;
         var a = link(unitHref(d.code) + (v[0] ? '&do=' + v[0] : ''), v[1]);
         if (v[0] === (view || '')) a.setAttribute('aria-current', 'page');
@@ -1073,7 +1082,8 @@
       add(root, views);
     }
     if (view === 'fresh') { freshView(root, d, fs, kinds); return; }
-    if (view === 'lab') { labView(root, d, lab); return; }
+    if (lost) { var gone = el('p', 'oops', 'The fresh questions did not load. Check the connection and load the page again.'); gone.setAttribute('role', 'alert'); add(root, gone); }
+    if (view === 'lab') { labView(root, d, kinds.length > 0); return; }
     add(root, el('div', 'how', [el('h2', '', 'Mark your work'), el('ol', '', [
       el('li', '', 'Do the question in your book first.'),
       el('li', '', ['Type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
@@ -1325,12 +1335,20 @@
     return sec;
   }
 
-  // ---------- the lab of a unit: site/labs.js draws it with these helpers ----------
-  function labView(root, d, lab) {
-    var box = el('div', 'labbox');
+  // ---------- the lab of a unit: site/labs/<door>.js, drawn by site/labkit.js with these helpers ----------
+  function labView(root, d, fresh) {
+    var box = el('div', 'labbox'), waits = el('p', 'soft', 'The lab is loading.');
+    add(box, waits);
     add(root, box);
-    lab.mount(box, { el: el, add: add, rich: rich, link: link, num: num, table: function (head, rows) { return drawShow({ t: 'table', head: head, rows: rows }); },
-      strip: strip, tick: tick, block: function (b) { return drawShow(b, true); }, back: unitHref(d.code), fresh: unitHref(d.code) + '&do=fresh' });
+    scriptsFor(d, 'lab').then(function (came) {
+      var LK = window.SSBD_LABKIT, lab = window.SSBD_LAB;
+      if (came.indexOf(false) >= 0 || !LK || !lab || lab.code !== d.code) { waits.textContent = 'The lab did not load. Check the connection and load the page again.'; waits.className = 'oops'; return; }
+      box.textContent = '';
+      var ui = { el: el, add: add, rich: rich, link: link, num: num, table: function (head, rows) { return drawShow({ t: 'table', head: head, rows: rows }); },
+        typed: function (raw) { return norm({ k: 'num' }, raw); }, watch: watchFrame,
+        strip: strip, tick: tick, block: function (b) { return drawShow(b, true); }, back: unitHref(d.code), fresh: fresh ? unitHref(d.code) + '&do=fresh' : '' };
+      if (lab.mount) lab.mount(box, ui, LK.helpers(box, ui)); else LK.mount(lab, box, ui);
+    });
   }
 
   // ---------- the page of a problem set ----------
@@ -1574,7 +1592,7 @@
     var o = P.isOpen(code), f = P.unit(code), on = doneOn(code), m = o.marks;
     var a = el('a', 'ucard' + (P.isSet(code) ? ' party' : ''));
     var more = P.isSet(code) ? (m.sl ? marksWord(m.sl) + (m.hl ? ', and ' + m.hl + ' more for HL' : '') : marksWord(m.hl) + ', for HL only')
-      : f[4] + ' pages · ' + marksWord(m.flat) + (o.fresh || (window.SSBD_FRESH && window.SSBD_FRESH.kinds(code).length) ? ' · fresh questions' : '') + (window.SSBD_LABS && window.SSBD_LABS[code] ? ' · a lab' : '');
+      : f[4] + ' pages · ' + marksWord(m.flat) + (o.fresh ? ' · fresh questions' : '') + (o.lab ? ' · a lab' : '');
     a.href = unitHref(code);
     add(a, [lightOf(code, !!on, on ? ': marked' : ': not marked yet'), plate(P.isSet(code) && !P.building(code).no ? 'Problems' : P.plate(code), true),
       el('span', 't', [P.name(code), f && f[3] ? [' ', el('span', 'hl', 'HL')] : null]), el('span', 's', code + ' · ' + (on ? 'marked on ' + today(on) : more))]);
@@ -1595,6 +1613,19 @@
         else panel(b, 'Playground', b.title, P.booklet(sec, false), units.concat(sets));
       });
       if (b.no && sets.length) panel(b, 'Blk ' + b.no + ' · Level ' + b.problems, 'Problems', P.booklet(sets[0], true), sets);
+    });
+  }
+
+  // every lab, block by block: its name, and the unit that it belongs to
+  function labList(box) {
+    P.buildings().forEach(function (b) {
+      var here = INDEX.open.filter(function (o) { return o.lab && P.building(o.code) === b; });
+      if (!here.length) return;
+      add(box, [el('h3', '', (b.no ? 'Blk ' + b.no : 'The playground') + ': ' + b.title), el('ul', 'lablist', here.map(function (o) {
+        var name = o.lab.replace(/^Lab: /, '');
+        return el('li', '', [link(unitHref(o.code) + '&do=lab', name.charAt(0).toUpperCase() + name.slice(1)), ' ', el('span', 's', [(b.no ? P.plate(o.code) + ' ' : '') + P.name(o.code), P.unit(o.code)[3] ? [' ', el('span', 'hl', 'HL')] : null])]);
+      }))]);
+      box.hidden = false;
     });
   }
 
@@ -1625,6 +1656,8 @@
     var picture = document.getElementById('estate'), floors = document.getElementById('floors');
     if (picture) estate(picture);
     if (floors) lists(floors);
+    var labs = document.getElementById('labs');
+    if (labs) labList(labs);
     var keep = document.getElementById('keep');
     if (keep) keepPanel(keep);
     if (location.hash) { var to = document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); }   // ./#blk-5 comes from the pages of Blk 5
@@ -1687,15 +1720,29 @@
     s.setAttribute('data-goatcounter', 'https://ibcssg.goatcounter.com/count');
     document.head.appendChild(s);
   }
-  // some units keep their fresh questions in a script of their own. Without it the page still marks the book
-  function ownKinds(f) {
-    if (!f.fresh || !window.SSBD_FRESH) return Promise.resolve();
-    return new Promise(function (done) {
+  // ---------- the scripts that a page needs beyond this one ----------
+  // Each is asked for once. Those that are asked for together run in the order of asking, because some stand on others: a unit's
+  // fresh questions on their kit. Each says whether it came, and when one did not, the page goes on without it
+  var asked = {};
+  function ownScript(path) {
+    return asked[path] || (asked[path] = new Promise(function (done) {
       var s = document.createElement('script');
-      s.src = 'site/fresh/' + f.door.toLowerCase() + '.js' + (V ? '?v=' + V : '');
-      s.onload = s.onerror = function () { done(); };
+      s.async = false;
+      s.src = path + (V ? '?v=' + V : '');
+      s.onload = function () { done(true); };
+      s.onerror = function () { done(false); };
       document.head.appendChild(s);
-    });
+    }));
+  }
+  // A view of a unit is its book, its fresh questions or its lab. site/data/index.json names for each of them the scripts that
+  // draw its pictures, judge its typed answers or follow its programs ("uses"). A lab that works with the printed listings also
+  // names "fresh": the script of the unit's fresh questions, which holds them
+  function scriptsFor(d, view) {
+    var door = d.door.toLowerCase(), list = ((P.isOpen(d.code).uses || {})[view] || []).slice(), paths = [];
+    if (view === 'fresh') list.push('fresh');
+    list.forEach(function (n) { if (n === 'fresh') paths.push('site/fresh.js', 'site/fresh/' + door + '.js'); else paths.push('site/' + n + '.js'); });
+    if (view === 'lab') paths.push('site/labkit.js', 'site/labs/' + door + '.js');
+    return Promise.all(paths.map(ownScript));
   }
   function start() {
     loadStore();
@@ -1718,11 +1765,15 @@
         homeEl.insertBefore(note, homeEl.children[2] || null);
         return null;
       }
-      return Promise.all([getJSON('site/data/' + f.door.toLowerCase() + '.json'), ownKinds(f)]).then(function (got) {
-        var d = got[0];
+      var see = view === 'fresh' && f.fresh ? 'fresh' : view === 'lab' && f.lab ? 'lab' : 'book';
+      return Promise.all([getJSON('site/data/' + f.door.toLowerCase() + '.json'), scriptsFor(f, see)]).then(function (got) {
+        // a fresh question is drawn and judged by all of its scripts. Without one of them the page still marks the book
+        var lost = see === 'fresh' && (got[1].indexOf(false) >= 0 || !(window.SSBD_FRESH && window.SSBD_FRESH.kinds(f.code).length));
+        return lost ? scriptsFor(f, 'book').then(function () { return [got[0], '', true]; }) : [got[0], see === 'book' ? '' : see, false];
+      }).then(function (got) {
         homeEl.hidden = true;
         unitEl.hidden = false;
-        if (d.kind === 'party') partyPage(unitEl, d); else flatPage(unitEl, d, view === 'fresh' || view === 'lab' ? view : '');
+        if (got[0].kind === 'party') partyPage(unitEl, got[0]); else flatPage(unitEl, got[0], got[1], got[2]);
       });
     }).catch(function (e) {
       if (window.console) console.error(e);

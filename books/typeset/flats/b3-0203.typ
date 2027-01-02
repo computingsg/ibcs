@@ -126,7 +126,7 @@
 
 #page-end()
 #Q(3, parts: true)[
-  The morning round of flat \#02-02 runs with the abstract `Machine`: a loop makes three calls on each machine, as `m`. Every kind writes its own `press()`, and `Ride` its own `insert_coin()` too.
+  The morning round of flat \#02-02 runs with the abstract `Machine`: the loop makes three calls on each machine `m`. Every kind writes its own `press()`, and `Ride` its own `insert_coin()` too.
   #block(width: 100%, above: 0.5em, below: 0.3em, breakable: false, {
     set text(size: 9.4pt)
     ruled((40mm, 1fr, 1fr, 1fr), ([`m` names], ..D.q3.calls.map(x => raw("m." + x))),
@@ -135,7 +135,7 @@
        [the chair, a `Chair`], [], [], []), row-h: 5.6mm, lefts: (0,))
   })
   #part("a", m: 2)[In each empty cell, write the class whose lines run first for that call.]
-  #part("b", m: 2)[In the whole round, lines of `Machine` run #blank(w: 9mm) times for the call #k("m.press()"). No plain machine is built, and the constructor of `Machine` runs #blank(w: 9mm) times.]
+  #part("b", m: 2)[In the whole round, the #k("press()") of `Machine` itself runs #blank(w: 9mm) times. While these three machines were built, the constructor of `Machine` ran #blank(w: 9mm) times.]
 ]
 #land(2)
 #Q(4, parts: true)[
@@ -269,7 +269,7 @@ Think of a family with no plain member: nobody sits “an exam” in no subject.
   [
     #sec([Lobang], [exam tips])
     - Exam words: superclass and subclass for parent and child class, “instantiate” for “build an object”.
-    - An abstract class cannot be instantiated, and each subclass must implement its abstract methods. Say both.
+    - An abstract class cannot be instantiated. A subclass that is instantiated must implement all its abstract methods. Say both.
     - Abstraction leaves detail out. Encapsulation keeps data behind methods. Answer the one that is asked.
   ],
   notice([Relak one corner], turn: -0.8deg, fill: c.tint)[
@@ -289,6 +289,6 @@ Think of a family with no plain member: nobody sits “an exam” in no subject.
       + Lesson: Landing 3 in pairs, Landing 4, two doors.
     ]
     kp([Play it out], [before the listings])[Hand out cards that say “rocket”, “claw” and “chair”, and one that says only “machine”. Call “press!” and let each pupil act the card. What can the pupil with “machine” do? Let the class make a rule for the cards.]
-    kp([Two speeds], [same flat])[*More time:* run the six statements of “at the row” in both languages before question 1. \ *Flying:* in Python, give the abstract `press()` a line that returns #k("\"click\""), and let a child call #k("super().press()"). Java forbids this. \ Python 3.13 says more after the name of the class in its message. The pages print the start of the message.]
+    kp([Two speeds], [same flat])[*More time:* run the six statements of “at the row” in both languages before question 1. \ *Flying:* in Python, give the abstract `press()` a line that returns #k("\"click\""), and let a child call #k("super().press()"). Java forbids this. \ After the name of the class, Python’s message says more, in words that differ from version to version. The pages print the start.]
     kp([Sources], [for the facts])[#text(size: 8.4pt, F.map.facts.map(x => x.source).dedup().join([ #h(2pt)·#h(2pt) ]))]
   })

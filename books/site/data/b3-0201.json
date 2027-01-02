@@ -165,7 +165,8 @@
         "get_left()",
         "get_left",
         "getLeft()",
-        "getLeft"
+        "getLeft",
+        "get_left(self)"
        ],
        "d": "get_left()",
        "code": true,
@@ -539,7 +540,7 @@
     }
    ],
    "tag": "the object before the dot",
-   "keeps": "the four calls"
+   "keeps": "the three calls"
   },
   {
    "q": 2,
@@ -964,7 +965,7 @@
       }
      ],
      "p": "c",
-     "why": "Row b is the plain machine: it is a `Machine` and not a `Claw`. A variable of the kind `Claw` can hold only what is a `Claw`, so Java refuses the plain machine there. The other way round works: `Machine m = new Claw(\"M2\", 8);`"
+     "why": "Row b is the plain machine: it is a `Machine` and not a `Claw`. A variable of the type `Claw` can hold only what is a `Claw`, so Java refuses the plain machine there. The other way round works: `Machine m = new Claw(\"M2\", 8);`"
     }
    ],
    "tag": "from the answers back to the class",
@@ -1949,7 +1950,7 @@
       },
       {
        "t": "p",
-       "x": "A constructor that only calls `super().__init__(label)` earns the marks too: the class runs the same, and its three lines are not needed."
+       "x": "A constructor that only calls `super().__init__(label)` earns the marks too: the class runs the same, and that constructor is not needed."
       }
      ],
      "why": "A Python class without `__init__` uses the one of its parent, so lines 2 to 4 of the Java have no lines in the Python."
@@ -2013,7 +2014,9 @@
          "l": "a jukebox is a kind of",
          "a": [
           "ride",
-          "aride"
+          "aride",
+          "kiddyride",
+          "akiddyride"
          ],
          "d": "ride",
          "t": [
@@ -2254,7 +2257,7 @@
          "t": [
           {
            "v": 0,
-           "say": "A child may add a method, and may write one again. Read the first of the three facts on the second page: what may it not do?"
+           "say": "A child may add a method, and may write one again. Read the first fact of \"Die die must know\": what may it not do?"
           }
          ]
         }
@@ -3422,5 +3425,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["bench",1],["asks",3],["built",4],["meter",5],["family",8],["typed",9],["notes",13]]
 }

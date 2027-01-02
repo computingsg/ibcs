@@ -160,8 +160,8 @@ An *object box* shows the values of one object at one moment: its *state*. Here 
       box(fill: white, radius: 2.2pt, align(left, object-box("boat", "Ride", (("tune", none), ("seconds", none), ("left", none), ("coins", none)), blank: 19mm))))))
 
 #page-end()
-#sec([Like this], [the plan in code], note: [Reading a class runs nothing. Its lines wait for an object.])
-Here is the class in both languages. The numbers mark the same four jobs: #num(1) the *constructor*, #num(2) a value that the constructor sets by itself, #num(3) a method that changes the object, and #num(4) a method that hands back a value.
+#sec([Like this], [the plan in code], note: [The lines inside a method wait for a call.])
+Here is the class in both languages. The numbers mark four jobs: #num(1) the *constructor*, #num(2) a value that the constructor sets by itself, #num(3) a method that changes the object, and #num(4) a method that hands back a value.
 #v(-0.4mm)
 #grid(columns: (93mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
   {
@@ -178,7 +178,7 @@ Here is the class in both languages. The numbers mark the same four jobs: #num(1
 #grid(columns: (auto, 1fr), column-gutter: 6mm, align: (left + horizon, left + top),
   names-and-objects(("rocket",), (object-box(none, "Ride", (("tune", "\"Rasa Sayang\""), ("seconds", "60"), ("left", "0"), ("coins", "0"))),), to: (0,), gap: 12mm),
   {
-    [*The truer picture.* A box with the name in its head is a shortcut. The name is not part of the object: it is a label that *holds* the object, and the arrow shows which one. The object’s own head says only its class.
+    [*The truer picture.* A box with the name in its head is a shortcut. The name is not part of the object: it is a label that *holds* the object, as the arrow shows. The object’s own head says only its class.
 
      A call of a method works like the constructor’s call. In #k("pony.tick(20)"), `self` is the object that the name `pony` holds, and `passed` is 20. So only the pony’s `left` changes.]
   })
@@ -215,7 +215,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
       ruled((46mm, 1fr, 1fr, 1fr), ([the call], [changes the pony? yes or no], [it hands back], [`left` after it]),
         D.q2.calls.map(x => (k(x), [], [], [])).flatten(), row-h: 5.6mm)
     })]
-  #part("b", m: 1)[A cousin writes #k("print(pony.tick(30))") to see the seconds left. Python shows `None`, and Java refuses the line: `tick` hands back nothing. After the call, print #blank(w: 26mm).]
+  #part("b", m: 1)[A cousin writes #k("print(pony.tick(30))") to see the seconds left. Python shows `None`, and Java refuses the line. To see the seconds, print #blank(w: 26mm) after the call.]
 ]
 #Q(3, parts: true)[
   #part("a", m: 2)[Take each line alone. Tick *cannot* if Python stops at it with an error and Java refuses it.
@@ -235,7 +235,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
   #part("b", m: 1)[In run A, just before the second coin, `left` is #blank(w: 10mm). Without the stop at 0 it would be #blank(w: 12mm).]
 ]
 #Q(5)[
-  The afternoon rain got into the technician’s notes, and three names have run. The notes still show four statements on three new rides, and the three boxes at the end. Write the names back in.
+  The afternoon rain got into the technician’s notes, and three names are gone. The notes still show four statements on three new rides, and the three boxes at the end. Write the names back in.
   #block(width: 100%, above: 0.5em, below: 0em, breakable: false,
     grid(columns: (1fr, auto, auto, auto), column-gutter: 4mm, align: (left + horizon, left + horizon, left + horizon, left + horizon),
       block(fill: pale, radius: 2pt, inset: (x: 5pt, y: 2.4pt), grid(columns: (5mm, auto), rows: (5mm,) * D.q5.rows.len(), align: (left + horizon, left + horizon),
@@ -245,7 +245,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
 
 #page-end()
 #Q(6, parts: true)[
-  A second-hand ride plays “#D.q6.tune” for #D.q6.seconds seconds, and its counter already shows #D.q6.coins coins. Its object must not start at 0, so the constructor must take the number of coins as a *third value*.
+  A second-hand ride plays “#D.q6.tune” for #D.q6.seconds seconds, and its counter already shows #D.q6.coins coins. Its `coins` must not start at 0, so the constructor must take the number of coins as a *third value*.
   #part("a", m: 1)[The new header, in Python or Java: #h(1fr) #blank(w: 90mm)]
   #part("b", m: 1)[One line of its body must change. Write the new line: #h(1fr) #blank(w: 58mm)]
   #part("c", m: 1)[Make this ride, with the name `old`: #h(1fr) #blank(w: 86mm)]
@@ -258,7 +258,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
   #part("c", m: 1)[In Java the object before the dot is called `this`. The constructor says #k(D.jv_class.at(D.java_lines.this.at(0) - 1).trim()) and then plain #k(D.jv_class.at(D.java_lines.plain - 1).trim()). Why does only the first line need `this.`? #ln(1)]
 ]
 #Q(8, parts: true)[
-  A coin goes into the rocket. It is counted, and the rocket does not move: the gecko has been at the class. After one coin, #k(D.q8.use.at(2)) shows #k(D.q8.shown) in both languages.
+  A coin goes into the rocket. It is counted, but the rocket does not move: the gecko has changed the class. After one coin, #k(D.q8.use.at(2)) shows #k(D.q8.shown) in both languages.
   #part("a", m: 1)[Python: the line that adds the seconds now reads #k(D.q8.py.at(2).trim()). Write it as it should be. #h(1fr) #blank(w: 80mm)]
   #part("b", m: 1)[The gecko’s `left` is gone after the call: a #blank(w: 15mm) name. Rides that now stand still: #blank(w: 9mm) of 3.]
   #part("c", m: 1)[Java: two lines of the constructor now read #k(D.q8.jv.at(1).trim()) and #k(D.q8.jv.at(2).trim()). Write them as they should be. #h(1fr) #blank(w: 44mm) #h(2mm) #blank(w: 54mm)]
@@ -268,7 +268,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
 #Q(9, parts: true)[
   #block(width: 100%, above: 0.2em, below: 0.1em, breakable: false, pad(right: -9mm,
     grid(columns: (1fr, 55mm, auto), column-gutter: 4mm, align: (left + horizon, left + horizon, left + horizon),
-      [A fish stall keeps its male fighting fish one to a jar: two in one jar will fight. Its program has a class `Betta`, and four statements run.],
+      [A fish stall keeps one male fighting fish in each jar: two in one jar will fight. In its class `Betta`, the method `grow` adds one month. Four statements run.],
       listing(D.q9.py, lang: "python", size: 7.2pt, width: 55mm),
       class-box(D.q9.box, size: 7pt))))
   #grid(columns: (1.6fr, 1fr), column-gutter: 13mm, align: (left + top, left + top),
@@ -289,7 +289,7 @@ Every question starts with *three new rides*: a coin buys #ride("rocket").second
   #small-note[Java: line 1 is #k(D.q10.java_first) and line 3 is #k(D.q10.java_third).]
 ]
 #Q(11, parts: true)[
-  Longkang fishing at a fish farm: a brother’s pail is #k(D.q11.calls.at(0)) and his sister’s is #k(D.q11.calls.at(1)). He pours his catch into her pail: #k(D.q11.calls.at(2)). The picture shows this call.
+  At longkang fishing, children scoop small fish into pails. A brother’s pail is #k(D.q11.calls.at(0)), and his sister’s is #k(D.q11.calls.at(1)). He pours his catch into hers: #k(D.q11.calls.at(2)).
   #block(width: 100%, above: 0.9em, below: 0.1em, breakable: false,
     grid(columns: (81mm, 1fr), column-gutter: 5mm, align: (left + horizon, center + horizon),
       listing(D.q11.py_class, lang: "python", size: 7.2pt, width: 81mm),
@@ -404,12 +404,12 @@ Write four secret statements for the pony: coins and ticks, in an order of your 
   })
 
 #sec([Lobang], [exam tips])
-- Copy every name from the class box letter for letter. The rest of the program calls them by those names.
+- Copy every name as the question prints it, letter for letter. The rest of the program uses those names.
 - To trace objects, draw one box for each object. A call can change the object before the dot, and an object in its brackets.
 - Python: `self.` before every attribute. Java: `this.` where a parameter has the attribute’s name.
 
 #v(1fr)
-#next-door[Next door, the claw machine keeps its prizes behind glass. Before you go: any statement can say #k("rocket.left = 1000") today. Who gets a free ride?]
+#next-door[The claw machine keeps its prizes behind glass. Before you go: any statement can say #k("rocket.left = 1000") today. Who gets a free ride?]
 ]
 
 #let key = keyplan(

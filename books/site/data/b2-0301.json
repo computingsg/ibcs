@@ -53,7 +53,7 @@
    "why": "The oranges run out first: 40 oranges at 4 a cup make 10 cups, and 2 of the 12 cups are left. Question 7(a) counts it."
   },
   {
-   "say": "Can any two lines change places with no harm?",
+   "say": "Are there two lines that can change places with no harm?",
    "m": 0,
    "mk": [
     {
@@ -339,7 +339,7 @@
           },
           {
            "v": 6,
-           "say": "Line 7 does not add to the old takings. It works out `sold * 2` afresh."
+           "say": "Line 7 does not add to the old takings. It works out `sold * 2` again."
           }
          ]
         }
@@ -659,7 +659,10 @@
           "stops",
           "stop",
           "itstops",
-          "stopped"
+          "stopped",
+          "error",
+          "anerror",
+          "nameerror"
          ],
          "d": "stops",
          "t": [
@@ -821,7 +824,7 @@
      "rule": "One mark for the three rows on the left, and one for the three on the right."
     },
     {
-     "say": "Why lines 6 and 7 cannot change places",
+     "say": "Why the takings of question 2 are wrong",
      "m": 1,
      "mk": [
       {
@@ -837,7 +840,12 @@
           "read",
           "need",
           "looksat",
-          "takes"
+          "takes",
+          "dependson",
+          "relieson",
+          "requires",
+          "doubles",
+          "multiplies"
          ],
          "d": "uses",
          "t": [
@@ -871,7 +879,16 @@
           "adds1to",
           "writes",
           "stores",
-          "assigns"
+          "assigns",
+          "increments",
+          "modifies",
+          "alters",
+          "raises",
+          "changed",
+          "updated",
+          "increased",
+          "haschanged",
+          "writesto"
          ],
          "d": "changes",
          "t": [
@@ -908,7 +925,7 @@
    "parts": [
     {
      "say": "Line 7 stands just after line 2",
-     "m": 2,
+     "m": 1,
      "mk": [
       {
        "f": [
@@ -955,7 +972,14 @@
          ]
         }
        ]
-      },
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The language that finds the mistake first",
+     "m": 1,
+     "mk": [
       {
        "f": [
         {
@@ -978,6 +1002,7 @@
        ]
       }
      ],
+     "p": "b",
      "why": "Java's check comes before the program is ever run, so no customer can meet this fault. Python finds it only when a run reaches the line."
     }
    ],
@@ -1152,7 +1177,7 @@
      "m": 2,
      "mk": [
       {
-       "pt": "**It belongs** inside the loop: set in under line 3, like line 4.",
+       "pt": "**It belongs** inside the loop: indented under line 3, like line 4.",
        "f": [
         {
          "k": "num",
@@ -1777,5 +1802,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["cup",1],["swapped",2],["moved",3],["pairs",4],["early",5],["turn",6],["count",7,"a"]]
 }

@@ -61,7 +61,7 @@ WALK = ['02', '05', '07', '11']                # question 5: one walk along the 
 HOME_ORDER = ['02', '11', '05', '07']          # question 5: the order in which the stools came home one evening
 THREE = ['02', '05', '07']                     # question 6: three stools, in the order in which they go on the pile
 MANY = 1000                                    # question 10: a pile of a thousand
-HOLD = [3, 3, 2, 2, 1, 1]                      # question 11: the bags in the hold of a coach, bottom first, each with its stop
+HOLD = [3, 3, 2, 2, 1, 1]                      # question 11: the bags in the hold of a bus, bottom first, each with its stop
 LATE = HOLD + [2]                              # question 11: one late bag
 FORMULA = ['2', '3', '4', '×', '+']            # door 7: a formula with each sign after its two numbers
 assert sorted(TURN) == sorted(leaving) == sorted(WALK) == sorted(HOME_ORDER) and set(THREE) < set(leaving)

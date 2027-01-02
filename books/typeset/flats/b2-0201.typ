@@ -130,12 +130,12 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
       [A shama comes, to pole 0.], [], [], [], [], []))
   })
   #part("a", m: 2)[Fill in the two empty rows. The first row is done.]
-  #part("b", m: 1)[Compare the last two columns. What did the dove's going do to the white-eye's place in each record? #ln(1)]
+  #part("b", m: 1)[Compare the last two columns. When the dove left, what happened to the white-eye's place in each record? #ln(1)]
 ]
 #Q(2, parts: true)[
   Now all six poles hold a cage, and `tree` holds the same six names. A seventh cage comes: one more dove.
   #part("a", m: 1)[#k("tree.append(\"dove\")") makes #k("len(tree)") #blank(w: 9mm). Then #k("poles[6] = \"dove\"") stops the program. \ In Java the message ends: #h(1mm) #k("Index") #blank(w: 9mm) #k("out of bounds for length") #blank(w: 9mm)]
-  #part("b", m: 2)[The gecko changes that line of the Python to #k("poles.append(\"dove\")"), and Python runs it without a word. \ Now #k("len(poles)") is #blank(w: 9mm). Why is this worse than the message? #ln(1)]
+  #part("b", m: 2)[The gecko changes that line of the Python to #k("poles.append(\"dove\")"), and Python runs it without a message. \ Now #k("len(poles)") is #blank(w: 9mm). Why is this worse than an error message? #ln(1)]
 ]
 
 #land(2)
@@ -188,7 +188,7 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
 ]
 #Q(7, parts: true)[
   Work back from the fault to the kind of structure that the program used: static or dynamic.
-  #part("a", m: 1)[A page takes names for a fun walk. For five years, fewer than 300 walkers signed up each year. This year, walker 301 gets an error. \ The structure was #blank(w: 20mm). Its size was decided #blank(w: 60mm).]
+  #part("a", m: 1)[A web page takes names for a fun walk. For five years, fewer than 300 walkers signed up each year. This year, walker 301 gets an error. \ The structure was #blank(w: 20mm). Its size was decided #blank(w: 60mm).]
   #part("b", m: 1)[A phone app keeps every photo of a block's chat in one list, and never takes one out. After three years it stops: out of memory. \ The structure was #blank(w: 20mm). It grew until #blank(w: 60mm).]
 ]
 
@@ -241,7 +241,7 @@ On a Sunday morning a dove comes, a shama comes, the shama goes home, and a whit
   {
     sec([Lobang], [exam tips])
     [- Static or dynamic? Ask if the number of items is known before the data comes, and if it stays the same.
-     - Take your reason from the scenario. "There are always 8 desks" earns the mark. "It is faster" does not.
+     - Take your reason from the scenario. For a timetable, "a week always has 7 days" earns the mark. "It is faster" does not.
      - Name the cost: empty places for a static structure, items that move and memory that fills for a dynamic one.]
   },
   {

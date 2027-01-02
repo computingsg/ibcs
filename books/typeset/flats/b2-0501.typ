@@ -65,7 +65,7 @@
 #opener(
   before: (("B2.1.2", [strings]), ("B2.1.3", [exceptions]), ("B2.3.3", [loops])),
   story: [The site saves a game's high scores in a file, in lesson B2.5.1.],
-  agak: [Blk 16's chat has a bot: a small program on the block's laptop. At 06:00 every morning the auntie of \#09-04 greets the block, and the bot answers with its count: #k("Good morning number 1402"). Last night the laptop restarted. This morning the bot said #k("Good morning number 1"). A variable is gone when its program stops. A file stays.
+  agak: [Blk 16’s chat has a bot: a small program on the block's laptop. At 06:00 every morning the auntie of \#09-04 greets the block, and the bot answers with its count: #k("Good morning number 1402"). Last night the laptop restarted. This morning the bot said #k("Good morning number 1"). A variable is gone when its program stops. A file stays.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
       set text(size: 9.4pt)
@@ -171,7 +171,7 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
   #part("b", m: 1)[Where was the new count when the Java program ended? #blank(w: 50mm)]
   #part("c", m: 1)[What does the Java program do on the next morning, and why? #ln(1)]
   #v(0.4mm)
-  #small-note[On this laptop Python's count reached the file. Without a close you cannot rely on that: Python's own tutorial says so.]
+  #small-note[On this laptop Python's count reached the file. You cannot rely on that without a close, says Python's own tutorial.]
 ]
 #Q(6, parts: true)[
   Each row is one step of a program. Python and Java agree on every row.
@@ -197,11 +197,11 @@ The count lives in `count.txt`, a file of one line. Each morning the bot reads t
     listing(D.for_top.python, lang: "python", title: "Python", size: 7.2pt),
     listing(D.for_top.java, lang: "java", title: "Java", size: 7.2pt)))
   #part("a", m: 1)[For the `chat.txt` of question 4, each of them prints #blank(w: 9mm).]
-  #part("b", m: 1)[Question 4 loses the reading line inside its loop. Now the loop #blank(w: 52mm).]
+  #part("b", m: 1)[Question 4 loses the reading line inside its loop. Now the loop #blank(w: 46mm).]
   #part("c", m: 1)[Which of the three loops has no such line to lose? #blank(w: 40mm)]
 ]
 #Q(8, parts: true)[
-  The boy of \#01-03 now keeps his six lines in a file, `packet.txt`: `10`, `8`, `$20`, a blank line, `ten` and `6`. The program prints #k(str(D.packets.total) + " " + str(D.packets.skipped)): its total, and the number of lines skipped.
+  A boy types what was in each of his red packets into a file, `packet.txt`: `10`, `8`, `$20`, a blank line, `ten` and `6`. The program prints #k(str(D.packets.total) + " " + str(D.packets.skipped)): its total, and the number of lines skipped.
   #block(width: 100%, above: 0.5em, below: 0.2em, breakable: false, grid(columns: (64mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.packets_loop.python, lang: "python", title: "Python: the loop, with three gaps", size: 7.2pt, start: D.packets_loop.python_from),
     listing(D.packets_loop.java, lang: "java", title: "Java: the loop, with three gaps", size: 7.2pt, start: D.packets_loop.java_from)))

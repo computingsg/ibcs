@@ -52,7 +52,7 @@
    "why": "Read the middle door and throw half away: 16, 8, 4, 2, 1 doors are left in play, and the last one must still be read. That is 5 reads."
   },
   {
-   "say": "The most on a corridor of 1,000 doors",
+   "say": "The most on a corridor of 5,000 doors",
    "m": 0,
    "mk": [
     {
@@ -60,14 +60,14 @@
       {
        "k": "num",
        "l": "your guess",
-       "a": 10,
+       "a": 13,
        "guess": true
       }
      ]
     }
    ],
    "p": "b",
-   "why": "Ten reads are enough for 1,000 doors. Question 5 shows why."
+   "why": "Thirteen reads are enough for 5,000 doors. Question 5 shows why."
   }
  ],
  "turn": [
@@ -219,7 +219,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The printed linear search does not know that the doors are in order. It reads all 16 before it returns −1."
+           "say": "The printed linear search does not know that the doors are in order. When does it give up?"
           }
          ]
         },
@@ -239,19 +239,19 @@
          "t": [
           {
            "v": 103,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 105,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 2,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 3,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           }
          ]
         },
@@ -262,19 +262,19 @@
          "t": [
           {
            "v": 103,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 105,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 2,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
            "v": 3,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           }
          ]
         }
@@ -328,7 +328,7 @@
             "107",
             "108"
            ],
-           "say": "Those are the door numbers. `mid` is an index: 3, then 5, then 6."
+           "say": "Those are the door numbers. `mid` is an index: the small number under the door."
           }
          ]
         }
@@ -533,7 +533,7 @@
         },
         {
          "k": "num",
-         "l": "101",
+         "l": "103",
          "a": 4
         }
        ]
@@ -547,7 +547,7 @@
         },
         {
          "k": "num",
-         "l": "104",
+         "l": "114",
          "a": 4
         }
        ]
@@ -573,34 +573,46 @@
         },
         {
          "k": "num",
-         "l": "101",
-         "a": 0
+         "l": "103",
+         "a": 2,
+         "t": [
+          {
+           "v": 103,
+           "say": "That is the number on the door. The function returns its index."
+          }
+         ]
         },
         {
          "k": "num",
          "l": "119",
-         "a": 15
+         "a": 15,
+         "t": [
+          {
+           "v": 119,
+           "say": "That is the number on the door. The function returns its index."
+          }
+         ]
         },
         {
          "k": "num",
-         "l": "104",
+         "l": "114",
          "a": -1,
          "t": [
           {
-           "v": 2,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "v": 10,
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
-           "v": 3,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "v": 11,
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
-           "v": 103,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "v": 112,
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           },
           {
-           "v": 105,
-           "say": "A search that fails returns −1. It never returns the nearest door."
+           "v": 115,
+           "say": "A search that fails never returns the nearest door. Look at the return after the loop."
           }
          ]
         }
@@ -644,7 +656,7 @@
          "t": [
           {
            "v": 10,
-           "say": "Twice the doors does not mean twice the reads. One more read halves the corridor again."
+           "say": "Twice the doors does not mean twice the reads. How many of the 32 doors are left after the first read?"
           }
          ]
         },
@@ -684,7 +696,7 @@
          "t": [
           {
            "v": 2,
-           "say": "The reads do not double. Look at 16, 32 and 64 doors: 5, 6 and 7 reads."
+           "say": "The reads do not double. Compare your numbers for 16, 32 and 64 doors."
           }
          ]
         }
@@ -1048,11 +1060,11 @@
          "t": [
           {
            "v": 7,
-           "say": "Seven reads is the most for all 120 stalls. Only the 60 even stalls are in play."
+           "say": "That is the most for all 120 stalls. How many of them are still in play?"
           },
           {
            "v": 60,
-           "say": "The even stalls are in order, so you can halve them."
+           "say": "The stalls on one side are in order, so you can halve them."
           }
          ]
         }
@@ -1484,7 +1496,7 @@
          "t": [
           {
            "v": 21,
-           "say": "With 21 lines the worst case is 21 reads, and the clerk has time for 20."
+           "say": "With 21 lines the worst case is 21 reads. For how many reads does the clerk have time?"
           },
           {
            "v": 19,
@@ -1504,7 +1516,7 @@
          "t": [
           {
            "v": 1048576,
-           "say": "With 1,048,576 lines the worst case is 21 reads. One line fewer, and 20 are enough."
+           "say": "With 1,048,576 lines the search can need 21 reads. How many lines can 1 read settle, and 2, and 3?"
           },
           {
            "v": 1000000,
@@ -1520,7 +1532,7 @@
           },
           {
            "v": 20,
-           "say": "That is the answer for linear search. Each read of a binary search throws half the log away."
+           "say": "Each read of a binary search throws half the log away. How long can a log be if 2 reads are enough? And 3?"
           }
          ]
         }
@@ -1703,5 +1715,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["compare",1],["jumbled",2],["sabo",3],["where",4],["size",5],["down",6],["repeats",7],["gostan",9]]
 }

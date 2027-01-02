@@ -147,11 +147,11 @@ The owner changes the 5 on line 2 of both listings to 4, and the program runs ag
   ..(
     (1, [One copy, kept by the class.], [A static attribute is there before any object is made. Every object reads the same copy.]),
     (2, [A copy in every object.], [Each `Chair` has its own `coins` and `left`. A change to one chair's copy reaches no other chair.]),
-    (3, [A static method needs no object.], [It is called on the class. It has no `self` and no `this`, so it can use static members only.]),
+    (3, [A static method needs no object.], [Call it on the class. It has no `self` or `this`, so on its own it can use static members only.]),
   ).map(((n, a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #num(n)*#a* #b]))
 
 #v(-0.6mm)
-#text(size: 9.4pt)[The site's test: does each object need its own copy? If one copy serves all, the member is static.]
+#text(size: 9.4pt)[The test: does each object need its own copy? If one copy serves all, the member is static.]
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
@@ -237,7 +237,7 @@ The owner changes the 5 on line 2 of both listings to 4, and the program runs ag
     listing(D.jv_bib, lang: "java", size: 7.2pt)))
   #part("a", m: 1)[#raw(D.bibs.at(0) + ".number") is #blank(w: 10mm), #raw(D.bibs.at(2) + ".number") is #blank(w: 10mm), and the next number of the class is #blank(w: 10mm).]
   #part("b", m: 1)[The two lines inside the constructor change places. Now the bibs show #blank(w: 9mm), #blank(w: 9mm) and #blank(w: 9mm).]
-  #part("c", m: 1)[As printed again, but `number` is static too. Why do all three bibs show the same number? #ln(1)]
+  #part("c", m: 1)[The lines go back, and `number` becomes static too. Why do all bibs show the same number? #ln(1)]
 ]
 #Q(9, parts: true)[
   Work back from what you are told. The class is `Bib`, as printed.
@@ -246,9 +246,9 @@ The owner changes the 5 on line 2 of both listings to 4, and the program runs ag
   #part("c", m: 1)[After #D.q9.boys bibs for the boys, a helper writes #k(D.q9.reset_py) (in Java, #k(D.q9.reset_jv)). The first girl gets bib #blank(w: 9mm). Why does the last boy's bib still show #D.q9.last? #ln(1)]
 ]
 #Q(10, parts: true)[
-  A classmate writes a class `Gantry` for the ERP gantries, which charge cars for the use of busy roads. The charge differs from gantry to gantry and with the time of day. The classmate says: "At a gantry, every car pays the same. The same for all means static. So `charge` is static."
-  #part("a", m: 1)[Suppose that `charge` is static. Two gantries on one road should charge \$1 and \$3. The program sets `Gantry.charge` to 1 for the first, and then to 3 for the second. Now both charge \$ #blank(w: 10mm).]
-  #part("b", m: 2)[So, can or not? Use the site's test, and say what the objects of this class are. #ln(2)]
+  A classmate writes a class `Zone` for the ERP charge zones, where cars pay for the use of busy roads. The charge differs from zone to zone and with the time of day. The classmate says: "In a zone, every car pays the same. The same for all means static. So `charge` is static."
+  #part("a", m: 1)[Suppose that `charge` is static. Two zones on one road should charge \$1 and \$3. The program sets `Zone.charge` to 1 for the first, and then to 3 for the second. Now both charge \$ #blank(w: 10mm).]
+  #part("b", m: 2)[So, can or not? Use the test under the three facts. What are the objects of this class? #ln(2)]
 ]
 #sec([Jio a friend], [set your own question], note: [Work out the answer first. Then swap books and mark each other's answers.])
 Write four statements for a friend to trace, as in question 1. One may set `Chair.minutes`.
@@ -286,7 +286,7 @@ Write four statements for a friend to trace, as in question 1. One may set `Chai
 #page-end()
 #sec([Knock next door], [two more doors])
 #K(5)[A second row opens at Blk 12, where a coin must buy 3 minutes. Every chair of both rows is an object of the one class `Chair`. Can or not, as the class is? With `minutes` as an instance attribute, how many assignments does a new price for a row of 9 chairs take, and what can go wrong?][#ln(2)]
-#K(6)[The technician tests chair 3: she sets #k("Chair.minutes = 1"), puts in a coin, reads the display and goes home. Next morning, an auntie puts a coin into chair 1. How many minutes does the auntie get? Is that fair? Zhng the test with one line before the technician's line and one after it, so that nobody else pays.][#ln(2)]
+#K(6)[The technician tests chair 3: she sets #k("Chair.minutes = 1"), puts in a coin, reads the display and goes home. Next morning, an auntie puts a coin into chair 1. How many minutes does the auntie get? Is that fair? Zhng her test with one line before it and one line after it, so that nobody else pays.][#ln(2)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
 #chute([Every chair keeps its own copy of `minutes`.], [A static attribute can never change.], [A static method can use `self.left`, because it is written inside the class.])

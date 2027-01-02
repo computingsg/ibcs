@@ -109,8 +109,9 @@
   #part("b", m: 1)[Line 4 of Program B names no index. How does the method know whose coins to change? #ln(1)]
   #part("c", m: 2)[Count the lines in your language, without the blank ones. #h(1mm) Program A: #gap(9mm) \ Program B with its class: #gap(9mm) #h(3mm) So the class makes the whole program #gap(22mm).]
 ]
-#Q(2)[
-  The afternoon brings three more coins. Each row is one coin for both programs, then the coins in each box. The last row is done. Fill in the two gaps under the programs, and the two rows of numbers.
+#Q(2, parts: true)[
+  The afternoon brings three more coins. Each row is one coin for both programs, then the coins in each box. The last row is done. #h(2mm) #text(size: 8.6pt, fill: soft-ink)[Java writes #k("insertCoin") and ends the line with #k(";").]
+  #part("a", m: 3)[Fill in the two gaps under the programs, and the two rows of numbers.
   #block(width: 100%, above: 0.6em, below: 0.5em, breakable: false, {
     set text(size: 9.4pt)
     let code(s) = if s == none { [] } else { text(size: 7.6pt / 0.848, raw(s, lang: "python")) }
@@ -121,8 +122,8 @@
       [], text(size: 8.6pt, fill: soft-ink)[before the afternoon], [], ..row.coins.map(x => text(size: 8.8pt, fill: soft-ink, str(x))),
       ..shown.enumerate().map(((i, r)) => (str(i + 1), code(r.at("a", default: none)), code(r.at("b", default: none)),
         ..if i == shown.len() - 1 { D.afternoon.after_last.map(ha) } else { ([], [], []) })).flatten())
-  })
-  Whose box is full now? #gap(24mm) #h(1fr) #text(size: 8.6pt, fill: soft-ink)[Java writes #k("insertCoin") and ends the line with #k(";").]
+  })]
+  #part("b", m: 1)[Whose box is full now? #gap(24mm)]
 ]
 
 #land(2)
@@ -140,14 +141,14 @@
   #part("c", m: 1)[One line of the report is still true. Which one, and why is that only luck? #ln(1)]
 ]
 #Q(4, parts: true)[
-  A weighing machine joins the row. Its box holds 30 coins, and it is empty.
+  A weighing machine, the weigher, joins the row. Its box holds 30 coins, and it is empty.
   #part("a", m: 2)[Lines of Program A that must change: #gap(9mm) #h(2mm) Program B needs one new line. Write it. #ln(1)]
-  #part("b", m: 2)[Then the owner leaves out the weigher's coins, in each program. Sooner or later each gives an error message. Which program's message points at the line with the mistake? #gap(9mm) \ What is the line doing that the other message points at? #gap(56mm)]
+  #part("b", m: 2)[Then the owner leaves out the weigher's coins, in each program. Sooner or later each gives an error message. Which program's message points at the line with the mistake? #gap(9mm) \ The other message points at another line. What is that line doing? #gap(44mm)]
 ]
 
 #page-end()
 #Q(5, parts: true)[
-  Now every machine must also remember the day its box was last emptied, such as #k("\"Mon\""). For this, the class of Program B changes in #D.emptied.class_py lines (#D.emptied.class_jv in Java).
+  Go back to the three machines. Each must now also remember the day its box was last emptied, such as #k("\"Mon\""). For this, the class of Program B changes in #D.emptied.class_py lines (#D.emptied.class_jv in Java).
   #part("a", m: 1)[Predict before you count: which whole program changes in fewer lines this time? #gap(9mm)]
   #part("b", m: 1)[Now count the new or changed lines. #h(1mm) Program A: #gap(9mm) #h(2mm) Program B with its class: #gap(9mm)]
   #part("c", m: 2)[Lines are not everything. What does the class give? Questions 3 and 4(b) each hold an answer. #ln(2)]
@@ -188,7 +189,7 @@
 #page-end()
 #sec([Knock next door], [other points of view], note: [The same choice looks different from each flat. Knock on at least one door.])
 #K(5)[The owner has three machines, and Program A works. Work backwards from the choice of Program B: what would have to be true of the row, or of the program, before the class is worth its extra lines? Give two things.][#said([one]) #said([two])]
-#K(7)[Last time, in 1972, Alan Kay's team at Xerox PARC began the language Smalltalk. Kay called its design object-oriented. He pictured a program as many little computers that send each other messages. Line 4 of Program B is such a message. \ Who receives it? #blank(w: 24mm) #h(3mm) What does it ask for? #blank(w: 50mm)]
+#K(7)[In 1972 Alan Kay's team at a research centre in California began the language Smalltalk. Kay called its design object-oriented. He pictured a program as many little computers that send each other messages. Line 4 of Program B is such a message. \ Who receives it? #blank(w: 24mm) #h(3mm) What does it ask for? #blank(w: 50mm)]
 #v(1.4mm)
 #K(9)[A poster says: "Programs with classes are always easier to change." One question of this flat supports the poster: question #blank(w: 9mm). One is a case against it: question #blank(w: 9mm).][#said([one case against is enough, because]) #said([a poster that is true])]
 
@@ -203,7 +204,7 @@
   {
     sec([Letterbox], [mail from other flats])
     M("B2.3.4")[A function keeps a job in one place, and Program A has one. A class keeps something more in that same place. What? #blank(w: 30mm)]
-    M("A3.2.4")[One row of a table holds all the values of one machine, as an object does. What does the object have that the row has not? #blank(w: 28mm)]
+    M("A3.2.4")[One row of a table holds all the values of one machine, as an object does. What does the object have that the row does not? #blank(w: 28mm)]
     v(1.5mm)
     align(center, grid(columns: (auto, auto, auto), column-gutter: 5mm, align: (center + horizon, center + horizon, left + horizon),
       window(F.no, w: 13.5mm, h: 11mm), chop(F.code, r: 8.8mm),

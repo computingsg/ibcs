@@ -945,6 +945,183 @@ svg.gk.tall { display: none; }
 .sofarbox > p:last-child { margin-top: 0.5rem; }
 .wrongly { color: var(--notyet); }
 
+/* site/labkit.js: the controls, the question, the picture, what to make happen, and what has been tried */
+.ctrl > [data-c] { align-self: flex-start; margin: 0 1.2rem 0.7rem 0; }
+.ctrl:not(:has(.tapbox, .orderbox)) > [data-c] { align-self: flex-end; }   /* two dials beside each other stand on one line, however long their labels are */
+.ctrl > [data-c][hidden] { display: none; }
+.labbox .btn, .labbox .lang, .labbox .tap { touch-action: manipulation; }   /* two quick taps are two taps, and not a zoom */
+.ctrl > .seg { flex-wrap: wrap; margin-bottom: 0.45rem; }
+.ctrl > .seg .lang { text-transform: none; letter-spacing: 0.01em; font-size: 0.92rem; min-height: 2.4rem; border-radius: 4px; border-right-width: 1.5px; margin: 0 0.25rem 0.25rem 0; }   /* as it was written: Mb is not MB, and `kopi` is not `KOPI` */
+.ctrl > .seg .lang code { background: none; color: inherit; padding: 0; }
+.ctrl .seglab code { text-transform: none; }
+.dial { display: flex; flex-direction: column; flex: 1 1 15rem; min-width: 0; max-width: 24rem; }
+.dialhead { display: flex; flex-wrap: wrap; align-items: baseline; }
+.dial .pull { display: flex; align-items: center; margin: 0.15rem 0; }
+.dial input[type=range] { flex: 1 1 auto; min-width: 0; height: 2.2rem; margin: 0 0.4rem; accent-color: var(--deep); cursor: pointer; }
+.dial output { display: inline-grid; font-weight: 700; }
+.dial output > span, .dial output::after { grid-area: 1 / 1; }
+.dial output::after { content: attr(data-most); visibility: hidden; }   /* the longest value keeps its room, so that the dial stays where it is while it is pulled */
+.ctrl .seg .btn.small { margin: 0 0.5rem 0 0; }
+.btn.one { min-width: 2.4rem; min-height: 2.4rem; padding: 0.2rem; margin: 0; line-height: 1; }
+.btn.one:disabled { opacity: 0.35; cursor: default; }
+.labask .btn[aria-disabled=true] { border-color: var(--rule); color: var(--soft); background: none; cursor: default; }
+.tapbox, .orderbox { min-width: 0; max-width: 100%; }
+.tapbox > .seglab, .orderbox > .seglab { display: block; margin: 0 0 0.3rem; }
+.taps { display: flex; flex-wrap: wrap; }
+.taps.many { display: grid; grid-gap: 2px; }
+.tap { min-width: 2.4rem; height: 2.4rem; margin: 0 0.25rem 0.25rem 0; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--card); color: var(--ink); font: 700 1rem/1 var(--mono); padding: 0; cursor: pointer; }
+.taps.many .tap { min-width: 0; width: 100%; margin: 0; }
+.tap[aria-pressed=true] { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.tap:focus-visible { position: relative; z-index: 1; }   /* the ring lies over the squares beside it */
+.tapbox .keys { display: none; font-size: 0.86rem; }
+.tapbox:has(.tap:focus-visible) .keys { display: inline; }
+.order { margin: 0; padding: 0; list-style: none; counter-reset: place; }
+.order li { display: flex; align-items: center; counter-increment: place; border-bottom: 1px solid var(--rule); padding: 0.25rem 0; }
+.order li::before { content: counter(place); flex: 0 0 1.6rem; font: 700 0.92rem/1.3 var(--cond); color: var(--deep); }
+.order .what { flex: 1 1 auto; min-width: 0; margin-right: 0.6rem; }
+.order .btn { margin-left: 0.25rem; }
+.labask { margin: 0 0 0.6rem; }
+.labask .asks { font-weight: 700; margin: 0 0 0.35rem; }
+.labask .acts { display: flex; flex-wrap: wrap; align-items: center; }
+.labask input.num { width: 6.5rem; min-height: 2.6rem; margin: 0 0.5rem 0.4rem 0; padding: 0.3rem 0.5rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--pen); font: 500 1.2rem/1.2 var(--hand); text-align: right; }
+.labask .unit { margin: 0 0.8rem 0.4rem 0; }
+.labwon { margin: 0 0 0.8rem; color: var(--good); }
+.labwon[hidden] { display: none; }
+.labwon p { margin: 0 0 0.3rem; }
+.labstage { margin: 0.2rem 0 1rem; }
+.labstage > * + * { margin-top: 0.8rem; }
+.labframe { position: relative; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }   /* relative: words that only a screen reader hears stay inside the frame, or they would make the page wider */
+.labslide { max-width: 100%; }
+@media screen { .labslide.slides .fcslide { display: block; } }
+.labgrid { border-collapse: collapse; font: 700 0.86rem/1.2 var(--sans); }
+.labgrid caption, .labbars caption { text-align: left; caption-side: top; }
+.labgrid thead th { font: 400 0.78rem/1.2 var(--mono); color: var(--soft); padding: 0.1rem 0; text-align: center; }
+.labgrid thead th.now { color: var(--ink); font-weight: 700; }
+.labgrid thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }   /* stays above the names, or the numbers would slide over them */
+.labgrid caption span { position: sticky; left: 0; display: inline-block; }
+.labgrid tbody th { font: 400 0.9rem/1.2 var(--sans); text-align: left; white-space: nowrap; padding: 0 0.6rem 0 0; position: sticky; left: 0; background: var(--paper); }
+.labgrid td { width: 1.75rem; min-width: 1.75rem; height: 1.75rem; border: 1px solid var(--rule); text-align: center; padding: 0; }
+.labgrid td.k-1 { background: var(--card); box-shadow: inset 0 0 0 1px var(--ink); }
+.labgrid td.k-2 { background: var(--tint); box-shadow: inset 0 0 0 1px var(--deep); }
+.labgrid td.k-3 { background: var(--main); color: #1d1d24; }
+.labgrid td.k-4, .labgrid td.k-on { background: var(--deep); color: var(--on-deep); }
+.labgrid td.k-w { background: var(--notyet-bg); color: var(--notyet); }
+.labgrid td.k-x { background: var(--pale); color: var(--soft); text-decoration: line-through; }
+.labbars { border-collapse: collapse; width: 100%; table-layout: fixed; }   /* fixed: a bar of the same length means the same in every try */
+.labbars th { font: 400 0.95rem/1.3 var(--sans); text-align: left; padding: 0.2rem 0.7rem 0.2rem 0; width: 27%; overflow-wrap: break-word; }
+.labbars .barcell { padding: 0.2rem 0; }
+.labbars .bar { display: block; height: 1.1rem; min-width: 2px; background: var(--deep); border-radius: 0 3px 3px 0; }
+.labbars .bar.k-2 { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--deep); }
+.labbars .bar.k-w { background: var(--notyet-bg); box-shadow: inset 0 0 0 1.5px var(--notyet); }
+.labbars .barsays { padding: 0.2rem 0 0.2rem 0.7rem; width: 27%; font-weight: 700; }
+@media (max-width: 30rem) { .labbars th { width: 33%; } }
+@media (forced-colors: active) { .tap[aria-pressed=true], .lang[aria-pressed=true], .labgrid td, .labbars .bar { forced-color-adjust: none; } }
+.huntbox { background: var(--tint); border-radius: 8px; padding: 0.7rem 0.9rem 0.8rem; margin: 0.6rem 0; }
+.huntbox h2 { font: 700 1.12rem/1.3 var(--sans); margin: 0 0 0.3rem; }
+.hunt { list-style: none; margin: 0; padding: 0; }
+.hunt li { position: relative; padding: 0.25rem 0 0.25rem 1.7rem; }
+.hunt .tick { position: absolute; left: 0; top: 0.25rem; font-weight: 700; color: var(--deep); }
+.hunt .done .tick { color: var(--good); }
+.hunt .then { display: block; color: var(--good); }
+.hunt .then.new { font-weight: 700; }
+.tries td.yes { color: var(--good); font-weight: 700; white-space: nowrap; }
+.tries td.no { color: var(--notyet); font-weight: 700; white-space: nowrap; }
+.labmore { border-left: 4px solid var(--rule); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1rem 0; }
+@media (max-width: 30rem) { .labbars th { white-space: normal; } .labbars .barcell { min-width: 5rem; } }
+/* the lab of A1.1.5: five boards, the whistles of one card, and the pails */
+.lab-a1-0105 { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 1rem; }
+.lab-a1-0105 .boards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 0.35rem; max-width: 34rem; }
+.lab-a1-0105 .board { border: 2px solid var(--ink); border-radius: 6px; background: var(--card); padding: 0.25rem 0.1rem 0.35rem; text-align: center; }
+.lab-a1-0105 .board b { display: block; font: 700 0.8rem/1.3 var(--mono); }
+.lab-a1-0105 .written { font: 500 1.15rem/1.3 var(--hand); color: var(--pen); }
+.lab-a1-0105 .board.wet { border: 2px dashed var(--notyet); background: var(--notyet-bg); }
+.lab-a1-0105 .blank { font: 400 0.95rem/1.4 var(--sans); color: var(--notyet); }
+.lab-a1-0105 .lost { display: block; font: 400 0.8rem/1.2 var(--sans); color: var(--notyet); }
+.lab-a1-0105 table.t { width: 100%; }
+.lab-a1-0105 .w-no { white-space: nowrap; width: 1%; font-weight: 700; }
+.lab-a1-0105 .w-stage { width: 1%; color: var(--soft); }
+.lab-a1-0105 .w-ok, .lab-a1-0105 .w-not { display: inline-block; width: 1.1rem; font-weight: 700; }
+.lab-a1-0105 .w-ok { color: var(--good); }
+.lab-a1-0105 .w-not { color: var(--notyet); }
+.lab-a1-0105 .w-past td, .lab-a1-0105 .w-never td { color: var(--soft); font-weight: 400; }
+.lab-a1-0105 .w-rain td { background: var(--tint); color: var(--deep); font-weight: 700; }
+.lab-a1-0105 .w-next td { border-bottom: 1.5px solid var(--ink); padding-top: 0.7rem; font-weight: 700; }
+.lab-a1-0105 .w-stuck td { background: var(--notyet-bg); }
+.lab-a1-0105 .w-anew td { background: var(--good-bg); }
+.lab-a1-0105 .w-note { display: block; font-weight: 700; }
+.lab-a1-0105 .w-stuck .w-note { color: var(--notyet); }
+.lab-a1-0105 .w-anew .w-note { color: var(--good); }
+@media (max-width: 24rem) { .lab-a1-0105 .written { font-size: 0.9rem; } }
+@media (min-width: 44rem) { .lab-a1-0105 { grid-template-columns: minmax(0, 1fr) 15rem; grid-column-gap: 1.6rem; } .lab-a1-0105 .court { grid-column: 1 / -1; } }
+/* the lab of A1.1.8: the caps of each run, and what is called for them */
+.lab-a1-0108 { display: flex; flex-wrap: wrap; }
+.lab-a1-0108 .run1 { max-width: 100%; margin: 0 0.45rem 0.45rem 0; padding: 0.25rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); text-align: center; }
+.lab-a1-0108 .caps { display: flex; flex-wrap: wrap; justify-content: center; }
+.lab-a1-0108 .cap1 { width: 1.4rem; height: 1.4rem; margin: 1px; border: 1px solid var(--ink); border-radius: 3px; background: var(--card); font: 700 0.8rem/1.3rem var(--mono); }
+.lab-a1-0108 .cap1.red { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.lab-a1-0108 .called { display: block; font: 700 1.05rem/1.4 var(--mono); }
+/* site/labs/a4-0309.js: dots that are black on white in both looks, the window that lies on them, and the map */
+.lab-a4-0309 .taps { position: relative; width: 17.5rem; max-width: 100%; }
+.lab-a4-0309 .taps .tap { background: #ffffff; border-color: #7e7c88; color: #1d1d24; }
+.lab-a4-0309 .taps .here { background: #e9e3f3; }
+.lab-a4-0309 .taps .tap[aria-pressed=true] { background: #1d1d24; color: #ffffff; }
+.lab-a4-0309 .frame { position: absolute; width: 42.86%; height: 60%; border: 4px solid #8e4ec6; border-radius: 5px; pointer-events: none; transition: left 0.25s, top 0.25s; }
+.lab-a4-0309 .seg { margin: 0.5rem 0 0; }
+.lab-a4-0309 .seg .btn.small.move { margin: 0 0.25rem 0 0; }
+.lab-a4-0309 .move[aria-disabled=true] { opacity: 0.35; }
+.lab-a4-0309 .map { display: grid; grid-template-columns: repeat(5, 2.6rem); grid-gap: 3px; }
+.lab-a4-0309 .map .tap { min-width: 0; margin: 0; border-color: var(--soft); background: var(--card); color: var(--ink); }
+.lab-a4-0309 .map .some { background: var(--tint); }
+.lab-a4-0309 .map .most { background: var(--deep); color: var(--on-deep); }
+.lab-a4-0309 .map .tap[aria-pressed=true] { box-shadow: 0 0 0 3px var(--main); }
+.lab-a4-0309 .told { margin: 0.5rem 0 0; }
+/* site/labs/b1-0104.js: an arrow that nobody has walked is dashed, one of an earlier try is black, and one of this try is thick */
+.lab-b1-0104 { display: flex; flex-wrap: wrap; }
+.lab-b1-0104 .side { margin: 0 0 0.6rem; min-width: 0; max-width: 100%; }
+.lab-b1-0104 .both { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.lab-b1-0104 .both > *, .lab-b1-0104 .side:first-child { margin-right: 1.6rem; }
+.lab-b1-0104 .side:last-child { flex: 1 1 24rem; }
+.lab-b1-0104 .fc-line { stroke: var(--soft); stroke-dasharray: 0.7 0.9; stroke-linecap: butt; }
+.lab-b1-0104 .fc-tip { fill: var(--soft); }
+.lab-b1-0104 .fc-line.was { stroke: var(--ink); stroke-width: 0.3; stroke-dasharray: none; }
+.lab-b1-0104 .fc-tip.was { fill: var(--ink); }
+.lab-b1-0104 .fc-line.now { stroke: var(--main); stroke-width: 0.9; stroke-dasharray: none; stroke-linejoin: round; }
+.lab-b1-0104 .fc-tip.now { fill: var(--main); stroke: var(--main); stroke-width: 0.5; }
+.lab-b2-0401 svg { display: block; width: 100%; max-width: 27rem; height: auto; }   /* pairs or ticks: two curves */
+.lab-b2-0401 svg + p { margin: .6rem 0 0; }
+.lab-b2-0401 text { font: 400 12.5px var(--sans); fill: var(--soft); }
+.lab-b2-0401 text.name { font-weight: 700; fill: var(--ink); }
+.lab-b2-0401 text.name.pairs { fill: var(--deep); }
+.lab-b2-0401 line.thin { stroke: var(--rule); stroke-width: 1; }
+.lab-b2-0401 line.axis { stroke: var(--ink); stroke-width: 1.2; }
+.lab-b2-0401 polyline { fill: none; stroke: var(--deep); stroke-width: 2.6; stroke-linejoin: round; }
+.lab-b2-0401 polyline.ticks { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 4; }
+.lab-b2-0401 circle.pairs { fill: var(--deep); }
+.lab-b2-0401 circle.ticks { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.lab-b3-0103 .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 34rem; margin-top: 0.3rem; }   /* one copy or three: the class, and the chairs with what each of them keeps */
+.lab-b3-0103 .once { grid-column: 1 / -1; justify-self: center; min-width: 12rem; }
+.lab-b3-0103 .box { border: 1.5px solid var(--ink); border-radius: 5px; background: var(--card); overflow: hidden; }
+.lab-b3-0103 .name { font: 700 0.88rem/1.4 var(--mono); text-align: center; padding: 0.15rem 0.3rem; border-bottom: 1.5px solid var(--ink); background: var(--tint); text-decoration: underline; }
+.lab-b3-0103 .once .name { background: var(--deep); color: var(--on-deep); text-decoration: none; }
+.lab-b3-0103 .copy { font: 400 0.88rem/1.5 var(--mono); margin: 0; padding: 0.1rem 0.4rem; text-align: center; white-space: nowrap; }
+.lab-b3-0103 .copy.new { font-weight: 700; background: var(--lit); color: #1d1d24; }
+.lab-b3-0103 .copy.none { font: 400 0.88rem/1.5 var(--sans); color: var(--soft); white-space: normal; }
+.lab-b3-0103 svg { display: block; width: 76%; max-width: 6.6rem; height: auto; margin: 0 auto 0.3rem; }
+.lab-b3-0103 svg rect, .lab-b3-0103 svg path { fill: var(--card); stroke: var(--ink); stroke-width: 2.4; }
+.lab-b3-0103 svg .soft { fill: var(--tint); }
+.lab-b3-0103 svg .full { fill: var(--ink); }
+.lab-b3-0103 svg .pane { fill: var(--dark-pane); }
+.lab-b3-0103 svg text { font: 700 27px var(--mono); fill: var(--lit); }
+@media (max-width: 30rem) { .lab-b3-0103 .where { gap: 0.35rem; } .lab-b3-0103 .name, .lab-b3-0103 .copy { font-size: 0.74rem; padding-left: 0.1rem; padding-right: 0.1rem; } }
+/* the lab of B4.1.4: strips of wood in a queue. Each one is a button as high as the longest strip, and the wood in it is as high as this strip is long */
+.lab-b4-0104 .queue { display: flex; align-items: flex-end; }
+.lab-b4-0104 .strip { flex: 0 1 3.1rem; min-width: 2.3rem; height: 10rem; margin: 0 0.4rem 0 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; border: 0; background: none; color: var(--ink); font: 700 1rem/1.3 var(--mono); text-align: center; cursor: pointer; }
+.lab-b4-0104 .wood { display: block; background: var(--tint); border: 1.5px solid var(--deep); border-radius: 3px 3px 0 0; }
+.lab-b4-0104 .when { border-top: 1.5px solid var(--ink); font: 400 0.82rem/1.6 var(--sans); }
+.lab-b4-0104 .later { color: var(--soft); font-weight: 400; }
+.lab-b4-0104 .later .wood { background: none; border: 1.5px dashed var(--soft); }
+@media (hover: hover) { .lab-b4-0104 .strip:hover .wood { background: var(--main); } }
+
 /* ---------- double confirm ---------- */
 .confirm { display: flex; flex-wrap: wrap; align-items: flex-start; }
 .confirm .col { flex: 1 1 22rem; min-width: 0; margin: 0 1.2rem 1rem 0; }
@@ -980,6 +1157,9 @@ svg.gk.tall { display: none; }
 .panel p + p { margin-top: 0.5rem; }
 .panel h3 { font: 700 1rem/1.3 var(--sans); margin-top: 0.9rem; }
 .panel h3 + ul { margin-top: 0.1rem; }
+.panel .lablist { padding: 0; list-style: none; columns: 17rem 3; column-gap: 1.6rem; }   /* the labs on the landing page: as many columns as fit */
+.lablist li { break-inside: avoid; margin: 0 0 0.5rem; }
+.lablist .s { display: block; font-size: 0.84rem; line-height: 1.35; color: var(--soft); }
 .codeform { display: flex; flex-wrap: wrap; align-items: flex-end; margin-top: 0.5rem; }
 .codeform label { display: flex; flex-direction: column; font-size: 0.88rem; color: var(--soft); margin: 0 0.6rem 0.4rem 0; }
 .codeform input { font: 400 1.25rem/1.2 var(--mono); text-transform: uppercase; width: 13rem; max-width: 100%; padding: 0.4rem 0.6rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--ink); margin-top: 0.15rem; min-height: 2.7rem; }

@@ -17,7 +17,7 @@
   "name the base case and the recursive case of a function that calls itself",
   "follow the calls down and back up, with the pile of calls that wait",
   "say where recursion fits a problem, and where a loop is the better tool",
-  "give the limits of recursion: memory for every waiting call, and a depth that is allowed"
+  "give its limits: every waiting call takes memory, and the depth is limited"
  ],
  "can": [
   "name the two cases",
@@ -84,7 +84,7 @@
        "t": [
         {
          "v": 8,
-         "say": "Four lines on the way down, four on the way back, and \"makan!\" in between."
+         "say": "The lines: did you count the line that the base case prints?"
         }
        ]
       },
@@ -99,11 +99,11 @@
        "t": [
         {
          "v": "takeofftier1",
-         "say": "That is the fourth line. Four tiers come off before lunch."
+         "say": "That is the fourth line. Which call comes next, and what does it print?"
         },
         {
          "v": "putbacktier1",
-         "say": "That is the sixth line. Lunch comes first."
+         "say": "That is the sixth line. Which call must finish before a tier can go back?"
         }
        ]
       },
@@ -115,7 +115,7 @@
        "t": [
         {
          "v": 4,
-         "say": "`lunch(0)` is on the pile too, on top of the four calls that wait."
+         "say": "The pile: name the call on top when the pile is tallest. Did you count that call?"
         }
        ]
       }
@@ -157,7 +157,7 @@
             "2",
             "3"
            ],
-           "say": "In `off` the print stands before the call, so each call prints on its way down."
+           "say": "In `off` the print stands before the call. So which call is the first to print?"
           }
          ]
         }
@@ -187,7 +187,7 @@
             "2",
             "1"
            ],
-           "say": "In `back` the print stands after the call. Nothing is printed until `back(0)` has returned, and then the calls come back, the last one first."
+           "say": "In `back` the print stands after the call. So which call is the first to reach its print?"
           }
          ]
         }
@@ -197,7 +197,7 @@
      "p": "b"
     },
     {
-     "say": "Before `back(3)` prints its first line",
+     "say": "Calls made when the first line is printed, with `back(3)` as call 1",
      "m": 1,
      "mk": [
       {
@@ -209,11 +209,11 @@
          "t": [
           {
            "v": 3,
-           "say": "`back(0)` is a call too. It prints nothing, but it must return before `back(1)` can print."
+           "say": "One of the calls prints nothing. Count that call too."
           },
           {
            "v": 1,
-           "say": "Each call calls again before it prints: `back(3)`, `back(2)`, `back(1)` and `back(0)`."
+           "say": "Each call calls again before it prints. Follow the calls until one of them can print."
           }
          ]
         }
@@ -251,7 +251,7 @@
          "t": [
           {
            "v": 0,
-           "say": "There is no tier 0. The first tier to go back is tier 1."
+           "say": "The first gap: there is no tier 0. Which tier goes back first?"
           }
          ]
         },
@@ -263,10 +263,11 @@
           "1+n"
          ],
          "d": "n + 1",
+         "code": true,
          "t": [
           {
            "v": "n",
-           "say": "`range` stops before its second number. To reach tier n, the gap must be `n + 1`."
+           "say": "The second gap: `range` stops before its second number. Would tier n go back?"
           }
          ]
         }
@@ -292,7 +293,7 @@
          "t": [
           {
            "v": 80,
-           "say": "`lunch(0)` is on the pile too: `lunch(80)` down to `lunch(0)`."
+           "say": "The base case is a call as well. Is it in your count?"
           }
          ]
         }
@@ -366,7 +367,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Lunch comes first. `lunch(0)` must print before any call comes back."
+           "say": "Row 3: no call can go on yet. Which call has just been made, and what does it print?"
           }
          ]
         },
@@ -398,7 +399,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The call that waited last goes on first. That is `lunch(1)`, so tier 1 goes back before tier 2."
+           "say": "Row 4: two calls are waiting when \"makan!\" is printed. Which of them goes on first?"
           }
          ]
         },
@@ -416,11 +417,11 @@
          "t": [
           {
            "v": 0,
-           "say": "The call that waited last goes on first. That is `lunch(1)`, so tier 1 goes back before tier 2."
+           "say": "Row 4: two calls are waiting when \"makan!\" is printed. Which of them goes on first?"
           },
           {
            "v": 2,
-           "say": "`lunch(0)` has finished. The call below it, `lunch(1)`, goes on from line 7."
+           "say": "Row 4: `lunch(0)` has finished. Which call was waiting for it?"
           }
          ]
         },
@@ -486,11 +487,11 @@
          "t": [
           {
            "v": 0,
-           "say": "When `lunch(0)` prints, two calls are still waiting below it. Each has a line left to run."
+           "say": "Row 3: a call that has not printed its second line yet is still waiting. Which calls are those?"
           },
           {
            "v": 4,
-           "say": "Bottom first: `lunch(2)` was called first, so it is at the bottom of the pile."
+           "say": "Row 3: write the bottom of the pile first. Which of the two calls was made first?"
           }
          ]
         },
@@ -511,11 +512,11 @@
          "t": [
           {
            "v": 3,
-           "say": "`lunch(1)` is the call that is running in this row. Only `lunch(2)` waits below it."
+           "say": "Row 4: the call that prints this line is running. It does not wait."
           },
           {
            "v": 0,
-           "say": "The run is not over. `lunch(2)` still waits, with one line left to print."
+           "say": "Row 4: one more line is still to come. The call that will print it is waiting."
           }
          ]
         },
@@ -536,13 +537,14 @@
          "t": [
           {
            "v": 1,
-           "say": "`lunch(2)` is the call that is running in this row. Nothing waits below it."
+           "say": "Row 5: the call that prints this line is running. It does not wait."
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -606,6 +608,7 @@
        ]
       }
      ],
+     "p": "b",
      "why": "Each waiting call stopped at its own call of `lunch(n - 1)`. It goes on from the line after it."
     }
    ],
@@ -682,11 +685,11 @@
          "t": [
           {
            "v": 2,
-           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+           "say": "Line 3: the word `return` is gone, so `lunch(0)` does not end after \"makan!\". Which line of the code does it run next?"
           },
           {
            "v": 6,
-           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+           "say": "Line 3: the word `return` is gone, so `lunch(0)` does not end after \"makan!\". Which line of the code does it run next?"
           }
          ]
         },
@@ -708,15 +711,15 @@
          "t": [
           {
            "v": 4,
-           "say": "`lunch(0)` has now called `lunch(-1)`, which prints first."
+           "say": "Line 4: a call stands before that print. What does the new call print first?"
           },
           {
            "v": 2,
-           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+           "say": "Line 4: the word `return` is gone, so `lunch(0)` does not end after \"makan!\". Which line of the code does it run next?"
           },
           {
            "v": 6,
-           "say": "Without `return`, the call does not end after \"makan!\". It runs on to line 5."
+           "say": "Line 4: the word `return` is gone, so `lunch(0)` does not end after \"makan!\". Which line of the code does it run next?"
           }
          ]
         }
@@ -764,7 +767,7 @@
          "t": [
           {
            "v": 10,
-           "say": "`lunch(0)` is a call too."
+           "say": "10 tiers, calls made: is `lunch(0)` in your count?"
           }
          ]
         },
@@ -775,7 +778,7 @@
          "t": [
           {
            "v": 20,
-           "say": "Each tier gives two lines, and \"makan!\" is one more."
+           "say": "10 tiers, lines printed: which line belongs to no tier?"
           }
          ]
         },
@@ -786,7 +789,7 @@
          "t": [
           {
            "v": 10,
-           "say": "`lunch(0)` is a call too."
+           "say": "10 tiers, tallest pile: is `lunch(0)` in your count?"
           }
          ]
         },
@@ -797,7 +800,7 @@
          "t": [
           {
            "v": 500,
-           "say": "`lunch(0)` is a call too."
+           "say": "500 tiers, calls made: is `lunch(0)` in your count?"
           }
          ]
         },
@@ -808,7 +811,7 @@
          "t": [
           {
            "v": 1000,
-           "say": "Each tier gives two lines, and \"makan!\" is one more."
+           "say": "500 tiers, lines printed: which line belongs to no tier?"
           }
          ]
         },
@@ -819,7 +822,7 @@
          "t": [
           {
            "v": 500,
-           "say": "`lunch(0)` is a call too."
+           "say": "500 tiers, tallest pile: is `lunch(0)` in your count?"
           }
          ]
         }
@@ -838,7 +841,7 @@
          "t": [
           {
            "v": "n",
-           "say": "`lunch(0)` is a call too."
+           "say": "n tiers, calls made: is `lunch(0)` in your count?"
           }
          ]
         },
@@ -857,11 +860,11 @@
          "t": [
           {
            "v": "2n",
-           "say": "Each tier gives two lines, and \"makan!\" is one more."
+           "say": "n tiers, lines printed: which line belongs to no tier?"
           },
           {
            "v": "2*n",
-           "say": "Each tier gives two lines, and \"makan!\" is one more."
+           "say": "n tiers, lines printed: which line belongs to no tier?"
           }
          ]
         },
@@ -876,13 +879,14 @@
          "t": [
           {
            "v": "n",
-           "say": "`lunch(0)` is a call too."
+           "say": "n tiers, tallest pile: is `lunch(0)` in your count?"
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "show": [
       {
        "t": "table",
@@ -930,6 +934,7 @@
        "pt": "About 1,000 lines, from \"take off tier 5000\" down. It never prints \"makan!\" or \"put back\", because the pile reaches the limit on the way down. Then it stops with `RecursionError`."
       }
      ],
+     "p": "b",
      "can": [
       3
      ]
@@ -951,8 +956,8 @@
    ],
    "parts": [
     {
-     "say": "No tiers, and −1 tiers",
-     "m": 2,
+     "say": "No tiers, and then −1 tiers",
+     "m": 1,
      "mk": [
       {
        "pt": "**`lunch(-1)`: cannot.** −1 is not 0, and each call goes one further from 0: −2, −3 and so on. The base case is never reached, so the pile grows until the error.",
@@ -972,19 +977,84 @@
          "t": [
           {
            "v": 2,
-           "say": "The base case does one thing before it returns: it prints \"makan!\"."
+           "say": "Read the base case again. What does it do before it returns?"
+          },
+          {
+           "v": 1,
+           "say": "What does the test in line 2 give when n is 0?"
           }
          ]
         }
        ]
-      },
-      {
-       "pt": "**One line changed.** `if n <= 0:` in Python, or `if (n <= 0) {` in Java. Line 2 now stops every n that is 0 or less."
       }
      ],
+     "p": "a",
      "can": [
       0,
       3
+     ]
+    },
+    {
+     "say": "One line changed, so that `lunch(n)` stops for every whole number n",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the new line",
+         "a": [
+          "if n<=0:",
+          "if(n<=0):",
+          "if 0>=n:",
+          "if n<1:",
+          "if(n<1):",
+          "if not n>0:",
+          "if n<=0",
+          "if n<1",
+          "if(n<=0){",
+          "if(0>=n){",
+          "if(n<1){",
+          "if(!(n>0)){",
+          "if(n<=0)",
+          "if(n<1)"
+         ],
+         "d": "if n <= 0:",
+         "code": true,
+         "t": [
+          {
+           "v": "if n==0:",
+           "say": "That is the line as it stands. Which values of n does it miss?"
+          },
+          {
+           "v": "if(n==0){",
+           "say": "That is the line as it stands. Which values of n does it miss?"
+          },
+          {
+           "v": "if n>=0:",
+           "say": "With this test, would a tingkat of 2 tiers still be taken apart?"
+          },
+          {
+           "v": "if(n>=0){",
+           "say": "With this test, would a tingkat of 2 tiers still be taken apart?"
+          },
+          {
+           "v": "if n<0:",
+           "say": "With this test, what does `lunch(0)` do?"
+          },
+          {
+           "v": "if(n<0){",
+           "say": "With this test, what does `lunch(0)` do?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In Java: `if (n <= 0) {`. Line 2 now stops every n that is 0 or less. For whole numbers, `n < 1` says the same.",
+     "can": [
+      0
      ]
     }
    ],
@@ -1021,7 +1091,11 @@
          "t": [
           {
            "v": 2,
-           "say": "In X, \"makan!\" is the first line. So every call called again before it printed anything."
+           "say": "In X, \"makan!\" stands before every other line. What must each call do before it prints?"
+          },
+          {
+           "v": 1,
+           "say": "With the call in the middle, \"makan!\" stands in the middle of the output. Does it here?"
           }
          ]
         }
@@ -1043,7 +1117,11 @@
          "t": [
           {
            "v": 0,
-           "say": "In Y, \"makan!\" is the last line. So every call finished its two prints before it called."
+           "say": "In Y, \"makan!\" stands after every other line. What must each call do before it calls again?"
+          },
+          {
+           "v": 1,
+           "say": "With the call in the middle, \"makan!\" stands in the middle of the output. Does it here?"
           }
          ]
         }
@@ -1080,10 +1158,11 @@
           "1+depth"
          ],
          "d": "depth + 1",
+         "code": true,
          "t": [
           {
            "v": "depth",
-           "say": "Then every line would be pushed by the same amount. Each call that is one deeper needs one more step."
+           "say": "Then every line would be pushed by the same amount. How does the depth of a call differ from that of the call it makes?"
           },
           {
            "v": "depth-1",
@@ -1134,18 +1213,24 @@
          "t": [
           {
            "v": 36,
-           "say": "The pivot is the last pair of the side. The left side is 36, 25, 30."
+           "say": "Left side: read the rule again. Which pair of a side is its pivot?"
           },
           {
            "v": 25,
-           "say": "The pivot is the last pair of the side. The left side is 36, 25, 30."
+           "say": "Left side: read the rule again. Which pair of a side is its pivot?"
           }
          ]
         },
         {
          "k": "num",
          "l": "left side: looks",
-         "a": 2
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "Left side: the pivot is not compared with itself."
+          }
+         ]
         },
         {
          "k": "num",
@@ -1154,14 +1239,20 @@
          "t": [
           {
            "v": 41,
-           "say": "The pivot is the last pair of the side. The right side is 41, 44."
+           "say": "Right side: read the rule again. Which pair of a side is its pivot?"
           }
          ]
         },
         {
          "k": "num",
          "l": "right side: looks",
-         "a": 1
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Right side: the pivot is not compared with itself."
+          }
+         ]
         },
         {
          "k": "num",
@@ -1170,7 +1261,7 @@
          "t": [
           {
            "v": 3,
-           "say": "Count round 1 as well: 5 + 2 + 1."
+           "say": "In all: did you count the looks of round 1 too?"
           }
          ]
         }
@@ -1259,7 +1350,7 @@
             "ELLO",
             "HELLO"
            ],
-           "say": "The print stands before the call, so the longest word is printed first."
+           "say": "The print stands before the call. Which word does the first call print?"
           }
          ]
         }
@@ -1278,21 +1369,39 @@
       {
        "f": [
         {
-         "k": "pick",
-         "l": "line 2",
-         "o": [
-          "word.length()",
-          "word.isEmpty()",
-          "word.charAt(0)",
-          "word.substring(1)"
-         ],
+         "k": "text",
+         "l": "the gap in line 2",
          "a": [
-          1
+          "word.isEmpty()",
+          "word.length()==0",
+          "0==word.length()",
+          "word.length()<1",
+          "word.length()<=0",
+          "word.equals(\"\")",
+          "\"\".equals(word)"
          ],
+         "d": "word.isEmpty()",
+         "code": true,
          "t": [
           {
-           "v": 0,
-           "say": "`word.length()` is a number, and `if` needs true or false. `word.length() == 0` would work, and `word.isEmpty()` says the same."
+           "v": "word.length()",
+           "say": "`word.length()` is a number, and `if` needs something that is true or false."
+          },
+          {
+           "v": "word==\"\"",
+           "say": "In Java, `==` asks whether two strings are one object. Is there a phrase in the book that looks at the letters?"
+          },
+          {
+           "v": "word.charAt(0)",
+           "say": "`word.charAt(0)` is a letter, and `if` needs something that is true or false."
+          },
+          {
+           "v": "word.substring(1)",
+           "say": "`word.substring(1)` is a word, and `if` needs something that is true or false."
+          },
+          {
+           "v": "!word.isEmpty()",
+           "say": "Then the calls would stop at the first word. When must they stop?"
           }
          ]
         }
@@ -1301,21 +1410,30 @@
       {
        "f": [
         {
-         "k": "pick",
-         "l": "line 6",
-         "o": [
-          "word.length()",
-          "word.isEmpty()",
-          "word.charAt(0)",
-          "word.substring(1)"
-         ],
+         "k": "text",
+         "l": "the gap in line 6",
          "a": [
-          3
+          "word.substring(1)",
+          "word.substring(1,word.length())"
          ],
+         "d": "word.substring(1)",
+         "code": true,
          "t": [
           {
-           "v": 2,
-           "say": "`word.charAt(0)` is the first letter alone. The call needs the rest of the word."
+           "v": "word.charAt(0)",
+           "say": "`word.charAt(0)` is the first letter alone. Does the call need that letter, or the rest of the word?"
+          },
+          {
+           "v": "word[1:]",
+           "say": "That is Python. Which phrase in the book does the same job?"
+          },
+          {
+           "v": "word",
+           "say": "Then the problem never gets smaller."
+          },
+          {
+           "v": "word.substring(0)",
+           "say": "Places count from 0, so this is the whole word."
           }
          ]
         }
@@ -1417,7 +1535,7 @@
          "t": [
           {
            "v": 2,
-           "say": "`wash(0)` is the base case. It prints \"water off\" and returns before line 5."
+           "say": "Line 3: `wash(0)` is the base case. What does it print?"
           }
          ]
         }
@@ -1443,7 +1561,7 @@
          "t": [
           {
            "v": 4,
-           "say": "The call that waited last goes on first. That is `wash(1)`, so sign 1 is taken first."
+           "say": "Line 4: two calls are waiting. Which of them goes on first?"
           }
          ]
         },
@@ -1683,7 +1801,7 @@
          "t": [
           {
            "v": 3,
-           "say": "`lunch(0)` is the last call to be made, so it is pushed last."
+           "say": "Pushed first: which of the calls is made first?"
           }
          ]
         },
@@ -1702,7 +1820,7 @@
          "t": [
           {
            "v": 0,
-           "say": "A stack is last in, first out. `lunch(3)` went in first, so it comes out last."
+           "say": "Popped first: a stack is last in, first out. Which call went in last?"
           }
          ]
         }
@@ -1732,15 +1850,19 @@
          "t": [
           {
            "v": 1023,
-           "say": "Three tiers make 15 calls, which is 2⁴ − 1. Ten tiers make 2¹¹ − 1."
+           "say": "The calls: 3 tiers make 15, which is 2⁴ − 1. Which power of 2 belongs to 10 tiers?"
           },
           {
            "v": 2048,
-           "say": "One less: 1 + 2 + 4 + … + 1,024."
+           "say": "The calls: test your rule with 3 tiers. It must give 15."
           },
           {
            "v": 50,
            "say": "The calls about double with every tier. They do not grow in step with n."
+          },
+          {
+           "v": 1024,
+           "say": "The calls: that is the number of `lunch(0)` calls alone. Which calls were made before them?"
           }
          ]
         },
@@ -1752,7 +1874,11 @@
          "t": [
           {
            "v": 2047,
-           "say": "Many calls do not mean a tall pile. A call leaves the pile when it returns."
+           "say": "The pile: many calls do not mean a tall pile. A call leaves the pile when it returns."
+          },
+          {
+           "v": 10,
+           "say": "The pile: is the base case in your count?"
           }
          ]
         }
@@ -1807,11 +1933,11 @@
          "t": [
           {
            "v": "aleaf",
-           "say": "A leaf still has a node to print. The tree that needs no call is the one with no node."
+           "say": "A leaf still has a node to print. Which tree has nothing to print?"
           },
           {
            "v": "leaf",
-           "say": "A leaf still has a node to print. The tree that needs no call is the one with no node."
+           "say": "A leaf still has a node to print. Which tree has nothing to print?"
           }
          ]
         }
@@ -1834,5 +1960,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["where",1],["pile",3],["size",5],["first",6],["order",7],["echo",10]]
 }

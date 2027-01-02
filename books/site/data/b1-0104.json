@@ -309,7 +309,7 @@
           "1",
           "1"
          ],
-         "say": "In row 2 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+         "say": "In row 2 the choice is D, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
         },
         {
          "v": [
@@ -408,7 +408,7 @@
           "3",
           "2"
          ],
-         "say": "In row 4 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+         "say": "In row 4 the choice is D, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
         },
         {
          "v": [
@@ -465,7 +465,7 @@
           "4",
           "2"
          ],
-         "say": "In row 5 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+         "say": "In row 5 the choice is D, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
         },
         {
          "v": [
@@ -1054,7 +1054,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "**The label on the arrow: yes or no.** Then read the box that the arrow leads to. The direction of an arrow says nothing: the arrow that goes down leads to “pass” in chart X and to “fail” in chart Y."
+       "pt": "**The question in the diamond, and the label on the arrow: yes or no.** One of the two is enough for the mark. The direction of an arrow says nothing: the arrow that goes down leads to “pass” in chart X and to “fail” in chart Y."
       }
      ],
      "p": "c"
@@ -1460,7 +1460,7 @@
      "why": "With `left` = 0, chart T also leaves `left` at −1: a count of households that makes no sense."
     }
    ],
-   "tag": "the question",
+   "tag": "the place of the question",
    "keeps": "the slip and the count down"
   },
   {
@@ -1547,7 +1547,7 @@
             "1",
             "1"
            ],
-           "say": "In row 2 the choice is B, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+           "say": "In row 2 the choice is B, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
           },
           {
            "v": [
@@ -1700,7 +1700,7 @@
             "4",
             "3"
            ],
-           "say": "In row 5 the choice is C, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+           "say": "In row 5 the choice is C, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
           },
           {
            "v": [
@@ -1761,7 +1761,7 @@
             "5",
             "3"
            ],
-           "say": "In row 6 the choice is D, so box 7 says no. Its arrow goes back to box 4 and passes box 8 by."
+           "say": "In row 6 the choice is D, so box 7 says no. Its arrow goes back to box 4, so box 8 does not run in this pass."
           },
           {
            "v": [
@@ -2312,14 +2312,120 @@
           "votes>=formsdiv2+1?",
           "votes≥formsdiv2+1",
           "votes≥formsdiv2+1?",
-          "votes>halfofforms",
-          "votes>halfofforms?",
-          "votes>halftheforms",
-          "votes>halftheforms?",
           "votes>forms*0.5",
           "votes>forms*0.5?",
           "votes>0.5*forms",
           "votes>0.5*forms?",
+          "votes>0.5forms",
+          "votes>0.5forms?",
+          "votes>forms*1/2",
+          "votes>forms*1/2?",
+          "votes>1/2*forms",
+          "votes>1/2*forms?",
+          "votes>1/2forms",
+          "votes>1/2forms?",
+          "votes>1/2offorms",
+          "votes>1/2offorms?",
+          "votes>1/2oftheforms",
+          "votes>1/2oftheforms?",
+          "votes>½forms",
+          "votes>½forms?",
+          "votes>½*forms",
+          "votes>½*forms?",
+          "votes>½offorms",
+          "votes>½offorms?",
+          "votes>50%offorms",
+          "votes>50%offorms?",
+          "votes>50%oftheforms",
+          "votes>50%oftheforms?",
+          "votes>forms*50%",
+          "votes>forms*50%?",
+          "votes>50%*forms",
+          "votes>50%*forms?",
+          "votes>forms//2",
+          "votes>forms//2?",
+          "votes-forms/2>0",
+          "votes-forms/2>0?",
+          "votes>=forms//2+1",
+          "votes>=forms//2+1?",
+          "(votes*2)>forms",
+          "(votes*2)>forms?",
+          "(2*votes)>forms",
+          "(2*votes)>forms?",
+          "forms<(votes*2)",
+          "forms<(votes*2)?",
+          "forms<(2*votes)",
+          "forms<(2*votes)?",
+          "votes>(forms/2)",
+          "votes>(forms/2)?",
+          "(forms/2)<votes",
+          "(forms/2)<votes?",
+          "votes>(formsdiv2)",
+          "votes>(formsdiv2)?",
+          "votes>(forms-votes)",
+          "votes>(forms-votes)?",
+          "votes*2-forms>0",
+          "votes*2-forms>0?",
+          "votes>halfofforms",
+          "votes>halfofforms?",
+          "votes>halfoftheforms",
+          "votes>halfoftheforms?",
+          "votes>halftheforms",
+          "votes>halftheforms?",
+          "votes>halfforms",
+          "votes>halfforms?",
+          "votesmorethanhalfofforms",
+          "votesmorethanhalfofforms?",
+          "votesmorethanhalfoftheforms",
+          "votesmorethanhalfoftheforms?",
+          "votesmorethanhalftheforms",
+          "votesmorethanhalftheforms?",
+          "votesmorethanhalfforms",
+          "votesmorethanhalfforms?",
+          "isvotes>halfofforms",
+          "isvotes>halfofforms?",
+          "isvotes>halfoftheforms",
+          "isvotes>halfoftheforms?",
+          "isvotes>halftheforms",
+          "isvotes>halftheforms?",
+          "isvotes>halfforms",
+          "isvotes>halfforms?",
+          "isvotesmorethanhalfofforms",
+          "isvotesmorethanhalfofforms?",
+          "isvotesmorethanhalfoftheforms",
+          "isvotesmorethanhalfoftheforms?",
+          "isvotesmorethanhalftheforms",
+          "isvotesmorethanhalftheforms?",
+          "isvotesmorethanhalfforms",
+          "isvotesmorethanhalfforms?",
+          "arevotes>halfofforms",
+          "arevotes>halfofforms?",
+          "arevotes>halfoftheforms",
+          "arevotes>halfoftheforms?",
+          "arevotes>halftheforms",
+          "arevotes>halftheforms?",
+          "arevotes>halfforms",
+          "arevotes>halfforms?",
+          "arevotesmorethanhalfofforms",
+          "arevotesmorethanhalfofforms?",
+          "arevotesmorethanhalfoftheforms",
+          "arevotesmorethanhalfoftheforms?",
+          "arevotesmorethanhalftheforms",
+          "arevotesmorethanhalftheforms?",
+          "arevotesmorethanhalfforms",
+          "arevotesmorethanhalfforms?",
+          "votesismorethanhalfofforms",
+          "votesismorethanhalfofforms?",
+          "votesismorethanhalfoftheforms",
+          "votesismorethanhalfoftheforms?",
+          "votesismorethanhalftheforms",
+          "votesismorethanhalftheforms?",
+          "isvotes>forms/2",
+          "isvotes>forms/2?",
+          "isvotes*2>forms",
+          "isvotes*2>forms?",
+          "is2*votes>forms",
+          "is2*votes>forms?",
           "votesx2>forms",
           "votesx2>forms?",
           "2xvotes>forms",
@@ -2332,12 +2438,28 @@
           "votes/forms>0.5?",
           "votes/forms>1/2",
           "votes/forms>1/2?",
+          "votes/forms>50%",
+          "votes/forms>50%?",
+          "votes/forms>½",
+          "votes/forms>½?",
+          "(votes/forms)>0.5",
+          "(votes/forms)>0.5?",
+          "(votes/forms)>1/2",
+          "(votes/forms)>1/2?",
           "votes/forms*100>50",
           "votes/forms*100>50?",
+          "(votes/forms)*100>50",
+          "(votes/forms)*100>50?",
+          "(votes*100)/forms>50",
+          "(votes*100)/forms>50?",
           "votes*100/forms>50",
           "votes*100/forms>50?",
           "100*votes/forms>50",
-          "100*votes/forms>50?"
+          "100*votes/forms>50?",
+          "0.5<votes/forms",
+          "0.5<votes/forms?",
+          "1/2<votes/forms",
+          "1/2<votes/forms?"
          ],
          "d": "votes × 2 > forms ?",
          "t": [
@@ -2406,6 +2528,54 @@
            "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
           },
           {
+           "v": "votes>=(forms/2)",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=(forms/2)?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "(votes*2)>=forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "(votes*2)>=forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=halfofforms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=halfofforms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=50%offorms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=50%offorms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms>=50%",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms>=50%?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=forms//2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes>=forms//2?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
            "v": "votes*2≥forms",
            "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
           },
@@ -2467,6 +2637,54 @@
           },
           {
            "v": "votes/forms≥0.5?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥(forms/2)",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥(forms/2)?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "(votes*2)≥forms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "(votes*2)≥forms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥halfofforms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥halfofforms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥50%offorms",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥50%offorms?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms≥50%",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes/forms≥50%?",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥forms//2",
+           "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
+          },
+          {
+           "v": "votes≥forms//2?",
            "say": "Try `votes` = 3 and `forms` = 6. Which arrow does your diamond take for exactly half?"
           },
           {
@@ -3045,7 +3263,7 @@
           },
           {
            "v": 3,
-           "say": "Box 3 only counts the schemes off. Look for the box that sets a count against `best`."
+           "say": "Box 3 only checks whether a scheme is left. Look for the box that compares a count with `best`."
           },
           {
            "v": 8,
@@ -3053,7 +3271,7 @@
           },
           {
            "v": 4,
-           "say": "Box 4 takes the next count in. Look for the box that sets a count against `best`."
+           "say": "Box 4 takes the next count in. Look for the box that compares a count with `best`."
           }
          ]
         }
@@ -3091,7 +3309,9 @@
           ">becomes>=",
           ">becomes≥",
           "change>to>=",
-          "change>to≥"
+          "change>to≥",
+          "replace>with>=",
+          "replace>with≥"
          ],
          "d": "count ≥ best ?",
          "t": [
@@ -3302,7 +3522,11 @@
           "≠to>",
           "≠becomes>",
           "!=to>",
-          "change≠to>"
+          "!=becomes>",
+          "change≠to>",
+          "change!=to>",
+          "replace≠with>",
+          "replace!=with>"
          ],
          "d": "players > 1 ?",
          "t": [
@@ -3441,7 +3665,7 @@
          "t": [
           {
            "v": 0,
-           "say": "For `steps`, a call of 0 does not set the total back. Box 5 is passed by for it."
+           "say": "For `steps`, a call of 0 does not set the total back. The flow does not come to box 5 after it."
           },
           {
            "v": 10,
@@ -3566,7 +3790,7 @@
      "why": "The players have taken 14 steps, and 20 − 14 = 6."
     },
     {
-     "say": "After the calls 8, 3: the hour that brings the players as near as can be, with the game still on",
+     "say": "After the calls 8, 3: the hour that brings the players as near as possible, with the game still on",
      "m": 1,
      "mk": [
       {
@@ -4030,7 +4254,7 @@
        ]
       }
      ],
-     "rule": "One mark for row 1, one for rows 2 and 3, one for rows 4 to 6, and one for the output with no row after it.",
+     "rule": "One mark for row 1, one for rows 2 and 3, one for rows 4 to 6, and one for the output and the seventh row.",
      "can": [
       1
      ]
@@ -4090,7 +4314,7 @@
      ]
     },
     {
-     "say": "The changes that turn the chart back to the rule until 2026",
+     "say": "The changes that turn the chart back to the older rule: to 21 points, and at 29 all the next point wins",
      "m": 2,
      "mk": [
       {
@@ -4366,7 +4590,7 @@
           },
           {
            "v": 0,
-           "say": "Look at the first value in the candidate’s table. Does it earn the mark for the row before the loop?"
+           "say": "Look at the first value in the candidate’s table. Does it earn the mark for the value before the loop?"
           }
          ]
         }
@@ -4418,7 +4642,7 @@
        ]
       }
      ],
-     "why": "The candidate earns the mark for the row before the loop. The mark for every pass and the mark for the output are lost."
+     "why": "The candidate earns the mark for the value before the loop. The mark for every pass and the mark for the output are lost."
     }
    ]
   }
@@ -4566,8 +4790,14 @@
          "a": [
           "programcounter",
           "pc",
+          "thepc",
           "theprogramcounter",
-          "programcounter(pc)"
+          "programcounter(pc)",
+          "theprogramcounter(pc)",
+          "programcounterregister",
+          "theprogramcounterregister",
+          "pcregister",
+          "thepcregister"
          ],
          "d": "program counter",
          "t": [
@@ -4622,5 +4852,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["order",1],["rule",2],["stamp",3],["out",4],["slips",5],["pile",6],["back",7],["joins",8],["best",10],["chairs",11],["wolf",12]]
 }

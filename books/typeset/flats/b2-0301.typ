@@ -69,7 +69,7 @@
       v(-1.6mm)
       grid(columns: (1fr, auto), row-gutter: 0.7mm, align: (left + bottom, right + bottom),
         [(a) #D.filled.oranges oranges and #D.filled.cups cups: how many cups of juice?], blank(w: 22mm),
-        [(b) Can any two lines change places with no harm?], blank(w: 22mm),
+        [(b) Are there two lines that can change places with no harm?], blank(w: 22mm),
         [(c) A name is used too early. Lines that Java runs:], blank(w: 22mm))
     })])
 
@@ -158,10 +158,12 @@ The machine's program keeps four numbers. Lines 1 to 3 run once, when the machin
         [lines 7 and 8], tick-box, tick-box), row-h: 5.6mm))
   })
   #part("a", m: 2)[Tick one box in each row.]
-  #part("b", m: 1)[Lines 6 and 7 cannot change places, because line 7 #blank(w: 22mm) the name that line 6 #blank(w: 22mm).]
+  #part("b", m: 1)[In question 2 the takings are wrong: line 7 #blank(w: 22mm) the name that line 6 #blank(w: 22mm).]
 ]
-#Q(5)[
-  In the last row of question 3, line 7 stands just after line 2. Python runs #blank(w: 9mm) lines and then stops at the line that moved. Java runs #blank(w: 9mm) lines, because it checks every line before it runs the first. \ Which language finds this mistake before a customer can meet it? #blank(w: 24mm)
+#Q(5, parts: true)[
+  In the last row of question 3, line 7 stands just after line 2.
+  #part("a", m: 1)[Python runs #blank(w: 9mm) lines and then stops at the line that moved. Java runs #blank(w: 9mm) lines, because it checks every line before it runs the first.]
+  #part("b", m: 1)[Which language finds this mistake before a customer can meet it? #blank(w: 24mm)]
 ]
 
 #page-end()
@@ -187,7 +189,7 @@ The machine's program keeps four numbers. Lines 1 to 3 run once, when the machin
   #part("a", m: 2)[A technician adds five lines, to count the cups that #D.filled.oranges oranges make. The count passes 1,000,000 and goes on.
     #grid(columns: (54mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
       listing(D.py_count, lang: "python", title: "Python", size: 7.6pt),
-      [Line 3 repeats the lines set in under it, for as long as its test is true. \ Line #blank(w: 9mm) is in the wrong place. \ It belongs #blank(w: 50mm). \ With the line there, `sold` ends at #blank(w: 9mm).])]
+      [Line 3 repeats the indented lines under it as long as its test is true. \ Line #blank(w: 9mm) is in the wrong place. \ It belongs #blank(w: 50mm). \ With the line there, `sold` ends at #blank(w: 9mm).])]
   #part("b", m: 1)[The cup arm is told: wait for the squeezer to be ready, then drop a cup. The squeezer is told: wait for a cup, then get ready. Nothing moves, and no message comes. This is a *deadlock*. Change one instruction so that the machine works. #ln(1)]
 ]
 

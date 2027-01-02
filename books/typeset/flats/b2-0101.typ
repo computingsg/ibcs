@@ -136,7 +136,7 @@ The host counts every box. Each order goes through the function `add`, which als
     corridor-and-flat
     v(-0.4mm)
     set par(leading: 0.45em)
-    text(size: 8.8pt)[Both print \ #k(D.tally_prints)]
+    text(size: 8.8pt)[Both print #k(D.tally_prints). \ In the Java, #k("first") and #k("second") are local to #k("main").]
   })
 #v(-0.4mm)
 #block(width: 100%, {
@@ -152,22 +152,20 @@ The host counts every box. Each order goes through the function `add`, which als
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     ([One name, one value.], [`=` works out its right side, then gives that value to the name on its left. The old value is gone.]),
-    ([The type decides.], [#k("2 + 3") is 5, and #k("\"2\" + \"3\"") is `"23"`. What a user types is text, until `int( )` makes it a number.]),
+    ([The type decides.], [#k("4 + 1") is 5, and #k("\"4\" + \"1\"") is `"41"`. What a user types is text, until `int( )` makes it a number.]),
     ([Local or global.], [A function can read a global. To change one, Python needs `global` first. A local is seen only inside its function.]),
   ).map(((a, b)) => block(width: 100%, height: 19.6mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); *#a* #b]))
 
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
-#Q(1)[
+#Q(1, parts: true)[
   Predict what each line prints.
-  #v(-1.6mm)
-  #grid(columns: (auto, 15mm, auto, 15mm, auto, 15mm), column-gutter: 2mm, row-gutter: 1mm, align: left + bottom,
-    k("print(2 + 3)"), blank(w: 13mm), k("print(\"2\" + \"3\")"), blank(w: 13mm), [], [],
-    k("print(2 * 3)"), blank(w: 13mm), k("print(\"2\" * 3)"), blank(w: 13mm), [], [],
-    k("print(23 / 4)"), blank(w: 13mm), k("print(23 // 4)"), blank(w: 13mm), k("print(23 % 4)"), blank(w: 13mm))
-  #v(0.5mm)
-  The last row packs 23 mooncakes in fours: `//` gives the full boxes and `%` gives the rest. \
-  Now check your guesses. One function would have saved the host: #blank(w: 22mm)
+  #let line(s, w) = [#box(width: w, raw(s)) #blank(w: 13mm) #h(6mm)]
+  #part("a", m: 1)[#line("print(2 + 3)", 23mm) #line("print(\"2\" + \"3\")", 30mm) \
+    #line("print(2 * 3)", 23mm) #line("print(\"2\" * 3)", 30mm)]
+  #part("b", m: 1)[23 mooncakes are packed in fours: `//` gives the full boxes and `%` gives the rest. \
+    #line("print(23 / 4)", 24mm) #line("print(23 // 4)", 26mm) #k("print(23 % 4)") #blank(w: 13mm)]
+  #part("c", m: 1)[Now check your guesses. Then mend the host's line, #k("print(\"2\" + \"3\")"), so that it prints 5. The two orders stay text. #blank(w: 70mm)]
 ]
 
 #Q(2, parts: true)[
@@ -182,7 +180,7 @@ The host counts every box. Each order goes through the function `add`, which als
       half([kind of mooncake], [B or S], [], [yolks in each mooncake], [0, 1 or 2], [], [paid already?], [not yet], []))
   })
   #part("a", m: 1)[Fill in the five empty boxes. B is for baked and S is for snow skin.]
-  #part("b", m: 1)[Next year there is a third kind, low sugar, with the code LS. A classmate says that `kind` can stay a char. Can or not? Give your reason. #ln(1)]
+  #part("b", m: 1)[Low sugar is a new kind, with the code LS. `kind` stays a char: can or not? Give your reason. #ln(1)]
 ]
 
 #page-end()
@@ -196,13 +194,13 @@ The host counts every box. Each order goes through the function `add`, which als
       [1], hand(size: 9.6pt)[68.8], hand(size: 9.6pt)[no value yet], hand(size: 9.6pt)[no value yet],
       [2], [], [], [], [3], [], [], [], [4], [], [], [], [5], [], [], []))
   #part("a", m: 2)[Fill in the table. Python shows 68.80 as 68.8.]
-  #part("b", m: 1)[A classmate says: "Line 2 makes `early` and `price` equal, so after line 3 they are both 72.8." What does line 2 really do? #ln(1)]
+  #part("b", m: 1)[A classmate says: "Line 2 makes `early` and `price` equal, so they are still equal after line 3." What does line 2 really do? #ln(1)]
 ]
 
 #land(2)
 Questions 4, 5 and 6 use the tally of the worked example, with the same two orders.
 #Q(4, parts: true)[
-  Take line 4 out of the Python. The other lines keep their numbers. Before Python runs `add`, it looks through the whole function, and it sees that line 6 gives `total` a value.
+  Take line 4 out of the Python. The other lines keep their numbers. Before Python runs `add`, it looks through the whole function, and it sees a line that gives `total` a value.
   #part("a", m: 1)[So inside `add`, the name `total` is now #h(2mm) #tick-box local #h(4mm) #tick-box global. #h(3mm) Tick one.]
   #part("b", m: 1)[During `add(2)` the program stops with an `UnboundLocalError`. It stops at line #blank(w: 10mm).]
   #part("c", m: 1)[Why can that line not do its job? #ln(1)]
@@ -210,7 +208,7 @@ Questions 4, 5 and 6 use the tally of the worked example, with the same two orde
 #Q(5, parts: true)[
   A helper wants the error gone, and writes #k("total = 0") as line 4, with the same indent. Nothing else changes. Now the program runs to the end, and no message appears.
   #part("a", m: 1)[It prints #blank(w: 24mm).]
-  #part("b", m: 1)[While `add(4)` runs, the program has #blank(w: 9mm) variables called `total`. \ Line 6 changes the #blank(w: 18mm) one. The other one stays at #blank(w: 9mm).]
+  #part("b", m: 1)[While `add(4)` runs, the program has #blank(w: 9mm) variables called `total`. \ The line #k("total = total + boxes") changes the #blank(w: 18mm) one. The other one stays at #blank(w: 9mm).]
   #part("c", m: 1)[The host sends the total to the bakery. Which is worse for the host: the error of question 4, or this program? Why? #ln(1)]
 ]
 #Q(6, parts: true)[
@@ -223,9 +221,9 @@ Questions 4, 5 and 6 use the tally of the worked example, with the same two orde
 #page-end()
 #Q(7, parts: true)[
   Three boxes at \$68.80 cost \$206.40. But with #k("price = 68.80"), the line #k("print(3 * price)") prints #raw(D.three_boxes). A computer keeps a decimal in binary, and most decimals do not fit exactly.
-  #part("a", m: 1)[So the host keeps the price in cents: #k("price = 6880"). \ Its data type is now #blank(w: 22mm), and #k("3 * price") is exactly #blank(w: 18mm).]
+  #part("a", m: 1)[So the host keeps the price in cents: #k("price = 6880"). \ Its data type is now #blank(w: 22mm), and #k("cost = 3 * price") makes `cost` exactly #blank(w: 18mm).]
   #part("b", m: 1)[To show the money, `cost // 100` gives #blank(w: 13mm) dollars and `cost % 100` gives #blank(w: 11mm) cents.]
-  #part("c", m: 1)[A bank keeps money as a whole number of cents. Why like that? #ln(1)]
+  #part("c", m: 1)[Programs that handle money often keep it as a whole number of cents. Why like that? #ln(1)]
 ]
 
 #land(3)
@@ -233,11 +231,11 @@ Questions 4, 5 and 6 use the tally of the worked example, with the same two orde
   On a door frame, a pencil line marks a child's height on every birthday. A program keeps the height with three lines:
   #v(0.2mm)
   #grid(columns: (auto, auto, auto), column-gutter: 9mm, k("height = 121.5"), k("height = 127.0"), k("height = 131.5"))
-  #part("a", m: 1)[After the three lines, the program can still print these heights: #blank(w: 46mm)]
+  #part("a", m: 1)[After the three lines, which of the heights can the program still print? #blank(w: 28mm)]
   #part("b", m: 1)[The door frame still shows all three. What would the program need, to keep all three? #ln(1)]
 ]
 #Q(9, parts: true)[
-  A game uses 1 percent of a phone's battery for every 5 minutes of play.
+  A game uses 1 per cent of a phone's battery for every 5 minutes of play.
   #v(0.3mm)
   #grid(columns: (59mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.py_battery, lang: "python", size: 7.6pt),
@@ -248,17 +246,15 @@ Questions 4, 5 and 6 use the tally of the worked example, with the same two orde
     })
   #part("d", m: 1)[A classmate adds #k("print(drain)") as line 10. What happens, and why? #ln(1)]
 ]
-#Q(10)[
-  Gostan means reverse. Each line was run, and its output is shown. Fill in the missing piece.
-  #block(width: 160mm, above: 0.7em, below: 0.3em, breakable: false, table(columns: (1fr, 22mm, 1fr, 22mm), rows: (auto, 6.4mm, 6.4mm, 6.4mm), align: (left + horizon, center + horizon, left + horizon, center + horizon), inset: (x: 4pt, y: 2.6pt),
-    stroke: (x, y) => (bottom: 0.6pt + if y == 0 { ink } else { rule-grey }, top: if y == 0 { 0.6pt + ink } else { none }),
-    ..thead([the line], [it printed], [the line], [it printed]),
-    [`print(`#blank(w: 13mm)` + "3")`], [`23`], [`print(16 `#blank(w: 10mm)` 2)`], [`8.0`],
-    [`print(`#blank(w: 13mm)` * 2)`], [`haha`], [`print(16 `#blank(w: 10mm)` 2)`], [`8`],
-    [`print(`#blank(w: 13mm)`("2") + 3)`], [`5`], [], []))
+#Q(10, parts: true)[
+  Gostan means reverse. The grey box shows what each line printed. Fill in the missing piece.
+  #let ran(line, out) = [#box(width: 50mm, line) #box(width: 24mm, box(fill: pale, stroke: 0.4pt + rule-grey, radius: 1.4pt, inset: (x: 4pt), outset: (y: 2.6pt), raw(out)))]
+  #part("a", m: 1)[#ran([`print(`#blank(w: 13mm)` + "3")`], "23") #ran([`print(`#blank(w: 13mm)` * 2)`], "haha")]
+  #part("b", m: 1)[#ran([`print(`#blank(w: 13mm)`("2") + 3)`], "5")]
+  #part("c", m: 1)[#ran([`print(16 `#blank(w: 10mm)` 2)`], "8.0") #ran([`print(16 `#blank(w: 10mm)` 2)`], "8")]
 ]
 #sec([Jio a friend], [set your own question], note: [Work out the answer first. Then swap books and mark each other's answers.])
-Turn the dial of question 10: write a line with one piece missing, and what the whole line printed. Make sure that only one piece fits.
+Turn the dial of question 10: write a line with one gap, and what it printed. Only one piece may fit.
 #jio-box(q-lines: 2, a-lines: 1)
 
 #page-end()
@@ -284,7 +280,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
 #K(10)[Asked to *identify* a local variable of the tally and to *state* its scope, a candidate writes: "`cost`. It is the price." That earns 1 mark of 2. Zhng the answer so that it earns both.][#ln(2)]
 
 #sec([Down the chute], [ideas to throw away], note: [Each sentence sounds right and is wrong. Cross it out and write a true one.])
-#chute([After #k("early = price"), the two names stay equal, whatever happens later.], [Python can see that `"2"` and `"3"` are numbers, so #k("\"2\" + \"3\"") is 5.], [A function can change any global variable by giving it a new value.])
+#chute([After #k("early = price"), the two names stay equal, whatever happens later.], [Python can see that `"2"` and `"3"` are numbers, so #k("\"2\" + \"3\"") is 5.], [In Python, a function can change a global variable just by giving it a new value.])
 
 #grid(columns: (1fr, 78mm), column-gutter: 7mm, align: (left + top, left + top),
   {
@@ -305,7 +301,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
       text(size: 8.4pt, fill: soft-ink)[Code \ #text(font: "Fira Mono", size: 8.4pt, weight: 700, fill: ink, F.code)]))
     v(3mm)
     notice([Relak one corner], turn: 0.8deg, fill: c.tint)[
-      In Python, #k("True + True") is 2. A Boolean is an integer in disguise: `True` counts as 1 and `False` as 0. So #k("paid_a + paid_b + paid_c") counts how many of three neighbours have paid. Java refuses to add Booleans.
+      In Python, #k("True + True") is 2. There a Boolean is a kind of integer: `True` counts as 1 and `False` as 0. So #k("paid_a + paid_b + paid_c") counts how many of three neighbours have paid. Java refuses to add Booleans.
     ]
   })
 
@@ -315,7 +311,7 @@ Turn the dial of question 10: write a line with one piece missing, and what the 
 - For the scope of a variable, say two things: where it is made, and which lines can use it.
 
 #v(1fr)
-#next-door-line[Next door, every character gets a number.]
+#next-door-line[Every character gets a number.]
 ]
 
 #let key = keyplan(

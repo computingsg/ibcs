@@ -253,14 +253,14 @@
       return {
         spec: { seconds: NAMES.map(function (n) { return lost === 'made' && n === at ? null : secs[n]; }), calls: calls.map(function (c, i) { return [hide.indexOf(i) < 0 ? c[0] : null, lost === 'tick' && i === at ? null : c[1]]; }), ends: NAMES.map(function (n) { return [ends[n].left, ends[n].coins]; }) },
         stem: [
-          P('Rain got into the technician\'s notes. Three names and one number have run, and the notes show `___` in their places. The boxes show the three rides after line 7.'),
+          P('Rain got into the technician\'s notes. Three names and one number are gone, and the notes show `___` in their places. The boxes show the three rides after line 7.'),
           program(false),
           K.UML(NAMES.map(function (n) { return { k: 'object', name: n, cls: 'Ride', rows: [['left', String(ends[n].left)], ['coins', String(ends[n].coins)]] }; })),
           theClass()
         ],
         parts: [
           part('The three names', hide.map(function (i) { return [nameIn(i)]; })),
-          part('The number that has run', [[number]], { show: [{ t: 'code', lang: 'python', lines: program(true).lines, mark: hide.map(function (i) { return i + 4; }).concat(hide.indexOf(lineOf - 4) < 0 ? [lineOf] : []).sort(), cap: 'The notes before the rain' }], why: steps.join(' ') })
+          part('The number that is gone', [[number]], { show: [{ t: 'code', lang: 'python', lines: program(true).lines, mark: hide.map(function (i) { return i + 4; }).concat(hide.indexOf(lineOf - 4) < 0 ? [lineOf] : []).sort(), cap: 'The notes before the rain' }], why: steps.join(' ') })
         ]
       };
     }
@@ -360,7 +360,7 @@
       return {
         spec: { lang: item[0], line: line, bad: bad, name: name, seconds: secs, calls: calls },
         stem: [
-          P('One ' + word + ' is missing from this ' + (java ? 'Java class: the gecko has been at it again. The class still compiles. ' : 'class: the gecko has been at it again. ') + 'The program under it makes a ride, calls its methods and shows two values.'),
+          P('One ' + word + ' is missing from this ' + (java ? 'Java class: the gecko has changed it again. The class still compiles. ' : 'class: the gecko has changed it again. ') + 'The program under it makes a ride, calls its methods and shows two values.'),
           { t: 'code', lang: java ? 'java' : 'python', lines: lines, cap: java ? 'The class, in Java' : 'The class, in Python' },
           { t: 'code', lang: java ? 'java' : 'python', lines: program, cap: 'The program' }
         ],
@@ -516,7 +516,7 @@
       return {
         spec: { lines: lines },
         stem: [
-          P('The fish stall again: one fish to a jar, and the class `Betta`. A call of `grow` adds 1 to `months`. This program runs.'),
+          P('The fish stall again: one fish in each jar, and the class `Betta`. A call of `grow` adds 1 to `months`. This program runs.'),
           BOTH(lines, linesJ), K.UML([{ k: 'class', d: FISH }])
         ],
         parts: [
@@ -704,7 +704,7 @@
       } else if (job === 'still') {
         typed = ['not ride.is_running()', 'ride.is_running() == False', 'not (ride.is_running())', 'ride.is_running() != True'];
         wrong = [['ride.is_running()', 'That finds the rides that still move. Which word turns a test round?'], ['not ride.is_running', hint.call], ['not is_running(ride)', 'A method is called on its object: the name of the object, a dot, then the method.'], ['not row.is_running()', hint.row], ['not self.is_running()', hint.self], ['not Ride.is_running()', hint.Ride],
-          ['ride.left == 0', 'That works. The question asks for the method: let the ride answer for itself.'], ['ride.left <= 0', 'That works. The question asks for the method: let the ride answer for itself.'], ['not is_running()', hint.bare]].concat(NAMES.map(function (n) { return ['not ' + n + '.is_running()', hint.one]; }));
+          ['ride.left == 0', 'That works. The question asks for the method: ask the ride itself.'], ['ride.left <= 0', 'That works. The question asks for the method: ask the ride itself.'], ['not is_running()', hint.bare]].concat(NAMES.map(function (n) { return ['not ' + n + '.is_running()', hint.one]; }));
       } else if (job === 'more') {
         typed = ['ride.coins > ' + limit, 'ride.coins >= ' + (limit + 1), limit + ' < ride.coins', (limit + 1) + ' <= ride.coins'];
         wrong = [['ride.coins >= ' + limit, 'That also counts a ride with exactly ' + limit + ' coins.'], ['ride.coins < ' + limit, 'That counts the rides with fewer coins.'], ['ride.coins <= ' + limit, 'That counts the other rides.'], ['coins > ' + limit, hint.bare], ['row.coins > ' + limit, hint.row], ['ride > ' + limit, 'A ride is no number. Which of its attributes is compared?'],
@@ -789,7 +789,7 @@
           BOTH(program('___'), program('___', true)), theClass()
         ],
         parts: [
-          part(job === 'still' ? 'The line for the gap. Let each ride answer for itself, with `is_running()`' : job === 'pass' || job === 'treat' ? 'The line for the gap: a call of a method' : 'The line for the gap', [[K.typedCode('the line', forms, slips, py + ' (Python) or ' + jv + ' (Java)')]]),
+          part(job === 'still' ? 'The line for the gap. Ask each ride itself, with `is_running()`' : job === 'pass' || job === 'treat' ? 'The line for the gap: a call of a method' : 'The line for the gap', [[K.typedCode('the line', forms, slips, py + ' (Python) or ' + jv + ' (Java)')]]),
           part('What the program shows', [[shown('it shows', noon, row, first, [])]]),
           last
         ]

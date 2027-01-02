@@ -87,11 +87,11 @@
 #v(-0.6mm)
 #{
   set text(size: 9.6pt)
-  grid(columns: (1fr, 1fr), column-gutter: 6mm, row-gutter: 2mm, align: (left + top, left + top),
+  grid(columns: (1fr, 1fr), column-gutter: 6mm, row-gutter: 3.2mm, align: (left + top, left + top),
     [#num(1) The row holds three objects of three classes. Java gives the row a type, #k("Machine[]"): an object may stand in it if it is a kind of `Machine`.],
     [#num(2) Line 4 is written once and runs three times. Each time, the object that `m` names answers with the `press()` of its own class: *polymorphism*, “many forms”.],
-    [#num(3) Nobody can tell from line 4 which `press()` will run. The object picks it, as the line runs: the *dynamic* kind. No line asks for the kind of `m`.],
-    [#num(4) So a new kind can join next month. Its class writes its own `press()`, and line 1 gets one more name. Lines 2 to 4 do not change by one character.])
+    [A new kind can join next month. Its class writes its own `press()`, and line 1 gets one more name. Lines 2 to 4 do not change by one character.],
+    [Nobody can tell from line 4 which `press()` will run. The object picks it, as the line runs: the *dynamic* kind. No line asks for the kind of `m`.])
 }
 #v(-0.8mm)
 #tint-note([Your turn])[In one round, #k("m.get_label()") runs the lines of #blank(w: 9mm) class, and #k("m.press()") runs the lines of #blank(w: 9mm) classes. \ A second claw machine joins the row. Of lines 2 to 4, the number that must change is #blank(w: 9mm).]
@@ -140,7 +140,7 @@ After #k(D.we2.use.at(0)) and #k(D.we2.use.at(1)), the claw has counted #D.we2.o
   #part("a", m: 2)[Write the class that answered each time. Polymorphism at work: *yes* or *no*?
     #block(width: 100%, above: 0.5em, below: 0em, breakable: false, {
       set text(size: 9.2pt)
-      ruled((26mm, 42mm, 1fr, 16mm, 16mm, 11mm), ([the call], [asked of], [it gave], [class], [class], [so]),
+      ruled((26mm, 41mm, 1fr, 16mm, 16mm, 14mm), ([the call], [asked of], [it gave], [class], [class], [yes or no]),
         ((k("press()"), [the claw, on two mornings], [#k(D.q2.claw.at(0).split(" ").at(1)), then #k(D.q2.claw.at(1).split(" ").at(1))]),
          (k("get_label()"), [the rocket, then the claw], [#k(D.q2.labels.at(0)), then #k(D.q2.labels.at(1))]),
          (k("press()"), [the rocket, then the claw], [#k(D.q2.round.at(0)), then #k(D.q2.round.at(1))]),
@@ -218,7 +218,7 @@ After #k(D.we2.use.at(0)) and #k(D.we2.use.at(1)), the claw has counted #D.we2.o
         part("b", m: 1)[Python, with the loop of the round: it prints #blank(w: 9mm) lines and stops at the torch, which has no #blank(w: 26mm)]
       }))
   #part("c", m: 1)[Java refuses the row before a line runs: #text(size: 8.6pt, k(D.q8.jv_says)). \ To stand in Java’s row, an object must be #blank(w: 40mm)]
-  #part("d", m: 1)[`Torch` has no parent. As a line runs, Python asks only that the object has #blank(w: 26mm): *duck typing*. A ride and a torch answer one call: polymorphism? #blank(w: 10mm)]
+  #part("d", m: 1)[`Torch` names no parent. As a line runs, Python asks only that the object has #blank(w: 26mm): *duck typing*. A ride and a torch answer one call: polymorphism? #blank(w: 10mm)]
 ]
 #Q(9, parts: true)[
   *Class photo day.* The photographer calls “ready!” once. The front row sits on the ground, the middle row sits on the bench and the back row stands on it. #h(1mm) *Line dancing at the plaza.* The leader calls “step right!”, and forty dancers take the same step.

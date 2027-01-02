@@ -181,19 +181,19 @@
 
 #page-end()
 #Q(3, parts: true)[
-  Three attributes, three different lives. Fill in the empty cells. Write the names of methods as your language spells them, and “none” where the class has no such method.
-  #with-marks(2, block(width: 100%, above: 0.6em, below: 0.5em, breakable: false, {
-    set text(size: 9.4pt)
-    ruled((54mm, 1fr, 1fr, 1fr), ([], [`prizes`], [`coins`], [`plays`]),
-      ([a method that gives it out], [], [], ha[none],
-       [the methods that change it later], [], [], [],
-       [can a call make it smaller?], ha[yes], [], []), row-h: 6.2mm)
-  }))
-  #with-marks(1)[A classmate says that `prizes` is public now, because its getter hands it out. Name one thing that a line outside the class still cannot do to `prizes`. #blank(w: 40mm)]
+  #part("a", m: 2)[Compare the three attributes: fill in the empty cells. Write the names of methods as your language spells them, and “none” where the class has no such method.
+    #block(width: 100%, above: 0.6em, below: 0em, breakable: false, {
+      set text(size: 9.4pt)
+      ruled((54mm, 1fr, 1fr, 1fr), ([], [`prizes`], [`coins`], [`plays`]),
+        ([a method that gives it out], [], [], ha[none],
+         [the methods that change it later], [], [], [],
+         [can a call make it smaller?], ha[yes], [], []), row-h: 6.2mm)
+    })]
+  #part("b", m: 1)[A classmate says that `prizes` is public now, because its getter hands it out. Name one thing that a line outside the class still cannot do to `prizes`. #blank(w: 40mm)]
 ]
 #land(2)
 #Q(4)[
-  The gecko wants a prize for no coin, and it knows about the third play. Line #D.gecko.line is its own. Flats \#01-01 to \#01-04 kept attributes open: #k("self.plays") in Python, no `private` in Java. Fill in the four empty cells.
+  The gecko wants a prize for no coin, and it knows about the third play. It added line #D.gecko.line. Flats \#01-01 to \#01-04 kept attributes open: #k("self.plays") in Python, no `private` in Java. Fill in the four cells.
   #block(width: 100%, above: 0.5em, below: 0.5em, breakable: false, grid(columns: (54mm, 73mm), column-gutter: 4mm, align: (left + top, left + top),
     listing(D.gecko.py, lang: "python", title: "Python", size: 7.2pt, mark: (D.gecko.line,)),
     listing(D.gecko.jv, lang: "java", title: "Java", size: 7.2pt, mark: (D.gecko.line,))))

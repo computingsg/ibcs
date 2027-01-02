@@ -112,11 +112,11 @@
        "t": [
         {
          "v": 68.8,
-         "say": "Line 7 uses the new value of `boxes`, which is 5."
+         "say": "Line 7 uses the value that `boxes` has after line 6."
         },
         {
          "v": 275.2,
-         "say": "That is the cost of 4 boxes. `boxes` is now 5."
+         "say": "That is the cost of 4 boxes. How many are there now?"
         }
        ]
       },
@@ -136,7 +136,7 @@
        "t": [
         {
          "v": 3,
-         "say": "An integer times a decimal gives a decimal, even when the result is a whole number. Python shows 344.0."
+         "say": "Read note 3 beside the example again: what does an integer times a decimal give?"
         }
        ]
       }
@@ -201,17 +201,18 @@
          "t": [
           {
            "v": "6",
-           "say": "The `\"2\"` is text. For text, `*` repeats: three copies of `\"2\"`."
+           "say": "The `\"2\"` is text. For text, `*` repeats."
           },
           {
            "v": "23",
-           "say": "That would be `\"2\" + \"3\"`. Here `*` repeats the text three times."
+           "say": "The second piece is a number here, not text. `*` says how many times the text is repeated."
           }
          ]
         }
        ]
       }
      ],
+     "p": "a",
      "why": "With numbers, `+` adds and `*` multiplies. With text, `+` joins and `*` repeats."
     },
     {
@@ -227,7 +228,7 @@
          "t": [
           {
            "v": 5,
-           "say": "`/` keeps the part after the point. `//` is the one that drops it."
+           "say": "`/` keeps the part after the point."
           }
          ]
         },
@@ -238,11 +239,11 @@
          "t": [
           {
            "v": 5.75,
-           "say": "`//` gives the full boxes only, so it drops the part after the point."
+           "say": "`//` counts the full boxes, and a count is a whole number."
           },
           {
            "v": 6,
-           "say": "`//` does not round up. The sixth box is not full."
+           "say": "`//` does not round up. Is the last box full?"
           }
          ]
         },
@@ -253,56 +254,86 @@
          "t": [
           {
            "v": 5,
-           "say": "That is `23 // 4`. `%` gives what is left over: 23 − 5 × 4."
+           "say": "`%` gives the mooncakes that are left over, not the boxes."
           },
           {
            "v": 0.75,
-           "say": "`%` gives the mooncakes that are left over, as a whole number: 23 − 20."
+           "say": "`%` counts the mooncakes that are left over, and a count is a whole number."
           },
           {
            "v": 75,
-           "say": "`%` is not a percentage here. It gives what is left over: 23 − 20."
+           "say": "`%` is not a percentage here. It gives the mooncakes that are left over."
           }
          ]
         }
        ]
       }
      ],
+     "p": "b",
      "why": "23 ÷ 4 = 5.75. Five full boxes hold 20 mooncakes, and 3 are left."
     },
     {
-     "say": "The function that would have saved the host",
+     "say": "The host's line, mended",
      "m": 1,
      "mk": [
       {
        "f": [
         {
          "k": "text",
-         "l": "function",
+         "l": "the line",
          "a": [
-          "int",
-          "int()"
+          "print(int(\"2\")+int(\"3\"))",
+          "print(int('2')+int('3'))",
+          "print(int(\"3\")+int(\"2\"))",
+          "print(eval(\"2\")+eval(\"3\"))"
          ],
-         "d": "`int( )`",
+         "d": "print(int(\"2\") + int(\"3\"))",
+         "code": true,
          "t": [
           {
-           "v": "float",
-           "say": "That adds them too, but it gives 5.0. Boxes are whole, so `int( )` fits better."
+           "v": "print(int(\"2\"+\"3\"))",
+           "say": "That joins the two texts first. What number does it make of them?"
           },
           {
-           "v": "str",
-           "say": "`str( )` makes text. The orders are text already, and that is the trouble."
+           "v": "print(float(\"2\")+float(\"3\"))",
+           "say": "That prints 5.0. Boxes are whole."
           },
           {
-           "v": "print",
-           "say": "`print` only shows a value. Which function makes a number from text?"
+           "v": "print(2+3)",
+           "say": "The two orders come in as text. Keep their quotes."
+          },
+          {
+           "v": "print(int(2)+int(3))",
+           "say": "The two orders come in as text. Keep their quotes."
+          },
+          {
+           "v": "int(\"2\")+int(\"3\")",
+           "say": "That works out the sum. The host sees it only when it is printed."
+          },
+          {
+           "v": "print(str(\"2\")+str(\"3\"))",
+           "say": "`str( )` makes text, and both orders are text already."
+          },
+          {
+           "v": "print(int(\"2\")+\"3\")",
+           "say": "Both orders are text. Python does not add a number to text: it stops with a `TypeError`."
+          },
+          {
+           "v": "print(\"2\"+int(\"3\"))",
+           "say": "Both orders are text. Python does not join a number to text: it stops with a `TypeError`."
+          },
+          {
+           "v": "print(\"2\"+\"3\")",
+           "say": "That is the line as it stands. It prints 23."
           }
-         ]
+         ],
+         "w": "wide"
         }
        ]
       }
      ],
-     "why": "`int(\"2\") + int(\"3\")` is 5."
+     "p": "c",
+     "why": "`int( )` makes a number of each text before `+` adds them."
     }
    ],
    "tag": "the type of the operands",
@@ -388,7 +419,7 @@
          "t": [
           {
            "v": 4,
-           "say": "A string would hold it. But the code is always one letter, and one letter needs only a char."
+           "say": "A string would hold it. But the code is always one letter. Which type holds exactly one character?"
           },
           {
            "v": 0,
@@ -432,7 +463,7 @@
          "t": [
           {
            "v": 4,
-           "say": "There are only two answers, yes or no. That is a Boolean."
+           "say": "There are only two answers, yes or no. Which type has only two values?"
           }
          ]
         }
@@ -446,7 +477,7 @@
      "m": 1,
      "mk": [
       {
-       "pt": "Cannot. A char holds exactly one character, and `\"LS\"` has two. The type of `kind` must become string, or the new code must be one letter."
+       "pt": "Cannot. A char holds exactly one character, and `\"LS\"` has two. So `kind` must become a string, or the new code must be one letter."
       }
      ],
      "p": "b"
@@ -498,7 +529,7 @@
           },
           {
            "v": 4,
-           "say": "The right side is worked out first: 68.8 + 4."
+           "say": "The right side is worked out first, with the value that `price` has now."
           }
          ]
         },
@@ -509,7 +540,7 @@
          "t": [
           {
            "v": 72.8,
-           "say": "Line 2 copied the value 68.8 into `early`. Line 3 changes `price` only."
+           "say": "Line 3 gives a new value to one name. Which one?"
           }
          ]
         }
@@ -529,11 +560,11 @@
          "t": [
           {
            "v": 2,
-           "say": "Line 5 works out `boxes + boxes`, which is 2 + 2, and gives that to `boxes`."
+           "say": "Line 5 works out `boxes + boxes`, and gives the result to `boxes`."
           },
           {
            "v": 22,
-           "say": "These are numbers, so `+` adds: 2 + 2."
+           "say": "These are numbers, so `+` adds."
           }
          ]
         },
@@ -544,7 +575,7 @@
          "t": [
           {
            "v": 68.8,
-           "say": "Nothing changes `price` after line 3, so it is still 72.8."
+           "say": "Which line gave `price` its last value?"
           }
          ]
         },
@@ -650,7 +681,7 @@
          "t": [
           {
            "v": 1,
-           "say": "Line 4 is gone, and line 6 gives `total` a value. So Python makes `total` a local name of `add`."
+           "say": "Line 4 said so, and it is gone. What does Python take a name to be when a line of the function gives it a value?"
           }
          ]
         }
@@ -734,15 +765,15 @@
          "t": [
           {
            "v": "6275.2",
-           "say": "Line 6 now changes the local `total`. The global one is never changed, and line 11 prints the global one."
+           "say": "For that, `add` must change the global `total`. Look at the new line 4 again."
           },
           {
            "v": "4275.2",
-           "say": "That 4 is the local `total` at the end of `add(4)`. Line 11 prints the global one."
+           "say": "That 4 is the `total` inside `add` at the end of the second call. Line 11 stands outside `add`."
           },
           {
            "v": "2275.2",
-           "say": "Line 11 prints the global `total`, and no line changes it now."
+           "say": "That 2 is the `total` inside `add` at the end of the first call. Line 11 stands outside `add`."
           }
          ]
         }
@@ -764,13 +795,13 @@
          "t": [
           {
            "v": 1,
-           "say": "The new line 4 makes a second one, inside `add`. The first is still in the corridor."
+           "say": "Look in both places of the picture: in the flat and in the corridor."
           }
          ]
         },
         {
          "k": "pick",
-         "l": "line 6 changes the",
+         "l": "the line `total = total + boxes` changes the",
          "o": [
           "local",
           "global"
@@ -786,11 +817,11 @@
          "t": [
           {
            "v": 6,
-           "say": "No line changes the global `total` now."
+           "say": "For that, a line must give it a new value. Is there one?"
           },
           {
            "v": 2,
-           "say": "Each call of `add` starts a new local `total` at 0. The global one is never changed."
+           "say": "That is what the first call works out. Is it kept anywhere after the call?"
           }
          ]
         }
@@ -842,7 +873,7 @@
          "t": [
           {
            "v": "6275.2",
-           "say": "The new line makes a local `total` inside `add`. The line `total = total + boxes;` now changes that one, and the `static` one stays at 0."
+           "say": "The new line makes a second `total`, inside `add`. Which of the two does `main` print?"
           }
          ]
         }
@@ -868,11 +899,11 @@
          "t": [
           {
            "v": 3.5,
-           "say": "Both numbers are `int`, so Java drops the part after the point. An `int` cannot hold 3.5."
+           "say": "`half` is an `int`. Can an `int` hold that value?"
           },
           {
            "v": 4,
-           "say": "Java does not round. It drops the part after the point."
+           "say": "Java does not round up here."
           }
          ]
         },
@@ -883,7 +914,7 @@
          "t": [
           {
            "v": 3,
-           "say": "In Python, `/` always gives a decimal. `//` is the one that gives 3."
+           "say": "In Python, `/` always gives a decimal."
           }
          ]
         },
@@ -894,11 +925,11 @@
          "t": [
           {
            "v": 3.5,
-           "say": "`//` drops the part after the point."
+           "say": "`//` gives a whole number."
           },
           {
            "v": 4,
-           "say": "`//` does not round. It drops the part after the point."
+           "say": "`//` does not round up."
           }
          ]
         }
@@ -965,7 +996,7 @@
         },
         {
          "k": "num",
-         "l": "`3 * price`",
+         "l": "`cost`, after `cost = 3 * price`",
          "a": 20640,
          "t": [
           {
@@ -1007,11 +1038,11 @@
          "t": [
           {
            "v": 4,
-           "say": "`%` gives what is left of 20,640 after 206 hundreds are taken away."
+           "say": "`%` gives what is left over, in cents. Take the whole dollars away from `cost`, in cents too."
           },
           {
            "v": 0.4,
-           "say": "The rest is a whole number of cents: 20,640 − 20,600."
+           "say": "What is left over is a whole number of cents, not a part of a dollar."
           }
          ]
         }
@@ -1022,7 +1053,7 @@
      "why": "20,640 cents is 206 dollars and 40 cents."
     },
     {
-     "say": "Why a bank keeps money as a whole number of cents",
+     "say": "Why programs keep money as a whole number of cents",
      "m": 1,
      "mk": [
       {
@@ -1053,13 +1084,18 @@
        "f": [
         {
          "k": "text",
-         "l": "heights that it can still print",
+         "l": "what it can still print",
          "a": [
           "131.5",
           "131.50",
           "only131.5",
           "131.5only",
-          "just131.5"
+          "just131.5",
+          "131.5cm",
+          "thelast",
+          "thelastone",
+          "onlythelast",
+          "onlythelastone"
          ],
          "d": "131.5 only",
          "t": [
@@ -1089,7 +1125,11 @@
           },
           {
            "v": "127.0",
-           "say": "Line 3 runs last, so its value is the one that stays."
+           "say": "One name holds one value. Which of the three lines runs last?"
+          },
+          {
+           "v": "127",
+           "say": "One name holds one value. Which of the three lines runs last?"
           },
           {
            "v": "121.5",
@@ -1140,7 +1180,7 @@
          "t": [
           {
            "v": 6.4,
-           "say": "`//` drops the part after the point: 32 // 5 is 6."
+           "say": "`//` gives a whole number. How many full fives are in 32?"
           },
           {
            "v": 7,
@@ -1155,7 +1195,7 @@
          "t": [
           {
            "v": 73.6,
-           "say": "`drain` is 6, a whole number: 80 − 6."
+           "say": "Line 4 has `//`, so `drain` is a whole number."
           },
           {
            "v": 80,
@@ -1188,7 +1228,7 @@
          "t": [
           {
            "v": "7474",
-           "say": "`play` only reads `battery`. No line gives it a new value, so it is still 80."
+           "say": "Does any line give `battery` a new value?"
           },
           {
            "v": "74",
@@ -1245,7 +1285,7 @@
    ],
    "parts": [
     {
-     "say": "The two pieces of text",
+     "say": "The two pieces in front of `+` and `*`",
      "m": 1,
      "mk": [
       {
@@ -1255,17 +1295,23 @@
          "l": "`print(___ + \"3\")` printed `23`",
          "a": [
           "\"2\"",
-          "'2'"
+          "'2'",
+          "str(2)"
          ],
          "d": "\"2\"",
+         "code": true,
          "t": [
           {
            "v": "2",
-           "say": "A number cannot be joined to text: `2 + \"3\"` stops with a `TypeError`. The piece is text, so it needs its quotes."
+           "say": "A number cannot be joined to text: `2 + \"3\"` stops with a `TypeError`."
           },
           {
            "v": "\"20\"",
-           "say": "That would print 203."
+           "say": "That prints 203."
+          },
+          {
+           "v": "20",
+           "say": "A number cannot be joined to text: `20 + \"3\"` stops with a `TypeError`."
           }
          ]
         },
@@ -1277,20 +1323,22 @@
           "'ha'"
          ],
          "d": "\"ha\"",
+         "code": true,
          "t": [
           {
            "v": "ha",
-           "say": "Without quotes, `ha` is a name, and no variable has that name. Text needs its quotes."
+           "say": "Without quotes, `ha` is the name of a variable, and there is none with that name."
           },
           {
            "v": "\"haha\"",
-           "say": "That would print hahahaha. The text is repeated twice."
+           "say": "That prints `hahahaha`."
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "p": "a"
     },
     {
      "say": "The function",
@@ -1306,6 +1354,7 @@
           "eval"
          ],
          "d": "int",
+         "code": true,
          "t": [
           {
            "v": "float",
@@ -1314,12 +1363,17 @@
           {
            "v": "str",
            "say": "`str(\"2\") + 3` stops with a `TypeError`: text and a number cannot be added."
+          },
+          {
+           "v": "int()",
+           "say": "The brackets are printed already. Write the name only."
           }
          ]
         }
        ]
       }
-     ]
+     ],
+     "p": "b"
     },
     {
      "say": "The two operators",
@@ -1334,10 +1388,11 @@
           "/"
          ],
          "d": "/",
+         "code": true,
          "t": [
           {
            "v": "//",
-           "say": "`16 // 2` prints 8, with no point."
+           "say": "The output has a point. Which sign always gives a decimal?"
           },
           {
            "v": "*",
@@ -1356,10 +1411,11 @@
           "//"
          ],
          "d": "//",
+         "code": true,
          "t": [
           {
            "v": "/",
-           "say": "`16 / 2` prints 8.0. In Python, `/` always gives a decimal."
+           "say": "The output has no point. Which sign gives a whole number?"
           },
           {
            "v": "%",
@@ -1370,6 +1426,7 @@
        ]
       }
      ],
+     "p": "c",
      "why": "In Python, `/` always gives a decimal, even when the division is exact. `//` gives a whole number."
     }
    ],
@@ -1434,7 +1491,7 @@
          "t": [
           {
            "v": 2,
-           "say": "Line 10 joins text with `+`, and `str( )` makes text. So `money` is a string, even though it reads like a number."
+           "say": "It reads like a number. But what does `str( )` make in line 10, and what does `+` do with it?"
           }
          ]
         }
@@ -1457,34 +1514,35 @@
          "k": "text",
          "l": "a global variable",
          "a": [
-          "price",
+          "PRICE",
           "left"
          ],
-         "d": "`PRICE` or `left`",
+         "d": "PRICE or left",
+         "code": true,
          "t": [
           {
            "v": "unit",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "boxes",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "cost",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "dollars",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "cents",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "money",
-           "say": "That name is made inside `order`, so it is local."
+           "say": "That name is made inside `order`. Look for one that is made outside every function."
           },
           {
            "v": "order",
@@ -1495,7 +1553,7 @@
        ]
       },
       {
-       "pt": "**Its lines.** Only the lines inside `order` can use it, lines 5 to 11, and only while a call runs.",
+       "pt": "**Its lines.** Only the lines inside `order` can use it, lines 5 to 11, and only while a call runs. To count from the line that gives it its value, such as 6 to 11 for `cost`, also earns the mark.",
        "f": [
         {
          "k": "text",
@@ -1508,15 +1566,16 @@
           "cents",
           "money"
          ],
-         "d": "`unit`, `boxes`, `cost`, `dollars`, `cents` or `money`",
+         "d": "unit, boxes, cost, dollars, cents or money",
+         "code": true,
          "t": [
           {
-           "v": "price",
-           "say": "`PRICE` is made at line 1, outside every function, so it is global."
+           "v": "PRICE",
+           "say": "That name is made outside every function. Look for one that is made inside `order`."
           },
           {
            "v": "left",
-           "say": "`left` is made at line 2, outside every function, so it is global."
+           "say": "That name is made outside every function. Look for one that is made inside `order`."
           }
          ]
         }
@@ -1544,7 +1603,7 @@
          "t": [
           {
            "v": "#04-02:$137.6",
-           "say": "Here `cents` is 60, and `str(60)` has two characters."
+           "say": "Here `cents` has two digits, and `str( )` keeps both."
           },
           {
            "v": "$137.60",
@@ -1601,15 +1660,15 @@
          "t": [
           {
            "v": 40,
-           "say": "Line 5 says `global left`, so line 7 changes the global: 40 − 2 − 12."
+           "say": "Line 5 says `global left`, so line 7 changes the global one."
           },
           {
            "v": 38,
-           "say": "Both orders are taken off: 40 − 2 − 12."
+           "say": "Each order is taken off, and there are two."
           },
           {
            "v": 28,
-           "say": "Both orders are taken off: 40 − 2 − 12."
+           "say": "Each order is taken off, and there are two."
           },
           {
            "v": 14,
@@ -1748,7 +1807,7 @@
    ]
   },
   {
-   "say": "A function can change any global variable by giving it a new value.",
+   "say": "In Python, a function can change a global variable just by giving it a new value.",
    "m": 0,
    "mk": [
     {
@@ -1822,7 +1881,7 @@
          "t": [
           {
            "v": 1,
-           "say": "It is a half and a quarter: 0.11 in binary."
+           "say": "Try to make it from halves, quarters and eighths."
           }
          ]
         },
@@ -1887,6 +1946,7 @@
           "boxes"
          ],
          "d": "boxes",
+         "code": true,
          "t": [
           {
            "v": "cost",
@@ -1899,6 +1959,10 @@
           {
            "v": "add",
            "say": "`add` is the function. Its parameter is the name between its brackets."
+          },
+          {
+           "v": "4",
+           "say": "The 4 is the value. Which name gets it?"
           }
          ]
         }
@@ -1915,5 +1979,6 @@
    "page": 9,
    "parts": []
   }
- ]
+ ],
+ "kinds": [["ops",1],["assign",3],["shadow",5],["cents",7],["battery",9],["gostan",10]]
 }

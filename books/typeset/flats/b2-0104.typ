@@ -184,10 +184,10 @@ The first version runs #k(E.log) once more, and the computer does the tracing, i
 #sec([Same same but different], [the stairs], note: [Each landing keeps most things the same and changes a little more.])
 #land(1)
 #Q(1)[
-  Write what the mended function returns for each log.
+  Write what the mended function returns for each log. One mark for each letter.
   #v(-0.8mm)
-  #grid(columns: (auto, 14mm) * 6, column-gutter: 1.6mm, align: left + bottom,
-    ..("YYNY", "NYYNY", "YYY", "NNN", "YNYNY", "").map(s => (q(s), blank(w: 10mm))).flatten())
+  #grid(columns: (4.6mm, auto, 24mm) * 3, column-gutter: 1.6mm, row-gutter: 1mm, align: left + bottom,
+    ..(([(a)], "YYNY"), ([(b)], "YYY"), ([(c)], "YNYNY"), ([], "NYYNY"), ([], "NNN"), ([], "")).map(((n, s)) => (n, q(s), blank(w: 10mm))).flatten())
 ]
 #Q(2, parts: true)[
   Two helpers each mistype one line of the mended function. Both versions return 0 for every log. Each helper adds #k(E.print_line) as the last line of the loop, and runs the log #k("YY").
@@ -229,7 +229,7 @@ The first version runs #k(E.log) once more, and the computer does the tracing, i
   #part("b", m: 1)[Which print shows the row of the miss: A, B or C? Why do the other two not show it? #ln(2)]
 ]
 #Q(5, parts: true)[
-  The gecko changed one line of the mended function. The block's test still passes: #k("highest(\"YYN\")") returns 2. Then a child plays the turn #k("YYNY"). The rules say 2, and the program says 1.
+  The gecko changed one line inside the loop of the mended function. The block's test still passes: #k("highest(\"YYN\")") returns 2. Then a child's turn is #k("YYNY"). The rules say 2, and the program says 1.
   #part("a", m: 2)[The gecko changed line #blank(w: 9mm). It now says #blank(w: 50mm) \ #text(size: 8.8pt, fill: soft-ink)[A way in: trace #k("YYNY") by the rules. Where can a 2 turn into a 1?]]
   #part("b", m: 1)[Why does the log #k("YYN") not catch this bug? #ln(1)]
 ]
@@ -341,7 +341,7 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
     sec([Letterbox], [mail from other flats])
     M("B1.1.4")[A flowchart is traced with the same kind of table. What does one row of a trace table hold?][#ln(1)]
     M("B2.1.3")[Next door, a traceback named the line where the program stopped. Why is the fault not always on that line?][#ln(1)]
-    M("B2.4.2")[A program of 64 lines ends with a wrong value. A print in the middle shows which half holds the first wrong line. At most, #blank(w: 9mm) prints corner it.]
+    M("B2.4.2")[A program of 64 lines ends with a wrong value. A print in the middle shows which half holds the first wrong line. At most, #blank(w: 9mm) prints find that line.]
     M("B2.3.4")[In \#03-04, programs have many functions. A debugger can then step over a call, or step into it.]
   },
   {
@@ -376,7 +376,7 @@ Sabo one line of the mended function. Give your friend two logs, and what your v
       + Homework: Landing 2, marked on the site.
       + Lesson: Landing 3 in pairs, two doors, then Landing 4 in 14 minutes.
     ]
-    kp([Play it out], [before the examples])[Mark levels 0 to 5 on the board. One pupil is `level` and one is `best`, each with a small board. A caller reads a log, one jump at a time, and the two may do only what lines 1 to 7 say. At the first miss, nobody may tell `level` to change. The class objects: that objection is the bug. Then hand out lines 8 and 9.]
+    kp([Play it out], [before the examples])[Mark levels 0 to 5 on the board. One pupil is `level` and one is `best`, each with a small board. A caller reads a log, one jump at a time, and the two may do only what lines 1 to 7 say. At the first miss, nobody may tell `level` to change. The class will object, and what it objects to is the bug. Then hand out lines 8 and 9.]
     kp([Two speeds], [same flat])[*More time:* fill in the first trace table aloud, one pupil for each column, before the class reads it. \ *Flying:* in the Java of question 6, a classmate leaves the spaces out: #k("System.out.println(jump + level + best);"). For the first jump of #k(E.log) the screen shows 91. Why?]
     kp([Sources], [for the facts])[#F.map.facts.map(x => x.source).join([ \ ])]
   })

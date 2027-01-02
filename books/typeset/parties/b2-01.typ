@@ -71,7 +71,7 @@
 ]
 
 #Q(3)[
-  The two listings do the same jobs, and still the two languages do not treat them alike.
+  The two listings do the same jobs. Even so, the two languages differ in small things.
   #part("a", m: 2)[Line 2 has two slashes in Python and one in Java. For ball #D.slash_ball, state what #k("(" + str(D.slash_ball) + " - 1) / 15") gives in Java #blank(w: 12mm) and in Python #blank(w: 12mm) \ With one slash, Python's line 2 gives no letter. State what it does, and why. #lines(1, gap: 6.4mm)]
   #part("b", m: 1)[#call(D.space_call) has a space after its letter. It gives in Python #blank(w: 18mm) and in Java #blank(w: 18mm)]
 ]
@@ -87,7 +87,7 @@
 ]
 
 #Q(5)[
-  At the end of the night, `count` says how many calls were good. It uses `check` from the first page.
+  At the end of the night, `count` says how many calls were good. It uses `check` from the page before.
   #v(0.5mm)
   #grid(columns: (69mm, 86mm), column-gutter: 1fr,
     listing(D.py_night, lang: "python", title: "the count in Python", size: 7.2pt),

@@ -34,7 +34,7 @@
  "next": "B2.2.4",
  "agak": [
   {
-   "say": "Three stools: the orders of return that can happen",
+   "say": "Three stools: the orders in which they can go home",
    "m": 0,
    "mk": [
     {
@@ -185,7 +185,7 @@
             "07",
             "02"
            ],
-           "say": "Line 4 pops the top stool, 02. It is no longer on the pile."
+           "say": "Line 4 pops the top stool. It is no longer on the pile."
           },
           {
            "v": [
@@ -242,7 +242,7 @@
             "11",
             "05"
            ],
-           "say": "Line 4 popped the 02. It is no longer on the pile."
+           "say": "Line 4 popped a stool. It is no longer on the pile."
           }
          ]
         },
@@ -259,11 +259,11 @@
          "t": [
           {
            "v": "05",
-           "say": "Lines 5 and 6 only push. Nothing is printed until the pop of line 7."
+           "say": "Lines 5 and 6 only push. What does a push print?"
           },
           {
            "v": "02",
-           "say": "That was printed by line 4. Lines 5 and 6 print nothing."
+           "say": "That was printed by line 4. What do lines 5 and 6 print?"
           }
          ],
          "w": "long"
@@ -293,7 +293,7 @@
             "11",
             "05"
            ],
-           "say": "Line 7 pops the top stool, 05."
+           "say": "Line 7 pops the top stool."
           },
           {
            "v": [
@@ -318,7 +318,7 @@
           },
           {
            "v": "11",
-           "say": "The top stool is 05. The 11 lies under it."
+           "say": "One stool lies on top of the 11."
           },
           {
            "v": "5",
@@ -338,7 +338,7 @@
            "v": [
             "11"
            ],
-           "say": "A pop takes the top stool, 11. The 07 at the bottom stays."
+           "say": "A pop takes the top stool. The one at the bottom stays."
           },
           {
            "v": [
@@ -362,7 +362,7 @@
           },
           {
            "v": "05",
-           "say": "Line 7 popped the 05. The top is now 11."
+           "say": "Line 7 popped that one. Which stool is on top now?"
           }
          ],
          "w": "long"
@@ -425,7 +425,7 @@
          "t": [
           {
            "v": "11",
-           "say": "Line 8 popped the 11. The top is now 07."
+           "say": "Line 8 popped that one. Which stool is on top now?"
           },
           {
            "v": "7",
@@ -441,7 +441,7 @@
          "t": [
           {
            "v": 0,
-           "say": "A peek takes nothing off. The stool of door 07 is still on the pile."
+           "say": "A peek takes nothing off."
           }
          ]
         }
@@ -504,11 +504,11 @@
          "t": [
           {
            "v": "02",
-           "say": "A look takes nothing off, so the top is still 11."
+           "say": "A look takes nothing off."
           },
           {
            "v": "\"02\"",
-           "say": "A look takes nothing off, so the top is still 11."
+           "say": "A look takes nothing off."
           }
          ],
          "w": "long"
@@ -520,11 +520,11 @@
          "t": [
           {
            "v": 1,
-           "say": "Helper A only looks. Nothing leaves the pile."
+           "say": "Count again: did `pile[-1]` take a stool off?"
           },
           {
            "v": 2,
-           "say": "Helper A only looks. Nothing leaves the pile."
+           "say": "Count again: did `pile[-1]` take a stool off?"
           }
          ]
         }
@@ -565,19 +565,19 @@
          "t": [
           {
            "v": "11",
-           "say": "The first pop took the 11 off. The second pop finds 02 on top."
+           "say": "The first pop took that stool off."
           },
           {
            "v": "\"11\"",
-           "say": "The first pop took the 11 off. The second pop finds 02 on top."
+           "say": "The first pop took that stool off."
           },
           {
            "v": "07",
-           "say": "The pops take from the top: 11, then 02."
+           "say": "The pops take from the top, one after the other."
           },
           {
            "v": "\"07\"",
-           "say": "The pops take from the top: 11, then 02."
+           "say": "The pops take from the top, one after the other."
           }
          ],
          "w": "long"
@@ -589,11 +589,11 @@
          "t": [
           {
            "v": 3,
-           "say": "Each pop takes a stool off: 3 − 2."
+           "say": "Each pop takes a stool off."
           },
           {
            "v": 2,
-           "say": "Two pops, so two stools are gone."
+           "say": "There were two pops."
           }
          ]
         }
@@ -686,11 +686,11 @@
          "t": [
           {
            "v": 5,
-           "say": "The pile holds four stools. The fifth pop finds it empty, so nothing is printed for it."
+           "say": "How many stools does the pile hold? A pop that finds it empty prints nothing."
           },
           {
            "v": 3,
-           "say": "Four stools were pushed, and each of them comes off."
+           "say": "Every stool that was pushed comes off. Count the pushes."
           }
          ]
         },
@@ -701,11 +701,11 @@
          "t": [
           {
            "v": 6,
-           "say": "Line 6 only counts. The line under it asks the pile for a stool."
+           "say": "Line 6 only counts. Which line asks the pile for a stool?"
           },
           {
            "v": 8,
-           "say": "Line 8 is not reached the fifth time: the pop before it fails."
+           "say": "Line 8 is not reached the last time. What fails before it?"
           }
          ]
         }
@@ -847,17 +847,23 @@
           "bottom",
           "thebottom",
           "front",
-          "start"
+          "thefront",
+          "start",
+          "thestart",
+          "beginning",
+          "thebeginning",
+          "left",
+          "leftend"
          ],
          "d": "bottom",
          "t": [
           {
            "v": "top",
-           "say": "The top of `a` was 05. The 07 went on first, so it lay at the bottom."
+           "say": "The top of `a` was the last item of the list. Where was this one?"
           },
           {
            "v": "end",
-           "say": "The end of the list is the top. The 07 was at the other end."
+           "say": "The end of the list is the top."
           }
          ],
          "w": "long"
@@ -973,7 +979,7 @@
             "push",
             "push"
            ],
-           "say": "After four pushes the stools can only come home as 05, 11, 02, 07. The 02 must come off before the 11 goes on."
+           "say": "After four pushes the stools can only come home as 05, 11, 02, 07. Which stool came home first here?"
           },
           {
            "v": [
@@ -982,7 +988,7 @@
             "push",
             "pop"
            ],
-           "say": "That sends 07 home first. The 02 came home first, so two stools were on the pile by then."
+           "say": "That sends 07 home first."
           }
          ]
         }
@@ -1016,7 +1022,7 @@
             "pop",
             "pop"
            ],
-           "say": "After call 4 the 11 is on top, and it comes home next: call 5 is a pop."
+           "say": "After call 4 the 11 is on top. Which stool comes home next?"
           }
          ]
         }
@@ -1162,11 +1168,11 @@
      ]
     },
     {
-     "say": "The stool that is in the way",
+     "say": "Which stool blocks which",
      "m": 1,
      "mk": [
       {
-       "pt": "`07, 02, 05` cannot happen. For 07 to come home first, 02 and 05 must both be on the pile under it, and 05 lies on 02. So 05 is in the way of 02."
+       "pt": "`07, 02, 05` cannot happen. For 07 to come home first, 02 and 05 must both be on the pile under it, and 05 lies on 02. So 05 blocks 02."
       }
      ],
      "p": "b",
@@ -1200,9 +1206,14 @@
          "l": "Java for `pile.append(\"09\")`",
          "a": [
           "pile.push(\"09\");",
-          "pile.push(\"09\")"
+          "pile.push(\"09\")",
+          "pile.addFirst(\"09\");",
+          "pile.addFirst(\"09\")",
+          "pile.offerFirst(\"09\");",
+          "pile.offerFirst(\"09\")"
          ],
          "d": "pile.push(\"09\");",
+         "code": true,
          "t": [
           {
            "v": "pile.append(\"09\");",
@@ -1210,7 +1221,7 @@
           },
           {
            "v": "pile.add(\"09\");",
-           "say": "`add` puts the item at the other end of an `ArrayDeque`. For a stack the call is `push`."
+           "say": "`add` puts the item at the other end of an `ArrayDeque`. The table of the four calls has the word."
           },
           {
            "v": "pile.push(09);",
@@ -1236,6 +1247,7 @@
           "door=pile[len(pile)-1]"
          ],
          "d": "door = pile[-1]",
+         "code": true,
          "t": [
           {
            "v": "door=pile.pop()",
@@ -1260,26 +1272,37 @@
          "k": "text",
          "l": "Python for `while (!pile.isEmpty()) {`",
          "a": [
-          "whilelen(pile)>0:",
-          "whilelen(pile)>0",
-          "whilelen(pile)!=0:",
-          "whilepile:",
-          "whilelen(pile)>=1:",
-          "whilenotlen(pile)==0:"
+          "while len(pile)>0:",
+          "while len(pile)>0",
+          "while len(pile)!=0:",
+          "while len(pile)!=0",
+          "while len(pile)>=1:",
+          "while len(pile)>=1",
+          "while len(pile):",
+          "while len(pile)",
+          "while pile:",
+          "while pile",
+          "while pile!=[]:",
+          "while pile!=[]",
+          "while not len(pile)==0:",
+          "while not len(pile)==0",
+          "while 0<len(pile):",
+          "while 0<len(pile)"
          ],
          "d": "while len(pile) > 0:",
+         "code": true,
          "t": [
           {
-           "v": "whilenotpile.isempty():",
+           "v": "while not pile.isEmpty():",
            "say": "A Python list has no `isEmpty`. Ask for its length."
           },
           {
-           "v": "whilelen(pile)==0:",
+           "v": "while len(pile)==0:",
            "say": "That goes on while the pile is empty. The `!` in the Java means \"not\"."
           },
           {
-           "v": "iflen(pile)>0:",
-           "say": "The Java line is a loop: `while`."
+           "v": "if len(pile)>0:",
+           "say": "The Java line is a loop."
           }
          ],
          "w": "wide"
@@ -1393,7 +1416,7 @@
          "t": [
           {
            "v": 4,
-           "say": "Line 4 only compares. The line under it pops."
+           "say": "Line 4 only compares. Which line takes a letter off?"
           },
           {
            "v": 7,
@@ -1420,30 +1443,41 @@
          "k": "text",
          "l": "the line above line 5",
          "a": [
-          "iflen(text)>0:",
-          "iftext:",
-          "iflen(text)!=0:",
-          "iflen(text)>=1:",
-          "iflen(text)>0",
-          "iftext!=[]:"
+          "if len(text)>0:",
+          "if len(text)>0",
+          "if text:",
+          "if text",
+          "if len(text)!=0:",
+          "if len(text)!=0",
+          "if len(text)>=1:",
+          "if len(text)>=1",
+          "if len(text):",
+          "if len(text)",
+          "if text!=[]:",
+          "if text!=[]",
+          "if not len(text)==0:",
+          "if not len(text)==0",
+          "if 0<len(text):",
+          "if 0<len(text)"
          ],
          "d": "if len(text) > 0:",
+         "code": true,
          "t": [
           {
-           "v": "iftext.isempty():",
+           "v": "if text.isEmpty():",
            "say": "A Python list has no `isEmpty`. Ask for its length."
           },
           {
-           "v": "iflen(text)==0:",
-           "say": "That pops only when the box is empty. Pop when it is not."
+           "v": "if len(text)==0:",
+           "say": "That pops only when the box is empty."
           },
           {
-           "v": "iflen(keys)>0:",
+           "v": "if len(keys)>0:",
            "say": "`keys` is the string of key presses. The stack is `text`."
           },
           {
-           "v": "whilelen(text)>0:",
-           "say": "A `while` would pop every letter. One backspace takes one letter: `if`."
+           "v": "while len(text)>0:",
+           "say": "A `while` would pop every letter. One backspace takes one letter."
           }
          ],
          "w": "wide"
@@ -1455,7 +1489,7 @@
      "why": "Line 5 then moves in under it. `if text:` is right too."
     },
     {
-     "say": "A key that wipes the line",
+     "say": "A key that clears the whole line",
      "m": 1,
      "mk": [
       {
@@ -1464,22 +1498,30 @@
          "k": "text",
          "l": "the first new line",
          "a": [
-          "elifkey==\"#\":",
-          "elifkey=='#':"
+          "elif key==\"#\":",
+          "elif key=='#':",
+          "elif key==\"#\"",
+          "elif key=='#'",
+          "elif\"#\"==key:"
          ],
          "d": "elif key == \"#\":",
+         "code": true,
          "t": [
           {
-           "v": "ifkey==\"#\":",
-           "say": "An `if` here would cut the `else` off from line 4. The word is `elif`."
+           "v": "if key==\"#\":",
+           "say": "An `if` here would cut the `else` off from line 4. Which word goes on with the same `if`?"
           },
           {
-           "v": "elifkey==\"<\":",
+           "v": "elif key==\"<\":",
            "say": "Line 4 tests for the backspace already. The new key is `#`."
           },
           {
-           "v": "elsekey==\"#\":",
-           "say": "An `else` takes no test. The word is `elif`."
+           "v": "else key==\"#\":",
+           "say": "An `else` takes no test."
+          },
+          {
+           "v": "else if key==\"#\":",
+           "say": "That is Java. Python has one word for it."
           }
          ],
          "w": "wide"
@@ -1489,17 +1531,21 @@
          "l": "the second new line",
          "a": [
           "text=[]",
-          "text.clear()"
+          "text.clear()",
+          "text=list()",
+          "del text[:]",
+          "text[:]=[]"
          ],
          "d": "text = []",
+         "code": true,
          "t": [
           {
            "v": "text=\"\"",
-           "say": "`text` is a list, the stack. An empty list is `[]`."
+           "say": "`text` is a list, not a string."
           },
           {
            "v": "text.pop()",
-           "say": "That takes one letter off. The key wipes the whole line."
+           "say": "That takes one letter off. The key clears the whole line."
           },
           {
            "v": "keys=[]",
@@ -1565,7 +1611,7 @@
           },
           {
            "v": "middle",
-           "say": "Index 0 is the first stool that went on, so it lies under all the others."
+           "say": "Index 0 is the stool that went on first."
           }
          ],
          "w": "long"
@@ -1580,10 +1626,10 @@
      "m": 2,
      "mk": [
       {
-       "pt": "No line of the program can take an item from the middle or the bottom by mistake, so a whole kind of bug cannot happen."
+       "pt": "No line of the program can take an item out of the middle by its index, so a whole kind of bug cannot happen."
       },
       {
-       "pt": "The order in which items leave is certain: last in, first out, always."
+       "pt": "The order in which items leave is clear: last in, first out."
       },
       {
        "pt": "The name says what the structure is for, so the program is easier to read and to check."
@@ -1680,7 +1726,7 @@
          "t": [
           {
            "v": 1,
-           "say": "The last stool pushed, 11, is the first that a pop gives back. That is last in, first out."
+           "say": "Look at the stool that went on last. Is it the first that a pop gives back?"
           }
          ]
         },
@@ -1719,7 +1765,7 @@
          "t": [
           {
            "v": 999,
-           "say": "Every stool that is on the pile moves up one place: all 1,000."
+           "say": "Every stool that was on the pile moves up one place, also the last one."
           },
           {
            "v": 1,
@@ -1742,15 +1788,15 @@
          "t": [
           {
            "v": "1",
-           "say": "The new stool is added at the end. No stool that was there moves."
+           "say": "The new stool is added at the end. Does a stool that was there have to move?"
           },
           {
            "v": "1000",
-           "say": "At the end there is nothing behind the new stool, so nothing moves."
+           "say": "At the end there is nothing behind the new stool."
           },
           {
            "v": "1,000",
-           "say": "At the end there is nothing behind the new stool, so nothing moves."
+           "say": "At the end there is nothing behind the new stool."
           }
          ],
          "w": "long"
@@ -1829,7 +1875,7 @@
          "t": [
           {
            "v": 6,
-           "say": "A pop takes the bag out, so one bag fewer is in the hold."
+           "say": "A pop takes the bag out."
           }
          ]
         }
@@ -1950,11 +1996,11 @@
          "t": [
           {
            "v": 1,
-           "say": "Backspace takes off the last letter only. To reach the place after \"Deep\", the letters v, a, l and i must all go."
+           "say": "Backspace takes off the last letter only. Which letters stand after the place where the `a` is missing?"
           },
           {
            "v": 5,
-           "say": "The letters after \"Deep\" are v, a, l and i."
+           "say": "Count the letters that stand after \"Deep\"."
           }
          ]
         },
@@ -1975,7 +2021,7 @@
             "l",
             "i"
            ],
-           "say": "The first letter that the left arrow moves is the last one typed, i. It goes onto `right` first, so it is at the bottom."
+           "say": "The left arrow moves the last letter of `text` first. So which letter lies at the bottom of `right`?"
           }
          ]
         }
@@ -2034,14 +2080,14 @@
             "6",
             "4"
            ],
-           "say": "The sign takes the two numbers on top: 3 and 4."
+           "say": "The sign takes the two numbers on top."
           },
           {
            "v": [
             "2",
             "7"
            ],
-           "say": "The sign is ×: 3 × 4 is 12."
+           "say": "The sign is ×, not +."
           },
           {
            "v": [
@@ -2065,13 +2111,13 @@
            "v": [
             "24"
            ],
-           "say": "The + adds the two numbers that are left: 2 and 12."
+           "say": "The second sign is +."
           },
           {
            "v": [
             "20"
            ],
-           "say": "The × was worked out first, on 3 and 4. Then 2 + 12."
+           "say": "The × comes first, and it takes the two numbers on top."
           },
           {
            "v": [
@@ -2102,15 +2148,15 @@
          "t": [
           {
            "v": "(2+3)*4",
-           "say": "That would be 2 3 + 4 ×, which is 20. Here the × takes 3 and 4 first."
+           "say": "That would be 2 3 + 4 ×. Here the × comes first."
           },
           {
            "v": "2*3+4",
-           "say": "The × comes after the 4, so it takes 3 and 4. The + comes last and takes 2 and 12."
+           "say": "The × comes after the 4. Which two numbers are on top then?"
           },
           {
            "v": "2+3+4",
-           "say": "The first sign is ×, and it takes 3 and 4."
+           "say": "One of the two signs is ×."
           }
          ]
         }
@@ -2288,7 +2334,7 @@
           },
           {
            "v": 2,
-           "say": "The network card interrupted last, so it is served first. Then the CPU goes back to the keyboard."
+           "say": "While the CPU serves the network card, which job waits on top of the stack?"
           }
          ]
         }
@@ -2384,5 +2430,6 @@
     }
    ]
   }
- ]
+ ],
+ "kinds": [["calls",1],["look",2],["sabo",3],["two",4],["gostan",5,"b"],["orders",6],["keys",8]]
 }

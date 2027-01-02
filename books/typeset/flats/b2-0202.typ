@@ -159,7 +159,7 @@
 #opener(
   before: (("B2.2.1", [static or dynamic]), ("B2.3.3", [loops])),
   story: [Quiz scores in rows and columns are on the site, in lesson B2.2.2.],
-  agak: [The lift at Blk 16 is down again, and home is flat 20, on the top floor. So the block plays its way up. Roll a die and walk that many flats from the void deck. A staircase takes a counter up. A rubbish chute takes it down.
+  agak: [The lift at Blk 16 is broken again, and home is flat 20, on the top floor. So the children of the block turn the climb into a game. Roll a die and walk that many flats from the void deck. A staircase takes a counter up. A rubbish chute takes it down.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 5.4pt), {
       set text(size: 9.4pt)
@@ -239,7 +239,7 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 4mm,
   ..(
     (1, [Count from 0.], [`jump` has #D.jump.len() items, so its indexes run from 0 to #D.home. There is no #k("jump[" + str(D.jump.len()) + "]").]),
-    (2, [Where is not what.], [An index says where, and a value says what. At index 3 sits the value #D.jump.at(3).]),
+    (2, [An index is not a value.], [An index says where, and a value says what. At index 3 sits the value #D.jump.at(3).]),
     (3, [Row, then column.], [#k("board[1][2]") is row 1, then column 2 of that row: flat #D.board.at(1).at(2).]),
   ).map(((n, a, b)) => block(width: 100%, height: 15.4mm, fill: c.tint, radius: 3pt, inset: (x: 7pt, y: 5pt), stroke: (left: 2.4pt + c.deep))[#set text(size: 9.5pt); #set par(leading: 0.53em); #num(n)*#a* #b]))
 
@@ -248,7 +248,7 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
 #land(1)
 #strip(D.jump, name: k("jump"), fills: jump-fills)
 #Q(1, parts: true)[
-  A program can put two kinds of question to the list `jump`.
+  A program can ask the list `jump` two kinds of question.
   #part("a", m: 1)[By index: #k("jump[6]") is #blank(w: 10mm), #k("jump[16]") is #blank(w: 10mm) and #k("jump[20]") is #blank(w: 10mm).]
   #part("b", m: 1)[By value: 7 sits at index #blank(w: 10mm) and at index #blank(w: 10mm), and 17 sits at #blank(w: 26mm).]
   #part("c", m: 1)[One of the two kinds needs a search through the list. Which kind, and why? #ln(1)]
@@ -271,7 +271,7 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
   The gecko gives the worked example one more roll: #k("rolls = " + as-list(D.rolls + (D.q3_extra,))). The counter is home after five rolls, and the loop goes round once more.
   #part("a", m: 1)[The program stops at line #blank(w: 9mm). \ Java's message ends: #h(1mm) #k("Index") #blank(w: 9mm) #k("out of bounds for length") #blank(w: 9mm)]
   #part("b", m: 1)[The list has that many items. Why is there no item with that index? #ln(1)]
-  #part("c", m: 1)[House rule 4 needs one more line, above line 6. \ Complete it: #h(1mm) #k("if place + roll") #blank(w: 10mm) #k("len(jump):")]
+  #part("c", m: 1)[Rule 4 of the game needs one more line, above line 6. \ Complete it: #h(1mm) #k("if place + roll") #blank(w: 10mm) #k("len(jump):")]
 ]
 
 #land(2)
@@ -323,18 +323,18 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
 #Q(9, parts: true)[
   Four can play. #k("players = " + "[" + D.players.map(p => "\"" + p + "\"").join(", ") + "]") and #k("places = [0, 0, 0, 0]") keep the game: the colour at index 1 owns the place at index 1.
   #part("a", m: 2)[Blue rolls a 3. Complete the move: #h(1mm) #k("places[")#blank(w: 8mm)#k("] = jump[places[")#blank(w: 8mm)#k("] +") #blank(w: 8mm)#k("]") \ Now `places` is #blank(w: 40mm).]
-  #part("b", m: 2)[Green is called home for dinner, and #k("players.remove(\"green\")") takes out the name. To take out the item at index `i` there is #k("pop(i)"), and every item after it moves down one index. \ Green's place goes with #k("places.pop(")#blank(w: 8mm)#k(")"). Then yellow is at index #blank(w: 8mm) of both lists. \ Without the #k("pop"), yellow would get the place of #blank(w: 20mm).]
+  #part("b", m: 2)[Green is called home for dinner, and #k("players.remove(\"green\")") takes out the name. To take out the item at index `i` there is #k("pop(i)"), and every item after it moves down one index. \ Green's place is taken out with #k("places.pop(")#blank(w: 8mm)#k(")"). Then yellow is at index #blank(w: 8mm) of both lists. \ Without the #k("pop"), yellow would get the place of #blank(w: 20mm).]
 ]
 
 #page-end()
 #land(3)
 #Q(10, parts: true)[
-  Every household can claim CDC vouchers to spend at neighbourhood shops. They come in \$2, \$5 and \$10. A wallet app keeps one household's vouchers in #k("vouchers = " + as-list(D.vouchers)), and a \$5 voucher has just been spent.
+  Every Singaporean household can claim CDC vouchers to spend at neighbourhood shops. They come in \$2, \$5 and \$10. A wallet app keeps one household's vouchers in #k("vouchers = " + as-list(D.vouchers)), and a \$5 voucher has just been spent.
   #part("a", m: 1)[In Python, #k("vouchers.remove(5)") leaves #k("[")#blank(w: 44mm)#k("]").]
   #part("b", m: 2)[In Java, `vouchers` is an #k("ArrayList<Integer>"), and the same call leaves #k(D.jv_vouchers). \ What did Java take the 5 to be? #blank(w: 34mm) #h(2mm) The wallet now shows \$#blank(w: 10mm) too little.]
 ]
 #Q(11, parts: true)[
-  The number on the front of a bus is drawn in lamps. One digit is five rows of three lamps: 1 is on and 0 is off.
+  The number on the front of a bus is made of small lamps. One digit is five rows of three lamps: 1 is on and 0 is off.
   #v(0.4mm)
   #grid(columns: (52mm, 30mm, 1fr), column-gutter: 4mm, align: (left + top, left + top, left + top),
     listing(D.py_lamps, lang: "python", size: 7.6pt),
@@ -343,10 +343,10 @@ Three lists do the work. `jump` is the board. `rolls` holds what the die showed.
       part("a", m: 1)[Shade the lamps that are on. \ The digit is #blank(w: 9mm).]
       part("b", m: 1)[Two lines turn it into a 3: \ #k("lamps[")#blank(w: 7mm)#k("][")#blank(w: 7mm)#k("] = 0") \ #k("lamps[")#blank(w: 7mm)#k("][")#blank(w: 7mm)#k("] = 1")]
     })
-  #part("c", m: 1)[Write the line that puts out the middle lamp of the top row. #blank(w: 44mm)]
+  #part("c", m: 1)[Write the line that turns off the middle lamp of the top row. #blank(w: 44mm)]
 ]
 #Q(12, parts: true)[
-  A technician says that the 15 lamps are wired in one run, row after row, so one list will do: \ #k("run = " + as-list(D.lamps.flatten())) \ The lamp at row `r` and column `c` is then #k("run[r * 3 + c]").
+  A technician says that the 15 lamps are wired one after another, row after row, so one list will do: \ #k("run = " + as-list(D.lamps.flatten())) \ The lamp at row `r` and column `c` is then #k("run[r * 3 + c]").
   #part("a", m: 1)[The lamp at row 3, column 2 is #k("run[")#blank(w: 9mm)#k("]"). #h(4mm) #k("run[7]") is the lamp at row #blank(w: 9mm), column #blank(w: 9mm).]
   #part("b", m: 2)[Like that also can? Name one job that is easier with `lamps` and one that is easier with `run`. #ln(2)]
 ]
@@ -382,14 +382,14 @@ In pencil, add one staircase and one chute of your own to the board. Write the t
 ][#k("jump[20]") starts at address #blank(w: 14mm). Why is the first index 0, and not 1? #lines(1)]
 #K(2)[
   The gecko builds an empty board in one line, and then marks its own flat. \ #k("grid = [[0] * 5] * 4") #h(1.5mm) then #h(1.5mm) #k("grid[0][0] = 9") \ Python then shows `grid` as #text(size: 8.6pt, k(D.out_alias)).
-][How many rows did the short cut really make? #blank(w: 10mm) \ The honest way is #k("grid = []"), then #k("for row in range(4):") and #k("grid.append(")#blank(w: 22mm)#k(")").]
+][How many rows did the short cut really make? #blank(w: 10mm) \ A way that works is #k("grid = []"), then #k("for row in range(4):") and #k("grid.append(")#blank(w: 22mm)#k(")").]
 #K(3, gap: none)[
-  A tester does not check that a program works. A tester hunts for the input that makes it fail. Write three lists of rolls to test the game of the listing, each for a different reason. One of them must stop the program at its last line.
+  A tester looks for the input that makes a program fail. Write three lists of rolls to test the game of the listing, each for a different reason. One of them must stop the program at its last line.
 ][#block(width: 100%, above: 0.6em, below: 0.2em, table(columns: (44mm, 44mm, 1fr), rows: (auto,) + (6mm,) * 3, align: center + horizon,
   ..thead([`rolls`], [the trail I expect], [why this test])))]
 #K(8)[
-  Your address is an index of two parts. Blk 5 \#04-02 is Level 4, flat 2. People count from 1 and lists count from 0, so in a list `block` that starts at Level 1, it is `block[3][1]`.
-][In the same list, \#01-05 is #k("block[")#blank(w: 8mm)#k("][")#blank(w: 8mm)#k("]"). Name one more thing in your day that needs two indexes, and say which of the two comes first. #lines(1)]
+  The address of a flat is an index of two parts. Blk 5 \#04-02 is Level 4, flat 2. People count from 1 and lists count from 0, so in a list `block` that starts at Level 1, it is `block[3][1]`.
+][In the same list, \#01-04 is #k("block[")#blank(w: 8mm)#k("][")#blank(w: 8mm)#k("]"). Name one more thing in your day that needs two indexes, and say which of the two comes first. #lines(1)]
 #K(10)[
   A candidate must output every place in `trail`. The answer runs without an error, and it still loses a mark: #h(1mm) #k("for i in range(1, len(trail)):") #h(2mm) #k("print(trail[i])")
 ][Which place is never output? #blank(w: 22mm) \ A first line that earns the mark: #blank(w: 62mm)]

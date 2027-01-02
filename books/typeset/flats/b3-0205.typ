@@ -52,7 +52,7 @@
 #let pages = flat-pages[
 #opener(
   before: (("B3.2.3", [abstract classes and interfaces]), ("B3.2.2", [one call, many kinds]), ("B3.1.3", [static members])),
-  story: [The site names the three patterns, in lesson B3.2.5.],
+  story: [Lesson B3.2.5 on the site names the three patterns.],
   agak: [The row has grown, and so has the technician’s program. Three of its problems are so common that each answer has a name: a *design pattern*. Every part of the program must write the day’s coins into *one book*. A word on the order form must become *the right kind of machine*. When the claw gives away its last prize, *whoever asked* must be told.
 
     #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), above: 0.8em, {
@@ -64,7 +64,7 @@
       grid(columns: (1fr, auto), row-gutter: 2.8mm, align: (left + bottom, right + bottom),
         [(a) Five calls of #k("Ledger.get()"). `Ledger` objects made: 1, 5 or 6?], blank(w: 14mm),
         [(b) The form says #k("chair"). Does the caller write the name `Chair`?], blank(w: 14mm),
-        [(c) Can Python stop a helper from making a second book?], blank(w: 14mm))
+        [(c) Does Python stop a helper from making a second book?], blank(w: 14mm))
     })])
 
 #sec([Like this], [one book, and one workshop], note: [Two patterns that look after how objects are made.])
@@ -183,7 +183,7 @@ The technician wants a message when the claw is empty, the shop owner wants a si
       },
       {
         part("a", m: 1)[The three lines that it prints: \ #blank(w: 30mm) #h(1mm) #blank(w: 30mm) \ #blank(w: 30mm)]
-        part("b", m: 1)[During the run, #k("build") makes #blank(w: 9mm) objects and #blank(w: 9mm) classes.]
+        part("b", m: 1)[During the run, #k("build") makes #blank(w: 9mm) machines and #blank(w: 9mm) classes.]
       }))
   #part("c", m: 1)[Of the names `Ride`, `Claw` and `Chair`, the seven lines write #blank(w: 12mm). In Java, line 4 begins with the type of #k("m"): #blank(w: 18mm)]
 ]
@@ -216,7 +216,7 @@ The technician wants a message when the claw is empty, the shop owner wants a si
   #part("c", m: 1)[The line that the helper took out, in Python or Java: #blank(w: 64mm)]
 ]
 #Q(6, parts: true)[
-  A pen slips on the order form. The program stops at statement 3.
+  There is a spelling mistake on the order form. The program stops at statement 3.
   #block(width: 100%, above: 0.6em, below: 0em, breakable: false,
     grid(columns: (66mm, 1fr), column-gutter: 4mm, align: (left + top, left + top),
       {
@@ -272,7 +272,7 @@ The technician wants a message when the claw is empty, the shop owner wants a si
 ]
 #Q(11, parts: true)[
   At a fire drill the school’s alarm sounds once. The classroom lines up at the door, the laboratory turns off its gas, and the canteen shuts its stoves. The alarm knows nothing of gas or stoves.
-  #part("a", m: 1)[At the drill, the part of the claw is played by #blank(w: 26mm), and its watchers are #blank(w: 50mm).]
+  #part("a", m: 1)[The part of the claw is played by #blank(w: 26mm). Its watchers: #blank(w: 50mm)]
   #part("b", m: 1)[A library opens next year. What changes in the alarm? #blank(w: 22mm) #h(2mm) What must the library do, once? #blank(w: 26mm)]
   #part("c", m: 1)[#k("announce") tells its watchers one after another. And the alarm? #blank(w: 50mm)]
 ]
@@ -330,10 +330,10 @@ The technician wants a message when the claw is empty, the shop owner wants a si
     },
     [Lines of the callers that change: #blank(w: 9mm) \ Two words now build objects of one class. Must a caller know that? #blank(w: 12mm)])]
 #K(3)[
-  A tester slips a massage chair into the list of #k("claw = Claw(\"M2\", 8)"). Her four statements: #k(D.d3.use.at(1)), then #k(D.d3.use.at(2)), then #k(D.d3.use.at(3)) and #k(D.d3.use.at(4)).
+  A tester puts a massage chair on the list of #k("claw = Claw(\"M2\", 8)"). Her four statements: #k(D.d3.use.at(1)), then #k(D.d3.use.at(2)), then #k(D.d3.use.at(3)) and #k(D.d3.use.at(4)).
 ][In Python: is #k("subscribed") printed? #blank(w: 12mm) #h(2mm) Is the technician told before it stops? #blank(w: 12mm) \ In Java, statement 2 #h(1mm) #tick-box #h(1mm) compiles #h(2mm) #tick-box #h(1mm) does not compile. #h(1mm) Why? \ #blank(w: 96mm)]
 #K(6)[
-  A night owl wins the last prize at three in the morning, and the technician’s phone rings. She wants to leave the list at night, but `Machine` has no way out.
+  Somebody wins the last prize at three in the morning, and the technician’s phone rings. She wants to leave the list at night, but `Machine` has no way out.
 ][#grid(columns: (84mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     {
       [Write #k("unsubscribe(watcher)") for `Machine`, in Python or Java.]
@@ -356,7 +356,7 @@ The technician wants a message when the claw is empty, the shop owner wants a si
 #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 8pt, top: 5pt, bottom: 6pt), {
   set text(size: 9.4pt)
   set par(leading: 0.56em)
-  [A keen helper read about patterns on Monday. By Friday his greeting to the first customer had a singleton that keeps the words, a factory that builds a voice and an observer that tells the voice to speak: #D.relak.lines lines of Python, which print #k(D.relak.says). The technician’s version is #k("print(\"" + D.relak.says + "\")"). Which problem of this flat did the helper have?]
+  [A keen helper read about patterns on Monday. By Friday his greeting to customers had a singleton that keeps the words, a factory that builds a voice and a subject that tells the voice to speak: #D.relak.lines lines of Python, which print #k(D.relak.says). The technician’s version is #k("print(\"" + D.relak.says + "\")"). Which problem of this flat did the helper have?]
 })
 
 #page-end()
@@ -367,7 +367,7 @@ The technician wants a message when the claw is empty, the shop owner wants a si
 #M("B3.1.3")[In `Ledger`, #k("get()") is static and #k("write()") is not. The one that can be called before any `Ledger` object exists: #blank(w: 18mm) #h(2mm) `__only` is kept by the #blank(w: 18mm), not by an object.]
 #M("B3.2.2")[#k("announce") has one line that calls #k("update"), and in the run of the claw that line printed in two ways. What chooses the lines that run, and when? #blank(w: 62mm)]
 #M("B3.2.3")[A helper wants the workshop to end with #k("return Machine(label)") in place of #k("return None"). With this `Machine` it cannot work. Why? #blank(w: 62mm)]
-#M("A1.3.4")[You can check the homework corner of the whiteboard after every period, or the monitor can say when it changes. The observer’s way: #blank(w: 22mm) #h(2mm) A sign that asks the claw “empty?” every minute hears “yes” once in #D.letter.hours hours. It asks #blank(w: 12mm) times and hears “no” #blank(w: 12mm) times.]
+#M("A1.3.4")[You can check the homework corner of the whiteboard after every period, or the class monitor can tell you when it changes. The observer’s way: #blank(w: 22mm) #h(2mm) A sign that asks the claw “empty?” every minute hears “yes” once in #D.letter.hours hours. It asks #blank(w: 12mm) times and hears “no” #blank(w: 12mm) times.]
 
 #sec([Double confirm], [check before you move on])
 #grid(columns: (1fr, 80mm), column-gutter: 7mm, align: (left + top, left + top),

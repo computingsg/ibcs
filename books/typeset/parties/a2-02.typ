@@ -158,7 +158,7 @@
       + After the last flat of Level 2, with its pages closed.
       + Learners add up their boxes before any marking.
     ],
-    kp([For real], [five cranes each])[At a terminal in Singapore, one operator looks after up to five yard cranes, and about 80 percent of the containers pass without a human hand. A maker of crane controls says that one person can watch about 25.],
+    kp([For real], [five cranes each])[At a terminal in Singapore, one operator looks after up to five yard cranes, and about 80 per cent of the containers pass without a human hand. A maker of crane controls says that one person can watch about 25.],
     kp([New here], [Q4 and Q7])[In a star, any port will do, until the ports have groups. And a second machine is a spare only if it can do the same job. Which second things in your school are spares?]),
   foot: block(width: 100%, above: 0pt, { set par(leading: 0.42em); text(size: 7.8pt, fill: soft-ink)[*Sources for the facts.* #P.facts.map(x => x.source).join([ #h(2pt)·#h(2pt) ])] }),
 )
