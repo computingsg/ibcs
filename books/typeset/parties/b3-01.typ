@@ -93,9 +93,9 @@
 
 #Q(5)[
   The class box gets one more line: #h(0.6mm) #box(stroke: 0.7pt + ink, inset: (x: 4pt, y: 2.6pt), radius: 1.5pt, baseline: 26%, member(D.add, size: 7.2pt)) #h(0.6mm) It puts `n` more sticks into the cup.
-  #part("a", m: 1)[A program makes #in-words.at(D.carts) carts. State how many values it keeps: #h(1fr) of `scoops` #count-box(w: 9mm) #h(3mm) of `sticks` #count-box(w: 9mm)]
-  #part("b", m: 2)[Construct the method, in Python (#k(D.add_py)) or in Java. #v(0.6mm) #code-paper(rows: 4, gap: 5.2mm)]
-  #part("c", m: 2)[Explain why this method can be called before any cart is made, and `spin` cannot. #dotted() #linebreak() #dotted() #linebreak() #dotted()]
+  #part("a", m: 1)[A program makes #in-words.at(D.carts) carts. *State* how many values it keeps: #h(1fr) of `scoops` #count-box(w: 9mm) #h(3mm) of `sticks` #count-box(w: 9mm)]
+  #part("b", m: 2)[*Construct* the method, in Python (#k(D.add_py)) or in Java. #v(0.6mm) #code-paper(rows: 4, gap: 5.2mm)]
+  #part("c", m: 2)[*Explain* why this method can be called before any cart is made, and `spin` cannot. #dotted() #linebreak() #dotted() #linebreak() #dotted()]
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

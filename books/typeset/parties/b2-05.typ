@@ -61,7 +61,7 @@
 #Q(2)[
   The rule is one line for each household. The function #k("has(door)") reads `capsule.txt`. It *returns* true if a line of the file begins with `door`, and false if no line does.
   #part("a", m: 1)[With the six lines above, #k("has(\"" + D.asked.at(0) + "\")") returns #ul(14mm) and #k("has(\"" + D.asked.at(1) + "\")") returns #ul(14mm).]
-  #part("b", m: 5)[Construct `has`. #h(1fr) #text(size: 8.2pt, fill: soft-ink)[Java: write under this line. #h(1mm) #text(size: 6.6pt, fill: ink, raw("static boolean has(String door) throws IOException {"))]]
+  #part("b", m: 5)[*Construct* `has`. #h(1fr) #text(size: 8.2pt, fill: soft-ink)[Java: write under this line. #h(1mm) #text(size: 6.6pt, fill: ink, raw("static boolean has(String door) throws IOException {"))]]
   #v(-0.6mm)
   #pad(left: 6mm, code-paper(rows: 13, gap: 5.4mm))
 ]

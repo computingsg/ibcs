@@ -91,10 +91,10 @@
     listing(D.jv_add, lang: "java", title: "add in Java", size: size))
   #v(-1.4mm)
   #text(size: 8.6pt, fill: soft-ink)[The row is the list #text(fill: ink, row-of(D.eight)). The call is #nb("add(a, " + str(D.late) + ")") in Python and #nb("add(a, 8, " + str(D.late) + ")") in Java, where the array has room for nine pairs and `n` says that eight are on it.]
-  #part("a", m: 2)[Trace the call. State how many pairs move #ul(10mm) and the index where #D.late is put #ul(10mm).]
-  #part("b", m: 1)[State a size that makes every pair move #ul(10mm) and a size that makes no pair move #ul(10mm).]
-  #part("c", m: 2)[After the party the nine pairs go back onto an empty rack, one at a time, each with `add`. #linebreak() Calculate the most moves in all #h(1mm) #count-box() #h(1mm) and deduce the Big O for n pairs: #h(1mm) O(#ul(11mm)).]
-  #part("d", m: 1)["If I find the place by binary search first, `add` is O(log n)," says the host. Evaluate this claim. #lines(1, gap: 6.4mm)]
+  #part("a", m: 2)[*Trace* the call. *State* how many pairs move #ul(10mm) and the index where #D.late is put #ul(10mm).]
+  #part("b", m: 1)[*State* a size that makes every pair move #ul(10mm) and a size that makes no pair move #ul(10mm).]
+  #part("c", m: 2)[After the party the nine pairs go back onto an empty rack, one at a time, each with `add`. #linebreak() *Calculate* the most moves in all #h(1mm) #count-box() #h(1mm) and *deduce* the Big O for n pairs: #h(1mm) O(#ul(11mm)).]
+  #part("d", m: 1)["If I find the place by binary search first, `add` is O(log n)," says the host. *Evaluate* this claim. #lines(1, gap: 6.4mm)]
 ]
 
 #Q(5)[

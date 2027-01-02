@@ -90,11 +90,11 @@
 ]
 
 #Q(5)[
-  #part("a", m: 2)[Explain how abstraction is used in the flowchart. #lines(2, gap: 6.4mm)]
+  #part("a", m: 2)[*Explain* how abstraction is used in the flowchart. #lines(2, gap: 6.4mm)]
   #v(1mm)
   #grid(columns: (76mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     ruled((1fr, 1fr, 1fr, 1fr), ([#v(3.4mm)], [], [], []), ([],) * (4 * (D.q5.looks.len() + 1)), row-h: 5mm),
-    part("b", m: 3)[On another Saturday #D.q5.booked chairs are booked, and the looks are #pile(D.q5.looks). Construct a trace table for the flowchart, and state the output. \ At the end #k("dry") is #h(1mm) #count-box() \ OUTPUT #blank(w: 26mm)])
+    part("b", m: 3)[On another Saturday #D.q5.booked chairs are booked, and the looks are #pile(D.q5.looks). *Construct* a trace table for the flowchart, and *state* the output. \ At the end #k("dry") is #h(1mm) #count-box() \ OUTPUT #blank(w: 26mm)])
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

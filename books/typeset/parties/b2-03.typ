@@ -124,8 +124,8 @@
   #grid(columns: (104mm, 1fr), column-gutter: 5mm, align: (left + top, left + top),
     code-paper(rows: 10, gap: 5.9mm),
     [The player at position 0 says that position 0 is picked too often. The function #k("zeros(count, music)") plays a game as the first page does and returns how many rounds pick position 0.
-     #part("a", m: 1)[State what #k("zeros(" + str(D.test.count) + ", " + as-list(D.test.music) + ")") must return. #h(1mm) #count-box(w: 10mm)]
-     #part("b", m: 4)[Construct the function on the lines. It must call `pick`.]])
+     #part("a", m: 1)[*State* what #k("zeros(" + str(D.test.count) + ", " + as-list(D.test.music) + ")") must return. #h(1mm) #count-box(w: 10mm)]
+     #part("b", m: 4)[*Construct* the function on the lines. It must call `pick`.]])
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

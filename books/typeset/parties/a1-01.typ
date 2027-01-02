@@ -119,9 +119,9 @@
 
 #Q(5)[
   A program on the laptop reads each frame from the camera, compresses it and sends it to the rented page. There, #D.residents residents watch at the same time.
-  #part("a", m: 2)[Describe what the address bus and the data bus do when the CPU reads one pixel from RAM. #lines(2, gap: 6.6mm)]
-  #part("b", m: 2)[The program reads each pixel several times. Explain how cache memory makes this faster. #lines(2, gap: 6.6mm)]
-  #part("c", m: 2)[Each phone needs #D.sent_millions million bits a second, and the tent’s line carries #D.line_millions million. Explain why the committee rents servers and does not send the film to each phone from the laptop. #lines(2, gap: 6.6mm)]
+  #part("a", m: 2)[*Describe* what the address bus and the data bus do when the CPU reads one pixel from RAM. #lines(2, gap: 6.6mm)]
+  #part("b", m: 2)[The program reads each pixel several times. *Explain* how cache memory makes this faster. #lines(2, gap: 6.6mm)]
+  #part("c", m: 2)[Each phone needs #D.sent_millions million bits a second, and the tent’s line carries #D.line_millions million. *Explain* why the committee rents servers and does not send the film to each phone from the laptop. #lines(2, gap: 6.6mm)]
 ]
 
 #Q(6)[

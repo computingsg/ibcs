@@ -148,7 +148,7 @@
 
 #v(-0.8mm)
 #Q(5, parts: false)[
-  In mid jump, the phone rings: dinner. After the meal, the gecko is still in the air, at the same dot. Explain how the operating system of the phone makes this possible.
+  In mid jump, the phone rings: dinner. After the meal, the gecko is still in the air, at the same dot. *Explain* how the operating system of the phone makes this possible.
   #lines(4, gap: 6.3mm)
 ]
 

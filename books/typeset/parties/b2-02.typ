@@ -91,9 +91,9 @@
 
 #Q(5)[
   Each evening the volunteer throws away every pack whose day is before `today`. She adds its day to a list, `log`, and makes its place empty.
-  #part("a", m: 1)[State the number of packs of the first page that she throws away when #k("today = " + str(D.today)) #h(2mm) #count-box()]
-  #part("b", m: 3)[Construct code that does this job for the whole fridge. `log` starts as an empty list. #v(0.6mm) #code-paper(rows: 6)]
-  #part("c", m: 1)[A first try had the loops of the first page, #k(D.py_try.at(0)) and #k(D.py_try.at(1).trim()), and emptied a place with #k(D.py_try.last().trim()). The log filled up, and the fridge stayed full. Explain why. #lines(1, gap: 6.4mm)]
+  #part("a", m: 1)[*State* the number of packs of the first page that she throws away when #k("today = " + str(D.today)) #h(2mm) #count-box()]
+  #part("b", m: 3)[*Construct* code that does this job for the whole fridge. `log` starts as an empty list. #v(0.6mm) #code-paper(rows: 6)]
+  #part("c", m: 1)[A first try had the loops of the first page, #k(D.py_try.at(0)) and #k(D.py_try.at(1).trim()), and emptied a place with #k(D.py_try.last().trim()). The log filled up, and the fridge stayed full. *Explain* why. #lines(1, gap: 6.4mm)]
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

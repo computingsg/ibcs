@@ -148,11 +148,11 @@
   #v(-0.4mm)
   #grid(columns: (1fr, 1fr), column-gutter: 7mm, align: left + top,
     {
-      part("a", m: 2)[Construct code for the constructor of `Weigher`. Its parameters are the label and the number of tickets.
+      part("a", m: 2)[*Construct* code for the constructor of `Weigher`. Its parameters are the label and the number of tickets.
         #v(0.4mm) #code-paper(rows: 5, gap: 5mm)]
-      part("b", m: 1)[The order form gets the word #k(D.word). Construct the line that `build` runs for it. Each new roll has #D.tickets tickets. #linebreak() #dotted()]
+      part("b", m: 1)[The order form gets the word #k(D.word). *Construct* the line that `build` runs for it. Each new roll has #D.tickets tickets. #linebreak() #dotted()]
     },
-    part("c", m: 3)[Every morning, one loop calls #k("m.press()") for each machine `m` of the row. Explain why no line of that loop changes when a weigher joins, and why it never meets a machine without a `press()`. #dotted() #linebreak() #dotted() #linebreak() #dotted() #linebreak() #dotted() #linebreak() #dotted()])
+    part("c", m: 3)[Every morning, one loop calls #k("m.press()") for each machine `m` of the row. *Explain* why no line of that loop changes when a weigher joins, and why it never meets a machine without a `press()`. #dotted() #linebreak() #dotted() #linebreak() #dotted() #linebreak() #dotted() #linebreak() #dotted()])
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])

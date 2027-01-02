@@ -147,8 +147,8 @@
 ]
 
 #Q(3)[
-  #part("a", m: 2)[At 11.20 an update of the operating system is ready. It needs the core for some minutes, and then a restart. Outline one reason to install it at once, and one reason to wait until noon. #lines(2, gap: 6.2mm)]
-  #part("b", m: 3)[Evaluate the plan for next year: five small computers, one job each, no operating system. #lines(3, gap: 6.2mm)]
+  #part("a", m: 2)[At 11.20 an update of the operating system is ready. It needs the core for some minutes, and then a restart. *Outline* one reason to install it at once, and one reason to wait until noon. #lines(2, gap: 6.2mm)]
+  #part("b", m: 3)[*Evaluate* the plan for next year: five small computers, one job each, no operating system. #lines(3, gap: 6.2mm)]
 ]
 #page-end()
 

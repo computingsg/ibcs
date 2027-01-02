@@ -102,11 +102,11 @@
   #grid(columns: (42mm, 1fr), column-gutter: 12mm, align: left + top,
     { part("a", m: 2)[Complete the truth table for E.]; pad(left: 6mm, logic-table(D.table, blank: ("E",), h: 6.6mm, in-w: 8mm, out-w: 11mm)) },
     {
-      part("b", m: 3)[Construct the Karnaugh map, and write E in its simplest form.]
+      part("b", m: 3)[*Construct* the Karnaugh map. Give E in its simplest form.]
       pad(left: 6mm, grid(columns: (auto, 1fr), column-gutter: 5mm, align: (left + top, left + bottom), logic-map(D.map, blank: true, labels: false, groups: (), ch: 8mm), {
         line-to-write([E =]); line-to-write([])
       }))
-      part("c", m: 2)[Draw the logic diagram for your expression.]
+      part("c", m: 2)[*Draw* the logic diagram for your expression.]
       pad(left: 6mm, logic-field(("X", "Y", "Z"), ("E",), w: 92mm, h: 32mm))
     })
 ]

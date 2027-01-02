@@ -94,9 +94,9 @@
     listing(D.jv_night, lang: "java", title: "the count in Java", size: 7.2pt))
   #v(-1.6mm)
   #soft[Lines 1 to 8 do the same jobs. In Java, `main` makes the call of the Python's line 13 and then prints `good`.]
-  #part("a", m: 2)[Trace the call #k("count([" + D.calls.map(x => "\"" + x + "\"").join(", ") + "])") \ State what the screen shows during the call #blank(w: 26mm) and what `count` returns #h(1mm) #count-box()]
-  #part("b", m: 2)[State what the last line of the program prints #blank(w: 12mm) #h(1mm) Explain why, with lines 1 and 4. #lines(2, gap: 6.4mm)]
-  #part("c", m: 1)[The list now ends with #k("\"" + D.late_call + "\""). Explain why the program stops, although it has a handler. #lines(1, gap: 6.4mm)]
+  #part("a", m: 2)[*Trace* the call #k("count([" + D.calls.map(x => "\"" + x + "\"").join(", ") + "])") \ *State* what the screen shows during the call #blank(w: 26mm) and what `count` returns #h(1mm) #count-box()]
+  #part("b", m: 2)[*State* what the last line of the program prints #blank(w: 12mm) #h(1mm) *Explain* why, with lines 1 and 4. #lines(2, gap: 6.4mm)]
+  #part("c", m: 1)[The list now ends with #k("\"" + D.late_call + "\""). *Explain* why the program stops, although it has a handler. #lines(1, gap: 6.4mm)]
 ]
 
 #sec([Double confirm], [check yourself], note: [Do this before you look at the answers.])
