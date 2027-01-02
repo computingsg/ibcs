@@ -282,6 +282,7 @@
     let r = registers.doors.at(n - 1)
     let rec = plan((t: "door", flat: code, door: n, marks: d.marks))
     let bs = bodies.pos()
+    assert(bs.len() in (1, 2), message: code + ": door " + str(n) + " has " + str(bs.len()) + " bodies. It takes one or two, and the marks stand beside the last")
     if small {
       cdoor("#" + two-digit(n), r.who, r.asks, [#rec#bs.at(0) #h(1fr) #marks(d.marks)#if bs.len() > 1 { bs.at(1) }#after])
     } else {
@@ -310,6 +311,7 @@
       [FROM #sender #h(3pt)·#h(3pt) #upper(l.at("as", default: estate.find(x => x.id == from).title))]
     }
     let bs = bodies.pos()
+    assert(bs.len() in (1, 2), message: code + ": the letter from " + from + " has " + str(bs.len()) + " bodies. It takes one or two")
     let body = [#plan((t: "letter", flat: code, from: from, marks: l.marks))#bs.at(0)#if l.marks > 0 [ #h(1fr) #marks(l.marks)]#if bs.len() > 1 { bs.at(1) }]
     if small { cletter(label, body) } else { letter(label, body) }
   }

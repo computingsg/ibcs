@@ -29,6 +29,11 @@
 // small words: cut to the height of a capital, so that they stand in the middle of a box
 #let ln-word(body, size: 7.6pt, weight: 500, fill: ink, track: 0em) = text(font: "Fira Sans", stretch: 75%, weight: weight, size: size, fill: fill, tracking: track, top-edge: "cap-height", bottom-edge: "baseline", body)
 #let ln-num(v) = if type(v) in (int, float, decimal) { str(v).replace("-", "−") } else { v }
+// a count as the pages write it, with a comma at the thousands: 1,200
+#let ln-count(v) = if type(v) != int or calc.abs(v) < 1000 { ln-num(v) } else {
+  let (d, k) = (str(calc.abs(v)), calc.rem(str(calc.abs(v)).len(), 3))
+  (if v < 0 { "−" } else { "" }) + ((if k > 0 { (d.slice(0, k),) } else { () }) + range(k, d.len(), step: 3).map(i => d.slice(i, i + 3))).join(",")
+}
 #let ln-wide(body) = measure(body).width / 1mm
 #let ln-high(body) = measure(body).height / 1mm
 #let ln-mm(v) = if type(v) == length { v / 1mm } else { v }
@@ -487,13 +492,13 @@
       let (r, q) = (calc.quo(i, 2), calc.rem(i, 2))
       let have = P.at(k)
       ln-at(xs.at(q), ys.at(r), box(width: P.cw * 1mm, height: P.rh * 1mm, fill: if r == q and not P.plain { c.tint } else { white }, stroke: 1pt + ink, align(center + horizon, {
-        if have == none { blank(9) } else { text(font: "Fira Sans", size: 13pt, weight: 700, top-edge: "cap-height", bottom-edge: "baseline", ln-num(have)) }
+        if have == none { blank(9) } else { text(font: "Fira Sans", size: 13pt, weight: 700, top-edge: "cap-height", bottom-edge: "baseline", ln-count(have)) }
         if P.names { v(1.5mm, weak: true); small(size: 7pt, weight: 500, (tp: "true positive", fn: "false negative", fp: "false positive", tn: "true negative").at(k)) }
       })))
       if P.letters != none { ln-at(xs.at(q) + 0.9, ys.at(r) + 0.9, box(width: 3.4mm, height: 3.4mm, radius: 50%, fill: white, stroke: 0.8pt + c.deep, align(center + horizon, small(size: 7pt, fill: c.deep, P.letters.at(i))))) }
     }
     if P.sum != none {
-      let say(v) = if v == none { blank(7) } else { small(size: 9pt, weight: 600, ln-num(v)) }
+      let say(v) = if v == none { blank(7) } else { small(size: 9pt, weight: 600, ln-count(v)) }
       let (x, y) = (xs.at(2), ys.at(2))
       ln-at(x, top, box(width: P.sw * 1mm, height: P.hh * 1mm, align(center + horizon, small(weight: 500, "in all"))))
       ln-at(0, y, box(width: (P.head - 1.2) * 1mm, height: P.sh * 1mm, align(right + horizon, small(weight: 500, "in all"))))

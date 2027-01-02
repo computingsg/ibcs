@@ -39,6 +39,7 @@
   function some(n, a, more) { return howMany(n) + ' ' + (n === 1 ? a : more || a + 's'); }
   function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function num(v) { return typeof v === 'number' ? (v < 0 ? '\u2212' : '') + String(Math.round(Math.abs(v) * 10000) / 10000) : v == null ? '' : String(v); }   // a number as the pages print it
+  function count(v) { return typeof v === 'number' && Math.abs(v) >= 1000 && v % 1 === 0 ? (v < 0 ? '\u2212' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g, ',') : num(v); }   // a count, with a comma at the thousands
   // how wide words are in print, in millimetres: the letters of Fira Sans Condensed from the space to "~", in thousandths of their size
   var LETTERS = {
     500: [221, 229, 406, 491, 490, 772, 678, 215, 296, 296, 413, 470, 223, 371, 226, 468, 533, 409, 455, 463, 500, 476, 510, 415, 515, 501, 226, 226, 462, 462, 462, 434, 924, 535, 554, 517, 589, 476, 441, 582, 606, 268, 283, 561, 456, 717, 605, 628, 534, 628, 555, 507, 480, 590, 518, 762, 512, 523, 481, 292, 468, 292, 499, 471, 301, 495, 539, 433, 542, 501, 318, 486, 525, 257, 257, 489, 270, 767, 525, 532, 539, 542, 359, 433, 342, 521, 461, 673, 457, 465, 408, 292, 345, 292, 459],
@@ -706,8 +707,8 @@
     function th(say, scope, cls, over) { var e = h('th', cls, say); e.setAttribute('scope', scope); if (over) e.setAttribute('colspan', over); return e; }
     function gap() { return h('span', 'm-gap', hidden('to fill in')); }
     function named(k) { var S = sheet(3, 3); if (!(k in KINDS)) return k; sign(S, k, 1.5, 1.5, 1); return [marksInto(s('svg', { 'class': 'm-kind', viewBox: '-0.2 -0.2 3.4 3.4', 'aria-hidden': 'true' }), S.marks), k]; }
-    function cell(i) { var k = FOUR[i], v = P.cells[i], e = h('td', 'm-cell' + ((i === 0 || i === 3) && !d.plain ? ' m-hit' : ''), [d.letters ? h('span', 'm-let', d.letters[i]) : null, v === null ? gap() : h('b', '', num(v)), d.names ? h('span', 'm-full', FULL[k]) : null]); return e; }
-    function sum(v) { return h('td', 'm-sum', v == null ? gap() : num(v)); }
+    function cell(i) { var k = FOUR[i], v = P.cells[i], e = h('td', 'm-cell' + ((i === 0 || i === 3) && !d.plain ? ' m-hit' : ''), [d.letters ? h('span', 'm-let', d.letters[i]) : null, v === null ? gap() : h('b', '', count(v)), d.names ? h('span', 'm-full', FULL[k]) : null]); return e; }
+    function sum(v) { return h('td', 'm-sum', v == null ? gap() : count(v)); }
     return h('table', 'm-x', [
       h('thead', '', [h('tr', '', [h('td', 'm-none'), th(P.top, 'colgroup', 'm-side m-top', 2), sums ? h('td', 'm-none') : null]), h('tr', '', [h('td', 'm-side', P.left)].concat(two.map(function (k) { return th([hidden(P.top + ': ')].concat(named(k)), 'col', 'm-head'); }), sums ? [th('in all', 'col', 'm-sum')] : []))]),
       h('tbody', '', [0, 1].map(function (r) { return h('tr', '', [th([hidden(P.left + ': ')].concat(named(two[r])), 'row', 'm-head'), cell(2 * r), cell(2 * r + 1), sums ? sum(sums.rows[r]) : null]); }).concat(sums ? [h('tr', '', [th('in all', 'row', 'm-sum'), sum(sums.cols[0]), sum(sums.cols[1]), sum(sums.all)])] : []))]);
