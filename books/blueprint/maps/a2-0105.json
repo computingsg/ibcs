@@ -1,0 +1,81 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A2.1.5",
+ "door": "A2-0105",
+ "title": "The TCP/IP model, layer by layer",
+ "level": "HL only",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A2.1.3", "A2.1.4"],
+ "goals": [
+  "name the four layers, and say what each one does",
+  "follow a message down the layers, along the way and up again",
+  "say what changes at each stop, and what stays the same",
+  "find the layer in which a fault sits, or a change"
+ ],
+ "can": ["name four layers and their jobs", "wrap and unwrap a message", "say what a router changes", "find the layer of a fault"],
+ "shown_as": ["picture", "labels inside labels", "table", "bar of bytes", "numbers", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Trace", "dial": "the direction: the player answers", "keeps": "three helpers, three wrappers", "marks": 4, "setting": "the player's answer on its way back to the organizer, past the same three helpers"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "one part of the way: a tin on a bicycle", "keeps": "the other three parts", "marks": 4, "setting": "a bicycle between two helpers that carries tins and no pouches"},
+  {"q": 3, "landing": 1, "form": "Predict", "dial": "the size: 10, 1,000 or 4,000 bytes", "keeps": "the same wrappers, in bytes", "marks": 5, "setting": "messages of three sizes, and how many bytes their frames have"},
+  {"q": 4, "landing": 2, "form": "Sabo", "dial": "one badge: the player's, too early", "keeps": "the clue and its envelopes", "marks": 3, "bug": true, "setting": "a first pouch that carries the badge of the last player and not of the next helper"},
+  {"q": 5, "landing": 2, "form": "Can or not?", "dial": "the eyes: what a helper can know", "keeps": "nobody opens an envelope", "marks": 4, "setting": "what the helper at the edge of the estate can know, and a fourth box for photos"},
+  {"q": 6, "landing": 2, "form": "Gostan", "dial": "backwards: from bytes to message", "keeps": "a frame, a packet, a message", "marks": 4, "setting": "a frame of 92 bytes that was recorded on a cable"},
+  {"q": 7, "landing": 2, "form": "Zhng it", "dial": "the sender: an angel, who is secret", "keeps": "three wrappers, same way", "marks": 4, "setting": "an angel who signs with a pen name, and whose number stands on the envelope"},
+  {"q": 8, "landing": 3, "form": "Translate", "dial": "from the game to the network", "keeps": "wrappers, stops and rules", "marks": 5, "setting": "three sentences that are true in the game, in a network or in both, and one to translate"},
+  {"q": 9, "landing": 3, "form": "Compare", "dial": "the devices: who reads how much?", "keeps": "four layers, one message", "marks": 4, "setting": "a phone that reads a web page past a switch, a router and a firewall with one rule about ports"},
+  {"q": 10, "landing": 3, "form": "Why like that?", "dial": "the fault: in which layer does it sit?", "keeps": "four layers, one server", "marks": 5, "setting": "the notice screens in the lift lobbies of a town, each with another fault"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "layers, bytes and words together", "keeps": "nothing: this is the exam", "marks": 11, "setting": "a noise meter at the fence of a building site that sends its readings by UDP"}
+ ],
+ "doors": [
+  {"door": 1, "form": "Predict", "marks": 3, "setting": "one key pressed, sent at once, and a frame that has to be filled up"},
+  {"door": 9, "form": "Can or not?", "marks": 2, "setting": "two books that draw the same network, one with four layers and one with seven"},
+  {"door": 10, "form": "Zhng it", "marks": 2, "setting": "a student's answer that tells a segment from a packet with two sentences that do not meet"}
+ ],
+ "letters": [
+  {"from": "B3.1.5", "as": "Encapsulation", "marks": 1},
+  {"from": "B2.3.4", "as": "Functions", "marks": 1},
+  {"from": "A2.1.3", "as": "Network devices", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "the layers are four devices on the way", "caught_at": ["Q9(a)"]},
+  {"believes": "the first frame names the web server", "caught_at": ["Q4(b)", "Q4(c)"]},
+  {"believes": "a router changes the IP addresses", "caught_at": ["Q1(a)", "Q6(c)"]},
+  {"believes": "every device unpacks the whole message", "caught_at": ["Q5(a)", "Q9(a)"]},
+  {"believes": "a router has to know the app", "caught_at": ["Q5(b)", "Q5(c)"]},
+  {"believes": "a small message costs few bytes", "caught_at": ["Q3(b)", "Q3(c)"]},
+  {"believes": "a new cable needs a new program", "caught_at": ["Q2(c)", "Q11(d)"]},
+  {"believes": "encapsulation hides the message", "caught_at": ["letter B3.1.5"]},
+  {"believes": "a pen name hides the sender", "caught_at": ["Q7(a)", "Q7(d)"]}
+ ],
+ "settings": [
+  "the organizer's clue to a player who sleeps at a grandmother's in the next estate this week, past three helpers who each put it into a new pouch",
+  "the player's answer on its way back to the organizer, past the same three helpers",
+  "a bicycle between two helpers that carries tins and no pouches",
+  "messages of 10, 1,000 and 4,000 bytes, and how many bytes their frames have",
+  "a first pouch that carries the badge of the last player and not of the next helper",
+  "what the helper at the edge of the estate can know, and a fourth box for photos",
+  "a frame of 92 bytes that was recorded on a cable",
+  "an angel who signs with a pen name, and whose number stands on the envelope",
+  "three sentences that are true in the game, in a network or in both, and one to translate",
+  "a phone that reads a web page past a switch, a router and a firewall with one rule about ports",
+  "the notice screens in the lift lobbies of a town, each with another fault",
+  "a noise meter at the fence of a building site that sends its readings by UDP",
+  "one key pressed, sent at once, and a frame that has to be filled up",
+  "two books that draw the same network, one with four layers and one with seven",
+  "a student's answer that tells a segment from a packet with two sentences that do not meet"
+ ],
+ "built_on_the_site": "Lesson A2.1.5 on the site sends a chat message to a friend abroad down the four layers and up again, in four envelopes, and asks for the order of the steps, the layer that worries about each thing, and what happens when Wi-Fi is replaced. The flat leaves the chat behind. An organizer's clue goes past three helpers, who each put it into a new pouch, and the learner writes every wrapper: for the way back, with a tin on one part, in bytes, with a wrong badge, from the bytes back to the message, and for an angel who wants to stay secret. Then the same four layers explain what a switch, a router and a firewall read, where a notice screen has its fault, and what changes when a noise meter moves from a cable to Wi-Fi. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "Hosts on the internet use four layers of protocols: application, transport, internet and link.", "source": "RFC 1122 (October 1989)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc1122.txt"},
+  {"claim": "The smallest header of version 4 of the Internet Protocol has 20 bytes. Every router on the way lowers the time to live by at least 1.", "source": "RFC 791 (September 1981)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc791.txt"},
+  {"claim": "A TCP header without options has 20 bytes. It begins with two port numbers of 16 bits each.", "source": "RFC 9293 (August 2022)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc9293"},
+  {"claim": "The header of UDP has four fields of 16 bits: two ports, the length and a checksum.", "source": "RFC 768 (August 1980)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc768.txt"},
+  {"claim": "An Ethernet frame carries 46 to 1,500 bytes. A shorter packet is filled up, and the filling is not part of the packet.", "source": "RFC 894 (April 1984)", "seen_at": "2027-01-02", "url": "https://www.rfc-editor.org/rfc/rfc894"},
+  {"claim": "An Ethernet frame has 14 bytes in front of the packet, two addresses of 6 bytes and a type of 2, and a check of 4 bytes behind it.", "source": "Wireshark wiki: Ethernet", "seen_at": "2027-01-02", "url": "https://wiki.wireshark.org/Ethernet"},
+  {"claim": "The OSI model has seven layers: application, presentation, session, transport, network, data link and physical. The TCP/IP model puts some of them together.", "source": "Oracle: System Administration Guide, IP Services", "seen_at": "2027-01-02", "url": "https://docs.oracle.com/cd/E19253-01/816-4554/ipov-8/index.html"}
+ ]
+}

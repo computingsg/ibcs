@@ -1,0 +1,644 @@
+{
+ "note": "Made by code/make_b4_0102_data.py, which runs the printed code. Do not edit by hand. Answers are not in this file.",
+ "chairs": {
+  "py": [
+   "for i in range(k, n):",
+   "    chairs[i - 1] = chairs[i]",
+   "n = n - 1"
+  ],
+  "jv": [
+   "for (int i = k; i < n; i++) {",
+   "    chairs[i - 1] = chairs[i];",
+   "}",
+   "n = n - 1;"
+  ],
+  "tags": {
+   "2": 3
+  },
+  "move": 2
+ },
+ "after": {
+  "py": [
+   "before = None",
+   "here = first",
+   "for i in range(1, k):",
+   "    before = here",
+   "    here = here.next",
+   "before.next = here.next"
+  ],
+  "jv": [
+   "Person before = null;",
+   "Person here = first;",
+   "for (int i = 1; i < k; i++) {",
+   "    before = here;",
+   "    here = here.next;",
+   "}",
+   "before.next = here.next;"
+  ],
+  "tags_py": {
+   "5": 2,
+   "6": 1
+  },
+  "tags_jv": {
+   "5": 2,
+   "7": 1
+  },
+  "ask": 5
+ },
+ "worked": {
+  "names": [
+   "bag",
+   "cap",
+   "ball",
+   "fan",
+   "flute"
+  ],
+  "place": 3,
+  "gone": "ball",
+  "chairs_before": [
+   "bag",
+   "cap",
+   "ball",
+   "fan",
+   "flute"
+  ],
+  "chairs_after": [
+   "bag",
+   "cap",
+   "fan",
+   "flute",
+   ""
+  ],
+  "before": {
+   "size": [
+    84,
+    28
+   ],
+   "boxes": [
+    {
+     "id": "barber",
+     "holds": "barber",
+     "x": 0,
+     "y": 9,
+     "w": 15,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "bag",
+     "holds": "bag",
+     "x": 22,
+     "y": 0,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "cap",
+     "holds": "cap",
+     "x": 69,
+     "y": 2,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "ball",
+     "holds": "ball",
+     "x": 41,
+     "y": 10.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "fan",
+     "holds": "fan",
+     "x": 13,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "flute",
+     "holds": "flute",
+     "x": 46,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "nobody",
+     "holds": "nobody",
+     "x": 69,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "barber",
+     "to": "bag",
+     "ref": "head"
+    },
+    {
+     "from": "bag",
+     "to": "cap",
+     "ref": "next"
+    },
+    {
+     "from": "cap",
+     "to": "ball",
+     "ref": "next"
+    },
+    {
+     "from": "ball",
+     "to": "fan",
+     "ref": "next"
+    },
+    {
+     "from": "fan",
+     "to": "flute",
+     "ref": "next"
+    },
+    {
+     "from": "flute",
+     "to": "nobody",
+     "ref": "next"
+    }
+   ]
+  },
+  "after": {
+   "size": [
+    84,
+    28
+   ],
+   "boxes": [
+    {
+     "id": "barber",
+     "holds": "barber",
+     "x": 0,
+     "y": 9,
+     "w": 15,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "bag",
+     "holds": "bag",
+     "x": 22,
+     "y": 0,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "cap",
+     "holds": "cap",
+     "x": 69,
+     "y": 2,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "fan",
+     "holds": "fan",
+     "x": 13,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "flute",
+     "holds": "flute",
+     "x": 46,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "nobody",
+     "holds": "nobody",
+     "x": 69,
+     "y": 20.5,
+     "w": 15,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "barber",
+     "to": "bag",
+     "ref": "head"
+    },
+    {
+     "from": "bag",
+     "to": "cap",
+     "ref": "next"
+    },
+    {
+     "from": "cap",
+     "to": "fan",
+     "ref": "next",
+     "strong": true
+    },
+    {
+     "from": "fan",
+     "to": "flute",
+     "ref": "next"
+    },
+    {
+     "from": "flute",
+     "to": "nobody",
+     "ref": "next"
+    }
+   ]
+  },
+  "counts": {
+   "moved": [
+    2,
+    0
+   ],
+   "asked": [
+    0,
+    2
+   ],
+   "changed": [
+    0,
+    1
+   ]
+  }
+ },
+ "turn": {
+  "place": 2,
+  "who": "cap"
+ },
+ "q1": {
+  "heads": [
+   "barber",
+   "bag",
+   "cap",
+   "ball",
+   "fan",
+   "flute",
+   "stick"
+  ],
+  "given": [
+   "bag",
+   "cap",
+   "ball",
+   "fan",
+   "nobody",
+   "x",
+   "x"
+  ],
+  "events": [
+   {
+    "say": "The bag leaves for his haircut.",
+    "who": "bag",
+    "does": "leaves"
+   },
+   {
+    "say": "The flute joins at the end.",
+    "who": "flute",
+    "does": "joins",
+    "at": "end"
+   },
+   {
+    "say": "The ball goes home.",
+    "who": "ball",
+    "does": "leaves"
+   },
+   {
+    "say": "The stick joins at place 2.",
+    "who": "stick",
+    "does": "joins",
+    "at": 2
+   }
+  ],
+  "out": "x",
+  "nobody": "nobody"
+ },
+ "q3": {
+  "py": [
+   "before.next = guest",
+   "guest.next = before.next"
+  ],
+  "jv": [
+   "before.next = guest;",
+   "guest.next = before.next;"
+  ],
+  "row": [
+   "bag",
+   "cap",
+   "fan",
+   "flute"
+  ],
+  "before": "cap",
+  "guest": "stick",
+  "picture": {
+   "size": [
+    86,
+    30
+   ],
+   "boxes": [
+    {
+     "id": "barber",
+     "holds": "barber",
+     "x": 0,
+     "y": 1,
+     "w": 15,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "bag",
+     "holds": "bag",
+     "x": 22,
+     "y": 1,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "cap",
+     "holds": "cap",
+     "x": 44,
+     "y": 9,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "stick",
+     "holds": "stick",
+     "x": 16,
+     "y": 20,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "fan",
+     "holds": "fan",
+     "x": 70,
+     "y": 0,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "flute",
+     "holds": "flute",
+     "x": 70,
+     "y": 11.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "nobody",
+     "holds": "nobody",
+     "x": 70,
+     "y": 23,
+     "w": 15,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "barber",
+     "to": "bag",
+     "ref": "head"
+    },
+    {
+     "from": "bag",
+     "to": "cap",
+     "ref": "next"
+    },
+    {
+     "from": "fan",
+     "to": "flute",
+     "ref": "next"
+    },
+    {
+     "from": "flute",
+     "to": "nobody",
+     "ref": "next"
+    },
+    {
+     "from": "cap",
+     "to": null,
+     "ref": "next",
+     "blank": true
+    },
+    {
+     "from": "stick",
+     "to": null,
+     "ref": "next",
+     "blank": true
+    }
+   ]
+  }
+ },
+ "q4": {
+  "people": 10,
+  "places": [
+   2,
+   5,
+   9
+  ]
+ },
+ "q5": {
+  "people": 10,
+  "ask": 6,
+  "leaves": 10
+ },
+ "q6": {
+  "bookings": 15,
+  "find": 15,
+  "looks": 4,
+  "place": 8,
+  "steps": 7
+ },
+ "q7": {
+  "items": 1000,
+  "ref": 8,
+  "sizes": [
+   4,
+   400
+  ],
+  "places": 2000
+ },
+ "q8": {
+  "entries": [
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    "end"
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    "end"
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    8,
+    "free"
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    "free"
+   ],
+   [
+    11,
+    6
+   ]
+  ],
+  "start": 5,
+  "fourth": 4,
+  "long": 801,
+  "find": 401,
+  "flag_start": 20
+ },
+ "q9": {
+  "many": 5000,
+  "beats": 50,
+  "items": 1000,
+  "index": 900
+ },
+ "q11": {
+  "picture": {
+   "size": [
+    130,
+    27
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 2,
+     "w": 15,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "B47",
+     "holds": "B47",
+     "x": 28,
+     "y": 2,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "B88",
+     "holds": "B88",
+     "x": 68,
+     "y": 10.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "B12",
+     "holds": "B12",
+     "x": 112,
+     "y": 2,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "B30",
+     "holds": "B30",
+     "x": 112,
+     "y": 19.5,
+     "w": 15,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "end",
+     "holds": "end",
+     "x": 36,
+     "y": 19.5,
+     "w": 15,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "B47",
+     "ref": "head"
+    },
+    {
+     "from": "B47",
+     "to": "B12",
+     "ref": "next"
+    },
+    {
+     "from": "B12",
+     "to": "B30",
+     "ref": "next"
+    },
+    {
+     "from": "B30",
+     "to": "end",
+     "ref": "next"
+    }
+   ]
+  },
+  "list": [
+   "B47",
+   "B12",
+   "B30"
+  ],
+  "new": "B88",
+  "from": 3,
+  "to": 40,
+  "room": 50,
+  "join": 2,
+  "place": 20
+ },
+ "door1": {
+  "numbers": 4000,
+  "together": 16
+ },
+ "door4": {
+  "place": 5
+ },
+ "letter": {
+  "places": 10
+ }
+}

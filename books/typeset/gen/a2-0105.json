@@ -1,0 +1,271 @@
+{
+ "note": "Made by code/make_a2_0105_data.py. It holds what the pages print, and no answers.",
+ "layers": [
+  "application",
+  "transport",
+  "internet",
+  "network interface"
+ ],
+ "net": {
+  "nodes": {
+   "P6": {
+    "at": [
+     10.0,
+     10
+    ],
+    "kind": "helper",
+    "in": "P6",
+    "name": "the organizer",
+    "sub": "14-11"
+   },
+   "V2": {
+    "at": [
+     34.6,
+     10
+    ],
+    "kind": "helper",
+    "in": "V2",
+    "name": "your table",
+    "sub": "Blk 14"
+   },
+   "G4": {
+    "at": [
+     59.2,
+     10
+    ],
+    "kind": "helper",
+    "in": "G4",
+    "name": "the edge",
+    "sub": "of the estate"
+   },
+   "X3": {
+    "at": [
+     83.8,
+     10
+    ],
+    "kind": "helper",
+    "in": "X3",
+    "name": "the table",
+    "sub": "next door"
+   },
+   "K7": {
+    "at": [
+     108.4,
+     10
+    ],
+    "kind": "helper",
+    "in": "K7",
+    "name": "the player",
+    "sub": "52-09"
+   }
+  },
+  "links": [
+   {
+    "a": "P6",
+    "b": "V2",
+    "mark": "1",
+    "arrow": "to"
+   },
+   {
+    "a": "V2",
+    "b": "G4",
+    "mark": "2",
+    "arrow": "to"
+   },
+   {
+    "a": "G4",
+    "b": "X3",
+    "mark": "3",
+    "arrow": "to"
+   },
+   {
+    "a": "X3",
+    "b": "K7",
+    "mark": "4",
+    "arrow": "to"
+   }
+  ],
+  "zones": [
+   {
+    "around": [
+     "P6",
+     "V2",
+     "G4"
+    ],
+    "name": "your estate"
+   },
+   {
+    "around": [
+     "X3",
+     "K7"
+    ],
+    "name": "the next estate",
+    "kind": "other"
+   }
+  ]
+ },
+ "nest": {
+  "layers": [
+   {
+    "name": "pouch 1",
+    "say": "P6 to V2"
+   },
+   {
+    "name": "envelope 2",
+    "say": "14-11 to 52-09"
+   },
+   {
+    "name": "envelope 1",
+    "say": "for the box of clues, card 1 of 1"
+   },
+   {
+    "name": "clue",
+    "say": "Look under the third bench."
+   }
+  ]
+ },
+ "hands": [
+  [
+   "P6",
+   "V2"
+  ],
+  [
+   "V2",
+   "G4"
+  ],
+  [
+   "G4",
+   "X3"
+  ],
+  [
+   "X3",
+   "K7"
+  ]
+ ],
+ "numbers": [
+  "14-11",
+  "52-09"
+ ],
+ "people": [
+  "P6",
+  "V2",
+  "G4",
+  "X3",
+  "K7"
+ ],
+ "yours": {
+  "end": "18-31",
+  "badge": "T9",
+  "first": "P6"
+ },
+ "q1": {
+  "numbers": [
+   "52-09",
+   "14-11"
+  ],
+  "n": 4,
+  "given": 2,
+  "row": [
+   "X3",
+   "G4"
+  ]
+ },
+ "q3": {
+  "most": 1500,
+  "sizes": [
+   10,
+   1000,
+   4000
+  ],
+  "shown": {
+   "size": 1000,
+   "frames": 1,
+   "extra": 58,
+   "all": 1058
+  },
+  "many": 400,
+  "bar": {
+   "style": "bar",
+   "wide": 112,
+   "layers": [
+    {
+     "name": "frame",
+     "bytes": 14,
+     "tail": 4
+    },
+    {
+     "name": "IP",
+     "bytes": 20
+    },
+    {
+     "name": "TCP",
+     "bytes": 20
+    },
+    {
+     "name": "message"
+    }
+   ]
+  },
+  "header": {
+   "TCP": 20,
+   "IP": 20,
+   "frame": 14,
+   "check": 4
+  }
+ },
+ "q4": {
+  "badges": [
+   "P6",
+   "K7"
+  ]
+ },
+ "q6": {
+  "all": 92,
+  "bar": {
+   "style": "bar",
+   "wide": 150,
+   "layers": [
+    {
+     "name": "frame",
+     "bytes": 14,
+     "tail": 4
+    },
+    {
+     "name": "IP",
+     "say": "192.0.2.10 to 198.51.100.7",
+     "bytes": 20,
+     "wide": 44
+    },
+    {
+     "name": "",
+     "ask": "name",
+     "say": "to port 53",
+     "bytes": 8,
+     "wide": 24
+    },
+    {
+     "name": "message",
+     "ask": "bytes"
+    }
+   ]
+  }
+ },
+ "q7": {
+  "number": "12-08",
+  "badge": "M2",
+  "pen": "Lost Left Slipper"
+ },
+ "q11": {
+  "reading": 34,
+  "header": {
+   "UDP": 8,
+   "IP": 20,
+   "frame": 14,
+   "check": 4
+  }
+ },
+ "door1": {
+  "bytes": 1,
+  "least": 46
+ }
+}

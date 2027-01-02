@@ -1,0 +1,87 @@
+{
+ "note": "Written by code/make_b4_0101_data.py from the printed listings. Do not edit by hand.",
+ "py": [
+  "book = TotalBook()",
+  "book.buy(\"tailor\", 12)",
+  "book.buy(\"driver\", 5)",
+  "book.pay(\"tailor\", 8)",
+  "book.buy(\"tailor\", 3)",
+  "print(book.owes(\"tailor\"))"
+ ],
+ "jv": [
+  "CreditBook book = new TotalBook();",
+  "book.buy(\"tailor\", 12);",
+  "book.buy(\"driver\", 5);",
+  "book.pay(\"tailor\", 8);",
+  "book.buy(\"tailor\", 3);",
+  "System.out.println(book.owes(\"tailor\"));"
+ ],
+ "prints": "7",
+ "after": {
+  "total": [
+   [
+    "tailor",
+    7
+   ],
+   [
+    "driver",
+    5
+   ]
+  ],
+  "entries": [
+   [
+    "tailor",
+    12
+   ],
+   [
+    "driver",
+    5
+   ],
+   [
+    "tailor",
+    -8
+   ],
+   [
+    "tailor",
+    3
+   ]
+  ]
+ },
+ "q2": {
+  "calls": [
+   "book.buy(\"driver\", 4)",
+   "book.pay(\"driver\", 10)",
+   "book.pay(\"driver\", 6)",
+   "book.owes(\"nurse\")"
+  ],
+  "row_1": {
+   "call": "book.buy(\"driver\", 4)",
+   "total": 9,
+   "entries": 5
+  }
+ },
+ "q3": {
+  "py": [
+   "def pay(self, name, dollars):",
+   "    if dollars >= self.owes(name):",
+   "        return False"
+  ],
+  "jv": [
+   "public boolean pay(String name, int dollars) {",
+   "    if (dollars >= owes(name)) {",
+   "        return false;",
+   "    }"
+  ],
+  "debt": 7,
+  "payments": [
+   3,
+   7,
+   9
+  ]
+ },
+ "q5": {
+  "entries": 400,
+  "own": 8,
+  "customers": 50
+ }
+}

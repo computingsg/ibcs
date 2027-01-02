@@ -34,6 +34,11 @@ python3 code/make_a1_0307_data.py       # flat A1.3.7: a beam that counts at the
 python3 code/make_a1_03_party_data.py   # the problem set of A1.3: one core and three processes, two races between the looks at two buttons and one hour of a cool box, from last_hour.py
 python3 code/make_a1_0401_data.py       # flat A1.4.1: a page of five lines played in four ways, the strips and tables for the eleven questions, from rule_book.py
 python3 code/make_a1_04_party_data.py   # the problem set of A1.4, for the whole block: nine bytes of an old cartridge, the handheld and the phone, and the room of the game on both screens, from old_game.py
+python3 code/make_a2_0101_data.py       # flat A2.1.1: four notes, a wish in five parts, four people at a server and four evenings, from four_ways.py
+python3 code/make_a2_0102_data.py       # flat A2.1.2: the time of an answer from a cupboard, from Singapore and from 16,000 km away, 1,000 clubs, and photos of the rails, from round_trip.py
+python3 code/make_a2_0103_data.py       # flat A2.1.3: two notes of the club and the helpers who carry them, a new block helper, a hub, four rules, and the maps of a home and a theatre, from six_helpers.py
+python3 code/make_a2_0104_data.py       # flat A2.1.4: a note on five cards by two rules, a lost tick, two lists, a greeting, a song, an address for seven days and 50 segments, from cards.py
+python3 code/make_a2_0105_data.py       # flat A2.1.5: the way of a clue, its wrappers in bytes, one key pressed and the reading of a noise meter, from labels.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -75,6 +80,11 @@ python3 code/make_b3_0203_data.py       # flat B3.2.3: the abstract Machine in b
 python3 code/make_b3_0204_data.py       # flat B3.2.4: a coin box in every machine, machines in a row, and six small worlds, in Python and Java
 python3 code/make_b3_0205_data.py       # flat B3.2.5: the ledger, the workshop and the claw's watchers with their diagram, the worked runs and the runs of the questions in both languages, and the count of lines of the program in the Relak corner
 python3 code/make_b3_02_party_data.py   # the problem set of B3.2: the diagram of next year, the last night watched line by line and three evenings of closing time, in both languages
+python3 code/make_b4_0101_data.py       # flat B4.1.1: the promise of a credit book kept by two classes, in both languages, what each class holds after the program, and the copy with one sign changed
+python3 code/make_b4_0102_data.py       # flat B4.1.2: one queue as numbered chairs and as a linked list, run in both languages on every queue of 2 to 12 people, with the pictures, the events and the tables of the questions
+python3 code/make_b4_0103_data.py       # flat B4.1.3: the insert in three kinds of linked list with its drawings, the listings of the questions in both languages, and the drawings of a ring, of two walks and of a museum's list
+python3 code/tree_model.py              # search trees as plain tuples: its own checks
+python3 code/make_b4_0104_data.py       # flat B4.1.4: the search tree in both languages, the worked tree while a strip comes in and while one goes out, and the trees and lists of the questions
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.

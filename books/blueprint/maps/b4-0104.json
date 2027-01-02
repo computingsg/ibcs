@@ -1,0 +1,323 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B4.1.4",
+ "door": "B4-0104",
+ "title": "Binary search trees",
+ "level": "HL only",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 8,
+ "time": "four lessons and one homework",
+ "before": [
+  "B2.4.2",
+  "B2.4.5",
+  "B4.1.3"
+ ],
+ "goals": [
+  "sketch a search tree from a list of inserts",
+  "search it, and walk it in three orders",
+  "take a node out in all three cases",
+  "say when such a tree is a good choice, and when it turns into a line"
+ ],
+ "can": [
+  "sketch a tree from inserts",
+  "search it and walk it",
+  "take a node out",
+  "know when to choose it"
+ ],
+ "shown_as": [
+  "tree drawings",
+  "code",
+  "table",
+  "printed walks",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the order of the inserts",
+   "keeps": "the seven strips and the rule",
+   "marks": 4
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the shape of the tree",
+   "keeps": "the five strips and the search",
+   "marks": 3,
+   "setting": "the same five strips in two trees, one of them a line that turns"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one key",
+   "keeps": "each child fits its own parent",
+   "marks": 4,
+   "bug": true,
+   "setting": "a gecko that puts one strip into the tree by hand"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the place of one line",
+   "keeps": "the tree and the method",
+   "marks": 3
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the children of the node that goes",
+   "keeps": "the tree of nine strips",
+   "marks": 4
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "the work: one whole job",
+   "keeps": "the rules of the worked example",
+   "marks": 4,
+   "setting": "one job of 60 cm from start to end"
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "the job: at least this length",
+   "keeps": "the loop of the search",
+   "marks": 4
+  },
+  {
+   "q": 8,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "the direction: from a walk back to the tree",
+   "keeps": "the rule",
+   "marks": 4
+  },
+  {
+   "q": 9,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the order of the inserts: a tidy rack",
+   "keeps": "the insert and the counting",
+   "marks": 4,
+   "setting": "a tidy afternoon: the strips are typed in from the shortest to the longest"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "the tool",
+   "keeps": "a tree of keys in order",
+   "marks": 3,
+   "setting": "the shoe sizes on the shelf of a bowling alley, in Java's `TreeSet`"
+  },
+  {
+   "q": 11,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the job",
+   "keeps": "the three ways to keep items",
+   "marks": 4,
+   "setting": "four jobs: knives to sharpen, kayaks that are due back, perfumes that smell of orange, the words of a spelling checker"
+  },
+  {
+   "q": 12,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the language: Python to Java",
+   "keeps": "a method that calls itself twice",
+   "marks": 3,
+   "setting": "a theatre that measures the height of the tree of its wigs"
+  },
+  {
+   "q": 13,
+   "landing": 3,
+   "form": "Trace",
+   "dial": "what you follow: the calls",
+   "keeps": "the walk in order",
+   "marks": 3,
+   "setting": "lighthouses on a map, by their number"
+  },
+  {
+   "q": 14,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the setting, the data and the wording",
+   "keeps": "nothing: this is the exam",
+   "marks": 10,
+   "setting": "reports of things that lie on an expressway, by distance from its start"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Like that also can?",
+   "marks": 2,
+   "setting": "a builder whose rack gets many strips of 50 cm"
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 3,
+   "setting": "a tester who looks for three more kinds of case for a removal from a tree"
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a thinker who asks why a walk in order comes out sorted"
+  },
+  {
+   "door": 10,
+   "form": "Exam style",
+   "marks": 2,
+   "setting": "a candidate's answer on inserting a key that starts at the middle key"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "as": "Linear and binary search",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.5",
+   "as": "Tracing recursive algorithms",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a key only has to fit its parent",
+   "caught_at": [
+    "Q3(a)",
+    "Q3(b)",
+    "Q3(d)"
+   ]
+  },
+  {
+   "believes": "the order of inserts does not matter",
+   "caught_at": [
+    "Q1(a)",
+    "Q8(c)",
+    "Q9(a)"
+   ]
+  },
+  {
+   "believes": "the root is the middle key",
+   "caught_at": [
+    "Q9(a)",
+    "Q14(a)"
+   ]
+  },
+  {
+   "believes": "a search tree stays low by itself",
+   "caught_at": [
+    "Q9(a)",
+    "Q10(a)"
+   ]
+  },
+  {
+   "believes": "every node has two children",
+   "caught_at": [
+    "Q5(a)",
+    "Q8(a)"
+   ]
+  },
+  {
+   "believes": "a node takes its whole branch away",
+   "caught_at": [
+    "Q5(b)",
+    "Q6(b)",
+    "Q14(b)"
+   ]
+  },
+  {
+   "believes": "a walk in order prints the root first",
+   "caught_at": [
+    "Q4(a)",
+    "Q13(b)"
+   ]
+  },
+  {
+   "believes": "each step of a search leaves out half",
+   "caught_at": [
+    "Q2(a)",
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "a failed search looks at every node",
+   "caught_at": [
+    "Q2(c)",
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "a tree makes any search fast",
+   "caught_at": [
+    "Q11(c)"
+   ]
+  }
+ ],
+ "settings": [
+  "the shortest strip of wood that is long enough: a school workshop keeps its offcuts in a search tree, and for every job one strip goes out and the rest comes back",
+  "the same five strips in two trees, one of them a line that turns",
+  "a gecko that puts one strip into the tree by hand",
+  "one job of 60 cm from start to end",
+  "a tidy afternoon: the strips are typed in from the shortest to the longest",
+  "the shoe sizes on the shelf of a bowling alley, in Java's `TreeSet`",
+  "four jobs: knives to sharpen, kayaks that are due back, perfumes that smell of orange, the words of a spelling checker",
+  "a theatre that measures the height of the tree of its wigs",
+  "lighthouses on a map, by their number",
+  "reports of things that lie on an expressway, by distance from its start",
+  "a builder whose rack gets many strips of 50 cm",
+  "a tester who looks for three more kinds of case for a removal from a tree",
+  "a thinker who asks why a walk in order comes out sorted",
+  "a candidate's answer on inserting a key that starts at the middle key",
+  "a notice about a tree that was found with its root at the top"
+ ],
+ "built_on_the_site": "Lesson B4.1.4 on the site tells of a star catalogue, has a lab to insert and search values, sets the three walks side by side in a table, asks for walks of two trees (one of names), matches the three ways to delete, and runs a tree of star magnitudes with a goal to find the smallest. The flat keeps strips of wood that come and go, and follows the nodes that each search looks at. It repeats none of the site's activities: no stars, no names, no list of 10, 20, 30, 40, 50, no lab and no method for the smallest key.",
+ "facts": [
+  {
+   "claim": "TreeSet is a set that is based on a TreeMap. It gives guaranteed log(n) time cost for add, remove and contains, and its iterator goes in ascending order. first() returns the lowest element. ceiling(e) returns the least element that is greater than or equal to e, or null if there is none. add() leaves the set unchanged if the element is already there.",
+   "source": "Java SE 21 API: TreeSet",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeSet.html",
+   "note": "Read as a stored copy of 27 December 2026."
+  },
+  {
+   "claim": "TreeMap is a red-black tree. It gives guaranteed log(n) time cost for containsKey, get, put and remove.",
+   "source": "Java SE 21 API: TreeMap",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html",
+   "note": "The name red-black tree is in the private answer key only. That such a tree moves nodes after an insert is general knowledge: the manual names the tree and does not describe the step."
+  },
+  {
+   "claim": "The bisect module keeps a list in sorted order. insort finds the place with bisect and then runs insert() on the list. The O(log n) search is dominated by the slow O(n) insertion step.",
+   "source": "Python 3.13 documentation: bisect",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.python.org/3.13/library/bisect.html"
+  },
+  {
+   "claim": "The chapter Data Types of Python's library has heapq, bisect and array, and no module with a search tree.",
+   "source": "Python documentation: Data Types",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.python.org/3/library/datatypes.html"
+  },
+  {
+   "claim": "Python stops a recursion at a depth of 1,000 unless the limit is changed, and raises RecursionError.",
+   "source": "Python documentation: sys.setrecursionlimit",
+   "url": "https://docs.python.org/3/library/sys.html#sys.setrecursionlimit",
+   "note": "The letter from B2.4.5. The claim and its address are those of the plan of B2.4.4. Python 3 gives 1,000 for sys.getrecursionlimit(), and our own program ran the printed walk on a tree of 5,000 keys in a line."
+  }
+ ]
+}

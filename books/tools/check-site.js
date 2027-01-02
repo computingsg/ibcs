@@ -23,7 +23,7 @@
       Each example answer to "a row of your own" does what its blank asks for.
       A unit without code prints its steps in words. There the model that made the numbers of its pages
       stands in for the printed Python: code/moving_model.py for the trolley of B1.1.2, and code/blind_walk.py
-      for the rule of the learner's own in A1.3.6.
+      for the rule of the learner's own in A1.3.6. The trees of B4.1.4 are grown by code/tree_model.py.
    7. site/fresh.js, the fresh questions: every question of every kind is made here, one by one. Each must
       follow the plan of the question that it practises (landing, form and dial), keep to rules 4 and 5, and
       show the listings as the pages print them. The text boxes of one part have one width, so that a wider
@@ -716,6 +716,24 @@ if (fs.existsSync(path.join(books, 'code', 'blind_walk.py'))) {
   });
   if (!right || right === model.length || SIMS.callTable([1, 2, 3, 4]).home || SIMS.callTable([1, 2, 3, 2.5]).home) fail('site/sims.js: the table of A1.3.6 is not told from a wrong one');
   console.log(`site/sims.js walks A1.3.6 as code/blind_walk.py does: ${model.length} tables from ${model[0][1].length} lanes`);
+}
+
+// The order of the learner's own in flat B4.1.4: every order of the seven strips of the page. The page takes an order when the
+// tree is as low as it can be, and code/tree_model.py, which the page data is checked with, grows the same trees.
+if (fs.existsSync(path.join(books, 'code', 'tree_model.py'))) {
+  const rack = read('typeset/gen/b4-0104.json').q9.order;
+  if (!same(SIMS.trees.rack, rack)) fail('site/sims.js: the strips of the tidy rack are not those of the page of B4.1.4');
+  const code = 'import itertools, json, sys\nsys.path.insert(0, sys.argv[1])\nimport tree_model as m\nprint(json.dumps([[o, m.height(m.grow(o))] for keys in [json.load(sys.stdin)] for n in range(len(keys) + 1) for o in itertools.permutations(keys, n)]))\n';
+  let model;
+  try { model = JSON.parse(execFileSync('python3', ['-c', code, path.join(books, 'code')], { input: JSON.stringify(rack), encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'] })); }
+  catch (e) { fail('code/tree_model.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+  model.forEach(([order, height]) => {
+    const got = SIMS.trees.height(order), own = SIMS.rack(order);
+    if (got !== height) fail('site/sims.js, the strips in the order ' + order.join(', ') + ': the page grows a tree with a height of ' + got + ', and the model one of ' + height);
+    if (own.same !== (order.length === rack.length) || (own.same && own.height !== height)) fail('site/sims.js: the page does not tell an order of the seven strips from another row, ' + order.join(', '));
+  });
+  if (SIMS.rack(rack.map((x, i) => i ? x : rack[1])).same) fail('site/sims.js: a strip that is there twice was taken for an order of the seven strips');
+  console.log(`site/sims.js grows the trees of B4.1.4 as code/tree_model.py does: ${model.length} orders of some or all of the seven strips`);
 }
 
 // The flowcharts of flat B1.1.4 are data. code/flowchart_model.py walked them for the pages, and site/chart.js walks them

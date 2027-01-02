@@ -4,6 +4,7 @@
 // Two units without code are here too: the steps that B1.1.2 prints in words for loading a trolley, and the walk with a
 // caller of A1.3.6. They are checked against code/moving_model.py and code/blind_walk.py, the models that
 // made the numbers of those units' pages.
+// The search tree of B4.1.4 is here for an order of the learner's own. It is checked against code/tree_model.py.
 (function (root) {
   'use strict';
   function words(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
@@ -170,6 +171,19 @@
     return out;
   }
 
+  // ---------- B4.1.4: a search tree that grows, question 9 ----------
+  var RACK = [20, 35, 46, 52, 64, 77, 90]; // the seven strips of the tidy rack
+  function treeHeight(row) { // each key goes in as the printed insert puts it in: the links on the longest way down, and -1 for no key
+    var root = null, most = -1;
+    row.forEach(function (key) {
+      var parent = null, here = root, links = 0, node = { key: key, left: null, right: null };
+      while (here) { parent = here; here = key < here.key ? here.left : here.right; links++; }
+      if (!parent) root = node; else if (key < parent.key) parent.left = node; else parent.right = node;
+      most = Math.max(most, links);
+    });
+    return most;
+  }
+
   var SIMS = {
     // for "a row of your own" on the marking pages
     swaps: function (row) { // the swaps that each sort makes on the row
@@ -205,7 +219,14 @@
     }
     return { home: true, says: 'With your table, the player is in lane 5 after two whistles, from every lane' };
   };
+  SIMS.rack = function (row) { // for "an order of your own": the seven strips go into an empty tree in this order
+    var got = row.slice().sort(function (a, b) { return a - b; });
+    if (got.join() !== RACK.join()) return { same: false, height: -1, says: 'These are not the seven strips of the rack: ' + RACK.slice(0, -1).join(', ') + ' and ' + RACK[RACK.length - 1] + ', each of them once' };
+    var h = treeHeight(row);
+    return { same: true, height: h, says: 'In your order the tree gets a height of ' + h };
+  };
   SIMS.walk = { byTable: byTable };
+  SIMS.trees = { height: treeHeight, rack: RACK };
   SIMS.steps = { asTheyCome: asTheyCome, trolley: TROLLEY };
   SIMS.sorts = { bubble: bubble, selection: selection, bubbleStop: bubbleStop, inOrder: inOrder };
   SIMS.count = { countDish: countDish, hasRepeat: hasRepeat, turns: turns, loop: loop };

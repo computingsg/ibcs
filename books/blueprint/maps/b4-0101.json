@@ -1,0 +1,253 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B4.1.1",
+ "door": "B4-0101",
+ "title": "What makes an ADT?",
+ "level": "HL only",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 4,
+ "time": "two lessons and one homework",
+ "before": [
+  "B2.2.3",
+  "B3.1.5",
+  "B3.2.3"
+ ],
+ "goals": [
+  "say what an abstract data type (ADT) is: operations and their rules",
+  "tell the promise of an ADT from an implementation of it",
+  "swap one implementation for another, and test the promise",
+  "specify an ADT for a new job, and say how it helps a program"
+ ],
+ "can": [
+  "say what an ADT is",
+  "tell promise from implementation",
+  "swap classes, and test",
+  "specify a new ADT"
+ ],
+ "shown_as": [
+  "words",
+  "table",
+  "code",
+  "picture",
+  "numbers"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "what a sentence is about",
+   "keeps": "the credit book",
+   "marks": 3,
+   "setting": "a provision shop's credit book (a 555 book): goods taken now and paid for once a month, kept by a program behind three operations"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the implementation: a total, or entries",
+   "keeps": "the calls and the promise",
+   "marks": 4
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one sign in `pay`",
+   "keeps": "the operations and their names",
+   "marks": 5,
+   "bug": true,
+   "setting": "the gecko's copy of the credit book with one sign changed, tried with payments of 3, 7 and 9 dollars"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "one more operation: `history`",
+   "keeps": "the first three operations",
+   "marks": 4,
+   "setting": "a customer who asks to see each purchase and payment, and one more operation for the credit book"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the number of entries: 4 to 400",
+   "keeps": "the promise and both classes",
+   "marks": 4,
+   "setting": "a credit book of 400 entries that is asked what each of fifty customers owes"
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the form: a notice to an ADT",
+   "keeps": "operations, each with a rule",
+   "marks": 4,
+   "setting": "kickboards that swimmers share, in a rack beside the pool, with a notice that is turned into three operations"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the borderline case",
+   "keeps": "the question: an ADT or not",
+   "marks": 4,
+   "setting": "four descriptions that may be an ADT or not: a row of boxes, two bare names, a pair of calls with a rule, a score that is not yet coded"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the setting, the ADT and the wording",
+   "keeps": "nothing: this is the exam",
+   "marks": 9,
+   "setting": "a community club that lends its members the keys of its 30 rooms"
+  }
+ ],
+ "doors": [
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "Liskov and Zilles in 1974: a kind of data described by its operations"
+  },
+  {
+   "door": 8,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "a bedroom's light switch that works with the old bulb and with the LED lamp that took its place"
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a tester who makes the same 1,000 calls on two classes"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "as": "Encapsulation",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.2",
+   "as": "Queries",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "an ADT says how its data is stored",
+   "caught_at": [
+    "Q1",
+    "Q7(a)",
+    "Q8(a)"
+   ]
+  },
+  {
+   "believes": "same operation names, same ADT",
+   "caught_at": [
+    "Q3",
+    "Q7(b)"
+   ]
+  },
+  {
+   "believes": "a new class needs a new program",
+   "caught_at": [
+    "worked example",
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "a compiler checks the rules as well",
+   "caught_at": [
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "a refused payment still changes a book",
+   "caught_at": [
+    "Q2(a)"
+   ]
+  },
+  {
+   "believes": "any class can offer any operation",
+   "caught_at": [
+    "Q4(a)"
+   ]
+  },
+  {
+   "believes": "a new operation breaks old programs",
+   "caught_at": [
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "a search stops at the entries it needs",
+   "caught_at": [
+    "Q5(a)"
+   ]
+  },
+  {
+   "believes": "a promise fixes the speed as well",
+   "caught_at": [
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "an ADT has to be code",
+   "caught_at": [
+    "Q7(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "a provision shop's credit book (a 555 book): goods taken now and paid for once a month, kept by a program behind three operations",
+  "the gecko's copy of the credit book with one sign changed, tried with payments of 3, 7 and 9 dollars",
+  "a customer who asks to see each purchase and payment, and one more operation for the credit book",
+  "a credit book of 400 entries that is asked what each of fifty customers owes",
+  "kickboards that swimmers share, in a rack beside the pool, with a notice that is turned into three operations",
+  "four descriptions that may be an ADT or not: a row of boxes, two bare names, a pair of calls with a rule, a score that is not yet coded",
+  "a community club that lends its members the keys of its 30 rooms",
+  "Liskov and Zilles in 1974: a kind of data described by its operations",
+  "a bedroom's light switch that works with the old bulb and with the LED lamp that took its place",
+  "a tester who makes the same 1,000 calls on two classes",
+  "a notice on the wall of a shop about an abacus"
+ ],
+ "built_on_the_site": "Lesson B4.1.1 on the site defines an ADT by its operations, lists six ADTs with their uses, turns five cards of promises for the queue of requests of an observatory, matches five benefits to situations and sorts five jobs into ADTs. The flat starts from the same definition and adds the rules that the operations keep. It follows one ADT of its own, the credit book of a provision shop, through two implementations and a third that breaks a rule, and goes on to a rack of kickboards and a cabinet of keys. It repeats none of the site's activities: no observatory, no cards, no matching of benefits and no choice among stack, queue, set, map and tree.",
+ "facts": [
+  {
+   "claim": "Customers of traditional provision shops in Singapore could buy goods on credit, generally without interest, and usually paid once a month, when they received their pay.",
+   "source": "National Heritage Board, Traditional Provision Shops (e-book), pages 4 and 5",
+   "seen_at": "2027-01-01",
+   "url": "https://www.roots.gov.sg/-/media/Roots/Images/resources/e-books/nhb_ebook_traditional_provision_shops"
+  },
+  {
+   "claim": "Regular customers of a Chinese provision shop could buy on credit, and the shop wrote it down in a book. The photograph is from Singapore or Malaysia, 1950s to 1970s.",
+   "source": "Roots, National Heritage Board, Chinese provision shop (listing 1007710)",
+   "seen_at": "2027-01-01",
+   "url": "https://www.roots.gov.sg/Collection-Landing/listing/1007710"
+  },
+  {
+   "claim": "A 555 book (in Malay, Buku 555 or Buku Tiga Lima) was a small pocket notebook in which purchases on credit at a neighbourhood shop were noted until the wages came. The article is about Malaysia.",
+   "source": "Joseph Tek Choon Yee, Buku 555: The small book that held our word, The Star, 2 November 2026",
+   "seen_at": "2027-01-01",
+   "url": "https://www.thestar.com.my/business/business-news/2026/11/02/buku-555-the-small-book-that-held-our-word"
+  },
+  {
+   "claim": "A family's purchases on credit at a provision shop in Singapore were noted in a small 555 notebook, and paid at the end of the month.",
+   "source": "Blog To Express, Memories of Provision Shops in Singapore, December 2014 (a personal account)",
+   "seen_at": "2027-01-01",
+   "url": "http://blogtoexpress.blogspot.com/2014/12/memories-of-provision-shops-in-singapore.html"
+  },
+  {
+   "claim": "Barbara Liskov and Stephen Zilles wrote in 1974 that an abstract data type is characterized completely by the operations available on its objects, and that how it is implemented is hidden from its user.",
+   "source": "B. Liskov and S. Zilles, Programming with Abstract Data Types, ACM SIGPLAN Notices, 1974, as quoted by A. Colyer, the morning paper, 20 October 2016",
+   "seen_at": "2027-01-01",
+   "url": "https://blog.acolyer.org/2016/10/20/programming-with-abstract-data-types/"
+  }
+ ]
+}

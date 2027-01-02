@@ -1,0 +1,307 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. Text between backticks is set as code. This plan holds no answers.",
+ "code": "B4.1.2",
+ "door": "B4-0102",
+ "title": "Evaluating linked lists",
+ "level": "HL only",
+ "kind": "design decision",
+ "has_code": true,
+ "pages": 6,
+ "time": "three lessons and one homework",
+ "before": [
+  "B4.1.1",
+  "B2.2.1",
+  "B2.4.2"
+ ],
+ "goals": [
+  "count what a change costs, in a linked list and in an array",
+  "say why it takes steps to find an item in a linked list",
+  "predict how many bytes each of the two needs",
+  "choose one of them for a real job, and defend the choice"
+ ],
+ "can": [
+  "count the cost of a change",
+  "say why finding is slow",
+  "predict the bytes",
+  "choose, and defend it"
+ ],
+ "shown_as": [
+  "boxes and arrows",
+  "code",
+  "table",
+  "numbers",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the event",
+   "keeps": "one queue, kept in way 2",
+   "marks": 4,
+   "setting": "a barber's shop on the day before school reopens, with no queue numbers: numbered chairs where everyone moves up, or seats anywhere where each one remembers who comes next"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the way the queue is kept",
+   "keeps": "the four events",
+   "marks": 4
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "two lines of code",
+   "keeps": "the queue and the newcomer",
+   "marks": 4,
+   "bug": true,
+   "setting": "a man with a stick who joins behind a man in a cap, and a gecko that has been at the two lines"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the place: 2, 5 or 9",
+   "keeps": "ten people, and one leaves",
+   "marks": 4
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "one more memory for the barber",
+   "keeps": "ten people and the counting",
+   "marks": 4,
+   "setting": "a barber who also remembers who is last"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "the way of searching",
+   "keeps": "a linked list in order",
+   "marks": 4,
+   "setting": "a barber's fifteen bookings for tomorrow, in order of time, and a search for the one at 6 p.m."
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the size of an item",
+   "keeps": "1,000 items",
+   "marks": 3
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "the form: from a table to arrows",
+   "keeps": "each one names the next",
+   "marks": 5,
+   "setting": "the table of a memory card, which says for each block of a photo which block comes next"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Compare",
+   "dial": "the job",
+   "keeps": "the speeds in the manuals",
+   "marks": 5,
+   "setting": "four jobs for the lists of Python and Java: a quiz, a board of notices, a search for a name, a watch that keeps 50 heartbeats"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "what matters most",
+   "keeps": "an array or a linked list",
+   "marks": 3,
+   "setting": "900 lines of subtitles for a film made by a class, changed all day and jumped into on the evening of the show"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the setting, the data and the wording",
+   "keeps": "nothing: this is the exam",
+   "marks": 9,
+   "setting": "bicycles that wait for a repair van on an estate, and one that a delivery rider needs for work joins near the front"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 2,
+   "setting": "a program that adds up 4,000 numbers, and a cache that takes in sixteen neighbours at a time"
+  },
+  {
+   "door": 4,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "a girl in the barber's queue who wants to know how many are before her"
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "the Cuban custom of asking who is last, and then walking away from the queue"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.4",
+   "as": "Primary memory",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.1",
+   "as": "Static or dynamic",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a linked list is always faster to insert into",
+   "caught_at": [
+    "Q2",
+    "Q5(a)",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "item 5 can be reached at once",
+   "caught_at": [
+    "Q4",
+    "Q8(b)",
+    "Q9"
+   ]
+  },
+  {
+   "believes": "binary search works as fast on a linked list",
+   "caught_at": [
+    "Q6(c)",
+    "Q9(c)"
+   ]
+  },
+  {
+   "believes": "taking out a node moves the others",
+   "caught_at": [
+    "Q2",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "`next` holds a position",
+   "caught_at": [
+    "Q8(d)"
+   ]
+  },
+  {
+   "believes": "the head is the first value",
+   "caught_at": [
+    "Q11(a)"
+   ]
+  },
+  {
+   "believes": "nodes lie side by side",
+   "caught_at": [
+    "Q8(a)"
+   ]
+  },
+  {
+   "believes": "a linked list needs less memory",
+   "caught_at": [
+    "Q7(a)"
+   ]
+  },
+  {
+   "believes": "an array can never grow",
+   "caught_at": [
+    "letter B2.2.1"
+   ]
+  },
+  {
+   "believes": "the last node points to itself or to the head",
+   "caught_at": [
+    "Q1",
+    "Q11(a)"
+   ]
+  }
+ ],
+ "settings": [
+  "a barber's shop on the day before school reopens, with no queue numbers: numbered chairs where everyone moves up, or seats anywhere where each one remembers who comes next",
+  "a man with a stick who joins behind a man in a cap, and a gecko that has been at the two lines",
+  "a barber who also remembers who is last",
+  "a barber's fifteen bookings for tomorrow, in order of time, and a search for the one at 6 p.m.",
+  "the table of a memory card, which says for each block of a photo which block comes next",
+  "four jobs for the lists of Python and Java: a quiz, a board of notices, a search for a name, a watch that keeps 50 heartbeats",
+  "900 lines of subtitles for a film made by a class, changed all day and jumped into on the evening of the show",
+  "bicycles that wait for a repair van on an estate, and one that a delivery rider needs for work joins near the front",
+  "a program that adds up 4,000 numbers, and a cache that takes in sixteen neighbours at a time",
+  "a girl in the barber's queue who wants to know how many are before her",
+  "the Cuban custom of asking who is last, and then walking away from the queue",
+  "a notice on the door of a barber's shop about falling asleep in the queue"
+ ],
+ "built_on_the_site": "Lesson B4.1.2 on the site links a list of stars to observe, sets the costs of a linked list and an array side by side in a table, and has a lab that shows which pointers change, a choice of situations where a linked list wins, a guess about a new star at the front, and a note on the processes of an operating system. The flat starts from the same costs and lets the learner count them: people who move, people who are asked and memories that change, in a queue at a barber's shop that is kept in two ways. It repeats none of the site's activities: no stars, no lab, no list of situations and no processes. Building the lists waits for flat B4.1.3.",
+ "facts": [
+  {
+   "claim": "In the FAT format, the file allocation table defines a singly linked list of the clusters of a file. The entry of a cluster holds the number of the next cluster or an end mark, a free cluster has the entry 0, and the first data cluster is cluster 2. The directory entry holds the first cluster.",
+   "source": "Microsoft, FAT: General Overview of On-Disk Format, version 1.02, 1999",
+   "seen_at": "2027-01-02",
+   "url": "https://www.cs.miami.edu/home/burt/learning/Csc521.071/docs/FatFormat.pdf",
+   "note": "A copy kept by the University of Miami. The pages say block for cluster."
+  },
+  {
+   "claim": "In the exFAT format, the NoFatChain field of a file can say that its clusters are one contiguous series. The entries of the table for them are then not read.",
+   "source": "Microsoft, exFAT file system specification, sections 4.1 and 6.3.4.2",
+   "seen_at": "2027-01-02",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification"
+  },
+  {
+   "claim": "SDXC cards (more than 32 GB up to 2 TB) and SDUC cards (more than 2 TB) use the exFAT file system.",
+   "source": "SD Association, Capacity (SD/SDHC/SDXC/SDUC)",
+   "seen_at": "2027-01-02",
+   "url": "https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/"
+  },
+  {
+   "claim": "A Python deque appends and pops at either end in about O(1). Its indexed access is O(1) at both ends and O(n) in the middle. pop(0) and insert(0, v) on a list cost O(n) moves.",
+   "source": "Python documentation: collections",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.python.org/3/library/collections.html"
+  },
+  {
+   "claim": "CPython's lists are variable-length arrays, not linked lists. Indexing costs the same whatever the index, and extra space is set aside when the array grows.",
+   "source": "Python documentation: Design and History FAQ",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.python.org/3/faq/design.html"
+  },
+  {
+   "claim": "The data of a deque are stored in a doubly linked list of blocks of fixed length.",
+   "source": "CPython source, Modules/_collectionsmodule.c",
+   "seen_at": "2027-01-02",
+   "url": "https://raw.githubusercontent.com/python/cpython/main/Modules/_collectionsmodule.c"
+  },
+  {
+   "claim": "Java's LinkedList is a doubly linked list. Operations that index into it walk from the beginning or the end, whichever is closer to the index.",
+   "source": "Java SE 21 API: LinkedList",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html"
+  },
+  {
+   "claim": "Java's ArrayList stores its elements in an array that grows by itself. get and set run in constant time and add in amortized constant time. Adding or removing at an index shifts all the elements behind it.",
+   "source": "Java SE 21 API: ArrayList",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"
+  },
+  {
+   "claim": "In Cuba, the last person to arrive at a line asks aloud '¿El último?' to find where it ends, and then whom that person is behind. Once somebody else has arrived, they are free to leave and come back.",
+   "source": "The Washington Post, as printed in The Tico Times, 2 June 2015",
+   "seen_at": "2027-01-02",
+   "url": "https://ticotimes.net/2015/06/02/in-an-online-world-cuba-remains-a-stand-in-line-society"
+  }
+ ]
+}

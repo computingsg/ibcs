@@ -1,0 +1,249 @@
+{
+ "ways": {
+  "nodes": {
+   "N": {
+    "at": [
+     14,
+     8
+    ],
+    "kind": "helper",
+    "name": "a player beside you"
+   },
+   "B": {
+    "at": [
+     14,
+     31
+    ],
+    "kind": "block",
+    "name": "a player in Blk 17",
+    "in": "17"
+   },
+   "T": {
+    "at": [
+     58,
+     19.5
+    ],
+    "kind": "table",
+    "name": "your table"
+   },
+   "E": {
+    "at": [
+     108,
+     8
+    ],
+    "kind": "envelope",
+    "name": "in an envelope"
+   },
+   "P": {
+    "at": [
+     108,
+     31.5
+    ],
+    "kind": "pouch",
+    "name": "in a locked pouch"
+   },
+   "J": {
+    "at": [
+     156,
+     19.5
+    ],
+    "kind": "helper",
+    "name": "a player in Japan"
+   }
+  },
+  "links": [
+   {
+    "a": "T",
+    "b": "N",
+    "mark": "1"
+   },
+   {
+    "a": "T",
+    "b": "B",
+    "mark": "2"
+   },
+   {
+    "a": "T",
+    "b": "E",
+    "mark": "3"
+   },
+   {
+    "a": "E",
+    "b": "J"
+   },
+   {
+    "a": "T",
+    "b": "P",
+    "kind": "tunnel",
+    "mark": "4"
+   },
+   {
+    "a": "P",
+    "b": "J",
+    "kind": "tunnel"
+   }
+  ],
+  "zones": [
+   {
+    "around": [
+     "B",
+     "N",
+     "T"
+    ],
+    "name": "The club: your own helpers",
+    "kind": "own",
+    "side": "bottom"
+   },
+   {
+    "around": [
+     "E",
+     "P"
+    ],
+    "name": "The post: somebody else’s way",
+    "kind": "other",
+    "side": "bottom"
+   }
+  ]
+ },
+ "wish": {
+  "nodes": {
+   "H": {
+    "at": [
+     0,
+     0
+    ],
+    "kind": "ear",
+    "name": "headset"
+   },
+   "F": {
+    "at": [
+     24,
+     0
+    ],
+    "kind": "phone",
+    "name": "phone"
+   },
+   "W": {
+    "at": [
+     48,
+     0
+    ],
+    "kind": "ap",
+    "name": "Wi-Fi"
+   },
+   "C": {
+    "at": [
+     72,
+     0
+    ],
+    "kind": "cloud",
+    "name": "the internet"
+   },
+   "V": {
+    "at": [
+     96,
+     0
+    ],
+    "kind": "ap",
+    "name": "Wi-Fi"
+   },
+   "G": {
+    "at": [
+     120,
+     0
+    ],
+    "kind": "phone",
+    "name": "phone"
+   },
+   "E": {
+    "at": [
+     144,
+     0
+    ],
+    "kind": "ear",
+    "name": "earbuds"
+   }
+  },
+  "links": [
+   {
+    "a": "H",
+    "b": "F",
+    "kind": "radio",
+    "mark": "1"
+   },
+   {
+    "a": "F",
+    "b": "W",
+    "kind": "radio",
+    "mark": "2"
+   },
+   {
+    "a": "W",
+    "b": "C",
+    "mark": "3"
+   },
+   {
+    "a": "C",
+    "b": "V"
+   },
+   {
+    "a": "V",
+    "b": "G",
+    "kind": "radio",
+    "mark": "4"
+   },
+   {
+    "a": "G",
+    "b": "E",
+    "kind": "radio",
+    "mark": "5"
+   }
+  ],
+  "zones": [
+   {
+    "around": [
+     "H",
+     "F",
+     "W"
+    ],
+    "name": "You, in the club’s room",
+    "kind": "other",
+    "pad": 1.2
+   },
+   {
+    "around": [
+     "V",
+     "G",
+     "E"
+    ],
+    "name": "The player, 5,000 km away, in a home in Japan",
+    "kind": "other",
+    "pad": 1.2
+   }
+  ]
+ },
+ "far": 5000,
+ "apart": 300,
+ "people": [
+  "at a desk in the studio, by cable",
+  "in the meeting room, on the studio’s Wi-Fi",
+  "in the café downstairs, 10 m from the server, on the café’s Wi-Fi",
+  "at home, with a laptop that belongs to the studio"
+ ],
+ "evenings": [
+  "No web page opens on any device. The laptop still prints on the printer.",
+  "The hearing aids, paired with the TV, get no sound. The film from the web goes on.",
+  "The laptop finds no printer and no web. A phone on mobile data finds the web.",
+  "Every web page opens, but not the files of a mother’s firm. In her office they open."
+ ],
+ "offers": {
+  "line": 1400,
+  "vpn": 150,
+  "speed": 100,
+  "people": 12
+ },
+ "to": {
+  "number": "17-45",
+  "name": "Third Umbrella"
+ }
+}

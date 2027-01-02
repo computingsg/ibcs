@@ -1,0 +1,6 @@
+book = TotalBook()
+book.buy("tailor", 12)
+book.buy("driver", 5)
+book.pay("tailor", 8)
+book.buy("tailor", 3)
+print(book.owes("tailor"))

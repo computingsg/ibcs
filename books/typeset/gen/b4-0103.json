@@ -1,0 +1,1238 @@
+{
+ "note": "Made by code/make_b4_0103_data.py from the runs of the printed code in line_lists.py. It holds no answers. Sizes and places of the drawings are in mm.",
+ "py": {
+  "node": [
+   "class Node:",
+   "    def __init__(self, data):",
+   "        self.data = data",
+   "        self.next = None",
+   "        self.prev = None"
+  ],
+  "insert_singly": [
+   "def insert_after(self, before, data):",
+   "    node = Node(data)",
+   "    node.next = before.next",
+   "    before.next = node"
+  ],
+  "insert_doubly": [
+   "def insert_after(self, before, data):",
+   "    node = Node(data)",
+   "    after = before.next",
+   "    node.prev = before",
+   "    node.next = after",
+   "    before.next = node",
+   "    if after is None:",
+   "        self.tail = node",
+   "    else:",
+   "        after.prev = node"
+  ],
+  "walk": [
+   "def walk(self):",
+   "    here = self.head",
+   "    while here is not None:",
+   "        print(here.data)",
+   "        here = here.next"
+  ],
+  "walk_back": [
+   "def walk_back(self):",
+   "    here = self.tail",
+   "    while here is not None:",
+   "        print(here.data)",
+   "        here = here.prev"
+  ],
+  "gecko": [
+   "node = Node(data)",
+   "after = before.next",
+   "node.prev = before",
+   "node.next = after",
+   "before.next = node",
+   "if after is None:",
+   "    self.tail = node"
+  ],
+  "find": [
+   "before = None",
+   "here = self.head",
+   "while here is not None:",
+   "    if here.data == data:",
+   "        # (b) take it out",
+   "        return",
+   "    # (a) one line",
+   "    here = here.next"
+  ],
+  "ring_walk": [
+   "print(self.head.data)",
+   "here = self.head.next",
+   "while ______________:",
+   "    print(here.data)",
+   "    here = here.next"
+  ],
+  "add_end": [
+   "def add_end(self, data):",
+   "    node = Node(data)",
+   "    if self.head is None:",
+   "        self.head = node",
+   "        self.tail = node",
+   "    node.next = self.head",
+   "    self.tail.next = node",
+   "    self.tail = node"
+  ],
+  "place_of": [
+   "def place_of(self, data):",
+   "    place = 1",
+   "    here = self.head",
+   "    while here is not None:",
+   "        if here.data == data:",
+   "            return place",
+   "        place = place + 1",
+   "        here = here.next",
+   "    return 0"
+  ],
+  "take_front": [
+   "def take_front(self):",
+   "    first = self.head",
+   "    self.head = first.next",
+   "    if self.head is None:",
+   "        self.tail = None",
+   "    return first.data"
+  ],
+  "shop_add": [
+   "def add_end(self, data):",
+   "    node = Node(data)",
+   "    if self.head is None:",
+   "        self.head = node",
+   "    else:",
+   "        self.tail.next = node",
+   "    self.tail = node"
+  ]
+ },
+ "jv": {
+  "node": [
+   "class Node {",
+   "    String data;",
+   "    Node next;",
+   "    Node prev;",
+   "",
+   "    Node(String data) {",
+   "        this.data = data;",
+   "    }",
+   "}"
+  ],
+  "insert_singly": [
+   "void insertAfter(Node before,",
+   "                 String data) {",
+   "    Node node = new Node(data);",
+   "    node.next = before.next;",
+   "    before.next = node;",
+   "}"
+  ],
+  "insert_doubly": [
+   "void insertAfter(Node before,",
+   "                 String data) {",
+   "    Node node = new Node(data);",
+   "    Node after = before.next;",
+   "    node.prev = before;",
+   "    node.next = after;",
+   "    before.next = node;",
+   "    if (after == null) {",
+   "        tail = node;",
+   "    } else {",
+   "        after.prev = node;",
+   "    }",
+   "}"
+  ],
+  "walk": [
+   "void walk() {",
+   "    Node here = head;",
+   "    while (here != null) {",
+   "        System.out.println(here.data);",
+   "        here = here.next;",
+   "    }",
+   "}"
+  ],
+  "walk_back": [
+   "void walkBack() {",
+   "    Node here = tail;",
+   "    while (here != null) {",
+   "        System.out.println(here.data);",
+   "        here = here.prev;",
+   "    }",
+   "}"
+  ],
+  "gecko": [
+   "Node node = new Node(data);",
+   "Node after = before.next;",
+   "node.prev = before;",
+   "node.next = after;",
+   "before.next = node;",
+   "if (after == null) {",
+   "    tail = node;",
+   "}"
+  ],
+  "find": [
+   "Node before = null;",
+   "Node here = head;",
+   "while (here != null) {",
+   "    if (here.data.equals(data)) {",
+   "        // (b) take it out",
+   "        return;",
+   "    }",
+   "    // (a) one line",
+   "    here = here.next;",
+   "}"
+  ],
+  "ring_walk": [
+   "System.out.println(head.data);",
+   "Node here = head.next;",
+   "while (______________) {",
+   "    System.out.println(here.data);",
+   "    here = here.next;",
+   "}"
+  ],
+  "add_end": [
+   "void addEnd(String data) {",
+   "    Node node = new Node(data);",
+   "    if (head == null) {",
+   "        head = node;",
+   "        tail = node;",
+   "    }",
+   "    node.next = head;",
+   "    tail.next = node;",
+   "    tail = node;",
+   "}"
+  ],
+  "place_of": [
+   "_______ placeOf(String data) {",
+   "    int place = 1;",
+   "    Node here = head;",
+   "    while (______________) {",
+   "        if (______________________) {",
+   "            return place;",
+   "        }",
+   "        place = place + 1;",
+   "        here = here.next;",
+   "    }",
+   "    return 0;",
+   "}"
+  ],
+  "take_front": [
+   "String takeFront() {",
+   "    Node first = head;",
+   "    head = first.next;",
+   "    if (head == null) {",
+   "        tail = null;",
+   "    }",
+   "    return first.data;",
+   "}"
+  ],
+  "shop_add": [
+   "void addEnd(String data) {",
+   "    Node node = new Node(data);",
+   "    if (head == null) {",
+   "        head = node;",
+   "    } else {",
+   "        tail.next = node;",
+   "    }",
+   "    tail = node;",
+   "}"
+  ]
+ },
+ "tags": {
+  "py": {
+   "insert_singly": {
+    "3": 1,
+    "4": 2
+   },
+   "insert_doubly": {
+    "4": 1,
+    "5": 2,
+    "6": 3,
+    "10": 4
+   }
+  },
+  "jv": {
+   "insert_singly": {
+    "4": 1,
+    "5": 2
+   },
+   "insert_doubly": {
+    "5": 1,
+    "6": 2,
+    "7": 3,
+    "11": 4
+   }
+  }
+ },
+ "worked": {
+  "singly": {
+   "size": [
+    131.5,
+    23.1
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "Sembawang",
+     "holds": "Sembawang",
+     "x": 18,
+     "y": 0.5,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Canberra",
+     "holds": "Canberra",
+     "x": 42,
+     "y": 15.6,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Yishun",
+     "holds": "Yishun",
+     "x": 65,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Khatib",
+     "holds": "Khatib",
+     "x": 95,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "end",
+     "holds": "None",
+     "x": 121,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "Sembawang",
+     "ref": "head",
+     "path": [
+      [
+       10.5,
+       4.0
+      ],
+      [
+       17.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Sembawang",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       39.5,
+       4.0
+      ],
+      [
+       64.5,
+       4.0
+      ]
+     ],
+     "old": true
+    },
+    {
+     "from": "Yishun",
+     "to": "Khatib",
+     "ref": "next",
+     "path": [
+      [
+       84.5,
+       4.0
+      ],
+      [
+       94.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Khatib",
+     "to": "end",
+     "ref": "next",
+     "path": [
+      [
+       114.5,
+       4.0
+      ],
+      [
+       120.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Canberra",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       58.5,
+       15.1
+      ],
+      [
+       69.5,
+       8.0
+      ]
+     ],
+     "strong": true,
+     "step": 1
+    },
+    {
+     "from": "Sembawang",
+     "to": "Canberra",
+     "ref": "next",
+     "path": [
+      [
+       34.5,
+       8.0
+      ],
+      [
+       45.5,
+       15.1
+      ]
+     ],
+     "strong": true,
+     "step": 2
+    }
+   ],
+   "changed": 2
+  },
+  "doubly": {
+   "size": [
+    131.5,
+    23.1
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "Sembawang",
+     "holds": "Sembawang",
+     "x": 18,
+     "y": 0.5,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Canberra",
+     "holds": "Canberra",
+     "x": 42,
+     "y": 15.6,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Yishun",
+     "holds": "Yishun",
+     "x": 65,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Khatib",
+     "holds": "Khatib",
+     "x": 95,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "tail",
+     "holds": "tail",
+     "x": 121,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "front of two",
+     "holds": "None",
+     "x": 9,
+     "y": 15.6,
+     "w": 11,
+     "h": 7,
+     "kind": "end"
+    },
+    {
+     "id": "end of two",
+     "holds": "None",
+     "x": 103.5,
+     "y": 15.6,
+     "w": 11,
+     "h": 7,
+     "kind": "end"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "Sembawang",
+     "ref": "head",
+     "path": [
+      [
+       10.5,
+       4.0
+      ],
+      [
+       17.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "tail",
+     "to": "Khatib",
+     "ref": "tail",
+     "path": [
+      [
+       120.5,
+       4.0
+      ],
+      [
+       114.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Sembawang",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       39.5,
+       2.5
+      ],
+      [
+       64.5,
+       2.5
+      ]
+     ],
+     "old": true
+    },
+    {
+     "from": "Sembawang",
+     "to": "front of two",
+     "ref": "prev",
+     "path": [
+      [
+       20,
+       8.0
+      ],
+      [
+       16,
+       15.1
+      ]
+     ]
+    },
+    {
+     "from": "Yishun",
+     "to": "Khatib",
+     "ref": "next",
+     "path": [
+      [
+       84.5,
+       2.5
+      ],
+      [
+       94.5,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "Yishun",
+     "to": "Sembawang",
+     "ref": "prev",
+     "path": [
+      [
+       64.5,
+       5.5
+      ],
+      [
+       39.5,
+       5.5
+      ]
+     ],
+     "old": true
+    },
+    {
+     "from": "Khatib",
+     "to": "end of two",
+     "ref": "next",
+     "path": [
+      [
+       109,
+       8.0
+      ],
+      [
+       109,
+       15.1
+      ]
+     ]
+    },
+    {
+     "from": "Khatib",
+     "to": "Yishun",
+     "ref": "prev",
+     "path": [
+      [
+       94.5,
+       5.5
+      ],
+      [
+       84.5,
+       5.5
+      ]
+     ]
+    },
+    {
+     "from": "Canberra",
+     "to": "Sembawang",
+     "ref": "prev",
+     "path": [
+      [
+       43.6,
+       15.1
+      ],
+      [
+       31.6,
+       8.0
+      ]
+     ],
+     "strong": true,
+     "step": 1
+    },
+    {
+     "from": "Canberra",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       61.4,
+       15.1
+      ],
+      [
+       73.4,
+       8.0
+      ]
+     ],
+     "strong": true,
+     "step": 2
+    },
+    {
+     "from": "Sembawang",
+     "to": "Canberra",
+     "ref": "next",
+     "path": [
+      [
+       37,
+       8.0
+      ],
+      [
+       49,
+       15.1
+      ]
+     ],
+     "strong": true,
+     "step": 3
+    },
+    {
+     "from": "Yishun",
+     "to": "Canberra",
+     "ref": "prev",
+     "path": [
+      [
+       68,
+       8.0
+      ],
+      [
+       56,
+       15.1
+      ]
+     ],
+     "strong": true,
+     "step": 4
+    }
+   ],
+   "changed": 4
+  },
+  "ring": {
+   "size": [
+    131.5,
+    25.8
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "Sembawang",
+     "holds": "Sembawang",
+     "x": 18,
+     "y": 0.5,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Canberra",
+     "holds": "Canberra",
+     "x": 42,
+     "y": 15.6,
+     "w": 21,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Yishun",
+     "holds": "Yishun",
+     "x": 65,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Khatib",
+     "holds": "Khatib",
+     "x": 95,
+     "y": 0.5,
+     "w": 19,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "tail",
+     "holds": "tail",
+     "x": 121,
+     "y": 0.5,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "Sembawang",
+     "ref": "head",
+     "path": [
+      [
+       10.5,
+       4.0
+      ],
+      [
+       17.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "tail",
+     "to": "Khatib",
+     "ref": "tail",
+     "path": [
+      [
+       120.5,
+       4.0
+      ],
+      [
+       114.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Sembawang",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       39.5,
+       4.0
+      ],
+      [
+       64.5,
+       4.0
+      ]
+     ],
+     "old": true
+    },
+    {
+     "from": "Yishun",
+     "to": "Khatib",
+     "ref": "next",
+     "path": [
+      [
+       84.5,
+       4.0
+      ],
+      [
+       94.5,
+       4.0
+      ]
+     ]
+    },
+    {
+     "from": "Khatib",
+     "to": "Sembawang",
+     "ref": "next",
+     "path": [
+      [
+       104.5,
+       8.0
+      ],
+      [
+       104.5,
+       25.200000000000003
+      ],
+      [
+       24,
+       25.200000000000003
+      ],
+      [
+       24,
+       8.0
+      ]
+     ]
+    },
+    {
+     "from": "Canberra",
+     "to": "Yishun",
+     "ref": "next",
+     "path": [
+      [
+       58.5,
+       15.1
+      ],
+      [
+       69.5,
+       8.0
+      ]
+     ],
+     "strong": true,
+     "step": 1
+    },
+    {
+     "from": "Sembawang",
+     "to": "Canberra",
+     "ref": "next",
+     "path": [
+      [
+       34.5,
+       8.0
+      ],
+      [
+       45.5,
+       15.1
+      ]
+     ],
+     "strong": true,
+     "step": 2
+    }
+   ],
+   "changed": 2
+  }
+ },
+ "line": {
+  "stations": [
+   "Sembawang",
+   "Yishun",
+   "Khatib"
+  ],
+  "new": "Canberra"
+ },
+ "q6": {
+  "pic": {
+   "size": [
+    150,
+    26
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 1,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "Marina Bay",
+     "holds": "Marina Bay",
+     "x": 20,
+     "y": 1,
+     "w": 30,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Bishan",
+     "holds": "Bishan",
+     "x": 68,
+     "y": 1,
+     "w": 22,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "HarbourFront",
+     "holds": "HarbourFront",
+     "x": 110,
+     "y": 1,
+     "w": 28,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Prince Edward Road",
+     "holds": "Prince Edward Road",
+     "x": 17,
+     "y": 18,
+     "w": 36,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Cantonment",
+     "holds": "Cantonment",
+     "x": 67,
+     "y": 18,
+     "w": 24,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Keppel",
+     "holds": "Keppel",
+     "x": 113,
+     "y": 18,
+     "w": 22,
+     "h": 7,
+     "kind": "node"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "Marina Bay",
+     "ref": "head"
+    },
+    {
+     "from": "Marina Bay",
+     "to": "Bishan",
+     "ref": "next"
+    },
+    {
+     "from": "Bishan",
+     "to": "HarbourFront",
+     "ref": "next"
+    }
+   ]
+  },
+  "day": "12 July 2026"
+ },
+ "q7": {
+  "tests": [
+   [
+    "here is not None",
+    "here != null"
+   ],
+   [
+    "here is not self.tail",
+    "here != tail"
+   ],
+   [
+    "here is not self.head",
+    "here != head"
+   ]
+  ]
+ },
+ "q9": {
+  "pic": {
+   "size": [
+    156,
+    21.6
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 7.3,
+     "w": 9,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "Kranji",
+     "holds": "Kranji",
+     "x": 15,
+     "y": 7.3,
+     "w": 20,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Marsiling",
+     "holds": "Marsiling",
+     "x": 42,
+     "y": 7.3,
+     "w": 20,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Woodlands",
+     "holds": "Woodlands",
+     "x": 69,
+     "y": 7.3,
+     "w": 20,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Admiralty",
+     "holds": "Admiralty",
+     "x": 96,
+     "y": 7.3,
+     "w": 20,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "Sembawang",
+     "holds": "Sembawang",
+     "x": 123,
+     "y": 7.3,
+     "w": 20,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "tail",
+     "holds": "tail",
+     "x": 147,
+     "y": 7.3,
+     "w": 9,
+     "h": 7,
+     "kind": "start"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "Kranji",
+     "ref": "head"
+    },
+    {
+     "from": "tail",
+     "to": "Sembawang",
+     "ref": "tail"
+    }
+   ]
+  },
+  "walks": {
+   "next": [
+    "Kranji",
+    "Marsiling",
+    "Admiralty",
+    "Sembawang"
+   ],
+   "prev": [
+    "Sembawang",
+    "Admiralty",
+    "Woodlands",
+    "Marsiling",
+    "Kranji"
+   ]
+  }
+ },
+ "q14": {
+  "pic": {
+   "size": [
+    140,
+    24
+   ],
+   "boxes": [
+    {
+     "id": "head",
+     "holds": "head",
+     "x": 0,
+     "y": 1,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "11",
+     "holds": "11",
+     "x": 20,
+     "y": 1,
+     "w": 16,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "14",
+     "holds": "14",
+     "x": 52,
+     "y": 1,
+     "w": 16,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "17",
+     "holds": "17",
+     "x": 100,
+     "y": 1,
+     "w": 16,
+     "h": 7,
+     "kind": "node"
+    },
+    {
+     "id": "tail",
+     "holds": "tail",
+     "x": 130,
+     "y": 1,
+     "w": 10,
+     "h": 7,
+     "kind": "start"
+    },
+    {
+     "id": "90",
+     "holds": "90",
+     "x": 76,
+     "y": 16.5,
+     "w": 16,
+     "h": 7,
+     "kind": "node"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "head",
+     "to": "11",
+     "ref": "head"
+    },
+    {
+     "from": "tail",
+     "to": "17",
+     "ref": "tail"
+    },
+    {
+     "from": "11",
+     "to": "14",
+     "ref": "next",
+     "path": [
+      [
+       36.5,
+       3
+      ],
+      [
+       51.5,
+       3
+      ]
+     ]
+    },
+    {
+     "from": "14",
+     "to": "17",
+     "ref": "next",
+     "path": [
+      [
+       68.5,
+       3
+      ],
+      [
+       99.5,
+       3
+      ]
+     ]
+    },
+    {
+     "from": "14",
+     "to": "11",
+     "ref": "prev",
+     "path": [
+      [
+       51.5,
+       6
+      ],
+      [
+       36.5,
+       6
+      ]
+     ]
+    },
+    {
+     "from": "17",
+     "to": "14",
+     "ref": "prev",
+     "path": [
+      [
+       99.5,
+       6
+      ],
+      [
+       68.5,
+       6
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "d5": {
+  "nodes": 1000000,
+  "bytes": 8
+ }
+}
