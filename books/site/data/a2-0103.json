@@ -1,0 +1,3317 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.1.3",
+ "door": "A2-0103",
+ "block": "A2",
+ "floor": 1,
+ "flat": 3,
+ "title": "Network devices and what they do",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  12,
+  17
+ ],
+ "goals": [
+  "tell seven network devices apart by what they read, decide and pass on",
+  "follow a message inside one network, and from one network to another",
+  "count the copies that a switch and a hub send out",
+  "find the device that is at fault, and choose the devices for a place"
+ ],
+ "can": [
+  "tell seven devices apart",
+  "follow a message",
+  "count the copies",
+  "find the faulty device"
+ ],
+ "marks": {
+  "stairs": 56,
+  "doors": 7,
+  "letters": 3,
+  "flat": 66
+ },
+ "next": "A2.1.4",
+ "agak": [
+  {
+   "say": "Helpers who have to read the note itself",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 0,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Two of them read the badge, and the table reads the number."
+  },
+  {
+   "say": "The part of 17-45 that the table needs",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "17",
+        "45",
+        "all of it"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The table only has to find Blk 17. The helper there goes by the badge."
+  },
+  {
+   "say": "New badges on the way",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 1,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "V2 comes off at the table, and K7 goes on."
+  }
+ ],
+ "turn": [
+  {
+   "say": "From 16-34 to 13-19",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "the badge when it leaves",
+       "a": [
+        "v2"
+       ],
+       "d": "V2",
+       "t": [
+        {
+         "v": "e5",
+         "say": "When it leaves: does 13-19 stand in the same block as 16-34?"
+        },
+        {
+         "v": "s4",
+         "say": "When it leaves: that is the writer. Who gets the note next?"
+        }
+       ]
+      },
+      {
+       "k": "text",
+       "l": "the badge when it arrives",
+       "a": [
+        "e5"
+       ],
+       "d": "E5",
+       "t": [
+        {
+         "v": "v2",
+         "say": "When it arrives: what happens to the badge at the table?"
+        },
+        {
+         "v": "s4",
+         "say": "When it arrives: that is the writer. Who gets the note?"
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "carried by, in order. Type 11 to 18 for a block’s helper, or table",
+       "a": [
+        "16",
+        "table",
+        "13"
+       ],
+       "or": [
+        [
+         "blk",
+         "16",
+         "the",
+         "table",
+         "blk",
+         "13"
+        ],
+        [
+         "blk",
+         "16",
+         "table",
+         "blk",
+         "13"
+        ]
+       ],
+       "d": "16, table, 13",
+       "t": [
+        {
+         "v": [
+          "13",
+          "table",
+          "16"
+         ],
+         "say": "Carried by: in which block does the note start?"
+        },
+        {
+         "v": [
+          "16",
+          "13"
+         ],
+         "say": "Carried by: who knows the way from one block to the other?"
+        },
+        {
+         "v": [
+          "16",
+          "table"
+         ],
+         "say": "Carried by: who hands the note over in Blk 13?"
+        },
+        {
+         "v": [
+          "table",
+          "13"
+         ],
+         "say": "Carried by: who takes the note first, in the writer’s own block?"
+        },
+        {
+         "v": [
+          "table"
+         ],
+         "say": "Carried by: each block has a helper of its own."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "The same way as the note to 17-45, with other blocks."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two notes of 12-21",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "note A leaves with badge",
+         "a": [
+          "r3"
+         ],
+         "d": "R3",
+         "t": [
+          {
+           "v": "v2",
+           "say": "Note A, when it leaves: in which block is 12-55?"
+          },
+          {
+           "v": "t7",
+           "say": "Note A, when it leaves: that is the writer. Who gets it next?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "note B leaves with badge",
+         "a": [
+          "v2"
+         ],
+         "d": "V2",
+         "t": [
+          {
+           "v": "j8",
+           "say": "Note B, when it leaves: in which block is 15-23?"
+          },
+          {
+           "v": "t7",
+           "say": "Note B, when it leaves: that is the writer. Who gets it next?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "note A is carried by. Type 11 to 18 for a block’s helper, or table",
+         "a": [
+          "12"
+         ],
+         "or": [
+          [
+           "blk",
+           "12"
+          ]
+         ],
+         "d": "12",
+         "t": [
+          {
+           "v": [
+            "12",
+            "table",
+            "12"
+           ],
+           "say": "Note A: does it have to leave the block?"
+          },
+          {
+           "v": [
+            "12",
+            "table"
+           ],
+           "say": "Note A: does it have to leave the block?"
+          },
+          {
+           "v": [
+            "table"
+           ],
+           "say": "Note A: does it have to leave the block?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "note B is carried by, in order",
+         "a": [
+          "12",
+          "table",
+          "15"
+         ],
+         "or": [
+          [
+           "blk",
+           "12",
+           "the",
+           "table",
+           "blk",
+           "15"
+          ],
+          [
+           "blk",
+           "12",
+           "table",
+           "blk",
+           "15"
+          ]
+         ],
+         "d": "12, table, 15",
+         "t": [
+          {
+           "v": [
+            "12",
+            "15"
+           ],
+           "say": "Note B: who knows the way from one block to the other?"
+          },
+          {
+           "v": [
+            "12",
+            "table"
+           ],
+           "say": "Note B: who hands it over in Blk 15?"
+          },
+          {
+           "v": [
+            "table",
+            "15"
+           ],
+           "say": "Note B: who takes it first, in the writer’s own block?"
+          },
+          {
+           "v": [
+            "15",
+            "table",
+            "12"
+           ],
+           "say": "Note B: in which block does it start?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "note A arrives with badge",
+         "a": [
+          "r3"
+         ],
+         "d": "R3",
+         "t": [
+          {
+           "v": "v2",
+           "say": "Note A, when it arrives: does it ever come to the table?"
+          },
+          {
+           "v": "t7",
+           "say": "Note A, when it arrives: that is the writer."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "note B arrives with badge",
+         "a": [
+          "j8"
+         ],
+         "d": "J8",
+         "t": [
+          {
+           "v": "v2",
+           "say": "Note B, when it arrives: what happens to the badge at the table?"
+          },
+          {
+           "v": "t7",
+           "say": "Note B, when it arrives: that is the writer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "note",
+        "leaves with",
+        "carried by",
+        "arrives with"
+       ],
+       "rows": [
+        [
+         "A",
+         "R3",
+         "the helper of Blk 12",
+         "R3"
+        ],
+        [
+         "B",
+         "V2",
+         "the helper of Blk 12, the table, the helper of Blk 15",
+         "J8"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for each column of the table."
+    },
+    {
+     "say": "Why you never see note A",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "12-55 is in the same block. So the note leaves with badge R3, and Blk 12’s helper hands it over without the table."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the address",
+   "keeps": "the writer and the two labels"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The new helper of Blk 12",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "note 2: copies",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Note 2: is M2 on the list by now?"
+          },
+          {
+           "v": 5,
+           "say": "Note 2: does a copy go back to the one who wrote it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "note 3: copies",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "Note 3: has R3 written a note yet?"
+          },
+          {
+           "v": 5,
+           "say": "Note 3: does a copy go back to the one who wrote it?"
+          },
+          {
+           "v": 3,
+           "say": "Note 3: the path to the table is a way out as well."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "note 4: copies",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Note 4: is M2 on the list by now?"
+          },
+          {
+           "v": 5,
+           "say": "Note 4: does a copy go back to the one who wrote it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "note 5: copies",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Note 5: has T7 written a note before?"
+          },
+          {
+           "v": 5,
+           "say": "Note 5: has T7 written a note before?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "note 6: copies",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "Note 6: is V2 on the list by now?"
+          },
+          {
+           "v": 5,
+           "say": "Note 6: is V2 on the list by now?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "new on the list, for notes 2 to 6",
+         "a": [
+          "B9",
+          "T7",
+          "R3",
+          "V2",
+          "none"
+         ],
+         "t": [
+          {
+           "v": [
+            "M2",
+            "R3",
+            "M2",
+            "T7",
+            "V2"
+           ],
+           "say": "Which badge does the first rule write down: that of the sender, or that of the receiver?"
+          },
+          {
+           "v": [
+            "B9",
+            "T7",
+            "R3",
+            "V2",
+            "M2"
+           ],
+           "say": "Look at note 6 again. Is M2 new by then?"
+          },
+          {
+           "v": [
+            "B9",
+            "T7",
+            "R3",
+            "V2"
+           ],
+           "say": "Type one word for each note, and none where nothing is new."
+          },
+          {
+           "v": [
+            "B9",
+            "T7",
+            "R3",
+            "none",
+            "none"
+           ],
+           "say": "Look at note 5 again. Is the table on the list before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "note",
+        "from",
+        "to",
+        "copies",
+        "new on the list"
+       ],
+       "rows": [
+        [
+         "1",
+         "M2",
+         "B9",
+         "4",
+         "M2"
+        ],
+        [
+         "2",
+         "B9",
+         "M2",
+         "1",
+         "B9"
+        ],
+        [
+         "3",
+         "T7",
+         "R3",
+         "4",
+         "T7"
+        ],
+        [
+         "4",
+         "R3",
+         "M2",
+         "1",
+         "R3"
+        ],
+        [
+         "5",
+         "V2",
+         "T7",
+         "1",
+         "V2"
+        ],
+        [
+         "6",
+         "M2",
+         "V2",
+         "1",
+         "none"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the copies of notes 2 to 4, one for the copies of notes 5 and 6, and one for the list."
+    },
+    {
+     "say": "The complete list",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "complete after note",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "There are five ways out. Has the table written by then?"
+          },
+          {
+           "v": 6,
+           "say": "What is new on the list after note 6?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the helper",
+   "keeps": "one block and its five ways out"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The same six notes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a hub makes",
+         "a": 24,
+         "u": "copies",
+         "t": [
+          {
+           "v": 30,
+           "say": "The hub: does a copy go back to the one who wrote it?"
+          },
+          {
+           "v": 4,
+           "say": "The hub: that is one note. How many are there?"
+          },
+          {
+           "v": 12,
+           "say": "The hub: does it learn from the notes, as the new helper does?"
+          },
+          {
+           "v": 6,
+           "say": "The hub: to how many ways does it copy one note?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a helper with a complete list makes",
+         "a": 6,
+         "u": "copies",
+         "t": [
+          {
+           "v": 12,
+           "say": "The helper: that is the new one of question 2. What changes if the list is complete from the start?"
+          },
+          {
+           "v": 24,
+           "say": "The helper: is a copy for everybody still needed?"
+          },
+          {
+           "v": 1,
+           "say": "The helper: that is one note. How many are there?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The hub makes 6 × 4 copies. The new helper of question 2 made 12, as it first had to learn the badges."
+    },
+    {
+     "say": "A film for one of 24 laptops",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a hub sends out",
+         "a": 2300,
+         "u": "MB",
+         "t": [
+          {
+           "v": 2400,
+           "say": "The hub: does the laptop that sends the film get a copy too?"
+          },
+          {
+           "v": 100,
+           "say": "The hub: how many laptops get a copy?"
+          },
+          {
+           "v": 23,
+           "say": "The hub: that is how many get a copy. How big is each one?"
+          },
+          {
+           "v": 24,
+           "say": "The hub: how big is each copy?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a switch sends out",
+         "a": 100,
+         "u": "MB",
+         "t": [
+          {
+           "v": 2300,
+           "say": "The switch: it knows them all. Who gets the film?"
+          },
+          {
+           "v": 2400,
+           "say": "The switch: it knows them all. Who gets the film?"
+          },
+          {
+           "v": 200,
+           "say": "The switch: count only what leaves the box."
+          },
+          {
+           "v": 1,
+           "say": "The switch: how big is the one copy?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "23 × 100 MB, against 1 × 100 MB."
+    },
+    {
+     "say": "A report about a pupil",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every laptop on the hub gets a copy, so other people can read the report about the pupil."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the box",
+   "keeps": "the same six notes"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Your friend reads the badge",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the four badges",
+         "a": [
+          "V2",
+          "V2",
+          "V2",
+          "V2"
+         ],
+         "or": [
+          [
+           "V2"
+          ]
+         ],
+         "d": "V2 on all four",
+         "t": [
+          {
+           "v": [
+            "K7",
+            "J8",
+            "D4",
+            "R3"
+           ],
+           "say": "When does a note get the badge of the player who gets it in the end?"
+          },
+          {
+           "v": [
+            "M2",
+            "B9",
+            "T9",
+            "D7"
+           ],
+           "say": "Those are the writers. Who gets each note next?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Nothing. Every note that comes to the table has the badge of the table, wherever it has to go."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Blk 12’s helper reads the number",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this one gets stuck",
+         "o": [
+          "12-30",
+          "12-55",
+          "17-45"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is letterbox 30 on a list of Blk 12?"
+          },
+          {
+           "v": 1,
+           "say": "Is letterbox 55 on a list of Blk 12?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What is missing.** The list has no line for the other blocks. It should say: any other number goes to the table."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the label",
+   "keeps": "the helpers and the notes",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "What is still as it was",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the badge says who gets the note next",
+         "o": [
+          "as it was",
+          "not any more"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The badge: what does the helper at the window call out first?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "only the player with this badge gets to hear the note",
+         "o": [
+          "as it was",
+          "not any more"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Hearing: who else sits on the grass?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a note for another block goes to the table",
+         "o": [
+          "as it was",
+          "not any more"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Another block: does the helper at the window know the way to it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two sentences, and one for the third.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Which notes J8 writes down",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It writes down a note only if the helper calls its own badge, J8."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two calls at once",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The helper cannot understand either of them. They should wait until it is quiet, and then call one after the other.",
+       "why": "In a network, devices on the same radio channel also take turns."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "the way",
+   "keeps": "the two labels and the table"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Six lines, in the order of the page",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 1: which label does this helper read, and how many copies go out?"
+          },
+          {
+           "v": 2,
+           "say": "Line 1: which label does this helper read, and how many copies go out?"
+          },
+          {
+           "v": 3,
+           "say": "Line 1: which label does this helper read, and how many copies go out?"
+          },
+          {
+           "v": 4,
+           "say": "Line 1: which label does this helper read, and how many copies go out?"
+          },
+          {
+           "v": 5,
+           "say": "Line 1: which label does this helper read, and how many copies go out?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 1, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 1: find this helper in the table of the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Line 1: find this helper in the table of the worked example."
+          },
+          {
+           "v": 2,
+           "say": "Line 1: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 1: find this helper in the table of the worked example."
+          },
+          {
+           "v": 4,
+           "say": "Line 1: find this helper in the table of the worked example."
+          },
+          {
+           "v": 6,
+           "say": "Line 1: find this helper in the table of the worked example."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: what has changed here, the label or the form?"
+          },
+          {
+           "v": 1,
+           "say": "Line 2: what has changed here, the label or the form?"
+          },
+          {
+           "v": 2,
+           "say": "Line 2: what has changed here, the label or the form?"
+          },
+          {
+           "v": 3,
+           "say": "Line 2: what has changed here, the label or the form?"
+          },
+          {
+           "v": 5,
+           "say": "Line 2: what has changed here, the label or the form?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 2, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: find this helper in the table of the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Line 2: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 2: find this helper in the table of the worked example."
+          },
+          {
+           "v": 4,
+           "say": "Line 2: find this helper in the table of the worked example."
+          },
+          {
+           "v": 5,
+           "say": "Line 2: find this helper in the table of the worked example."
+          },
+          {
+           "v": 6,
+           "say": "Line 2: find this helper in the table of the worked example."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 3, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3: which of the two labels is read here, and which one is changed?"
+          },
+          {
+           "v": 1,
+           "say": "Line 3: which of the two labels is read here, and which one is changed?"
+          },
+          {
+           "v": 2,
+           "say": "Line 3: which of the two labels is read here, and which one is changed?"
+          },
+          {
+           "v": 3,
+           "say": "Line 3: which of the two labels is read here, and which one is changed?"
+          },
+          {
+           "v": 4,
+           "say": "Line 3: which of the two labels is read here, and which one is changed?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 3, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3: find this helper in the table of the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Line 3: find this helper in the table of the worked example."
+          },
+          {
+           "v": 2,
+           "say": "Line 3: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 3: find this helper in the table of the worked example."
+          },
+          {
+           "v": 5,
+           "say": "Line 3: find this helper in the table of the worked example."
+          },
+          {
+           "v": 6,
+           "say": "Line 3: find this helper in the table of the worked example."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 4, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 4: from which side did the note come, and what was decided?"
+          },
+          {
+           "v": 2,
+           "say": "Line 4: from which side did the note come, and what was decided?"
+          },
+          {
+           "v": 3,
+           "say": "Line 4: from which side did the note come, and what was decided?"
+          },
+          {
+           "v": 4,
+           "say": "Line 4: from which side did the note come, and what was decided?"
+          },
+          {
+           "v": 5,
+           "say": "Line 4: from which side did the note come, and what was decided?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 4, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 4: find this helper in the table of the worked example."
+          },
+          {
+           "v": 2,
+           "say": "Line 4: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 4: find this helper in the table of the worked example."
+          },
+          {
+           "v": 4,
+           "say": "Line 4: find this helper in the table of the worked example."
+          },
+          {
+           "v": 5,
+           "say": "Line 4: find this helper in the table of the worked example."
+          },
+          {
+           "v": 6,
+           "say": "Line 4: find this helper in the table of the worked example."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 5, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 5: what was written again here, and for whom?"
+          },
+          {
+           "v": 1,
+           "say": "Line 5: what was written again here, and for whom?"
+          },
+          {
+           "v": 3,
+           "say": "Line 5: what was written again here, and for whom?"
+          },
+          {
+           "v": 4,
+           "say": "Line 5: what was written again here, and for whom?"
+          },
+          {
+           "v": 5,
+           "say": "Line 5: what was written again here, and for whom?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 5, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Line 5: find this helper in the table of the worked example."
+          },
+          {
+           "v": 2,
+           "say": "Line 5: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 5: find this helper in the table of the worked example."
+          },
+          {
+           "v": 4,
+           "say": "Line 5: find this helper in the table of the worked example."
+          },
+          {
+           "v": 5,
+           "say": "Line 5: find this helper in the table of the worked example."
+          },
+          {
+           "v": 6,
+           "say": "Line 5: find this helper in the table of the worked example."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 6, in the club",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 6: how did the note get to the player?"
+          },
+          {
+           "v": 1,
+           "say": "Line 6: how did the note get to the player?"
+          },
+          {
+           "v": 2,
+           "say": "Line 6: how did the note get to the player?"
+          },
+          {
+           "v": 4,
+           "say": "Line 6: how did the note get to the player?"
+          },
+          {
+           "v": 5,
+           "say": "Line 6: how did the note get to the player?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 6, in a network",
+         "o": [
+          "gateway",
+          "hardware firewall",
+          "modem",
+          "network interface card",
+          "router",
+          "switch",
+          "wireless access point"
+         ],
+         "a": [
+          6
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 6: find this helper in the table of the worked example."
+          },
+          {
+           "v": 1,
+           "say": "Line 6: find this helper in the table of the worked example."
+          },
+          {
+           "v": 2,
+           "say": "Line 6: find this helper in the table of the worked example."
+          },
+          {
+           "v": 3,
+           "say": "Line 6: find this helper in the table of the worked example."
+          },
+          {
+           "v": 4,
+           "say": "Line 6: find this helper in the table of the worked example."
+          },
+          {
+           "v": 5,
+           "say": "Line 6: find this helper in the table of the worked example."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "line",
+        "in the club",
+        "in a network"
+       ],
+       "rows": [
+        [
+         "“Badge B9? Letterbox 30. One copy, done.”",
+         "the block helper",
+         "switch"
+        ],
+        [
+         "“In: a card with a crease. Out: beeps.”",
+         "the scanner",
+         "modem"
+        ],
+        [
+         "“For 16-13? Blk 16. New badge on, and off.”",
+         "the table",
+         "router"
+        ],
+        [
+         "“From outside, and nobody asked for it. Back.”",
+         "the guard",
+         "hardware firewall"
+        ],
+        [
+         "“They put the letterbox first. I wrote it again.”",
+         "the interpreter",
+         "gateway"
+        ],
+        [
+         "“Called it out twice. A cyclist rang a bell.”",
+         "the open window",
+         "wireless access point"
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for two lines, each with its helper and its device."
+    },
+    {
+     "say": "Another form, and no need to understand",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it is",
+         "o": [
+          "the block helper",
+          "the guard",
+          "the interpreter",
+          "the open window",
+          "the scanner",
+          "the table"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Can this helper write a note again without understanding it?"
+          },
+          {
+           "v": 5,
+           "say": "Does this helper change the note, or only a label?"
+          },
+          {
+           "v": 0,
+           "say": "Does this helper change the form of a note at all?"
+          },
+          {
+           "v": 1,
+           "say": "Does this helper change the form of a note at all?"
+          },
+          {
+           "v": 3,
+           "say": "Does this helper change the form of a note at all?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "In a network it is the modem. It changes the signals, whatever they mean."
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "six helpers, one job each"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 14,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Four notes from outside",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the answer for 12-08: in or back",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The answer for 12-08: who wrote first?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the answer for 12-08: by rule",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "The answer for 12-08: is it for the table?"
+          },
+          {
+           "v": 3,
+           "say": "The answer for 12-08: the first rule that fits counts. Who wrote first?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the letter for 17-45: in or back",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The letter for 17-45: did anybody here write to this stranger?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the letter for 17-45: by rule",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The letter for 17-45: did anybody here write to this stranger?"
+          },
+          {
+           "v": 2,
+           "say": "The letter for 17-45: is 17-45 the table?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the card for 14-00: in or back",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The card for 14-00: for whom is it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the card for 14-00: by rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "The card for 14-00: is it an answer?"
+          },
+          {
+           "v": 3,
+           "say": "The card for 14-00: the first rule that fits counts. For whom is it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the question for 14-11: in or back",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The question for 14-11: which rule lets in a question for 14-11?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the question for 14-11: by rule",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "The question for 14-11: did anybody here write to the newspaper?"
+          },
+          {
+           "v": 2,
+           "say": "The question for 14-11: is 14-11 the table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "a note",
+        "for",
+        "in or back?",
+        "by rule"
+       ],
+       "rows": [
+        [
+         "an answer to a note of yesterday",
+         "12-08",
+         "in",
+         "1"
+        ],
+        [
+         "a first letter from a stranger",
+         "17-45",
+         "back",
+         "3"
+        ],
+        [
+         "a first card from another club",
+         "14-00",
+         "in",
+         "2"
+        ],
+        [
+         "a question from a newspaper",
+         "14-11",
+         "back",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the first two notes, and one for the last two."
+    },
+    {
+     "say": "A rule for the organizer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The rule.** It is for 14-11: in.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it has to stand",
+         "o": [
+          "before rule 3",
+          "after rule 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which notes are left when rule 3 has decided?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A nasty note",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The guard looks at where a note comes from and whom it is for. It does not read what the note says."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the guard",
+   "keeps": "three rules, the first that fits"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Each stop reads only what its job needs",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the club only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a switch read the IP address?"
+          },
+          {
+           "v": 1,
+           "say": "Does the helper of Blk 12 read the number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Asking what was meant",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the club only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Can a switch ask a person anything?"
+          },
+          {
+           "v": 2,
+           "say": "Can a switch ask a person anything?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A device that cannot use a label throws the data away.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A million messages in one second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the club only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many notes can a person hand on in one second?"
+          },
+          {
+           "v": 2,
+           "say": "How many notes can a person hand on in one second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The sentence in the words of a network",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The switch finds the MAC address of the router in its table."
+      },
+      {
+       "pt": "It sends the data out to the router, and to no other device."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "stops, labels and lists"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Six jobs, six letters",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "laptop to printer",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Laptop to printer: does the page come from outside?"
+          },
+          {
+           "v": 1,
+           "say": "Laptop to printer: does the page leave this network?"
+          },
+          {
+           "v": 3,
+           "say": "Laptop to printer: is one of the two joined by radio?"
+          },
+          {
+           "v": 4,
+           "say": "Laptop to printer: follow the two cables. Where do they meet?"
+          },
+          {
+           "v": 5,
+           "say": "Laptop to printer: follow the two cables. Where do they meet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the tablet joins",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The tablet: which line in the picture stands for radio?"
+          },
+          {
+           "v": 1,
+           "say": "The tablet: which line in the picture stands for radio?"
+          },
+          {
+           "v": 2,
+           "say": "The tablet: which line in the picture stands for radio?"
+          },
+          {
+           "v": 4,
+           "say": "The tablet: which line in the picture stands for radio?"
+          },
+          {
+           "v": 5,
+           "say": "The tablet: which line in the picture stands for radio?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "light",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Light: where does the light end in the picture?"
+          },
+          {
+           "v": 1,
+           "say": "Light: where does the light end in the picture?"
+          },
+          {
+           "v": 2,
+           "say": "Light: where does the light end in the picture?"
+          },
+          {
+           "v": 3,
+           "say": "Light: where does the light end in the picture?"
+          },
+          {
+           "v": 5,
+           "say": "Light: where does the light end in the picture?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a stranger",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The stranger: this part chooses ways. Which one checks by rules?"
+          },
+          {
+           "v": 2,
+           "say": "The stranger: which part has a list of rules?"
+          },
+          {
+           "v": 3,
+           "say": "The stranger: which part has a list of rules?"
+          },
+          {
+           "v": 4,
+           "say": "The stranger: this part reads nothing. Which one checks by rules?"
+          },
+          {
+           "v": 5,
+           "say": "The stranger: which part has a list of rules?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a question to a website",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The website: which part joins this network to others?"
+          },
+          {
+           "v": 2,
+           "say": "The website: is it in this network?"
+          },
+          {
+           "v": 3,
+           "say": "The website: which part joins this network to others?"
+          },
+          {
+           "v": 4,
+           "say": "The website: does this part read where something has to go?"
+          },
+          {
+           "v": 5,
+           "say": "The website: which part joins this network to others?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the MAC address",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+         ],
+         "a": [
+          5
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The MAC address: whose address is it, and in which device does that card sit?"
+          },
+          {
+           "v": 1,
+           "say": "The MAC address: whose address is it, and in which device does that card sit?"
+          },
+          {
+           "v": 2,
+           "say": "The MAC address: whose address is it, and in which device does that card sit?"
+          },
+          {
+           "v": 3,
+           "say": "The MAC address: whose address is it, and in which device does that card sit?"
+          },
+          {
+           "v": 4,
+           "say": "The MAC address: whose address is it, and in which device does that card sit?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what happens",
+        "letter",
+        "the device"
+       ],
+       "rows": [
+        [
+         "a page goes from laptop to printer",
+         "R",
+         "switch"
+        ],
+        [
+         "the tablet joins without a cable",
+         "S",
+         "wireless access point"
+        ],
+        [
+         "light becomes electrical signals",
+         "T",
+         "fibre box, which does the job of a modem"
+        ],
+        [
+         "a stranger from outside is sent back",
+         "P",
+         "hardware firewall"
+        ],
+        [
+         "a question finds the way to a website",
+         "Q",
+         "router"
+        ],
+        [
+         "the laptop’s data get a MAC address",
+         "U",
+         "network interface card of the laptop"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for two jobs, in the order of the page.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "One box, or four",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The provider: one box is cheaper, and a home needs only one plug and has one thing to set up."
+      },
+      {
+       "pt": "The school: each part stands where it is needed and can be replaced or added to, such as an access point for each corridor. One fault does not stop everything."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "the box",
+   "keeps": "the seven jobs"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 15,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "How far 24 bits go",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards for one first half",
+         "a": 16777216,
+         "t": [
+          {
+           "v": 48,
+           "say": "Each bit doubles the number of cards. How often do you double?"
+          },
+          {
+           "v": 576,
+           "say": "Each bit doubles the number of cards. How often do you double?"
+          },
+          {
+           "v": 24,
+           "say": "Each bit doubles the number of cards. How often do you double?"
+          },
+          {
+           "v": 281474976710656,
+           "say": "That is for all 48 bits. How many are left for the cards?"
+          },
+          {
+           "v": 16777215,
+           "say": "Is a second half of 24 zeros a number as well?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "first halves for 40 million phones",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "How many cards do two first halves give?"
+          },
+          {
+           "v": 1,
+           "say": "How many cards does one first half give?"
+          },
+          {
+           "v": 2.4,
+           "say": "Can a firm have a part of one?"
+          },
+          {
+           "v": 2.38,
+           "say": "Can a firm have a part of one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "2 to the power of 24 is 16,777,216. Two first halves give 33,554,432 cards, which is less than 40 million."
+    },
+    {
+     "say": "The old printer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who made its card",
+         "o": [
+          "it can tell",
+          "it cannot tell"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The maker: what do the first 24 bits stand for?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in which town it stands",
+         "o": [
+          "it can tell",
+          "it cannot tell"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The town: does the address change when somebody moves the printer?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "whose it is",
+         "o": [
+          "it can tell",
+          "it cannot tell"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The owner: who gave the card its address, and when?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Made up, or from a maker",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "00-00-5E-00-53-1A",
+         "o": [
+          "made up",
+          "from a maker"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "00-00-5E-00-53-1A: what is its second digit?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "7A-31-C4-0E-92-5B",
+         "o": [
+          "made up",
+          "from a maker"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "7A-31-C4-0E-92-5B: what is its second digit?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "52-E8-10-6F-A3-04",
+         "o": [
+          "made up",
+          "from a maker"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "52-E8-10-6F-A3-04: what is its second digit?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "00-00-5E-00-53-7C",
+         "o": [
+          "made up",
+          "from a maker"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "00-00-5E-00-53-7C: what is its second digit?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Two malls and a list of phones",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They could find out that the same phone, and so the same person, had been in both malls. Now the phone shows each network another address, so the two lists do not match."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "the label",
+   "keeps": "one badge for each card"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 16,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The four devices",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "i",
+         "a": [
+          "modem",
+          "amodem",
+          "themodem"
+         ],
+         "d": "modem",
+         "t": [
+          {
+           "v": "router",
+           "say": "i: the router stands in the picture already."
+          },
+          {
+           "v": "switch",
+           "say": "i: the switch stands in the picture already."
+          },
+          {
+           "v": "firewall",
+           "say": "i: the line of the provider ends here. What has to change?"
+          },
+          {
+           "v": "hardwarefirewall",
+           "say": "i: the line of the provider ends here. What has to change?"
+          },
+          {
+           "v": "gateway",
+           "say": "i: do the two sides differ in their signals, or in their protocols?"
+          },
+          {
+           "v": "fibrebox",
+           "say": "i: which of the seven devices does this job?"
+          },
+          {
+           "v": "networkinterfacecard",
+           "say": "i: that sits inside a computer."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "ii",
+         "a": [
+          "hardwarefirewall",
+          "firewall",
+          "ahardwarefirewall",
+          "afirewall"
+         ],
+         "d": "hardware firewall",
+         "t": [
+          {
+           "v": "router",
+           "say": "ii: the router stands in the picture already."
+          },
+          {
+           "v": "switch",
+           "say": "ii: the switch stands in the picture already."
+          },
+          {
+           "v": "softwarefirewall",
+           "say": "ii: does it guard one computer, or the whole network?"
+          },
+          {
+           "v": "modem",
+           "say": "ii: what does this device keep out?"
+          },
+          {
+           "v": "gateway",
+           "say": "ii: what does this device keep out?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "iii",
+         "a": [
+          "wirelessaccesspoint",
+          "accesspoint",
+          "wap",
+          "ap",
+          "awirelessaccesspoint",
+          "anaccesspoint",
+          "wi-fiaccesspoint",
+          "wifiaccesspoint"
+         ],
+         "d": "wireless access point",
+         "t": [
+          {
+           "v": "router",
+           "say": "iii: the router stands in the picture already."
+          },
+          {
+           "v": "switch",
+           "say": "iii: the switch stands in the picture already."
+          },
+          {
+           "v": "modem",
+           "say": "iii: how do the tablets join this device?"
+          },
+          {
+           "v": "gateway",
+           "say": "iii: how do the tablets join this device?"
+          },
+          {
+           "v": "wi-fi",
+           "say": "iii: that is what it offers. What is the device called?"
+          },
+          {
+           "v": "wifi",
+           "say": "iii: that is what it offers. What is the device called?"
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "iv",
+         "a": [
+          "gateway",
+          "agateway",
+          "dmxgateway",
+          "protocolgateway"
+         ],
+         "d": "gateway",
+         "t": [
+          {
+           "v": "router",
+           "say": "iv: the router stands in the picture already."
+          },
+          {
+           "v": "switch",
+           "say": "iv: the switch stands in the picture already."
+          },
+          {
+           "v": "modem",
+           "say": "iv: do the two sides differ in their signals, or in their protocols?"
+          },
+          {
+           "v": "dmx",
+           "say": "iv: that is the protocol of the lights. What is the device called?"
+          },
+          {
+           "v": "networkinterfacecard",
+           "say": "iv: that sits inside a computer."
+          },
+          {
+           "v": "wirelessaccesspoint",
+           "say": "iv: the lights hang on a cable."
+          },
+          {
+           "v": "accesspoint",
+           "say": "iv: the lights hang on a cable."
+          }
+         ],
+         "w": "wide"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "I": {
+           "at": [
+            8,
+            18
+           ],
+           "kind": "cloud",
+           "name": "the internet"
+          },
+          "i": {
+           "at": [
+            33,
+            18
+           ],
+           "kind": "modem",
+           "name": "i: modem"
+          },
+          "ii": {
+           "at": [
+            53,
+            18
+           ],
+           "kind": "firewall",
+           "name": "ii: firewall"
+          },
+          "R": {
+           "at": [
+            74,
+            18
+           ],
+           "kind": "router",
+           "name": "router"
+          },
+          "S": {
+           "at": [
+            96,
+            18
+           ],
+           "kind": "switch",
+           "name": "switch"
+          },
+          "t": {
+           "at": [
+            126,
+            1
+           ],
+           "kind": "screen",
+           "name": "ticket office",
+           "side": "right"
+          },
+          "s": {
+           "at": [
+            126,
+            10.5
+           ],
+           "kind": "server",
+           "name": "sound",
+           "side": "right"
+          },
+          "iii": {
+           "at": [
+            126,
+            23
+           ],
+           "kind": "ap",
+           "name": "iii: access point"
+          },
+          "c": {
+           "at": [
+            156,
+            18
+           ],
+           "kind": "tablet",
+           "name": "crew"
+          },
+          "iv": {
+           "at": [
+            126,
+            41
+           ],
+           "kind": "gateway",
+           "name": "iv: gateway"
+          },
+          "l": {
+           "at": [
+            156,
+            41
+           ],
+           "kind": "dot",
+           "in": "L",
+           "name": "stage lights"
+          }
+         },
+         "links": [
+          {
+           "a": "I",
+           "b": "i"
+          },
+          {
+           "a": "i",
+           "b": "ii"
+          },
+          {
+           "a": "ii",
+           "b": "R"
+          },
+          {
+           "a": "R",
+           "b": "S"
+          },
+          {
+           "a": "S",
+           "b": "t"
+          },
+          {
+           "a": "S",
+           "b": "s"
+          },
+          {
+           "a": "S",
+           "b": "iii"
+          },
+          {
+           "a": "iii",
+           "b": "c",
+           "kind": "radio"
+          },
+          {
+           "a": "S",
+           "b": "iv"
+          },
+          {
+           "a": "iv",
+           "b": "l",
+           "say": "DMX"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The roles of the switch and the router",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The switch passes data on inside the theatre’s own network, to one device, by its MAC address."
+      },
+      {
+       "pt": "The router passes data on between this network and the internet, by the IP address."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Why the lights need device iv",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The lights understand only DMX, and the rest of the network uses other protocols."
+      },
+      {
+       "pt": "Device iv, the gateway, translates between the two. A cable carries signals and translates nothing."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The network interface card of the ticket office",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It joins the computer to the network: it turns data into signals for the cable, and signals into data."
+      },
+      {
+       "pt": "It holds the MAC address of the computer, which it puts on what goes out, and by which it knows what is for this computer."
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The phones of the audience",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The phones would be in the same network as the lights, the sound and the ticket office, so that somebody could disturb them."
+      },
+      {
+       "pt": "Hundreds of phones would share the radio channel with the tablets, and a command for the lights could come late."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 16,
+   "parts": [
+    {
+     "say": "Four homes, four lamps",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "home A",
+         "o": [
+          "the fibre box or the line",
+          "the Wi-Fi of the box",
+          "the cable or the printer",
+          "the plug of the box"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Home A: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 2,
+           "say": "Home A: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 3,
+           "say": "Home A: which lamp is off, and what hangs on it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "home B",
+         "o": [
+          "the fibre box or the line",
+          "the Wi-Fi of the box",
+          "the cable or the printer",
+          "the plug of the box"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Home B: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 2,
+           "say": "Home B: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 3,
+           "say": "Home B: which lamp is off, and what hangs on it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "home C",
+         "o": [
+          "the fibre box or the line",
+          "the Wi-Fi of the box",
+          "the cable or the printer",
+          "the plug of the box"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Home C: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 1,
+           "say": "Home C: which lamp is off, and what hangs on it?"
+          },
+          {
+           "v": 3,
+           "say": "Home C: which lamp is off, and what hangs on it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Home D.** Whether anything behind the box works: the network of the provider, the website, or the laptop itself."
+      }
+     ],
+     "rule": "One mark for homes A and B, one for C and one for D."
+    }
+   ]
+  },
+  {
+   "door": 4,
+   "form": "Predict",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "No page in the bedroom",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "restart",
+         "o": [
+          "the access point in the bedroom",
+          "the box that turns light into signals",
+          "the router box by the front door"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Would the film in the living room go on if this box had a fault?"
+          },
+          {
+           "v": 2,
+           "say": "Would the film in the living room go on if this box had a fault?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The order.** The router box gets its way to the internet from the fibre box. So the fibre box has to be ready before the router box asks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Full bars",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**In the club.** No note comes in from outside: the scanner or the line may be broken. The bars show only how well you hear the access point."
+      },
+      {
+       "pt": "**At home.** All that stays at home, such as printing, or playing music from a phone on a speaker."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "Router and modem are two names for one box.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A modem changes the form of the signals, and a router chooses the way between networks. One box can hold both."
+    }
+   ]
+  },
+  {
+   "say": "A MAC address says where a device is.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A MAC address says which network card it is. The IP address says in which network a device is."
+    }
+   ]
+  },
+  {
+   "say": "A switch finds the way to another network.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A switch passes data on inside one network. The router finds the way to another one."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.4",
+   "label": "Playground 4 · Tracing flowcharts",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "The block helper as a flowchart",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**In the diamond:** Is the badge of the receiver on the list? **On the No branch:** a copy goes out on each of the other four ways."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.4.2",
+   "label": "Blk 5 #04-02 · Linear and binary search",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "A list of 1,000 badges",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one by one, at most",
+         "a": 1000,
+         "u": "looks",
+         "t": [
+          {
+           "v": 500,
+           "say": "One by one: that is the average. What is the worst case?"
+          },
+          {
+           "v": 999,
+           "say": "One by one: what if the badge is the last one on the list?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "by halving, at most",
+         "a": 10,
+         "u": "looks",
+         "t": [
+          {
+           "v": 9,
+           "say": "By halving: how many badges can nine looks tell apart?"
+          },
+          {
+           "v": 500,
+           "say": "By halving: how often can you halve 1,000?"
+          },
+          {
+           "v": 11,
+           "say": "By halving: how often can you halve 1,000?"
+          },
+          {
+           "v": 9.97,
+           "say": "By halving: can there be a part of a look?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Ten looks are enough for 1,023 badges, and nine only for 511."
+    }
+   ]
+  },
+  {
+   "from": "A2.3.1",
+   "label": "#03-01 · IP addresses",
+   "marks": 1,
+   "page": 17,
+   "parts": [
+    {
+     "say": "Two that talk without the router",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "these two",
+         "o": [
+          "192.168.20.45 and 192.168.20.7",
+          "192.168.20.45 and 192.168.31.45",
+          "192.168.31.45 and 192.168.20.7"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare the first three numbers."
+          },
+          {
+           "v": 2,
+           "say": "Compare the first three numbers."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -5,11 +5,10 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, a flat in a block or a place in the playground, and a learner practises it by changing one thing at a
 time and by looking at it from other people's points of view.
 
-**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of the
-playground, of Blk 5 and of Levels 1 and 2 of Blk 6 with the problem sets of each, one typeset sample, and the
-pages on the site that mark them all. That is 54 units and 12 problem sets. Every unit of the playground, of Blk 5
-and of Blk 6 that is here has fresh questions on the site as well, and so have many of Blk 1. The landing page says
-which. Level 4 of Blk 5 has two labs.
+**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Level 1 of
+Blk 2, of the playground, of Blk 5 and of Levels 1 and 2 of Blk 6 with the problem sets of each, one typeset sample,
+and the pages on the site that mark them all. That is 59 units and 13 problem sets. Every one of these units
+has fresh questions on the site as well, and Level 4 of Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -31,6 +30,17 @@ which. Level 4 of Blk 5 has two labs.
   and bytecode (HL).
 - [Level 5: Problems](booklets/same-same-but-different-blk-1-level-5.pdf): 14 pages. Four problem sets: one each for Levels 1, 2 and 3.
   Level 4 has one unit and so nothing to mix, and its set is the mixed review of the whole block.
+
+**Blk 2: Networks (A2)**
+
+- [Level 1: Fundamentals](booklets/same-same-but-different-blk-2-level-1.pdf): 35 pages. Five units: A2.1.1 LAN, WAN, PAN and VPN
+  and A2.1.2 modern digital infrastructure in four pages each, A2.1.3 network devices, A2.1.4 protocols and A2.1.5 the
+  TCP/IP model (HL) in six. No page of this level prints code. Its home is a month of Angel and Mortal, a game of secret
+  notes and small gifts, in a youth club of 32: the learner runs the table that the notes go over, and the helpers do
+  the work of switches, routers and firewalls. `code/club.py` holds the players, each game is a small model beside it
+  (such as `six_helpers.py`), and the numbers on the pages come from running it. `typeset/network.typ` draws the maps,
+  the ladders of messages and the wrappers from data, and `site/network.js` draws them from the same data on the site.
+- [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 5 pages. One problem set, for Level 1.
 
 **The playground: Computational thinking (B1)**
 
@@ -133,9 +143,9 @@ for an SL build. Run `node books/tools/check.js` to see the table for each topic
 | `blueprint/parties/` | The plan of a problem set, the mixed review of a level: which units each question draws on, its form, its marks for SL and for HL, and the wrong ideas that come back |
 | `blueprint/settings.json` | The register of settings, so that no case from another computing.sg course is used again |
 | `code/` | The listings that the pages print, in Python and Java, the model of the doorbell in A1.3.4, and one script for each unit that runs them (`run_java.py` runs the Java beside the Python) |
-| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
+| `typeset/` | The page design (`theme.typ`), the builder that makes a unit's fixed parts from its plan (`flat.typ`), the drawing of a flowchart from a chart written as data (`flowchart.typ`, checked and walked by `code/flowchart_model.py`), the drawings of networks, of ladders of messages, of wrappers and of bits (`network.typ`), the pages that the booklets share (`front.typ`: the cover, the page of a block, the guide to the estate, the page on how it was made; `blocks.typ` has the words on the page of each block), one file for each unit that is written (`flats/`) and for each problem set (`parties/`), one file for each booklet (such as `blk-5-level-4.typ`, `blk-5-level-6.typ` and `playground.typ`), the sample (`sample.typ`), the art, and the generated data in `gen/` |
 | `tools/` | `build.sh` builds everything, `check.js` checks the blueprint, `check-pages.js` checks the made pages against the plans, `check-site.js` checks the site's marking data against the plans and its fresh questions against the printed code, `printed.py` and `fresh_answers.py` run the printed Python again for that check, `test-site.js` tests the site's pages in a browser, `add-settings.py` copies a plan's settings into the register, `make-qr.py` writes the QR codes, `get-fonts.sh` downloads the fonts, `make-web-fonts.py` cuts the fonts down for the site, `editions.py` puts back a PDF whose pages did not change and dates the others, `check-links.py` follows the links between the PDFs and the site |
-| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
+| `site/` | The pages on the site: `book.js` draws and marks a unit or a problem set, `places.js` knows where each one stands and reads what a learner types into the box, `book.css` is the look of the book on a screen, `sims.js` follows the printed code step by step, `chart.js` walks a flowchart written as data and draws it, `network.js` draws networks and messages from the data of the book, `fresh.js` and the scripts in `fresh/` make the fresh questions, `labs.js` holds the labs, `data/` has one file of marking data for each open unit and problem set, and `fonts/` has the web fonts. [site/README.md](site/README.md) describes the data |
 | `booklets/` | The built booklets: one for each level that is complete, one for the problem sets of a block, and one for the playground |
 | `sample/` | The built sample pages |
 | `index.html` | The one page of the site. With `?u=B2.4.2` it is the page of that unit, and with no code it is the landing page |
@@ -206,6 +216,9 @@ about the making. The name of the file is the name of the booklet in `booklets/e
 - **Both sides of the paper.** `pages-of` is called with `bound: true`. A left-hand page then has its page
   number and its thumb tab at the left edge. Give the front of a booklet an odd number of pages (the cover, the
   block and the guide), so that every unit starts on a left-hand page and its pages 1 and 2 face each other.
+- **The third notice** on the page of the block is the lift notice, a joke with an address at its end. With `lift-title`,
+  `lift-by` and `lift-wide` it comes from somebody else and goes across the page: in Blk 2 the youth club puts up the
+  rules of its game there.
 - **The words of the level.** The guide page takes `floor-words`: the local words that the units of this level
   use and the estate's own list does not have. Add each one to `blueprint/registers.json` too.
 - **The key plans** come last but one, for the teacher. They hold no answers, and each takes one page.

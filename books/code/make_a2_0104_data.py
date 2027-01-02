@@ -113,7 +113,7 @@ assert c.in_order([(1 + i, no) for i, no in enumerate(WAYS)]) == [(2, 1), (3, 2)
 out = {
     'note': 'Made by code/make_a2_0104_data.py. It holds what the pages print, and no answers.',
     'n': N, 'way': c.WAY, 'wait': c.WAIT, 'to': BOX,
-    'worked': {'with': ladder(slow, clock=(0, 4, 7, 12), rows=13, gap=36, row=4.6, near=0.68), 'without': ladder(fast, clock=(0, 5), rows=5, gap=36, row=4.6), 'log': {'with': told(slow), 'without': told(fast)}},
+    'worked': {'with': ladder(slow, clock=(0, 4, 7, 12), rows=13, gap=36, row=4.6, near=0.68), 'without': ladder(fast, clock=(0, 5), rows=5.3, gap=36, row=4.6), 'log': {'with': told(slow), 'without': told(fast)}},
     'q1': {'ladder': ladder(q1, ask=asked, rows=7, row=5.6), 'n': Q1_N},
     'q2': {'n': Q2_N, 'lost': Q2_LOST, 'rows': [r[:2] for r in rows], 'shown': [rows[0][2].carried('card'), rows[0][2].carried('tick'), len(rows[0][2].different())]},
     'q3': {'evenings': EVENINGS},

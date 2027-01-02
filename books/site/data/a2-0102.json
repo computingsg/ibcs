@@ -1,0 +1,1366 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.1.2",
+ "door": "A2-0102",
+ "block": "A2",
+ "floor": 1,
+ "flat": 2,
+ "title": "Modern digital infrastructure",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  8,
+  11
+ ],
+ "goals": [
+  "say what each of five kinds of infrastructure is for",
+  "give a benefit and a limitation of each kind",
+  "work out how long an answer takes from near and from far",
+  "choose where a job should run, and defend the choice"
+ ],
+ "can": [
+  "say what each kind is for",
+  "give benefit and limitation",
+  "work out how long it takes",
+  "choose where a job runs"
+ ],
+ "marks": {
+  "stairs": 28,
+  "doors": 6,
+  "letters": 3,
+  "flat": 37
+ },
+ "next": "A2.1.3",
+ "agak": [
+  {
+   "say": "Which one answers first?",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "a small chip in the cupboard",
+        "a big computer in Singapore",
+        "the same one on the other side of the world"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "It takes 20 ms: 10 for the way, 5 for the sending and 5 for the work. The chip is nearer, and needs 120 ms for the work."
+  },
+  {
+   "say": "The slowest of the three",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess: ms",
+       "a": 180,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "It stands on the other side of the world. Of its 180 ms, 170 are for the way there and back."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The same computer in Japan, 6,000 km away",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the way there and back: ms",
+       "a": 70,
+       "t": [
+        {
+         "v": 60,
+         "say": "That is the light. What do the machines on the way add?"
+        },
+        {
+         "v": 30,
+         "say": "That is the light for one way."
+        },
+        {
+         "v": 40,
+         "say": "There and back, please."
+        },
+        {
+         "v": 170,
+         "say": "That is the other side of the world. 200 km take 1 ms."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "together: ms",
+       "a": 80,
+       "t": [
+        {
+         "v": 70,
+         "say": "The picture must also be sent, and somebody must do the work."
+        },
+        {
+         "v": 75,
+         "say": "Two more parts of time come on top of the way."
+        },
+        {
+         "v": 190,
+         "say": "It is a big computer, not the chip."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "30 ms there, 30 ms back and 10 for the machines on the way. Then 5 for the sending and 5 for the work."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 9,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Three places, and a photo. Type 0 for none",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the cupboard: the way",
+         "a": 0,
+         "d": "none (0)",
+         "t": [
+          {
+           "v": 10,
+           "say": "In the cupboard: does the photo leave the table?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in Singapore: the way",
+         "a": 10,
+         "t": [
+          {
+           "v": 0,
+           "say": "In Singapore: look at the same row in the worked example."
+          },
+          {
+           "v": 400,
+           "say": "In Singapore: that is the sending. Is the way longer for a photo than for a code?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "16,000 km away: the way",
+         "a": 170,
+         "t": [
+          {
+           "v": 160,
+           "say": "16,000 km away: the light is not all. Look at the same row in the worked example."
+          },
+          {
+           "v": 80,
+           "say": "16,000 km away: there and back, please."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in the cupboard: together",
+         "a": 6000,
+         "t": [
+          {
+           "v": 6010,
+           "say": "In the cupboard, together: is there a way to add?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "in Singapore: together",
+         "a": 450,
+         "t": [
+          {
+           "v": 440,
+           "say": "In Singapore, together: add the way as well."
+          },
+          {
+           "v": 50,
+           "say": "In Singapore, together: the photo must be sent, too."
+          },
+          {
+           "v": 410,
+           "say": "In Singapore, together: who does the work?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "16,000 km away: together",
+         "a": 610,
+         "t": [
+          {
+           "v": 440,
+           "say": "16,000 km away, together: add the way as well."
+          },
+          {
+           "v": 210,
+           "say": "16,000 km away, together: the photo must be sent, too."
+          },
+          {
+           "v": 570,
+           "say": "16,000 km away, together: who does the work?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The way does not care what is sent. The sending and the work do.",
+     "rule": "One mark for the way in all three rows, and one for all three sums.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Where the photos are checked",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Where, with a time.** In a data centre, best in the one in Singapore: 450 ms. The cupboard needs 6 seconds, and the player waits for 2 at most."
+      },
+      {
+       "pt": "**What the club must accept.** Photos with a name on them go to somebody else’s computer. Or: nothing goes up while the line is cut. Or: the club pays rent. One of them is enough."
+      }
+     ],
+     "p": "b",
+     "why": "The code stayed in the cupboard and the photo goes away: the job decides, and not the place.",
+     "can": [
+      1,
+      3
+     ]
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the three places"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Before the line is back",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a code of this evening opens its door",
+         "o": [
+          "with A and B",
+          "only with A",
+          "only with B",
+          "with neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: who reads the picture for cupboard A?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1: who reads the picture for cupboard A?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: what did cupboard B get at 7?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "a new code, made at home at 7.30, opens its door",
+         "o": [
+          "with A and B",
+          "only with A",
+          "only with B",
+          "with neither"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: how does the new code reach the chip, or the picture the data centre?"
+          },
+          {
+           "v": 1,
+           "say": "Row 2: the code can reach the data centre. Can the picture?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: how would the chip hear of a code that was made at 7.30?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the organizer sees at home which gifts are gone",
+         "o": [
+          "with A and B",
+          "only with A",
+          "only with B",
+          "with neither"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: which way does the news take from the cupboard to the home?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3: which way does the news take from the cupboard to the home?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: the chip knows it. How does the news leave the table?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A chip on the spot can go on with what it has. News still needs the line.",
+     "rule": "One mark for the first row, and one for the other two.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Eight cupboards and a new program",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each of the eight chips must get the new program. With A there is only one program, in the data centre."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the line",
+   "keeps": "the cupboard and its codes"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "500 photos a second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one computer: photos a second",
+         "a": 25,
+         "t": [
+          {
+           "v": 40,
+           "say": "One photo takes 40 ms. How often do 40 ms fit into 1,000?"
+          },
+          {
+           "v": 20,
+           "say": "How often do 40 ms fit into 1,000?"
+          },
+          {
+           "v": 400,
+           "say": "Count again: 1,000 ms, shared out in pieces of 40."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "computers",
+         "a": 20,
+         "t": [
+          {
+           "v": 25,
+           "say": "Each second brings 500 photos. How many computers check them?"
+          },
+          {
+           "v": 13,
+           "say": "40 is the time for one photo, not the number of photos in a second."
+          },
+          {
+           "v": 12,
+           "say": "40 is the time for one photo, not the number of photos in a second."
+          },
+          {
+           "v": 500,
+           "say": "That is the number of photos. One computer checks more than one in a second."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,000 ÷ 40 = 25, and 500 ÷ 25 = 20.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "One breaks down",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "photos left over each second",
+         "a": 25,
+         "t": [
+          {
+           "v": 0,
+           "say": "The others have no time to spare. Who checks the photos of the broken one?"
+          },
+          {
+           "v": 1,
+           "say": "One computer is missing. How many photos a second did it check?"
+          },
+          {
+           "v": 475,
+           "say": "That is how many are checked. How many are left over?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "with one more from the start",
+         "a": 0,
+         "t": [
+          {
+           "v": 25,
+           "say": "How many still run after one has broken down? Are they enough?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "This is what a distributed system is good for: with one to spare, nobody notices that one has stopped.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The day after",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One computer is enough for 50 photos a day. The clubs give the others back, and pay for them no longer."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "how much work comes in",
+   "keeps": "the photos and the data centre"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 9,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The same code in Blk 17",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The door opens again, and the player gets a second drink. The list in Blk 17 does not know that the code has been used. The mark needs both halves."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What each rule costs",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Go on opening.** One code can give two drinks. Then there may be too few for the others."
+      },
+      {
+       "pt": "**Open nothing.** Nobody gets a drink before the gecko leaves, although there are enough in both cupboards."
+      }
+     ],
+     "p": "b",
+     "why": "Two copies that cannot talk leave only this choice: go on with a list that may be wrong, or stop."
+    }
+   ],
+   "tag": "two lists that cannot talk",
+   "keeps": "one code, one drink",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table, and the internet",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: one person is in charge of all of it",
+         "o": [
+          "both",
+          "only the table",
+          "only the internet",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: look at the three boxes. Whose networks does the internet join?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: who runs the table?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: who runs the table?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: what you send goes from stop to stop",
+         "o": [
+          "both",
+          "only the table",
+          "only the internet",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2: how does a message get through the networks of many owners?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: does a note fly straight to its player?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: does a note fly straight to its player?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: when one stop is closed, another way can be taken",
+         "o": [
+          "both",
+          "only the table",
+          "only the internet",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: the table is closed tonight. Which other way may a gift take?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3: the table is closed tonight. Which other way may a gift take?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: the internet has many networks. What if one of them fails?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "You run the table, and everything must go over it. The internet belongs to many, and nobody runs all of it.",
+     "rule": "One mark for rows 1 and 2, and one for row 3."
+    },
+    {
+     "say": "One page, and the chat",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The web is one service on the internet, and so is the chat. The chat works, so the internet does. Only that page, or the computer that it lies on, is down."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "from the table to the internet",
+   "keeps": "a thing goes from stop to stop"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Full bars, and no photo",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The bars show how strong the signal of the mast is. They do not show how many phones share it."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Many masts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "What one mast can carry is shared by all phones in its cell. With many small cells, fewer phones share each mast. Also right: a phone far away from the one mast would need a much stronger signal. Or: when one small mast fails, only a small area is cut off."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A call on the bus",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It must hand the call from one cell to the next, without a break."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "how many phones share one mast",
+   "keeps": "one network of masts"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 10,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Five kinds, and a limitation for each",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the laptop in the canal",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The laptop: where did the essay lie when the laptop sank?"
+          },
+          {
+           "v": 3,
+           "say": "The laptop: an essay on the spot would have sunk with it."
+          },
+          {
+           "v": 4,
+           "say": "The laptop: the internet carries the essay. Who keeps it?"
+          },
+          {
+           "v": 1,
+           "say": "The laptop: where did the essay lie when the laptop sank?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the sensor on the wall",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The sensor: how many computers decide?"
+          },
+          {
+           "v": 2,
+           "say": "The sensor: where is it decided that somebody fell?"
+          },
+          {
+           "v": 4,
+           "say": "The sensor: where is it decided that somebody fell?"
+          },
+          {
+           "v": 1,
+           "say": "The sensor: does it move about?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the drawing for a friend in Chile",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The drawing: do the networks share one job, or do they pass something on?"
+          },
+          {
+           "v": 2,
+           "say": "The drawing: what joins the networks of many owners?"
+          },
+          {
+           "v": 3,
+           "say": "The drawing: what joins the networks of many owners?"
+          },
+          {
+           "v": 1,
+           "say": "The drawing: is there a phone in this row?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "thousands of computers",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Thousands of computers: what do they all do together?"
+          },
+          {
+           "v": 3,
+           "say": "Thousands of computers: what do they all do together?"
+          },
+          {
+           "v": 4,
+           "say": "Thousands of computers: do they pass something on, or do they share one job?"
+          },
+          {
+           "v": 1,
+           "say": "Thousands of computers: what do they all do together?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the phone on the ferry",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The ferry: how does the page get on board without a cable?"
+          },
+          {
+           "v": 2,
+           "say": "The ferry: how does the page get on board without a cable?"
+          },
+          {
+           "v": 3,
+           "say": "The ferry: how does the page get on board without a cable?"
+          },
+          {
+           "v": 4,
+           "say": "The ferry: how does the page get on board without a cable?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "limitation of the first row",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1, the letter: on which day could you not get at the essay?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1, the letter: on which day could you not get at the essay?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1, the letter: on which day could you not get at the essay?"
+          },
+          {
+           "v": 4,
+           "say": "Row 1, the letter: on which day could you not get at the essay?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "limitation of the second row",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2, the letter: how much can a computer in a sensor do?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2, the letter: how much can a computer in a sensor do?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2, the letter: how much can a computer in a sensor do?"
+          },
+          {
+           "v": 4,
+           "say": "Row 2, the letter: how much can a computer in a sensor do?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "limitation of the third row",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3, the letter: the drawing got through. What else can get through?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3, the letter: the drawing got through. What else can get through?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3, the letter: the drawing got through. What else can get through?"
+          },
+          {
+           "v": 4,
+           "say": "Row 3, the letter: the drawing got through. What else can get through?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "limitation of the fourth row",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4, the letter: think of the two lists in question 4."
+          },
+          {
+           "v": 1,
+           "say": "Row 4, the letter: think of the two lists in question 4."
+          },
+          {
+           "v": 2,
+           "say": "Row 4, the letter: think of the two lists in question 4."
+          },
+          {
+           "v": 4,
+           "say": "Row 4, the letter: think of the two lists in question 4."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "limitation of the last row",
+         "o": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 5, the letter: you go down to the cabin below. What happens to the page?"
+          },
+          {
+           "v": 1,
+           "say": "Row 5, the letter: you go down to the cabin below. What happens to the page?"
+          },
+          {
+           "v": 2,
+           "say": "Row 5, the letter: you go down to the cabin below. What happens to the page?"
+          },
+          {
+           "v": 3,
+           "say": "Row 5, the letter: you go down to the cabin below. What happens to the page?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the kinds of the first two rows, one for the other three, and one for all five letters.",
+     "can": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tag": "from what people notice to the kind",
+   "keeps": "the five kinds"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 10,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "On the train",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the kind",
+         "o": [
+          "a distributed system",
+          "a mobile network",
+          "cloud computing",
+          "edge computing",
+          "the internet"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The cloud works at night. What works while the train moves?"
+          },
+          {
+           "v": 0,
+           "say": "How many computers pick the photos?"
+          },
+          {
+           "v": 4,
+           "say": "Where are the photos picked: near the camera, or far away?"
+          },
+          {
+           "v": 1,
+           "say": "The radio of the train carries something. Does it pick the photos?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The photos of one second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "megabits",
+         "a": 240,
+         "t": [
+          {
+           "v": 30,
+           "say": "That is megabytes. 1 MB is 8 megabits."
+          },
+          {
+           "v": 4,
+           "say": "1 MB is 8 megabits. Is the number of megabits larger or smaller?"
+          },
+          {
+           "v": 3.75,
+           "say": "1 MB is 8 megabits. Is the number of megabits larger or smaller?"
+          },
+          {
+           "v": 50,
+           "say": "That is what the radio can carry."
+          },
+          {
+           "v": 480,
+           "say": "There is only one train."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "30 × 1 × 8 = 240.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why on the train",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The size, with numbers.** The photos of one second make 240 megabits, and the radio carries 50 at best."
+      },
+      {
+       "pt": "**What follows from it.** In a tunnel even less gets through, so photos would be lost, or judged too late. Or: on the train only a few photos are left to keep and to send."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The cloud at night",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**One benefit, for this work.** For example: it has room for the photos of many months. Or: many strong computers compare them in one night, and more can be rented when more trains come."
+      },
+      {
+       "pt": "**One limitation, for this work.** For example: with no line in the depot, nothing is compared that night. Or: the company pays rent for as long as it keeps the photos. Or: they lie on somebody else’s computers."
+      }
+     ],
+     "p": "d",
+     "rule": "“It is fast” alone earns nothing. Say what is fast, and what the railway gains from it.",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The day it got too hot",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Why they shut down.** Heat can destroy chips and storage. They switch off before that happens, so that they still work the next day."
+      },
+      {
+       "pt": "**Why nobody had seen it.** The second data centre had not been used for the whole job, or not been tested in full. A wrong setting does no harm until that day."
+      },
+      {
+       "pt": "**What to do on a quiet night.** Switch over on purpose, let the second data centre do the whole job for a while, and mend what does not work."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The end of 3G",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**Who gains.** People with newer phones, because the radio room now carries their data. Or: the providers, who run one network less."
+      },
+      {
+       "pt": "**Who pays.** The neighbour, who must change a phone that works and learn new keys. The providers pay for cards and cheap phones."
+      },
+      {
+       "pt": "**What would be fair.** Anything that takes the cost or the trouble from those who gain nothing. For example: a simple phone with big keys for $0 and without a new plan. Or: somebody who sets it up at home. Or: enough time."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The nearest computer always answers first.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The nearest computer has the shortest way. If it is small, the work can still take it longer."
+    }
+   ]
+  },
+  {
+   "say": "The internet and the web are the same.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The web is one service on the internet. Email and calls are others."
+    }
+   ]
+  },
+  {
+   "say": "A distributed system is a backup.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A backup is a copy that waits. In a distributed system all the computers work on one job."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.4",
+   "label": "Blk 1 #01-04 · Primary memory",
+   "marks": 2,
+   "page": 11,
+   "parts": [
+    {
+     "say": "The list in the chip",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The kind of memory.** A cache: small, near, and with copies of what will be needed soon."
+      },
+      {
+       "pt": "**When it must ask.** When a code is not on the list, such as one that was made after 7. In a computer this is a cache miss."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.3.2",
+   "label": "#03-02 · Transmission media",
+   "marks": 1,
+   "page": 11,
+   "parts": [
+    {
+     "say": "A cable that carries more",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Light needs 80 ms there and 80 ms back. A cable that carries more does not make the light faster."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

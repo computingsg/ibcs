@@ -1,0 +1,1597 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.1.1",
+ "door": "A2-0101",
+ "block": "A2",
+ "floor": 1,
+ "flat": 1,
+ "title": "LAN, WAN, PAN and VPN",
+ "level": "SL and HL",
+ "pages": 4,
+ "at": [
+  4,
+  7
+ ],
+ "goals": [
+  "say which kind of network a case is, and give the reason",
+  "say what a VPN adds to somebody else’s network, and what it does not",
+  "work out from what has stopped which network has failed",
+  "choose the links for a firm in several places, and defend them"
+ ],
+ "can": [
+  "name the kind, and say why",
+  "say what a VPN adds",
+  "find the network that failed",
+  "choose links for a firm"
+ ],
+ "marks": {
+  "stairs": 26,
+  "doors": 5,
+  "letters": 3,
+  "flat": 34
+ },
+ "next": "A2.1.2",
+ "agak": [
+  {
+   "say": "What the post can still find out",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "nothing at all",
+        "where it goes",
+        "what it says"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "why": "The lock hides the note. The label stays open, or the post could not bring the pouch."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The notes to Ipoh",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "the way belongs to",
+       "o": [
+        "the club",
+        "the player",
+        "the post"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Do the helpers of the club walk to Ipoh?"
+        },
+        {
+         "v": 1,
+         "say": "Who carries the pouch, and who is paid for it?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the notes can be read by",
+       "o": [
+        "the whole club",
+        "the people of the post",
+        "only you and that player"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Who has a key?"
+        },
+        {
+         "v": 1,
+         "say": "Who has a key?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "Another town, and the same two things decide: whose way it is, and who has a key."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The network of each part",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "part 1",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Part 1: how many people use these two devices, and how near are they to each other?"
+          },
+          {
+           "v": 2,
+           "say": "Part 1: does this part leave the room?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part 2",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Part 2: are you the only one who uses this Wi-Fi?"
+          },
+          {
+           "v": 2,
+           "say": "Part 2: does this part leave the room?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part 3",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Part 3: who owns the cable that leaves the building?"
+          },
+          {
+           "v": 1,
+           "say": "Part 3: who owns the cable that leaves the building?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "part 4",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Part 4: who else in that home uses this Wi-Fi?"
+          },
+          {
+           "v": 2,
+           "say": "Part 4: it is far from you. How long is this part itself?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part 5",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Part 5: whose are the two devices at its ends?"
+          },
+          {
+           "v": 2,
+           "say": "Part 5: it is far from you. How long is this part itself?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "H": {
+           "at": [
+            0,
+            0
+           ],
+           "kind": "ear",
+           "name": "headset"
+          },
+          "F": {
+           "at": [
+            24,
+            0
+           ],
+           "kind": "phone",
+           "name": "phone"
+          },
+          "W": {
+           "at": [
+            48,
+            0
+           ],
+           "kind": "ap",
+           "name": "Wi-Fi"
+          },
+          "C": {
+           "at": [
+            72,
+            0
+           ],
+           "kind": "cloud",
+           "name": "the internet"
+          },
+          "V": {
+           "at": [
+            96,
+            0
+           ],
+           "kind": "ap",
+           "name": "Wi-Fi"
+          },
+          "G": {
+           "at": [
+            120,
+            0
+           ],
+           "kind": "phone",
+           "name": "phone"
+          },
+          "E": {
+           "at": [
+            144,
+            0
+           ],
+           "kind": "ear",
+           "name": "earbuds"
+          }
+         },
+         "links": [
+          {
+           "a": "H",
+           "b": "F",
+           "kind": "radio",
+           "say": "PAN"
+          },
+          {
+           "a": "F",
+           "b": "W",
+           "kind": "radio",
+           "say": "LAN"
+          },
+          {
+           "a": "W",
+           "b": "C",
+           "say": "WAN"
+          },
+          {
+           "a": "C",
+           "b": "V"
+          },
+          {
+           "a": "V",
+           "b": "G",
+           "kind": "radio",
+           "say": "LAN"
+          },
+          {
+           "a": "G",
+           "b": "E",
+           "kind": "radio",
+           "say": "PAN"
+          }
+         ],
+         "zones": [
+          {
+           "around": [
+            "H",
+            "F",
+            "W"
+           ],
+           "name": "You, in the club’s room",
+           "kind": "other",
+           "pad": 1.2
+          },
+          {
+           "around": [
+            "V",
+            "G",
+            "E"
+           ],
+           "name": "The player, 5,000 km away, in a home in Japan",
+           "kind": "other",
+           "pad": 1.2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for parts 1 to 3, and one for parts 4 and 5."
+    },
+    {
+     "say": "Who can mend it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "part 3",
+         "o": [
+          "the club in Singapore",
+          "the family in Japan",
+          "the player in Japan",
+          "the provider"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Part 3: who owns this line, and is paid for it?"
+          },
+          {
+           "v": 2,
+           "say": "Part 3: who owns this line, and is paid for it?"
+          },
+          {
+           "v": 1,
+           "say": "Part 3: where does the family’s own network end?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "part 4",
+         "o": [
+          "the club in Singapore",
+          "the family in Japan",
+          "the player in Japan",
+          "the provider"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Part 4: the line into the house works. Whose Wi-Fi is silent?"
+          },
+          {
+           "v": 0,
+           "say": "Part 4: in whose home does this box stand?"
+          },
+          {
+           "v": 2,
+           "say": "Part 4: the player is a guest in this home. Whose Wi-Fi is it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Whoever owns a part looks after it. You can only ask."
+    }
+   ],
+   "tag": "whose part of the way it is",
+   "keeps": "one wish, from mouth to ear"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The same distance, and two owners",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the towers: the way belongs to",
+         "o": [
+          "a provider, for a fee",
+          "the condominium",
+          "the firm of the guards"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The towers: read on from “on a cable”."
+          },
+          {
+           "v": 2,
+           "say": "The towers: the guards use the cable. Whose is it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the towers are",
+         "o": [
+          "one LAN",
+          "two LANs, joined by a WAN"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The towers: walk in your mind from the guardhouse to the last camera. How many owners do you meet?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the halls: the way belongs to",
+         "o": [
+          "the judo club",
+          "the malls",
+          "a provider"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The halls: read on from “in two malls”."
+          },
+          {
+           "v": 1,
+           "say": "The halls: read on from “in two malls”."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the halls are",
+         "o": [
+          "one LAN",
+          "two LANs, joined by a WAN"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The halls: it is as far as between the towers. What else decides?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "300 m lie between them both times. The way has another owner, and that makes the difference."
+    },
+    {
+     "say": "The Wi-Fi of the condominium",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** The Wi-Fi has the same owner, and it is joined to the same cable. Only the last few metres go by radio.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "how many LANs",
+         "o": [
+          "one",
+          "two"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The guard sees the same cameras as before. Is the tablet on a network apart from them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "who owns the way between the buildings",
+   "keeps": "300 m, and one shared job"
+  },
+  {
+   "q": 3,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What you notice",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Nothing.** Every note still arrives, on time and whole, and the answers come back. A way with a broken lock works as well as a way with a good one."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What the post can do now",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it can",
+         "o": [
+          "see to which house the notes go",
+          "read the notes",
+          "lose a note"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How did the post bring the pouch to the right house before?"
+          },
+          {
+           "v": 2,
+           "say": "Does a good lock keep a pouch from getting lost?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The label was open all along, and the post could always lose a pouch."
+    },
+    {
+     "say": "The advertisement, corrected",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is secret only if it is **encrypted** as well. A tunnel alone hides nothing: it is a pouch without a lock."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the lock",
+   "keeps": "the pouch, the post, the way"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 3,
+   "page": 5,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The two parts of the way",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from Japan to you: carried by",
+         "o": [
+          "the club",
+          "the library",
+          "the post"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From Japan: who brings anything across the sea?"
+          },
+          {
+           "v": 1,
+           "say": "From Japan: who brings anything across the sea?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "from Japan to you: they can read it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From Japan: is the pouch locked, and who has a key?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from you to the library: carried by",
+         "o": [
+          "the club",
+          "the library",
+          "the post"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "To the library: read the end of the question again."
+          },
+          {
+           "v": 1,
+           "say": "To the library: read the end of the question again."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "from you to the library: they can read it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "To the library: where is the pouch now?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "from you to the library: the sender outside",
+         "o": [
+          "Japan",
+          "the library",
+          "your table"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "To the library: who hands this note to the post?"
+          },
+          {
+           "v": 1,
+           "say": "To the library: who hands this note to the post?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The lock protects the note as far as the pouch goes. Behind your table it travels like any other.",
+     "rule": "One mark for each part of the way."
+    },
+    {
+     "say": "A website through a VPN",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the café",
+         "o": [
+          "can see it",
+          "cannot see it"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The café: where does the tunnel begin, and where does it end?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the VPN firm",
+         "o": [
+          "can see it",
+          "cannot see it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The VPN firm: who opens the pouch and sends the note on?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the website itself",
+         "o": [
+          "can see it",
+          "cannot see it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The website: does it send a page that nobody has asked for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The café sees that the student talks to the VPN firm, and no more. The firm opens the tunnel and sends the request on."
+    }
+   ],
+   "tag": "where the tunnel ends",
+   "keeps": "the pouch, the lock, the post"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Translate",
+   "marks": 2,
+   "page": 6,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The game, and a network",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: somebody has to walk",
+         "o": [
+          "both",
+          "only the game",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: what walks along a cable?"
+          },
+          {
+           "v": 2,
+           "say": "Row 1: how did note 2 get to Blk 17?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: how did note 2 get to Blk 17?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: whoever carries it sees where it is going",
+         "o": [
+          "both",
+          "only the game",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2: how does a provider know where your message must go?"
+          },
+          {
+           "v": 2,
+           "say": "Row 2: how does the post find the house in Japan?"
+          },
+          {
+           "v": 3,
+           "say": "Row 2: how does the post find the house in Japan?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: a stranger behind a wall catches a copy",
+         "o": [
+          "both",
+          "only the game",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: there is one sheet of paper. If a stranger takes it, does nobody miss it?"
+          },
+          {
+           "v": 1,
+           "say": "Row 3: does the Wi-Fi of your neighbours stop at your wall?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: does the Wi-Fi of your neighbours stop at your wall?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: the owner can close the way",
+         "o": [
+          "both",
+          "only the game",
+          "only a network",
+          "neither"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 4: what happens to your line when nobody pays for it?"
+          },
+          {
+           "v": 2,
+           "say": "Row 4: what if the helpers of the club stay at home?"
+          },
+          {
+           "v": 3,
+           "say": "Row 4: what if the helpers of the club stay at home?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Radio goes through walls, and whoever listens takes nothing away. A note on paper is in one place only.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "a message and somebody’s way"
+  },
+  {
+   "q": 6,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Who gets a drawing",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: at a desk, by cable",
+         "o": [
+          "it answers",
+          "it does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: to which network does this cable belong?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: in the meeting room, by Wi-Fi",
+         "o": [
+          "it answers",
+          "it does not"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 2: whose Wi-Fi is this?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: in the café downstairs",
+         "o": [
+          "it answers",
+          "it does not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: ten metres are near. Whose Wi-Fi is this?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: at home, with the studio’s laptop",
+         "o": [
+          "it answers",
+          "it does not"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: the laptop is the studio’s. Whose Wi-Fi is it on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The server asks on which network a device is. It does not ask how near it is, or who owns it.",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What a VPN changes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The device gets an encrypted tunnel to the studio’s network. There it **counts as a device inside the LAN**, so the server answers."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "where the device is",
+   "keeps": "one server with one rule"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What has failed",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "evening 1",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN",
+          "VPN"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Evening 1: is it only the devices of one person?"
+          },
+          {
+           "v": 1,
+           "say": "Evening 1: how does a page get from the laptop to the printer?"
+          },
+          {
+           "v": 3,
+           "say": "Evening 1: is it only the files of one firm?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "evening 2",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN",
+          "VPN"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Evening 2: the film comes through the home to the TV, and it goes on."
+          },
+          {
+           "v": 2,
+           "say": "Evening 2: the film comes from the web, and it goes on."
+          },
+          {
+           "v": 3,
+           "say": "Evening 2: do the hearing aids ask for the files of a firm?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "evening 3",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN",
+          "VPN"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Evening 3: the whole home uses this printer."
+          },
+          {
+           "v": 2,
+           "say": "Evening 3: does a page to your own printer leave the home?"
+          },
+          {
+           "v": 3,
+           "say": "Evening 3: is it only the files of one firm?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "evening 4",
+         "o": [
+          "PAN",
+          "LAN",
+          "WAN",
+          "VPN"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Evening 4: is this about a headset or a mouse?"
+          },
+          {
+           "v": 1,
+           "say": "Evening 4: how do the other web pages get to her laptop?"
+          },
+          {
+           "v": 2,
+           "say": "Evening 4: how do the other web pages get into the home?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for evenings 1 and 2, and one for evenings 3 and 4."
+    },
+    {
+     "say": "When to call the provider",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**What shows it.** The laptop still reaches the printer, so the LAN at home works. What has failed lies behind it, on the line of the provider.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "on evening",
+         "o": [
+          "1",
+          "2",
+          "3",
+          "4"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does the provider own of the way from the TV to the ears?"
+          },
+          {
+           "v": 2,
+           "say": "Could the provider mend what joins the laptop to the printer?"
+          },
+          {
+           "v": 3,
+           "say": "The web pages come in. Does the line of the provider work?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "which network has failed",
+   "keeps": "one home and its devices"
+  },
+  {
+   "q": 8,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 6,
+   "page": 6,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A LAN and a WAN",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The LAN.** It joins the devices inside one place, such as the computers, the printer and the cameras of the shop. The family owns it and runs it."
+      },
+      {
+       "pt": "**The WAN.** It joins the three places, over the lines of a provider, whom the family pays."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each. Both must speak about the same point, such as who owns it or what it joins, and about this firm.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The list, for the north and for nobody else",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The tunnel.** A VPN sets up a tunnel through the internet, from the north to the network of the shop."
+      },
+      {
+       "pt": "**The lock.** What goes through it is encrypted, so whoever carries it cannot read it."
+      },
+      {
+       "pt": "**The far end.** The computer in the north counts as a device inside the LAN of the shop, so it reaches the list. Nobody gets in without a key or a password."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1,
+      3
+     ]
+    },
+    {
+     "say": "What a VPN does not help against",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any danger that is still there while the tunnel works. For example: a stolen password lets a stranger in through the tunnel. Somebody sits down at the computer in the shop. Or its disk breaks, and there is no copy."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A song in the lift",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "has stopped",
+         "o": [
+          "the LAN in your own home",
+          "the mobile network",
+          "the PAN of phone and earbuds"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which network brings the web to your phone when you are out?"
+          },
+          {
+           "v": 2,
+           "say": "How did the alarm get into your ears?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "has not stopped",
+         "o": [
+          "the LAN in your own home",
+          "the mobile network",
+          "the PAN of phone and earbuds"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "You are out. Which two devices still talk to each other in the lift?"
+          },
+          {
+           "v": 1,
+           "say": "Then why did the song stop?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**Why the song went on.** The phone had loaded the next part of the song already, and played it from its own memory."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A line, or a VPN",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "more in a year, in dollars",
+         "a": 15000,
+         "t": [
+          {
+           "v": 1250,
+           "say": "That is for one month."
+          },
+          {
+           "v": 16800,
+           "say": "That is the line for a year. The VPN costs something too."
+          },
+          {
+           "v": 1800,
+           "say": "That is the VPN for a year. How much is the line?"
+          },
+          {
+           "v": 18600,
+           "say": "Those are both offers together."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**A firm that should pay.** One that loses more than that when the line is slow for an hour. For example: a call centre whose twelve people speak over the line all day."
+      },
+      {
+       "pt": "**A firm that should not.** One whose work can wait a minute. For example: twelve people who read mail and write documents. With the VPN their work is private as well."
+      }
+     ],
+     "why": "(1,400 − 150) × 12 = 15,000. It is the price of knowing how fast the line is at every hour."
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "At home there is no LAN, only the internet.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The Wi-Fi and the cables at home are your LAN, and the internet begins behind your router. You can print at home while the internet is down."
+    }
+   ]
+  },
+  {
+   "say": "Every network of less than ten metres is a PAN.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "What counts is whose devices they are and what the network is for. A LAN can fit into one room, and Bluetooth reaches from less than a metre to more than a kilometre."
+    }
+   ]
+  },
+  {
+   "say": "With a VPN, nobody knows who I am.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The VPN firm knows from where you come, and a site where you log in knows your name."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.1.9",
+   "label": "Blk 1 #01-09 · Cloud services",
+   "marks": 2,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A note to a rented computer",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the club’s Wi-Fi",
+         "o": [
+          "the club",
+          "the cloud company",
+          "the internet provider"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The Wi-Fi: whose box hangs in the club’s room?"
+          },
+          {
+           "v": 1,
+           "say": "The Wi-Fi: whose box hangs in the club’s room?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the line out of the building",
+         "o": [
+          "the club",
+          "the cloud company",
+          "the internet provider"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: who mends it when it breaks under the street?"
+          },
+          {
+           "v": 1,
+           "say": "The line: does it carry only what goes to the cloud company?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rented computer",
+         "o": [
+          "the club",
+          "the cloud company",
+          "the internet provider"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The computer: the club rents it. Who owns it, and stands beside it?"
+          },
+          {
+           "v": 2,
+           "say": "The computer: where does the provider’s line end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for the Wi-Fi and the line, and one for the computer."
+    }
+   ]
+  },
+  {
+   "from": "A2.4.4",
+   "label": "#04-04 · Keys and certificates",
+   "marks": 1,
+   "page": 7,
+   "parts": [
+    {
+     "say": "A key in the post",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Whoever carries the envelope can **copy the key** and open every pouch that comes after it. The key must go another way."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

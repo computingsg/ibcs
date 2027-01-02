@@ -1,0 +1,2770 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.1.4",
+ "door": "A2-0104",
+ "block": "A2",
+ "floor": 1,
+ "flat": 4,
+ "title": "Protocols: TCP, UDP, HTTP, HTTPS and DHCP",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  18,
+  23
+ ],
+ "goals": [
+  "follow a message by TCP and by UDP, and say what is sent again",
+  "choose TCP or UDP for a job, and defend the choice",
+  "say what HTTPS adds to HTTP, and what it leaves open to see",
+  "describe how DHCP lends a device its IP address"
+ ],
+ "can": [
+  "follow TCP and UDP",
+  "choose one and defend it",
+  "compare HTTP and HTTPS",
+  "describe DHCP"
+ ],
+ "marks": {
+  "stairs": 59,
+  "doors": 6,
+  "letters": 3,
+  "flat": 68
+ },
+ "next": "A2.1.5",
+ "agak": [
+  {
+   "say": "The cards that rule A carries",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 6,
+       "u": "cards",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The five cards, and card 3 for a second time."
+  },
+  {
+   "say": "When the last card is there",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rule A: minute",
+       "a": 12,
+       "guess": true
+      },
+      {
+       "k": "num",
+       "l": "rule B: minute",
+       "a": 5,
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Rule A waits for each tick, and 3 minutes for the one that never comes. Rule B waits for nothing."
+  },
+  {
+   "say": "The rule that tells you that the note is complete",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "rule A",
+        "rule B"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "Five ticks are back, so five cards are there. By rule B, nobody says a word."
+  }
+ ],
+ "turn": [
+  {
+   "say": "An evening on which nothing gets lost",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "rule A: cards",
+       "a": 5,
+       "t": [
+        {
+         "v": 6,
+         "say": "Rule A, cards: does a card go twice on this evening?"
+        },
+        {
+         "v": 10,
+         "say": "Rule A, cards: that counts the ticks as well."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rule A: ticks",
+       "a": 5,
+       "t": [
+        {
+         "v": 4,
+         "say": "Rule A, ticks: does the last card get none?"
+        },
+        {
+         "v": 6,
+         "say": "Rule A, ticks: does a card go twice on this evening?"
+        },
+        {
+         "v": 0,
+         "say": "Rule A, ticks: what does 17-45 do when a card comes?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rule A: the last card is there at minute",
+       "a": 9,
+       "t": [
+        {
+         "v": 10,
+         "say": "Rule A, the minute: is that the last card, or its tick?"
+        },
+        {
+         "v": 8,
+         "say": "Rule A, the minute: that is when the last card goes out."
+        },
+        {
+         "v": 5,
+         "say": "Rule A, the minute: what does the table wait for before the next card?"
+        },
+        {
+         "v": 12,
+         "say": "Rule A, the minute: that was the evening with a loss."
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rule B: cards",
+       "a": 5,
+       "t": [
+        {
+         "v": 4,
+         "say": "Rule B, cards: is a card left out on this evening?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "rule B: the last card is there at minute",
+       "a": 5,
+       "t": [
+        {
+         "v": 4,
+         "say": "Rule B, the minute: that is when the last card goes out."
+        },
+        {
+         "v": 6,
+         "say": "Rule B, the minute: when does the first card go out?"
+        },
+        {
+         "v": 9,
+         "say": "Rule B, the minute: does this rule wait for anything?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "By rule A, a card goes out every 2 minutes: at 0, 2, 4, 6 and 8. By rule B, one goes out every minute."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 19,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The four boxes",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "box 1",
+         "o": [
+          "card 1",
+          "card 2",
+          "tick 1",
+          "tick 2"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Box 1: which tick is still missing?"
+          },
+          {
+           "v": 2,
+           "say": "Box 1: in which direction does this arrow go?"
+          },
+          {
+           "v": 3,
+           "say": "Box 1: in which direction does this arrow go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "box 2",
+         "o": [
+          "card 1",
+          "card 2",
+          "tick 1",
+          "tick 2"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 2: in which direction does this arrow go?"
+          },
+          {
+           "v": 1,
+           "say": "Box 2: in which direction does this arrow go?"
+          },
+          {
+           "v": 3,
+           "say": "Box 2: which card has just come?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "box 3",
+         "o": [
+          "card 1",
+          "card 2",
+          "tick 1",
+          "tick 2"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 3: is its tick back by now?"
+          },
+          {
+           "v": 2,
+           "say": "Box 3: in which direction does this arrow go?"
+          },
+          {
+           "v": 3,
+           "say": "Box 3: in which direction does this arrow go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "box 4",
+         "o": [
+          "card 1",
+          "card 2",
+          "tick 1",
+          "tick 2"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Box 4: in which direction does this arrow go?"
+          },
+          {
+           "v": 1,
+           "say": "Box 4: in which direction does this arrow go?"
+          },
+          {
+           "v": 2,
+           "say": "Box 4: which card has just come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "ladder",
+         "who": [
+          {
+           "name": "the table",
+           "kind": "table"
+          },
+          {
+           "name": "17-45",
+           "kind": "block"
+          }
+         ],
+         "row": 5.6,
+         "gap": 52,
+         "steps": [
+          {
+           "from": 0,
+           "to": 1,
+           "kind": "card",
+           "at": 0,
+           "takes": 1,
+           "say": "card 1"
+          },
+          {
+           "wait": 0,
+           "at": 0,
+           "to": 3,
+           "say": "no tick"
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "kind": "tick",
+           "at": 1,
+           "takes": 1,
+           "say": "tick 1",
+           "lost": true
+          },
+          {
+           "from": 0,
+           "to": 1,
+           "kind": "card",
+           "at": 3,
+           "takes": 1,
+           "wide": 15,
+           "say": "card 1"
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "kind": "tick",
+           "at": 4,
+           "takes": 1,
+           "wide": 15,
+           "say": "tick 1"
+          },
+          {
+           "from": 0,
+           "to": 1,
+           "kind": "card",
+           "at": 5,
+           "takes": 1,
+           "wide": 15,
+           "say": "card 2"
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "kind": "tick",
+           "at": 6,
+           "takes": 1,
+           "wide": 15,
+           "say": "tick 2"
+          }
+         ],
+         "rows": 7
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for boxes 1 and 2, and one for boxes 3 and 4."
+    },
+    {
+     "say": "The count",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Cards: count every arrow that goes to the right."
+          },
+          {
+           "v": 4,
+           "say": "Cards: count the arrows that go to the right, and no others."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "ticks",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Ticks: did nobody carry the one that got lost?"
+          },
+          {
+           "v": 4,
+           "say": "Ticks: count the arrows that go to the left, and no others."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the card that comes twice",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Which tick got lost?"
+          },
+          {
+           "v": 3,
+           "say": "How many different cards does this note have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A second tick for the same card",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The table does not know that the card is there. Or: without this tick it would send card 1 again and again, and card 2 would never go out."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what gets lost",
+   "keeps": "numbered cards, with ticks"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 19,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "With ticks, 4 and 9 lost: cards",
+         "a": 12,
+         "t": [
+          {
+           "v": 10,
+           "say": "With ticks, 4 and 9 lost, cards: how often do the two lost ones go out?"
+          },
+          {
+           "v": 8,
+           "say": "With ticks, 4 and 9 lost, cards: a lost card was carried too."
+          },
+          {
+           "v": 11,
+           "say": "With ticks, 4 and 9 lost, cards: how many cards go again?"
+          },
+          {
+           "v": 14,
+           "say": "With ticks, 4 and 9 lost, cards: each of the two gets lost only once."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "With ticks, 4 and 9 lost: ticks",
+         "a": 10,
+         "t": [
+          {
+           "v": 12,
+           "say": "With ticks, 4 and 9 lost, ticks: who sends a tick for a card that never came?"
+          },
+          {
+           "v": 8,
+           "say": "With ticks, 4 and 9 lost, ticks: what does 17-45 send when card 4 comes at last?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "With ticks, 4 and 9 lost: at 17-45",
+         "a": 10,
+         "t": [
+          {
+           "v": 8,
+           "say": "With ticks, 4 and 9 lost, at 17-45: what does the table do 3 minutes after the loss?"
+          },
+          {
+           "v": 12,
+           "say": "With ticks, 4 and 9 lost, at 17-45: do the lost ones arrive both times?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Without ticks, nothing lost: cards",
+         "a": 10,
+         "t": [
+          {
+           "v": 20,
+           "say": "Without ticks, nothing lost, cards: how often does each card go out?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Without ticks, nothing lost: ticks",
+         "a": 0,
+         "t": [
+          {
+           "v": 10,
+           "say": "Without ticks, nothing lost, ticks: what does this rule say about ticks?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Without ticks, nothing lost: at 17-45",
+         "a": 10,
+         "t": [
+          {
+           "v": 8,
+           "say": "Without ticks, nothing lost, at 17-45: that is the next row."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Without ticks, 4 and 9 lost: cards",
+         "a": 10,
+         "t": [
+          {
+           "v": 8,
+           "say": "Without ticks, 4 and 9 lost, cards: a lost card was carried too."
+          },
+          {
+           "v": 12,
+           "say": "Without ticks, 4 and 9 lost, cards: does any card go again by this rule?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Without ticks, 4 and 9 lost: ticks",
+         "a": 0,
+         "t": [
+          {
+           "v": 8,
+           "say": "Without ticks, 4 and 9 lost, ticks: what does this rule say about ticks?"
+          },
+          {
+           "v": 10,
+           "say": "Without ticks, 4 and 9 lost, ticks: what does this rule say about ticks?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Without ticks, 4 and 9 lost: at 17-45",
+         "a": 8,
+         "t": [
+          {
+           "v": 10,
+           "say": "Without ticks, 4 and 9 lost, at 17-45: does any card go again by this rule?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "cards carried",
+        "ticks carried",
+        "cards that 17-45 has"
+       ],
+       "rows": [
+        [
+         "with ticks, and nothing is lost",
+         "10",
+         "10",
+         "10"
+        ],
+        [
+         "with ticks, and cards 4 and 9 are lost",
+         "12",
+         "10",
+         "10"
+        ],
+        [
+         "without ticks, and nothing is lost",
+         "10",
+         "0",
+         "10"
+        ],
+        [
+         "without ticks, and cards 4 and 9 are lost",
+         "10",
+         "0",
+         "8"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "The same with letters",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "rule A: cards",
+         "a": [
+          "n+k",
+          "k+n"
+         ],
+         "d": "n + k",
+         "t": [
+          {
+           "v": "n",
+           "say": "Cards: that is an evening on which nothing gets lost."
+          },
+          {
+           "v": "n-k",
+           "say": "Cards: do the lost ones not go again?"
+          },
+          {
+           "v": "n+2",
+           "say": "Cards: that fits two losses. What if it is k of them?"
+          },
+          {
+           "v": "n+2k",
+           "say": "Cards: each of the k gets lost only once."
+          },
+          {
+           "v": "nk",
+           "say": "Cards: try it with 10 cards and 2 losses."
+          },
+          {
+           "v": "12",
+           "say": "Cards: that fits 10 cards and 2 losses. Use the letters."
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "rule A: ticks",
+         "a": [
+          "n"
+         ],
+         "d": "n",
+         "t": [
+          {
+           "v": "n+k",
+           "say": "Ticks: who sends a tick for a card that never came?"
+          },
+          {
+           "v": "n-k",
+           "say": "Ticks: does a card that goes again get no tick?"
+          },
+          {
+           "v": "10",
+           "say": "Ticks: that fits a note on 10 cards. Use the letters."
+          },
+          {
+           "v": "k",
+           "say": "Ticks: for which cards does 17-45 send one?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every loss costs one more card. 17-45 sends a tick for each card that comes, and in the end each of them comes once."
+    }
+   ],
+   "tag": "the losses",
+   "keeps": "the two rules of the table"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 19,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What got lost",
+     "m": 4,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Monday",
+         "o": [
+          "card 1",
+          "card 2",
+          "card 3",
+          "tick 1",
+          "tick 2",
+          "tick 3"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Monday: which card went out twice?"
+          },
+          {
+           "v": 2,
+           "say": "Monday: which card went out twice?"
+          },
+          {
+           "v": 3,
+           "say": "Monday: which card went out twice?"
+          },
+          {
+           "v": 5,
+           "say": "Monday: which card went out twice?"
+          },
+          {
+           "v": 4,
+           "say": "Monday: how often did card 2 come?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Tuesday",
+         "o": [
+          "card 1",
+          "card 2",
+          "card 3",
+          "tick 1",
+          "tick 2",
+          "tick 3"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Tuesday: which card went out twice?"
+          },
+          {
+           "v": 2,
+           "say": "Tuesday: which card went out twice?"
+          },
+          {
+           "v": 3,
+           "say": "Tuesday: which card went out twice?"
+          },
+          {
+           "v": 5,
+           "say": "Tuesday: which card went out twice?"
+          },
+          {
+           "v": 1,
+           "say": "Tuesday: how often did card 2 come?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Wednesday: cards",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "How many cards went out, and how many came?"
+          },
+          {
+           "v": 1,
+           "say": "How many cards went out, and how many came?"
+          },
+          {
+           "v": 4,
+           "say": "That is how many came."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Wednesday: ticks",
+         "a": 1,
+         "t": [
+          {
+           "v": 0,
+           "say": "Which card came twice, and why did it go again?"
+          },
+          {
+           "v": 2,
+           "say": "Which card came twice? For card 3, count once more."
+          },
+          {
+           "v": 3,
+           "say": "How many cards came, and for how many of them did a tick come back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On Wednesday six cards went out and four came, so two cards got lost. Card 1 came twice, so a tick for it got lost."
+    },
+    {
+     "say": "What your own list can tell you",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It can tell** that no tick came for card 2. **It cannot tell** why: the card may be lost, or its tick."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "three cards, with ticks"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 20,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The clue that arrives",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "cards",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Cards: what does the table do when no tick comes?"
+          },
+          {
+           "v": 6,
+           "say": "Cards: how many ticks get lost?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "floors up",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "Floors up: which card comes twice?"
+          },
+          {
+           "v": 1,
+           "say": "Floors up: count the cards that say it."
+          },
+          {
+           "v": 4,
+           "say": "Floors up: how many ticks get lost?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "floors that the writer meant",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "Meant: count the cards of the note that say it."
+          },
+          {
+           "v": 3,
+           "say": "Meant: what did the writer put on the four cards?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "Which one is the extra card?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Two cards of the note really say the same. The words do not show which card is a copy."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "With numbers",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**A copy:** it throws the card away, because it has one with this number already."
+      },
+      {
+       "pt": "**The wrong order:** it puts the cards in order by their numbers."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the numbers",
+   "keeps": "cards, ticks and a lost tick",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 20,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Who knows that the way works in both directions",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "you know it after message",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "You: has anything come back to you yet?"
+          },
+          {
+           "v": 3,
+           "say": "You: what must have happened to message 1 if an answer comes?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "17-45 knows it after message",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "17-45: how can it know that message 2 arrived?"
+          },
+          {
+           "v": 1,
+           "say": "17-45: which of the two directions does message 1 test?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "An answer proves that the question has arrived. You get yours with message 2, and 17-45 gets its own with message 3.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "What the greeting costs",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a note on 1 card",
+         "a": 5,
+         "t": [
+          {
+           "v": 4,
+           "say": "Count once more: greeting, card, tick."
+          },
+          {
+           "v": 2,
+           "say": "Where is the greeting?"
+          },
+          {
+           "v": 3,
+           "say": "That is the greeting alone."
+          },
+          {
+           "v": 1,
+           "say": "That is rule B."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a note on 50 cards",
+         "a": 103,
+         "t": [
+          {
+           "v": 100,
+           "say": "Where is the greeting?"
+          },
+          {
+           "v": 53,
+           "say": "Does each card get a tick?"
+          },
+          {
+           "v": 250,
+           "say": "How often do the two sides greet each other?"
+          },
+          {
+           "v": 50,
+           "say": "That is rule B."
+          },
+          {
+           "v": 104,
+           "say": "How many messages does the greeting have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "3 + 1 + 1 = 5, and 3 + 50 + 50 = 103.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The note for rule B",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The reason.** On 1 card, rule A carries 5 times as much as rule B. On 50 cards it is only about twice as much.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the note",
+         "o": [
+          "on 1 card",
+          "on 50 cards"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Compare your two numbers of part (b) with the 1 and the 50 of rule B."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the start",
+   "keeps": "cards with ticks"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 20,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Seconds 4 to 11. Type a dot or a 0 for no sound.",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "without ticks, B",
+         "a": [
+          ".",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+         ],
+         "or": [
+          [
+           "0",
+           "5",
+           "6",
+           "7",
+           "8",
+           "9",
+           "10",
+           "11"
+          ],
+          [
+           "-",
+           "5",
+           "6",
+           "7",
+           "8",
+           "9",
+           "10",
+           "11"
+          ],
+          [
+           "•",
+           "5",
+           "6",
+           "7",
+           "8",
+           "9",
+           "10",
+           "11"
+          ]
+         ],
+         "d": ". 5 6 7 8 9 10 11",
+         "t": [
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "Without ticks: which piece got lost?"
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "."
+           ],
+           "say": "Without ticks: is piece 5 there in second 4 already?"
+          },
+          {
+           "v": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "0"
+           ],
+           "say": "Without ticks: is piece 5 there in second 4 already?"
+          },
+          {
+           "v": [
+            ".",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "Without ticks: does piece 4 go again by this rule?"
+          },
+          {
+           "v": [
+            "0",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "Without ticks: does piece 4 go again by this rule?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Without ticks: does this rule wait for piece 4?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "say": "Without ticks: does this rule wait for piece 4?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "with ticks, A",
+         "a": [
+          ".",
+          ".",
+          ".",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+         ],
+         "or": [
+          [
+           "0",
+           "0",
+           "0",
+           "4",
+           "5",
+           "6",
+           "7",
+           "8"
+          ],
+          [
+           "-",
+           "-",
+           "-",
+           "4",
+           "5",
+           "6",
+           "7",
+           "8"
+          ],
+          [
+           "•",
+           "•",
+           "•",
+           "4",
+           "5",
+           "6",
+           "7",
+           "8"
+          ]
+         ],
+         "d": ". . . 4 5 6 7 8",
+         "t": [
+          {
+           "v": [
+            ".",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "With ticks: does piece 4 go again by this rule?"
+          },
+          {
+           "v": [
+            "0",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "With ticks: does piece 4 go again by this rule?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            "4",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "With ticks: where are pieces 5, 6 and 7?"
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "4",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "With ticks: where are pieces 5, 6 and 7?"
+          },
+          {
+           "v": [
+            ".",
+            "5",
+            "6",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "With ticks: in which order are the pieces played?"
+          },
+          {
+           "v": [
+            "0",
+            "5",
+            "6",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+           ],
+           "say": "With ticks: in which order are the pieces played?"
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "With ticks: in which second would piece 4 come if nothing got lost? Count the delay from there."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+           ],
+           "say": "With ticks: in which second would piece 4 come if nothing got lost? Count the delay from there."
+          },
+          {
+           "v": [
+            ".",
+            ".",
+            ".",
+            ".",
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "With ticks: in which second would piece 4 come if nothing got lost? Count the delay from there."
+          },
+          {
+           "v": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4",
+            "5",
+            "6",
+            "7"
+           ],
+           "say": "With ticks: in which second would piece 4 come if nothing got lost? Count the delay from there."
+          },
+          {
+           "v": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+           ],
+           "say": "With ticks: is piece 4 there in time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "second",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ],
+       "rows": [
+        [
+         "rule B",
+         "1",
+         "2",
+         "3",
+         "•",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11"
+        ],
+        [
+         "rule A",
+         "1",
+         "2",
+         "3",
+         "•",
+         "•",
+         "•",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The end of the song",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "by rule A, seconds late",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "Rule A: does the song ever catch up?"
+          },
+          {
+           "v": 4,
+           "say": "Rule A: when does piece 11 come?"
+          },
+          {
+           "v": 1,
+           "say": "Rule A: how late is piece 4?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "by rule B, seconds late",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Rule B: in which second does piece 11 come?"
+          },
+          {
+           "v": 3,
+           "say": "Rule B: in which second does piece 11 come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Live, and to keep",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the live song",
+         "o": [
+          "rule A",
+          "rule B"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The live song: who waits while piece 4 goes again?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the recording",
+         "o": [
+          "rule A",
+          "rule B"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The recording: what will be in second 4 for ever?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**What decides** is which hurts more. Live, a piece that comes late holds up the whole song. In a recording, a piece that is lost leaves a gap for ever, and a few seconds more do not matter."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the time",
+   "keeps": "the two rules, one thing lost"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 6,
+   "page": 21,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The names of the four messages",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 1",
+         "o": [
+          "offer",
+          "request",
+          "discover",
+          "acknowledge"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Message 1: what does the phone have to give?"
+          },
+          {
+           "v": 1,
+           "say": "Message 1: does it ask for one certain address?"
+          },
+          {
+           "v": 3,
+           "say": "Message 1: has anybody said anything yet?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "message 2",
+         "o": [
+          "offer",
+          "request",
+          "discover",
+          "acknowledge"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Message 2: who speaks here, the phone or the servers?"
+          },
+          {
+           "v": 1,
+           "say": "Message 2: who speaks here, the phone or the servers?"
+          },
+          {
+           "v": 3,
+           "say": "Message 2: has the phone chosen an address yet?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "message 3",
+         "o": [
+          "offer",
+          "request",
+          "discover",
+          "acknowledge"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Message 3: who speaks here, the phone or a server?"
+          },
+          {
+           "v": 2,
+           "say": "Message 3: does the phone still look for a server?"
+          },
+          {
+           "v": 3,
+           "say": "Message 3: who has the last word about an address?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "message 4",
+         "o": [
+          "offer",
+          "request",
+          "discover",
+          "acknowledge"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Message 4: has the phone chosen an address by now?"
+          },
+          {
+           "v": 2,
+           "say": "Message 4: who speaks here, the phone or a server?"
+          },
+          {
+           "v": 1,
+           "say": "Message 4: who speaks here, the phone or a server?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "ladder",
+         "who": [
+          {
+           "name": "the phone",
+           "kind": "phone"
+          },
+          {
+           "name": "server 1",
+           "kind": "server"
+          },
+          {
+           "name": "server 2",
+           "kind": "server"
+          }
+         ],
+         "row": 6.2,
+         "gap": 35,
+         "rows": 5.9,
+         "steps": [
+          {
+           "from": 0,
+           "to": "all",
+           "at": 0,
+           "say": "discover",
+           "mark": "1",
+           "kind": "card",
+           "t": 0.29
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "at": 1.2,
+           "say": "offer",
+           "mark": "2",
+           "kind": "card"
+          },
+          {
+           "from": 2,
+           "to": 0,
+           "at": 2.3,
+           "say": "offer",
+           "mark": "2",
+           "kind": "card",
+           "t": 0.26
+          },
+          {
+           "from": 0,
+           "to": "all",
+           "at": 3.6,
+           "say": "request",
+           "mark": "3",
+           "kind": "card",
+           "t": 0.29
+          },
+          {
+           "from": 1,
+           "to": 0,
+           "at": 4.8,
+           "say": "acknowledge",
+           "mark": "4",
+           "kind": "card"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rule": "One mark for messages 1 and 2, and one for messages 3 and 4."
+    },
+    {
+     "say": "To everybody",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Message 1:** the phone is new and does not know which servers there are. (It has no address of its own yet, either.)"
+      },
+      {
+       "pt": "**Message 3:** its offer is not taken, so 10.20.0.47 is free again."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Lent, and not given",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The phone of the cook** asks for more time before the 7 days are over. That renews the lease."
+      },
+      {
+       "pt": "**Why only lent:** the ship has only so many addresses. When a guest leaves, the address must be free for the next one."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the address",
+   "keeps": "messages that go to and fro"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The rule in the words of TCP",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "If no **acknowledgement** (ACK) comes in time, the same **segment** is sent again. (Packet is fine too. Sending again is called a retransmission.)"
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "50 segments",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one at a time",
+         "a": 10,
+         "u": "s",
+         "t": [
+          {
+           "v": 10000,
+           "say": "That is in milliseconds."
+          },
+          {
+           "v": 0.2,
+           "say": "That is one segment and its ACK."
+          },
+          {
+           "v": 5,
+           "say": "How long does one segment take until its ACK is back?"
+          },
+          {
+           "v": 20,
+           "say": "How many milliseconds make a second?"
+          },
+          {
+           "v": 1,
+           "say": "How many of them wait for each other here?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "10 on the way at the same time",
+         "a": 1,
+         "u": "s",
+         "t": [
+          {
+           "v": 1000,
+           "say": "That is in milliseconds."
+          },
+          {
+           "v": 0.2,
+           "say": "That is one round. How many rounds are there?"
+          },
+          {
+           "v": 5,
+           "say": "That is the number of rounds. How long does each of them take?"
+          },
+          {
+           "v": 10,
+           "say": "Do all 50 still wait for each other?"
+          },
+          {
+           "v": 100,
+           "say": "Do more segments on the way make it slower?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "50 × 200 ms = 10,000 ms = 10 s. With 10 at a time there are 5 rounds, and 5 × 200 ms = 1 s."
+    },
+    {
+     "say": "What an ACK proves",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The message has reached the other device. Whether anybody has read it, the ACK does not say."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "card, tick and card again"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 21,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "What the owner of the Wi-Fi can find out",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "by HTTP: the address",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTP, the address: how would a packet find its way?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTP: the topic",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTP, the topic: which line of the open card says it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTP: the words",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTP, the words: what is on an open card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTP: the time",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTP, the time: when does a packet go through the box on the wall?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "by HTTPS: the address",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTPS, the address: how would a packet find its way?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTPS: the topic",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "By HTTPS, the topic: which words stand on the sealed card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTPS: the words",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "By HTTPS, the words: which words stand on the sealed card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by HTTPS: the time",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "By HTTPS, the time: when does a packet go through the box on the wall?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "The seal hides what you read there. It cannot hide where the packets go, or when.",
+     "rule": "One mark for each column."
+    },
+    {
+     "say": "The certificate",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "That it is talking to the real server of health.example, and not to somebody who only says so."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The lock",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The lock says that nobody on the way can read or change what is sent, and that the address is the real one. The shop itself may still cheat."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the seal",
+   "keeps": "one page, asked for and sent"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 22,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Four jobs",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**The photo book:** a page that is missing spoils the book, and nobody minds a few seconds more.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the photo book",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The photo book: what does a page look like if a piece is missing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The pose of the actor:** the next pose comes a hundredth of a second later. An old one is of no use.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the pose of the actor",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The pose: a piece comes late. What is there already?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The clock:** one question and one answer need no greeting. If the answer is lost, the clock asks again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the clock",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The clock: how many messages does the greeting alone need?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The lock of the door:** the command must arrive, and the phone must know that it did.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the lock of the door",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The lock: what if the command gets lost and nobody says so?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The model boat",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The app waits for an answer from the boat, and sends the message again until one comes."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the job",
+   "keeps": "the choice, TCP or UDP"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 22,
+   "can": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "How the tablet gets its address",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The tablet sends a message to every device in the network, to find a DHCP server (discover)."
+      },
+      {
+       "pt": "A server offers it an address that is free (offer)."
+      },
+      {
+       "pt": "The tablet asks for this address (request), and the server confirms it and lends it for a certain time (acknowledge, lease)."
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The catalogue and the live video",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the catalogue",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The catalogue: what is a file worth if a piece of it is missing?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the live video",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The live video: what happens to the picture while a lost packet is sent again?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The catalogue is a file. If a piece is missing, it may not open, and nobody minds some seconds more."
+      },
+      {
+       "pt": "The video is live. A packet that is sent again comes too late to be of use, and a lost one spoils the picture for a moment only."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "One bid, and one ACK that gets lost",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "No ACK comes, so the sender sends the same segment again, with the same numbers."
+      },
+      {
+       "pt": "TCP at the auction house sees by the numbers that it has these bytes already, and throws the copy away. So the page gets the bid once."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "HTTPS for the bids",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "**Encryption:** nobody on the way, for example in the same Wi-Fi, can read what is sent."
+      },
+      {
+       "pt": "So the bids, the password and the card number of a buyer stay secret."
+      },
+      {
+       "pt": "**The certificate:** the browser checks that the page really comes from the auction house."
+      },
+      {
+       "pt": "So a false page cannot collect bids or passwords under its name."
+      },
+      {
+       "pt": "**Integrity:** data that somebody changes on the way is noticed."
+      },
+      {
+       "pt": "So nobody can make another bid out of a bid."
+      }
+     ],
+     "p": "d",
+     "rule": "Two reasons count. Each has one mark for what HTTPS does, and one for what that means for the bids.",
+     "can": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The stone and the score",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the place of the stone",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The place: how long is it until the next one comes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the score",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The score: when would a lost one be sent again?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Each packet carries a number that grows, or the time at which it was sent. An older one is then thrown away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 3,
+   "form": "Sabo",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The loss that nobody sees",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "card",
+         "a": 5,
+         "t": [
+          {
+           "v": 1,
+           "say": "With which number would the note begin then?"
+          },
+          {
+           "v": 2,
+           "say": "Which numbers would 17-45 then have, and is there a gap between them?"
+          },
+          {
+           "v": 3,
+           "say": "Which numbers would 17-45 then have, and is there a gap between them?"
+          },
+          {
+           "v": 4,
+           "say": "Which numbers would 17-45 then have, and is there a gap between them?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "How many cards there are, such as “4 of 5”. A sign on the last card, such as “the end”, is right too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Compare",
+   "marks": 2,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The pager",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "like",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did the pager itself send anything back?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**The tick** was the call back, and it came by another way: by telephone."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "With TCP, no packet is ever lost.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "With TCP, packets get lost too. TCP notices it and sends them again."
+    }
+   ]
+  },
+  {
+   "say": "UDP is a worse TCP.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "UDP is made for other jobs. Where a late piece is of no use, it is the better choice."
+    }
+   ]
+  },
+  {
+   "say": "HTTPS hides which server you visit.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "HTTPS hides what you read there. Somebody on the way can still see the IP address of the server."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.3",
+   "label": "Blk 5 #03-03 · Loops",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "A way that is closed for good",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The loop never ends. It needs a limit, such as: stop after ten tries."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A1.3.4",
+   "label": "Blk 1 #03-04 · Polling or interrupts?",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "The alarm of a timer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "in a computer, it is",
+         "a": [
+          "interrupt",
+          "aninterrupt",
+          "theinterrupt",
+          "interrupts",
+          "atimerinterrupt",
+          "timerinterrupt"
+         ],
+         "d": "an interrupt",
+         "t": [
+          {
+           "v": "polling",
+           "say": "That is staring at the clock."
+          },
+          {
+           "v": "poll",
+           "say": "That is staring at the clock."
+          },
+          {
+           "v": "abus",
+           "say": "What makes the processor stop and look?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.3.3",
+   "label": "#03-03 · Packet switching",
+   "marks": 1,
+   "page": 23,
+   "parts": [
+    {
+     "say": "Packets in the wrong order",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**With what:** with the numbers that TCP gives to the data.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "puts them in order",
+         "o": [
+          "IP",
+          "TCP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which of the two notices that something is missing?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A2.1",
+  "from": 1,
+  "to": 5
+ },
+ "relak": [
+  {
+   "say": "17317071, upside down",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "I LOVE U."
+    }
+   ]
+  }
+ ]
+}

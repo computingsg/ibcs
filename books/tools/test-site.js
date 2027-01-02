@@ -1368,11 +1368,11 @@ async function narrow(page, name) {
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
   const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1)')).map(f => {
-    const svg = f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
+    const svg = f.querySelector(f.classList.contains('n1') ? '.fcpic svg' : '.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
-    return { cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
+    return { net: f.classList.contains('n1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
       wide, high: svg ? svg.getBoundingClientRect().height : 0, room: f.getBoundingClientRect().width, texts: svg ? svg.querySelectorAll('text').length : 0,
-      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : 0,
+      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : f.classList.contains('n1') && svg ? Math.min(...Array.from(svg.querySelectorAll('text')).map(t => parseFloat(t.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width)) : 0,   // a picture of a network: its smallest word
       frame: frame ? frame.getBoundingClientRect().width : 0, inner: frame ? frame.clientWidth : 0, full: frame ? frame.scrollWidth : 0,
       reach: frame ? frame.getAttribute('tabindex') : null, group: frame ? frame.getAttribute('role') + ': ' + frame.getAttribute('aria-label') : '',
       hint: hint ? getComputedStyle(hint).display !== 'none' : null,
@@ -1383,7 +1383,7 @@ async function narrow(page, name) {
   // slides in its frame: then the keyboard can reach the frame and a line under it says so. One that fits has neither
   const chartFits = (g, where) => {
     if (g.px < 8.9) throw new Error(where + ': its words are ' + g.px.toFixed(1) + ' px high, too small to read');
-    if (g.wide < 60 || g.high < 60 || g.frame > g.room + 1) throw new Error(where + ': a picture of ' + Math.round(g.wide) + ' px in a frame of ' + Math.round(g.frame) + ' px, in a place of ' + Math.round(g.room) + ' px');
+    if ((!g.net && (g.wide < 60 || g.high < 60)) || g.frame > g.room + 1) throw new Error(where + ': a picture of ' + Math.round(g.wide) + ' px in a frame of ' + Math.round(g.frame) + ' px, in a place of ' + Math.round(g.room) + ' px');
     const slides = g.full > g.inner + 1;
     if (slides !== (g.reach === '0') || slides !== g.hint) throw new Error(where + ': the picture ' + (slides ? 'slides' : 'fits') + ' in its frame, but the frame ' + (g.reach === '0' ? 'can' : 'cannot') + ' be reached with the keyboard and the line about sliding ' + (g.hint ? 'shows' : 'does not show'));
     return slides;
@@ -1419,7 +1419,7 @@ async function narrow(page, name) {
       // no wider than its place, and the same chart is under it in words: one line for each shape, as site/chart.js gives them
       const charts = async (q, n) => {
         const want = [].concat(...q.stem.filter(b => b.t === 'chart').map(b => b.charts));
-        const got = await page.evaluate(CHARTS_SHOWN, box);
+        const got = (await page.evaluate(CHARTS_SHOWN, box)).filter(g => !g.net);   // the pictures of networks are looked at below
         if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' flowcharts drawn for ' + want.length);
         want.forEach((c, i) => {
           const g = got[i], shapes = Object.keys(c.d.n).length, where = at + ' No. ' + n + ', chart ' + (i + 1);

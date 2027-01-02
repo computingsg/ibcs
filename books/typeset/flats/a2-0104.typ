@@ -94,7 +94,7 @@
       #set par(leading: 0.5em)
       1 #D.to is Blk 17, letterbox 45. \
       2 Every card has a number, and the table keeps a copy. \
-      3 A helper reads the number, and not the note. \
+      3 A helper reads #D.to, and not the note. \
       4 A card that is lost is nobody’s fault. \
       5 The gecko carries no cards.
     ]
@@ -306,7 +306,7 @@ Play a note of four cards by rule A in secret, and lose two things. Draw the lad
   })
 
 #v(1fr)
-#next-door-line[Next door: one note, and three wrappers round it.]
+#next-door-line[SL: take the lift to \#05-01.]
 ]
 
 #let key = keyplan(

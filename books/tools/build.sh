@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the sample and the booklets of Blk 1, of the playground, of Blk 5 and of Blk 6, Levels 1, 2 and 4, from their sources.
+# Builds the sample and the booklets of Blk 1, of Blk 2, Levels 1 and 5, of the playground, of Blk 5 and of Blk 6, Levels 1, 2 and 4, from their sources.
 # The comments below name a unit and a problem set by its number in the syllabus. blueprint/places.json has the address of each.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
@@ -39,6 +39,7 @@ python3 code/make_a2_0102_data.py       # flat A2.1.2: the time of an answer fro
 python3 code/make_a2_0103_data.py       # flat A2.1.3: two notes of the club and the helpers who carry them, a new block helper, a hub, four rules, and the maps of a home and a theatre, from six_helpers.py
 python3 code/make_a2_0104_data.py       # flat A2.1.4: a note on five cards by two rules, a lost tick, two lists, a greeting, a song, an address for seven days and 50 segments, from cards.py
 python3 code/make_a2_0105_data.py       # flat A2.1.5: the way of a clue, its wrappers in bytes, one key pressed and the reading of a noise meter, from labels.py
+python3 code/make_a2_01_party_data.py   # the problem set of A2.1: two rules for one channel, a lamp and a page that differ, a button that stays down and two totals of bytes, from night_walk.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -91,7 +92,7 @@ sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
 # A booklet of a top level, the problems: cover, the sets of the block, their key plans, the page about the making.
 # The pages are typeset and checked four booklets at a time.
-booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 playground
+booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-5 playground
   blk-5-level-1 blk-5-level-2 blk-5-level-3 blk-5-level-4 blk-5-level-5 blk-5-level-6
   blk-6-level-1 blk-6-level-2 blk-6-level-4'
 mkdir -p booklets

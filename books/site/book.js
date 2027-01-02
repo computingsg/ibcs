@@ -1115,6 +1115,7 @@
       else if (!units.some(function (u) { return u.sec === sec; })) units.push({ sec: sec, has: function (c) { return P.section(c) === sec; } });
     });
     var place = d.whole ? 'level' : P.word(d.code);
+    function questionNos(nos) { return 'question' + (nos.length > 1 ? 's ' + nos.slice(0, -1).join(', ') + ' and ' : ' ') + nos[nos.length - 1]; }   // question 6, or questions 6 and 7
 
     function stateOf(q) { return fs.items['q' + q.q] || {}; }
     function stamp() { if (sl.every(function (q) { return itemDone(q, stateOf(q)); })) { if (!fs.done) fs.done = Date.now(); } else delete fs.done; }
@@ -1175,7 +1176,7 @@
     add(root, el('div', 'how', [el('h2', '', 'Mark your problem set'), el('ol', '', [
       el('li', '', 'First add up your boxes with a thick edge. The page in your book says what they should make.'),
       el('li', '', ['Then type what you wrote and press ', el('strong', '', 'Check'), '. After a check you may see the answers.']),
-      el('li', '', 'A marked question says which ' + P.word(d.code) + ' each mark came from. A ' + light + ' lights when every mark from ' + (d.whole ? 'its' : 'that') + ' ' + place + ' is yours.' + (hl.length ? ' The HL question counts once you have marked it.' : ''))
+      el('li', '', 'A marked question says which ' + P.word(d.code) + ' each mark came from. A ' + light + ' lights when every mark from ' + (d.whole ? 'its' : 'that') + ' ' + place + ' is yours.' + (hl.length > 1 ? ' The HL questions count once you have marked them.' : hl.length ? ' The HL question counts once you have marked it.' : ''))
     ]), d.zero ? el('p', '', ['As in your book, a zero has a stroke on this page: ', el('code', '', '0'), ' The letter O has none: ', el('code', '', 'O')]) : null,
     el('p', 'soft', 'Your answers and marks stay in this browser. They are not sent anywhere.')]));
     if (d.zero) root.classList.add('zero');
@@ -1198,7 +1199,7 @@
       function () { var t = total(sl); return t.got + '/' + t.max; }, 'Questions');
     sl.forEach(function (q) { add(qs, drawItem(unit(q))); });
     if (hl.length) {
-      var hs = room('hl', 'HL', 'one more question', null, function () { var t = total(hl); return t.n ? t.got + '/' + t.max : ''; }, 'HL');
+      var hs = room('hl', 'HL', hl.length === 1 ? 'one more question' : hl.length === 2 ? 'two more questions' : hl.length + ' more questions', null, function () { var t = total(hl); return t.n ? t.got + '/' + t.max : ''; }, 'HL');
       hl.forEach(function (q) { add(hs, drawItem(unit(q))); });
     }
 
@@ -1210,7 +1211,7 @@
       board.textContent = '';
       var a = total(sl), b = total(hl);
       var rows = [['Questions ' + sl[0].q + ' to ' + sl[sl.length - 1].q, a.n + ' of ' + a.of, '**' + a.got + ' of ' + a.max + '**']];
-      if (hl.length) rows.push(['Question ' + hl.map(function (q) { return q.q; }).join(', ') + ', for HL', b.n + ' of ' + b.of, b.n ? b.got + ' of ' + b.max : '']);
+      if (hl.length) rows.push([questionNos(hl.map(function (q) { return q.q; })).replace('q', 'Q') + ', for HL', b.n + ' of ' + b.of, b.n ? b.got + ' of ' + b.max : '']);
       var col = el('div', 'col');
       add(col, drawShow({ t: 'table', head: ['', 'marked', 'marks'], rows: rows }));
       var second = a.second + b.second;
@@ -1220,9 +1221,9 @@
       units.forEach(function (u) {
         var r = ofUnit(u);
         var lit = r.max > 0 && r.got === r.max;
-        var hlq = 'question' + (r.later.length > 1 ? 's ' : ' ') + r.later.join(', ');
-        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its ' + light + '. For HL, ' + hlq + ' has more.' : 'Every mark from this ' + place + ' is yours. Colour its ' + light + '.')
-          : r.lost.length ? 'Visit again: question' + (r.lost.length > 1 ? 's ' : ' ') + r.lost.join(', ') + ' lost a mark that came from here.'
+        var hlq = questionNos(r.later);
+        var say = lit ? (r.later.length ? 'Every mark so far is yours. Colour its ' + light + '. For HL, ' + hlq + (r.later.length > 1 ? ' have more.' : ' has more.') : 'Every mark from this ' + place + ' is yours. Colour its ' + light + '.')
+          : r.lost.length ? 'Visit again: ' + questionNos(r.lost) + ' lost a mark that came from here.'
             : !r.max ? 'For HL: its marks are in ' + hlq + '.'
               : r.open === r.max ? 'Nothing marked yet.' : r.got + ' of ' + r.max + ' marks so far.';
         var card = el('a', 'win' + (lit ? ' lit' : r.lost.length ? ' again' : ''));

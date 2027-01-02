@@ -1,0 +1,2990 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.1.5",
+ "door": "A2-0105",
+ "block": "A2",
+ "floor": 1,
+ "flat": 5,
+ "title": "The TCP/IP model, layer by layer",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  24,
+  29
+ ],
+ "goals": [
+  "name the four layers, and say what each one does",
+  "follow a message down the layers, along the way and up again",
+  "say what changes at each stop, and what stays the same",
+  "find the layer in which a fault sits, or a change"
+ ],
+ "can": [
+  "name four layers and their jobs",
+  "wrap and unwrap a message",
+  "say what a router changes",
+  "find the layer of a fault"
+ ],
+ "marks": {
+  "stairs": 53,
+  "doors": 7,
+  "letters": 3,
+  "flat": 63
+ },
+ "next": "A2.1",
+ "agak": [
+  {
+   "say": "The pouches that the clue needs",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 4,
+       "u": "pouches",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "One for each part of the way: P6 to V2, V2 to G4, G4 to X3, X3 to K7."
+  },
+  {
+   "say": "How often an envelope is changed",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 0,
+       "u": "times",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Only the pouch is new at each stop."
+  },
+  {
+   "say": "The helpers who read the clue",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "your guess",
+       "a": 0,
+       "u": "helpers",
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "c",
+   "why": "They read the badge on the pouch and the second number on envelope 2. Only K7 opens envelope 1."
+  }
+ ],
+ "turn": [
+  {
+   "say": "A clue to T9. Type a pair such as G4 to X3.",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "text",
+       "l": "pouch 1: P6 to",
+       "a": [
+        "v2"
+       ],
+       "d": "V2",
+       "t": [
+        {
+         "v": "t9",
+         "say": "Pouch 1: who takes it from P6?"
+        },
+        {
+         "v": "g4",
+         "say": "Pouch 1: is the edge of the estate on the way to Blk 18?"
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "pouch 2",
+       "a": [
+        "V2",
+        "T9"
+       ],
+       "or": [
+        [
+         "V2",
+         "to",
+         "T9"
+        ]
+       ],
+       "d": "V2 to T9",
+       "t": [
+        {
+         "v": [
+          "P6",
+          "T9"
+         ],
+         "say": "Pouch 2: whose hands is the envelope in after pouch 1?"
+        },
+        {
+         "v": [
+          "V2",
+          "G4"
+         ],
+         "say": "Pouch 2: does the clue leave the estate?"
+        },
+        {
+         "v": [
+          "T9",
+          "V2"
+         ],
+         "say": "Pouch 2: write the badge of the giver first."
+        },
+        {
+         "v": [
+          "V2",
+          "18-31"
+         ],
+         "say": "Pouch 2: does a badge stand on a pouch, or a number?"
+        },
+        {
+         "v": [
+          "P6",
+          "to",
+          "T9"
+         ],
+         "say": "Pouch 2: whose hands is the envelope in after pouch 1?"
+        },
+        {
+         "v": [
+          "V2",
+          "to",
+          "G4"
+         ],
+         "say": "Pouch 2: does the clue leave the estate?"
+        },
+        {
+         "v": [
+          "T9",
+          "to",
+          "V2"
+         ],
+         "say": "Pouch 2: write the badge of the giver first."
+        },
+        {
+         "v": [
+          "V2",
+          "to",
+          "18-31"
+         ],
+         "say": "Pouch 2: does a badge stand on a pouch, or a number?"
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "envelope 2",
+       "a": [
+        "14-11",
+        "18-31"
+       ],
+       "or": [
+        [
+         "14-11",
+         "to",
+         "18-31"
+        ]
+       ],
+       "d": "14-11 to 18-31",
+       "t": [
+        {
+         "v": [
+          "14-11",
+          "52-09"
+         ],
+         "say": "Envelope 2: that is where K7 sleeps. Where does T9 live?"
+        },
+        {
+         "v": [
+          "18-31",
+          "14-11"
+         ],
+         "say": "Envelope 2: the number of the sender stands first."
+        },
+        {
+         "v": [
+          "P6",
+          "T9"
+         ],
+         "say": "Envelope 2: does a badge stand on it, or a number?"
+        },
+        {
+         "v": [
+          "14-00",
+          "18-31"
+         ],
+         "say": "Envelope 2: does your table write on it?"
+        },
+        {
+         "v": [
+          "14-11",
+          "to",
+          "52-09"
+         ],
+         "say": "Envelope 2: that is where K7 sleeps. Where does T9 live?"
+        },
+        {
+         "v": [
+          "18-31",
+          "to",
+          "14-11"
+         ],
+         "say": "Envelope 2: the number of the sender stands first."
+        },
+        {
+         "v": [
+          "P6",
+          "to",
+          "T9"
+         ],
+         "say": "Envelope 2: does a badge stand on it, or a number?"
+        },
+        {
+         "v": [
+          "14-00",
+          "to",
+          "18-31"
+         ],
+         "say": "Envelope 2: does your table write on it?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "A pouch for each part of the way, and one envelope for the whole way."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The way back. Type a pair as on the page: X3 to G4.",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pouch 1: the badges",
+         "a": [
+          "K7",
+          "X3"
+         ],
+         "or": [
+          [
+           "K7",
+           "to",
+           "X3"
+          ]
+         ],
+         "d": "K7 to X3",
+         "t": [
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 1: does K7 reach P6 in one step?"
+          },
+          {
+           "v": [
+            "X3",
+            "K7"
+           ],
+           "say": "Pouch 1: which way does the answer go?"
+          },
+          {
+           "v": [
+            "K7",
+            "V2"
+           ],
+           "say": "Pouch 1: does K7 reach your table in one step?"
+          },
+          {
+           "v": [
+            "P6",
+            "V2"
+           ],
+           "say": "Pouch 1: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 1: does K7 reach P6 in one step?"
+          },
+          {
+           "v": [
+            "X3",
+            "to",
+            "K7"
+           ],
+           "say": "Pouch 1: which way does the answer go?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "V2"
+           ],
+           "say": "Pouch 1: does K7 reach your table in one step?"
+          },
+          {
+           "v": [
+            "P6",
+            "to",
+            "V2"
+           ],
+           "say": "Pouch 1: who sends this time?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "pouch 1: the numbers on envelope 2",
+         "a": [
+          "52-09",
+          "14-11"
+         ],
+         "or": [
+          [
+           "52-09",
+           "to",
+           "14-11"
+          ]
+         ],
+         "d": "52-09 to 14-11",
+         "t": [
+          {
+           "v": [
+            "14-11",
+            "52-09"
+           ],
+           "say": "Pouch 1, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 1, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "14-11"
+           ],
+           "say": "Pouch 1, envelope 2: where does K7 sleep this week?"
+          },
+          {
+           "v": [
+            "14-11",
+            "to",
+            "52-09"
+           ],
+           "say": "Pouch 1, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 1, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "to",
+            "14-11"
+           ],
+           "say": "Pouch 1, envelope 2: where does K7 sleep this week?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pouch 3: the badges",
+         "a": [
+          "G4",
+          "V2"
+         ],
+         "or": [
+          [
+           "G4",
+           "to",
+           "V2"
+          ]
+         ],
+         "d": "G4 to V2",
+         "t": [
+          {
+           "v": [
+            "V2",
+            "G4"
+           ],
+           "say": "Pouch 3: which way does the answer go?"
+          },
+          {
+           "v": [
+            "G4",
+            "P6"
+           ],
+           "say": "Pouch 3: does G4 reach P6 in one step?"
+          },
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 3: whose hands is the envelope in after pouch 2?"
+          },
+          {
+           "v": [
+            "G4",
+            "X3"
+           ],
+           "say": "Pouch 3: which way does the answer go?"
+          },
+          {
+           "v": [
+            "V2",
+            "to",
+            "G4"
+           ],
+           "say": "Pouch 3: which way does the answer go?"
+          },
+          {
+           "v": [
+            "G4",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 3: does G4 reach P6 in one step?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 3: whose hands is the envelope in after pouch 2?"
+          },
+          {
+           "v": [
+            "G4",
+            "to",
+            "X3"
+           ],
+           "say": "Pouch 3: which way does the answer go?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "pouch 3: the numbers on envelope 2",
+         "a": [
+          "52-09",
+          "14-11"
+         ],
+         "or": [
+          [
+           "52-09",
+           "to",
+           "14-11"
+          ]
+         ],
+         "d": "52-09 to 14-11",
+         "t": [
+          {
+           "v": [
+            "14-11",
+            "52-09"
+           ],
+           "say": "Pouch 3, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 3, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "14-11"
+           ],
+           "say": "Pouch 3, envelope 2: where does K7 sleep this week?"
+          },
+          {
+           "v": [
+            "14-11",
+            "to",
+            "52-09"
+           ],
+           "say": "Pouch 3, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 3, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "to",
+            "14-11"
+           ],
+           "say": "Pouch 3, envelope 2: where does K7 sleep this week?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "pouch 4: the badges",
+         "a": [
+          "V2",
+          "P6"
+         ],
+         "or": [
+          [
+           "V2",
+           "to",
+           "P6"
+          ]
+         ],
+         "d": "V2 to P6",
+         "t": [
+          {
+           "v": [
+            "P6",
+            "V2"
+           ],
+           "say": "Pouch 4: which way does the answer go?"
+          },
+          {
+           "v": [
+            "G4",
+            "P6"
+           ],
+           "say": "Pouch 4: whose hands is the envelope in after pouch 3?"
+          },
+          {
+           "v": [
+            "X3",
+            "K7"
+           ],
+           "say": "Pouch 4: that is the way of the clue. Who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 4: whose hands is the envelope in after pouch 3?"
+          },
+          {
+           "v": [
+            "P6",
+            "to",
+            "V2"
+           ],
+           "say": "Pouch 4: which way does the answer go?"
+          },
+          {
+           "v": [
+            "G4",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 4: whose hands is the envelope in after pouch 3?"
+          },
+          {
+           "v": [
+            "X3",
+            "to",
+            "K7"
+           ],
+           "say": "Pouch 4: that is the way of the clue. Who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 4: whose hands is the envelope in after pouch 3?"
+          }
+         ]
+        },
+        {
+         "k": "seq",
+         "l": "pouch 4: the numbers on envelope 2",
+         "a": [
+          "52-09",
+          "14-11"
+         ],
+         "or": [
+          [
+           "52-09",
+           "to",
+           "14-11"
+          ]
+         ],
+         "d": "52-09 to 14-11",
+         "t": [
+          {
+           "v": [
+            "14-11",
+            "52-09"
+           ],
+           "say": "Pouch 4, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "P6"
+           ],
+           "say": "Pouch 4, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "14-11"
+           ],
+           "say": "Pouch 4, envelope 2: where does K7 sleep this week?"
+          },
+          {
+           "v": [
+            "14-11",
+            "to",
+            "52-09"
+           ],
+           "say": "Pouch 4, envelope 2: who sends this time?"
+          },
+          {
+           "v": [
+            "K7",
+            "to",
+            "P6"
+           ],
+           "say": "Pouch 4, envelope 2: does a badge stand on it, or a number?"
+          },
+          {
+           "v": [
+            "17-45",
+            "to",
+            "14-11"
+           ],
+           "say": "Pouch 4, envelope 2: where does K7 sleep this week?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "pouch",
+        "on the pouch",
+        "on envelope 2"
+       ],
+       "rows": [
+        [
+         "1",
+         "K7 to X3",
+         "52-09 to 14-11"
+        ],
+        [
+         "2",
+         "X3 to G4",
+         "52-09 to 14-11"
+        ],
+        [
+         "3",
+         "G4 to V2",
+         "52-09 to 14-11"
+        ],
+        [
+         "4",
+         "V2 to P6",
+         "52-09 to 14-11"
+        ]
+       ]
+      }
+     ],
+     "can": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "The clue of this evening",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "on pouch 4, beside K7",
+         "a": [
+          "x3"
+         ],
+         "d": "X3",
+         "t": [
+          {
+           "v": "p6",
+           "say": "Did P6 put pouch 4 into the hands of K7?"
+          },
+          {
+           "v": "v2",
+           "say": "Pouch 4: whose hands did it come from?"
+          },
+          {
+           "v": "g4",
+           "say": "Pouch 4: whose hands did it come from?"
+          },
+          {
+           "v": "k7",
+           "say": "Pouch 4 has two badges. Which one is not that of K7?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "told K7 who had sent the clue",
+         "o": [
+          "the pouch",
+          "envelope 2",
+          "envelope 1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which two badges stand on pouch 4?"
+          },
+          {
+           "v": 2,
+           "say": "What stands on envelope 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The pouch names the last helper, and envelope 2 names the sender.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the direction",
+   "keeps": "three helpers, three wrappers"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 25,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Who has to learn something new. Type the badges.",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the badges",
+         "a": [
+          "G4",
+          "X3"
+         ],
+         "set": true,
+         "t": [
+          {
+           "v": [
+            "G4"
+           ],
+           "say": "Who takes the tin from the bicycle?"
+          },
+          {
+           "v": [
+            "X3"
+           ],
+           "say": "Who puts the envelope into the tin?"
+          },
+          {
+           "v": [
+            "G4",
+            "X3",
+            "K7"
+           ],
+           "say": "Does K7 get a tin or a pouch?"
+          },
+          {
+           "v": [
+            "V2",
+            "G4",
+            "X3"
+           ],
+           "say": "Does your table ever touch a tin?"
+          },
+          {
+           "v": [
+            "P6",
+            "V2",
+            "G4",
+            "X3",
+            "K7"
+           ],
+           "say": "Who of them ever touches a tin?"
+          },
+          {
+           "v": [
+            "X3",
+            "K7"
+           ],
+           "say": "Who puts the envelope into the tin, and does K7 ever touch it?"
+          },
+          {
+           "v": [
+            "G4",
+            "and",
+            "X3"
+           ],
+           "say": "Leave out the word between the two badges."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Inside the tin",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wrappers that look different",
+         "o": [
+          "envelope 2",
+          "envelope 1",
+          "both envelopes",
+          "none"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does anybody on the way write on an envelope?"
+          },
+          {
+           "v": 1,
+           "say": "Does anybody on the way write on an envelope?"
+          },
+          {
+           "v": 2,
+           "say": "Does anybody on the way write on an envelope?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "The envelopes go into the tin just as they came out of the pouch.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Radio in the place of a cable",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the layer that writes other headers",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Do the IP addresses of the two ends change?"
+          },
+          {
+           "v": 1,
+           "say": "Do the ports change?"
+          },
+          {
+           "v": 0,
+           "say": "Does the message itself change?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The programs change nothing. A program hands its message to the layer below, and it need not know how the lower layers carry it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the programs at the two ends must change",
+         "o": [
+          "their ports",
+          "their messages",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a port say what the packets travel on?"
+          },
+          {
+           "v": 1,
+           "say": "Does a message say what it travels on?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one part of the way",
+   "keeps": "the other three parts"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The room in one frame",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "bytes of a message at most",
+         "a": 1460,
+         "t": [
+          {
+           "v": 1500,
+           "say": "What else lies between the two parts of the frame?"
+          },
+          {
+           "v": 1480,
+           "say": "How many headers lie between the two parts of the frame?"
+          },
+          {
+           "v": 1442,
+           "say": "Do the two parts of the frame itself count as well?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,500 − 20 − 20 = 1,460."
+    },
+    {
+     "say": "The table",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "10 bytes: frames",
+         "a": 1,
+         "t": [
+          {
+           "v": 10,
+           "say": "10 bytes: how much fits into one frame?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 bytes: not the message",
+         "a": 58,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 54,
+           "say": "10 bytes: what stands at the end of the frame?"
+          },
+          {
+           "v": 40,
+           "say": "10 bytes: does the frame itself add nothing?"
+          },
+          {
+           "v": 68,
+           "say": "10 bytes: does that count the message as well?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "10 bytes: in all the frames",
+         "a": 68,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 64,
+           "say": "10 bytes: what stands at the end of the frame?"
+          },
+          {
+           "v": 58,
+           "say": "10 bytes: does a frame not carry the message as well?"
+          },
+          {
+           "v": 50,
+           "say": "10 bytes: does the frame itself add nothing?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "4,000 bytes: frames",
+         "a": 3,
+         "t": [
+          {
+           "v": 2,
+           "say": "4,000 bytes: how much of the message fits into two frames?"
+          },
+          {
+           "v": 4,
+           "say": "4,000 bytes: how much of the message fits into three frames?"
+          },
+          {
+           "v": 1,
+           "say": "4,000 bytes: how much of the message fits into one frame?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "4,000 bytes: not the message",
+         "a": 174,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 58,
+           "say": "4,000 bytes: how many frames bring headers of their own?"
+          },
+          {
+           "v": 116,
+           "say": "4,000 bytes: how many frames are there?"
+          },
+          {
+           "v": 162,
+           "say": "4,000 bytes: what stands at the end of each frame?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "4,000 bytes: in all the frames",
+         "a": 4174,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 4058,
+           "say": "4,000 bytes: how many frames bring headers of their own?"
+          },
+          {
+           "v": 4116,
+           "say": "4,000 bytes: how many frames are there?"
+          },
+          {
+           "v": 4162,
+           "say": "4,000 bytes: what stands at the end of each frame?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "bytes in the message",
+        "10",
+        "1,000",
+        "4,000"
+       ],
+       "rows": [
+        [
+         "frames",
+         "1",
+         "1",
+         "3"
+        ],
+        [
+         "bytes that are not the message",
+         "58",
+         "58",
+         "174"
+        ],
+        [
+         "bytes in all the frames",
+         "68",
+         "1,058",
+         "4,174"
+        ]
+       ]
+      }
+     ],
+     "why": "The three frames carry 1,460, 1,460 and 1,080 bytes of the message. Each of them adds 58."
+    },
+    {
+     "say": "400 small messages, or a long one",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "takes fewer bytes",
+         "o": [
+          "400 messages of 10 bytes",
+          "one message of 4,000 bytes"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many frames does each of the two ways need?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "Every frame brings 58 bytes of its own, and there are 3 frames in the place of 400. So it is 4,174 bytes against 27,200."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the size",
+   "keeps": "the same wrappers, in bytes"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "page": 26,
+   "can": [
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "Where the clue stops",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "On the first part of the way, at the table. Nobody there wears the badge K7, so nobody takes the pouch."
+      }
+     ],
+     "p": "a",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The pouch, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "P6 to",
+         "a": [
+          "v2"
+         ],
+         "d": "V2",
+         "t": [
+          {
+           "v": "k7",
+           "say": "That is what the gecko wrote."
+          },
+          {
+           "v": "g4",
+           "say": "Does P6 reach the edge of the estate in one step?"
+          },
+          {
+           "v": "x3",
+           "say": "Does P6 reach the next estate in one step?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "already says where K7 is",
+         "o": [
+          "the pouch",
+          "envelope 2",
+          "envelope 1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a badge say anything about the place?"
+          },
+          {
+           "v": 2,
+           "say": "What stands on envelope 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The sentence about a phone",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The frame that leaves my phone carries the MAC address of the first router. Or: The packet that leaves my phone carries the IP address of the web server."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "one address",
+   "keeps": "the clue and its envelopes",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "What G4 can say",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "to which block the clue goes",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The block: what does G4 read on envelope 2?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "for which box it is",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The box: on which envelope does it stand, and does G4 open that one?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who has just handed it over",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The giver: what stands on the pouch?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what the clue says",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The clue: how many envelopes lie round it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two rows, and one for the last two.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A fourth box",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "have to hear of it",
+         "a": 2,
+         "u": "people",
+         "t": [
+          {
+           "v": 5,
+           "say": "Who of the five reads envelope 1?"
+          },
+          {
+           "v": 3,
+           "say": "Do the helpers read envelope 1?"
+          },
+          {
+           "v": 1,
+           "say": "Who writes envelope 1, and who reads it?"
+          },
+          {
+           "v": 0,
+           "say": "Who writes envelope 1, and who reads it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "if every helper had to check the box first",
+         "a": 5,
+         "u": "people",
+         "t": [
+          {
+           "v": 3,
+           "say": "Do the two ends still have to know the box?"
+          },
+          {
+           "v": 2,
+           "say": "Who reads envelope 1 now?"
+          },
+          {
+           "v": 4,
+           "say": "How many helpers are there, and how many ends?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Only the two ends use envelope 1: the one who writes it and the one who opens it. That is why a new box costs the helpers nothing.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A new app with a port of its own",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A router reads no further than the header of the internet layer. The port stands in the header of the transport layer, which it does not read."
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "the eyes",
+   "keeps": "nobody opens an envelope"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0,
+    1,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The size of the message",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the message",
+         "a": 46,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 50,
+           "say": "What stands at the end of the frame?"
+          },
+          {
+           "v": 58,
+           "say": "Is the third part a piece of the message?"
+          },
+          {
+           "v": 54,
+           "say": "Is the third part a piece of the message?"
+          },
+          {
+           "v": 78,
+           "say": "How many headers lie between the frame and the message?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "wrap",
+         "style": "bar",
+         "wide": 150,
+         "layers": [
+          {
+           "name": "frame",
+           "bytes": 14,
+           "tail": 4
+          },
+          {
+           "name": "IP",
+           "say": "192.0.2.10 to 198.51.100.7",
+           "bytes": 20,
+           "wide": 44
+          },
+          {
+           "name": "UDP",
+           "say": "to port 53",
+           "bytes": 8,
+           "wide": 24
+          },
+          {
+           "name": "message",
+           "bytes": 46
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "92 − 14 − 20 − 8 − 4 = 46.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The third part",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It has 8 bytes, and a TCP header has at least 20.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the third part",
+         "o": [
+          "TCP",
+          "UDP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How long is a TCP header in question 3?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Behind the next router",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "MAC addresses",
+         "o": [
+          "same",
+          "new"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "MAC addresses: for how much of the way is a frame made?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "IP addresses",
+         "o": [
+          "same",
+          "new"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "IP addresses: what happened to envelope 2 at each helper?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "ports",
+         "o": [
+          "same",
+          "new"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Ports: how far up does a router read?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "message",
+         "o": [
+          "same",
+          "new"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The message: how far up does a router read?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "One small counter in the IP header does change: the time to live goes down by 1 at each router.",
+     "rule": "One mark for the two kinds of addresses, and one for the ports and the message.",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "a frame, a packet, a message"
+  },
+  {
+   "q": 7,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 26,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Who the angel is",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the wrapper that tells it",
+         "o": [
+          "the pouch",
+          "envelope 2",
+          "envelope 1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which two badges stand on the last pouch?"
+          },
+          {
+           "v": 2,
+           "say": "What stands on envelope 1?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Envelope 2 says 12-08 to 52-09, so the pen name hides nothing."
+    },
+    {
+     "say": "The first number is left out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "what K7 can no longer do",
+         "o": [
+          "read the note",
+          "send an answer",
+          "open envelope 1"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the note need the first number?"
+          },
+          {
+           "v": 2,
+           "say": "Does envelope 1 need the first number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Secret, and with an answer",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The angel sends the note to the table. The table puts it into a new envelope 2 with its own number as the sender, and writes down whose note it was. K7 answers to the table, and the table sends the answer on to the angel."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "A chat without names",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the header that still tells it",
+         "o": [
+          "the header of the frame",
+          "the IP header",
+          "the header of TCP"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does this frame go all the way to the server?"
+          },
+          {
+           "v": 2,
+           "say": "What do the two numbers at the start of that header stand for?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "It holds the IP address of the sender. Without it, no answer would come back."
+    }
+   ],
+   "tag": "the sender",
+   "keeps": "three wrappers, same way"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "say": "The very thing that was sent",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the game only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What does a device do with the signals that come in?"
+          },
+          {
+           "v": 2,
+           "say": "What does a device do with the signals that come in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "A device reads the bits that come in, and sends new signals with the same bits.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The same rules at both ends",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the game only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What if the server did not use the rules of TCP?"
+          },
+          {
+           "v": 1,
+           "say": "What if K7 did not know what a box is?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Such rules are a protocol.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Thousands in a second",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this is true",
+         "o": [
+          "in the game only",
+          "in a network only",
+          "in both"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How many pouches can one pair of hands pass on in a second?"
+          },
+          {
+           "v": 2,
+           "say": "How many pouches can one pair of hands pass on in a second?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "The sentence in the words of a network",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The router takes the packet out of the frame and reads the destination IP address."
+      },
+      {
+       "pt": "It puts the packet into a new frame, with the MAC address of the next device."
+      }
+     ],
+     "p": "d",
+     "can": [
+      2
+     ]
+    }
+   ],
+   "tag": "from the game to the network",
+   "keeps": "wrappers, stops and rules"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Compare",
+   "marks": 4,
+   "page": 27,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The highest layer whose header each device reads",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the switch",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "The switch: which kind of address does it look at?"
+          },
+          {
+           "v": 1,
+           "say": "The switch: which kind of address does it look at?"
+          },
+          {
+           "v": 0,
+           "say": "The switch: which kind of address does it look at?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the router",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The router: which address says to which network a packet goes?"
+          },
+          {
+           "v": 1,
+           "say": "The router: does its job need the ports?"
+          },
+          {
+           "v": 0,
+           "say": "The router: does its job need the message?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the firewall",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "The firewall: in which header does the port stand?"
+          },
+          {
+           "v": 2,
+           "say": "The firewall: in which header does the port stand?"
+          },
+          {
+           "v": 0,
+           "say": "The firewall: what is its one rule about?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "layer",
+        "switch",
+        "router",
+        "firewall"
+       ],
+       "rows": [
+        [
+         "application",
+         "",
+         "",
+         ""
+        ],
+        [
+         "transport",
+         "",
+         "",
+         "shaded"
+        ],
+        [
+         "internet",
+         "",
+         "shaded",
+         "shaded"
+        ],
+        [
+         "network interface",
+         "shaded",
+         "shaded",
+         "shaded"
+        ]
+       ]
+      }
+     ],
+     "why": "Each of them reads that header and all the headers below it."
+    },
+    {
+     "say": "A certain word, and HTTPS",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "With HTTPS the message is encrypted, so the firewall cannot read the word."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the devices",
+   "keeps": "four layers, one message"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 27,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The layer of each fault",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1: the dark lamp",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Screen 1: does it have a connection to the next device at all?"
+          },
+          {
+           "v": 1,
+           "say": "Screen 1: does it have a connection to the next device at all?"
+          },
+          {
+           "v": 0,
+           "say": "Screen 1: does it have a connection to the next device at all?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2: the address of last year",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Screen 2: the lamp is on. What kind of address is wrong?"
+          },
+          {
+           "v": 1,
+           "say": "Screen 2: what kind of address is wrong?"
+          },
+          {
+           "v": 0,
+           "say": "Screen 2: what kind of address is wrong?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "3: the wrong port",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Screen 3: which layer writes the port?"
+          },
+          {
+           "v": 2,
+           "say": "Screen 3: the server can be reached. Which layer writes the port?"
+          },
+          {
+           "v": 0,
+           "say": "Screen 3: does the request come to the program at all?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "4: “404 Not Found”",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 3,
+           "say": "Screen 4: who wrote this answer?"
+          },
+          {
+           "v": 2,
+           "say": "Screen 4: who wrote this answer?"
+          },
+          {
+           "v": 1,
+           "say": "Screen 4: who wrote this answer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "From the lowest layer up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A layer can work only if all the layers below it work. So a fault below explains what goes wrong above."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The notice for another block",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "these need no check",
+         "o": [
+          "the three upper layers",
+          "the three lower layers",
+          "all but the transport layer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which layer knows what a notice says?"
+          },
+          {
+           "v": 2,
+           "say": "Did the notice come to the right program?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "The notice came through whole, so these three have done their work. What the message says is the business of the application."
+      }
+     ],
+     "p": "c",
+     "why": "The three lower layers are transport, internet and network interface."
+    }
+   ],
+   "tag": "the fault",
+   "keeps": "four layers, one server"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 11,
+   "page": 28,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The four layers, from the program down to the cable",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "layer 1",
+         "a": [
+          "application",
+          "applicationlayer",
+          "theapplicationlayer"
+         ],
+         "d": "application",
+         "t": [
+          {
+           "v": "http",
+           "say": "Layer 1: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "https",
+           "say": "Layer 1: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "dns",
+           "say": "Layer 1: that is a protocol. What is the layer called in which it works?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "layer 2",
+         "a": [
+          "transport",
+          "transportlayer",
+          "thetransportlayer"
+         ],
+         "d": "transport",
+         "t": [
+          {
+           "v": "udp",
+           "say": "Layer 2: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "tcp",
+           "say": "Layer 2: that is a protocol. What is the layer called in which it works?"
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "layer 3",
+         "a": [
+          "internet",
+          "internetlayer",
+          "theinternetlayer"
+         ],
+         "d": "internet",
+         "t": [
+          {
+           "v": "ip",
+           "say": "Layer 3: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "network",
+           "say": "Layer 3: that is its name in the model with seven layers. What is it called in this one?"
+          }
+         ],
+         "w": "long"
+        },
+        {
+         "k": "text",
+         "l": "layer 4",
+         "a": [
+          "networkinterface",
+          "networkinterfacelayer",
+          "thenetworkinterfacelayer",
+          "link",
+          "linklayer",
+          "thelinklayer",
+          "networkaccess",
+          "networkaccesslayer"
+         ],
+         "d": "network interface",
+         "t": [
+          {
+           "v": "ethernet",
+           "say": "Layer 4: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "wifi",
+           "say": "Layer 4: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "wi-fi",
+           "say": "Layer 4: that is a protocol. What is the layer called in which it works?"
+          },
+          {
+           "v": "physical",
+           "say": "Layer 4: that is a name from the model with seven layers. What is it called in this one?"
+          },
+          {
+           "v": "network",
+           "say": "Layer 4: the name has one more word."
+          }
+         ],
+         "w": "long"
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two layers, and one for the last two.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "How a reading is encapsulated",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The transport layer puts a UDP header with the two ports in front of the reading. The result is a segment (with UDP also called a datagram)."
+      },
+      {
+       "pt": "The internet layer puts an IP header with the two IP addresses in front of that: a packet."
+      },
+      {
+       "pt": "The network interface layer puts a header with the two MAC addresses in front, and a check behind: a frame."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The size and the share",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the frame",
+         "a": 80,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 76,
+           "say": "What stands at the end of the frame?"
+          },
+          {
+           "v": 62,
+           "say": "That is the packet. What does the frame add?"
+          },
+          {
+           "v": 46,
+           "say": "Does the reading count as well?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the share of the reading",
+         "a": 42.5,
+         "lo": 42,
+         "hi": 43,
+         "about": true,
+         "u": "%",
+         "t": [
+          {
+           "v": 0.425,
+           "say": "That is a fraction. What is it in per cent?"
+          },
+          {
+           "v": 57.5,
+           "say": "Is that the share of the reading, or of all the rest?"
+          },
+          {
+           "v": 74,
+           "say": "Divide by the size of the whole frame."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "34 + 8 + 20 + 14 + 4 = 80, and 34 ÷ 80 = 42.5%.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "From the cable to Wi-Fi",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "The network interface layer changes: the meter needs a Wi-Fi interface, and the packets travel in Wi-Fi frames."
+      },
+      {
+       "pt": "The internet layer still uses IP. The meter may get another IP address if it joins another network."
+      },
+      {
+       "pt": "The transport layer stays: UDP, and the same ports."
+      },
+      {
+       "pt": "The application stays: the program sends the same readings."
+      },
+      {
+       "pt": "The reason: each layer uses only what the layer below offers, and not how it does it."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point, and 4 at most.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "page": 28,
+   "parts": [
+    {
+     "say": "One letter on its way",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the packet",
+         "a": 41,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 40,
+           "say": "The packet: does the letter count as well?"
+          },
+          {
+           "v": 21,
+           "say": "The packet: how many headers does it have?"
+          },
+          {
+           "v": 59,
+           "say": "The packet: does it hold the parts of the frame?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the card adds",
+         "a": 5,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 6,
+           "say": "The filling: does the letter count as well?"
+          },
+          {
+           "v": 45,
+           "say": "The filling: do the headers of TCP and IP not fill some of the room?"
+          },
+          {
+           "v": 25,
+           "say": "The filling: how many headers does the packet have?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the frame",
+         "a": 64,
+         "u": "bytes",
+         "t": [
+          {
+           "v": 59,
+           "say": "The frame: does the filling count as well?"
+          },
+          {
+           "v": 46,
+           "say": "The frame: what stands in front of the packet, and what behind it?"
+          },
+          {
+           "v": 60,
+           "say": "The frame: what stands at its end?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "1 + 20 + 20 = 41, then 46 − 41 = 5, and 46 + 18 = 64. So 63 other bytes travel with one letter."
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Can or not?",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Two books, one network",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "A model groups the jobs of a network, and both books can group the same jobs in their own way.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "must one of the books be wrong?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Do the two books speak of different networks, or only of different groups?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "By its use: does each layer have one clear job, and does the model help to explain, to build, or to find a fault?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 2,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The sentences of the student",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The same point.** For example: A packet carries IP addresses."
+      },
+      {
+       "pt": "**What the layer does.** For example: The internet layer brings a packet from one network to another, with the help of IP addresses."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "The four layers are four devices on the way.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The four layers are four kinds of work, and a phone or a server does all of them."
+    }
+   ]
+  },
+  {
+   "say": "Every device on the way unpacks the whole message.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A device on the way reads only as far up as its job needs. Only the receiver unpacks the whole message."
+    }
+   ]
+  },
+  {
+   "say": "HTTP puts the bits on the cable.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "HTTP says what the message means. The network interface layer puts the bits on the cable."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B3.1.5",
+   "label": "Blk 6 #01-05 · Encapsulation",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Encapsulation, and who can read",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "does it hide the message?",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does somebody find who opens every wrapper?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "what would hide it",
+         "o": [
+          "a longer header",
+          "encryption",
+          "another port"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a longer header keep anybody from reading on?"
+          },
+          {
+           "v": 2,
+           "say": "Is the message then any harder to read?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "In a network, encapsulation adds headers. It does not keep anybody from reading what lies inside."
+    }
+   ]
+  },
+  {
+   "from": "B2.3.4",
+   "label": "Blk 5 #03-04 · Functions",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "Three functions in one line",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "done first",
+         "o": [
+          "envelope1",
+          "envelope2",
+          "pouch"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "What does this function need before it can begin?"
+          },
+          {
+           "v": 1,
+           "say": "What does this function need before it can begin?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "its layer",
+         "o": [
+          "the application layer",
+          "the transport layer",
+          "the internet layer",
+          "the network interface layer"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does this envelope lie round, and what stands on it?"
+          },
+          {
+           "v": 2,
+           "say": "Which of the two envelopes is it?"
+          },
+          {
+           "v": 3,
+           "say": "Is this function a pouch?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "A function needs the value of its argument before it can begin. So the innermost one is done first."
+    }
+   ]
+  },
+  {
+   "from": "A2.1.3",
+   "label": "#01-03 · Network devices",
+   "marks": 1,
+   "page": 29,
+   "parts": [
+    {
+     "say": "The helper at the foot of Blk 12",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "this helper reads",
+         "o": [
+          "the badge",
+          "the number",
+          "the box"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The number stands on envelope 2. Does this helper open a pouch?"
+          },
+          {
+           "v": 2,
+           "say": "The box stands on envelope 1. Does this helper open a pouch?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "in a network this is",
+         "o": [
+          "a switch",
+          "a router",
+          "a firewall",
+          "a modem"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Does this helper read a number?"
+          },
+          {
+           "v": 2,
+           "say": "Does this helper have a list of rules?"
+          },
+          {
+           "v": 3,
+           "say": "Does this helper change the form of a message?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

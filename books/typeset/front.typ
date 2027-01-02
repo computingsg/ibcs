@@ -36,7 +36,9 @@
 // no: the number of the block. title-size: a smaller size for a name that is too long for one line at 31pt
 // level-columns: the widths of the directory's columns, one for each level, for a block whose levels differ much in size
 // gecko: (level, bay, turn), the window that the gecko sits on. small-gap: the room above the small print
-#let block-opener(no, kicker: none, question: none, what-for: none, lift: none, here: none, done: (), gecko: none, small: none, title-size: 31pt, level-columns: none, small-gap: 0.6mm) = [
+// lift: the third notice. lift-title and lift-by: its heading and who signs it, when it does not come from the management.
+// lift-wide: a longer notice, which goes across the page under the drawing and not into the column beside it
+#let block-opener(no, kicker: none, question: none, what-for: none, lift: none, lift-title: [Lift notice], lift-by: [The management], lift-wide: false, here: none, done: (), gecko: none, small: none, title-size: 31pt, level-columns: none, small-gap: 0.6mm) = [
 #let B = block-no(no)
 #let topic = B.topics.first()
 #let c = blocks.at(topic)
@@ -55,6 +57,12 @@
     v(-12.5pt * (title-size / 31pt))
     block(width: 124mm, text(size: 12pt, weight: 500, question))
   })
+
+#let third = notice(lift-title, turn: if lift-wide { -0.2deg } else { -0.5deg })[
+  #lift
+  #v(-3pt)
+  #align(right, text(size: 7.6pt, fill: soft-ink, lift-by))
+]
 
 #v(2.5mm)
 #grid(columns: (114mm, 1fr), column-gutter: 6mm, align: (left + top, left + top),
@@ -81,13 +89,9 @@
       + Knock on a door or two. Neighbours see what you miss.
       + Double confirm on the site. All ticked? Light up your window.
     ]
-    v(3.6mm)
-    notice([Lift notice], turn: -0.5deg)[
-      #lift
-      #v(-3pt)
-      #align(right, text(size: 7.6pt, fill: soft-ink)[The management])
-    ]
+    if not lift-wide { v(3.6mm); third }
   })
+#if lift-wide { v(3mm); third }
 
 #v(2mm)
 #block(width: 100%, stroke: 1pt + ink, radius: 3pt, clip: true, {
@@ -492,6 +496,6 @@
     wall: doors-along(topic, sets.map(k => (number-of(k), hl-set(k))), props), gecko: gecko,
     directory: [LEVEL #level],
     rows: sets.map(k => (kind: "party", code: k, tile: number-of(k), title: set-title(k), who: if hl-set(k) [#hl-tag #h(1pt) HL only] else [SL and HL], size: [#plan-of(k).pages pages]))
-      + ((kind: "key", code: sets.first(), tile: "KEY", title: dir-title([Key plans], [for the teacher: what each question mixes]), size: [#sets.len() pages]),),
+      + ((kind: "key", code: sets.first(), tile: "KEY", title: dir-title(if sets.len() == 1 [Key plan] else [Key plans], [for the teacher: what each question mixes]), size: if sets.len() == 1 [1 page] else [#sets.len() pages]),),
     notice-title: notice-title, notice-body: notice-body, facts: facts, small: small)
 }
