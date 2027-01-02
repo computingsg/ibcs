@@ -182,3 +182,6 @@ if command -v pdftoppm >/dev/null && python3 -c "import PIL, pypdf" 2>/dev/null;
 
 # every bookmark, code, line of a cover and date in the PDFs, against the site's data
 if python3 -c "import pypdf" 2>/dev/null; then python3 tools/check-links.py; fi
+
+# the paper, the type and the small print of every PDF
+if command -v pdffonts >/dev/null && python3 -c "import pypdf" 2>/dev/null; then python3 tools/check-booklets.py; fi

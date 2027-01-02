@@ -155,7 +155,7 @@
   The owner asks, and one line of the program answers. Write its number. Two lines are left over.
   #v(0.2mm)
   #block(width: 100%, fill: c.tint, radius: 3pt, inset: (x: 6pt, y: 4pt), { set text(size: 9pt); let n(i, body) = [#text(font: "Fira Sans", weight: 700, fill: c.deep, str(i)) #h(1pt) #body]
-    grid(columns: (1fr,) * 4, row-gutter: 2mm, n(1, k("counter.next")), n(2, [#k("ready") − #k("paid")]), n(3, k("table.get(43)")), n(4, [#k("paid") − #k("ready")]), n(5, k("hours.after(414)")), n(6, [#k("family") ⊆ #k("ready")]), n(7, [#k("ready") #text(size: 1.45em, top-edge: 0pt, bottom-edge: 0pt)[∩] #k("paid")]), n(8, k("table.get(414)"))) })
+    grid(columns: (1fr,) * 4, row-gutter: 2mm, n(1, k("counter.next")), n(2, [#k("ready") − #k("paid")]), n(3, k("table.get(43)")), n(4, [#k("paid") − #k("ready")]), n(5, k("hours.after(414)")), n(6, [#k("family") #text(font: "SSBD Signs")[⊆] #k("ready")]), n(7, [#k("ready") #text(font: "SSBD Signs")[∩] #k("paid")]), n(8, k("table.get(414)"))) })
   #v(0.4mm)
   #{
     let asks(words) = grid(columns: (auto, 1fr), column-gutter: 2mm, align: (left + horizon, left + horizon), count-box(w: 8.4mm, h: 6mm), { set par(leading: 0.46em); text(size: 9.2pt)[“#words”] })
