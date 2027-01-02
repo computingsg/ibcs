@@ -1,0 +1,266 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.2.4",
+ "door": "A3-0204",
+ "title": "Building tables with keys",
+ "level": "SL and HL",
+ "kind": "representation",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A3.1.1",
+  "A3.2.2"
+ ],
+ "goals": [
+  "tell a candidate key from columns that only happen to differ today",
+  "choose a primary key (one column, a composite key or a number of its own) and give the reason",
+  "read and write PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL and CHECK in CREATE TABLE",
+  "say which rule turns a row down, and what the rules cannot notice",
+  "explain referential integrity, and what goes wrong without it"
+ ],
+ "can": [
+  "choose a key that still works next year",
+  "say which rule turns a row down",
+  "write keys and foreign keys in SQL",
+  "say what the rules cannot notice"
+ ],
+ "shown_as": [
+  "table",
+  "SQL statement",
+  "schema in one line",
+  "rows that knock"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the table: offers for next Saturday",
+   "keeps": "a key, two stars, a check",
+   "marks": 5,
+   "setting": "eight rows that knock at a table of offers for the next Saturday"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "the key: a pair, one column, a number",
+   "keeps": "the rows A, B and C",
+   "marks": 4,
+   "setting": "three ideas for one line of the plan of the offers"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the number of a copy: three ways",
+   "keeps": "one copy, one key",
+   "marks": 5,
+   "setting": "a copy of a picture card that gets its number in three ways"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "half of the key is gone",
+   "keeps": "Moved and its six rows",
+   "marks": 3,
+   "setting": "half of a composite key in the plan of who gave what to whom",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "five more wishes",
+   "keeps": "the table Offer",
+   "marks": 4,
+   "setting": "five wishes of the organizer that may become rules of a table"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "from five answers back to the key",
+   "keeps": "a table and its key",
+   "marks": 5,
+   "setting": "a table of helpers and Saturdays whose plan nobody shows you"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "numbers that people live with",
+   "keeps": "one row, one key",
+   "marks": 5,
+   "setting": "numbers that people live with: postal code, cloakroom ticket, number plate, bar code of a tin, square of a chess board"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from three sentences to three tables",
+   "keeps": "keys and stars",
+   "marks": 6,
+   "setting": "the store of chemicals of a school laboratory"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "a number of its own on top",
+   "keeps": "one walker, one post, one time",
+   "marks": 4,
+   "setting": "a walk of 30 km with ten posts and a chip on the wrist"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "a number that begins again",
+   "keeps": "one bag, one number",
+   "marks": 4,
+   "setting": "the tag on a suitcase, whose last six digits count the bags"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: a clinic for babies",
+   "keeps": "keys, and what they refuse",
+   "marks": 12,
+   "setting": "a clinic that weighs the babies of a town in their first year"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "a test row for foreign keys that may be switched off"
+  },
+  {
+   "door": 5,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a swimming club that wants the identity card number as its key"
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "two answers about the results of swimmers in races"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.4.2",
+   "as": "Linear and binary search",
+   "marks": 1
+  },
+  {
+   "from": "B2.1.3",
+   "as": "Exception handling",
+   "marks": 1
+  },
+  {
+   "from": "A3.2.2",
+   "as": "Entity relationship diagrams",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "all rows differ today, so the columns are a key",
+   "caught_at": [
+    "worked example",
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "each column of a composite key may come only once",
+   "caught_at": [
+    "Q2(b)",
+    "Q6(b)"
+   ]
+  },
+  {
+   "believes": "half of a composite key will do as well",
+   "caught_at": [
+    "Q4(a)",
+    "Q4(c)"
+   ]
+  },
+  {
+   "believes": "a foreign key checks that the number is the right one",
+   "caught_at": [
+    "Q5(e)",
+    "Q11(d)"
+   ]
+  },
+  {
+   "believes": "a number of its own keeps double rows out",
+   "caught_at": [
+    "Q2(a)",
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "a key should say something about the thing",
+   "caught_at": [
+    "Q3(c)",
+    "Q11(e)"
+   ]
+  }
+ ],
+ "settings": [
+  "eight rows that knock at a table of offers for the next Saturday",
+  "three ideas for one line of the plan of the offers",
+  "a copy of a picture card that gets its number in three ways",
+  "half of a composite key in the plan of who gave what to whom",
+  "five wishes of the organizer that may become rules of a table",
+  "a table of helpers and Saturdays whose plan nobody shows you",
+  "numbers that people live with: postal code, cloakroom ticket, number plate, bar code of a tin, square of a chess board",
+  "the store of chemicals of a school laboratory",
+  "a walk of 30 km with ten posts and a chip on the wrist",
+  "the tag on a suitcase, whose last six digits count the bags",
+  "a clinic that weighs the babies of a town in their first year",
+  "a test row for foreign keys that may be switched off",
+  "a swimming club that wants the identity card number as its key",
+  "two answers about the results of swimmers in races"
+ ],
+ "built_on_the_site": "Lesson A3.2.4 on the site builds the tables of a school library and a club list with a composite key, and lets a loan knock for a student who does not exist. The flat leaves those behind. Here two people have the same name, a row is planned that says who gave what to whom, rows knock at a table of offers, and a key is found from what it lets in.",
+ "facts": [
+  {
+   "claim": "In Singapore a house, a building or a block of flats has a postal code of its own; the codes have had six digits since 1 September 1995.",
+   "source": "NLB Infopedia, Postal code system",
+   "seen_at": "2027-01-02",
+   "url": "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1006_2010-05-27.html"
+  },
+  {
+   "claim": "An owner can keep a vehicle registration number for a fee and use it on another vehicle.",
+   "source": "OneMotoring, Land Transport Authority",
+   "seen_at": "2027-01-02",
+   "url": "https://onemotoring.lta.gov.sg/content/onemotoring/home/selling-deregistering/retain-replace-vrn.html"
+  },
+  {
+   "claim": "The ten digits of a bag tag are one leading digit, three digits for the airline that issues it and six digits that count; numbers that come back too early cause duplicates.",
+   "source": "IATA, white paper on the numbers of bag tags",
+   "seen_at": "2027-01-02",
+   "url": "https://www.iata.org/contentassets/d22bcfe86aa54f22a2919b0e4224f68f/white-paper_-baggage-lpn-issuance.pdf"
+  },
+  {
+   "claim": "Since 1 September 2019 organizations in Singapore may collect, use or disclose identity card numbers only where the law requires it or where it is necessary to establish identity to a high degree.",
+   "source": "Personal Data Protection Commission",
+   "seen_at": "2027-01-02",
+   "url": "https://pdpc.gov.sg/news-and-events/announcements/2018/08/update-nric-rules-to-take-effect-from-1-september-2019"
+  },
+  {
+   "claim": "In SQLite foreign keys are not enforced until they are switched on with a PRAGMA.",
+   "source": "SQLite, Quirks, Caveats, and Gotchas",
+   "seen_at": "2027-01-02",
+   "url": "https://www.sqlite.org/quirks.html"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.3.3",
+ "door": "A3-0303",
+ "title": "Updating data with SQL",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": true,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A3.3.2",
+  "A3.2.4"
+ ],
+ "goals": [
+  "write INSERT, UPDATE and DELETE for one row, and no other",
+  "say before a change which rows it will meet",
+  "put changes in an order that the foreign keys allow",
+  "say what an index makes faster, and what each change pays for it",
+  "tell a correction from a new fact"
+ ],
+ "can": [
+  "change one row, and no other",
+  "look before I change",
+  "say what an index costs",
+  "tell a mistake from a new fact"
+ ],
+ "shown_as": [
+  "table before and after",
+  "listing",
+  "index beside its table",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "the line WHERE",
+   "keeps": "the rows at noon",
+   "marks": 4,
+   "setting": "three changes that start from the rows at noon, and the number of rows that each one meets"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "somebody moves to another block",
+   "keeps": "one UPDATE",
+   "marks": 4,
+   "setting": "the Uncle of Block 23, who moves to Block 28",
+   "bug": true
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Can or not?",
+   "dial": "go on, or stop",
+   "keeps": "SELECT first, then the change",
+   "marks": 4,
+   "setting": "four changes that are looked at with a SELECT before they are sent"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "a new value made from the old one",
+   "keeps": "one UPDATE, sent again and again",
+   "marks": 4,
+   "setting": "forty more of every card that has fewer than 200"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "from two pictures to four statements",
+   "keeps": "four rows of Copy",
+   "marks": 5,
+   "setting": "four copies before and after, and the lost statements between them"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Like that also can?",
+   "dial": "the order of three statements",
+   "keeps": "somebody leaves the estate",
+   "marks": 5,
+   "setting": "Ah Boy, who moves to another town and gives two cards away"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "new money for a whole shop",
+   "keeps": "one UPDATE",
+   "marks": 5,
+   "setting": "a toy shop in Sofia on the day on which the euro came"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the second list is out of date",
+   "keeps": "four flowers and their heights",
+   "marks": 4,
+   "setting": "a sunflower contest that measures every week"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Compare",
+   "dial": "who writes much, who asks much",
+   "keeps": "three indexes each",
+   "marks": 4,
+   "setting": "a service that writes down every flash of lightning, and a page that explains the names of streets"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "a name that is taken off a list",
+   "keeps": "two tables and a foreign key",
+   "marks": 5,
+   "setting": "a weather service, a typhoon name that is retired, and the storms that had it"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for a town",
+   "keeps": "nothing: this is the exam",
+   "marks": 11,
+   "setting": "the playgrounds of a town and their inspections"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "600,000 new place names for a map service in one night"
+  },
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "setting": "a test of the program that changes the address of a hiking club’s member"
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "medicine that is still brought to the old block"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.5.1",
+   "as": "Reading and writing files",
+   "marks": 1
+  },
+  {
+   "from": "B2.4.3",
+   "as": "Bubble sort and selection sort",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.2",
+   "as": "Querying two tables",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "the database asks if you are sure",
+   "caught_at": [
+    "worked example"
+   ]
+  },
+  {
+   "believes": "0 rows is an error",
+   "caught_at": [
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "a row that is met looks different afterwards",
+   "caught_at": [
+    "Q1(a)"
+   ]
+  },
+  {
+   "believes": "a word that people use will find the one row",
+   "caught_at": [
+    "Q2(a)",
+    "Q2(c)"
+   ]
+  },
+  {
+   "believes": "another UPDATE can take a wrong one back",
+   "caught_at": [
+    "Q2(d)"
+   ]
+  },
+  {
+   "believes": "the right number of rows means the right row",
+   "caught_at": [
+    "Q3(b)"
+   ]
+  },
+  {
+   "believes": "one statement gives every row the same value",
+   "caught_at": [
+    "Q4(a)"
+   ]
+  },
+  {
+   "believes": "the order of changes does not matter",
+   "caught_at": [
+    "Q6(a)"
+   ]
+  },
+  {
+   "believes": "a statement may always be sent twice",
+   "caught_at": [
+    "Q7(c)"
+   ]
+  },
+  {
+   "believes": "every statement touches the index",
+   "caught_at": [
+    "Q8(a)"
+   ]
+  },
+  {
+   "believes": "an index makes everything faster",
+   "caught_at": [
+    "Q9(a)",
+    "Q9(b)"
+   ]
+  },
+  {
+   "believes": "a new name is a correction of the old one",
+   "caught_at": [
+    "Q10(b)",
+    "Q10(c)"
+   ]
+  }
+ ],
+ "built_on_the_site": "Lesson A3.3.3 on the site sends the learner through a library’s morning: add a student, mark a loan as returned, take out a cancelled one, and a quiz on an UPDATE that has lost its WHERE. The flat looks before it changes, lets one polite word move two people, sends one statement again and again, reads the changes off two pictures, lets the foreign keys decide the order, and shows the second list that has to be written too. Then a toy shop changes its money, a service asks what an index costs, and a new typhoon name changes the past. It repeats none of the site’s activities.",
+ "facts": [
+  {
+   "claim": "Since 1 January 2026 Bulgaria has the euro. 1 euro is 1.95583 leva, and for one month people could pay with both.",
+   "source": "European Central Bank, changeover in Bulgaria",
+   "seen_at": "2027-01-02",
+   "url": "https://ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html"
+  },
+  {
+   "claim": "The number of indexes decides most of what an INSERT costs, because each new entry goes into every index. Before a large load it can make sense to drop all indexes, as long as nobody needs them meanwhile.",
+   "source": "Use The Index, Luke, insert",
+   "seen_at": "2027-01-02",
+   "url": "https://use-the-index-luke.com/sql/dml/insert"
+  },
+  {
+   "claim": "Typhoon names come from a list of 140 names that 14 members gave, 10 each, and are used in turn. Names of storms that did great harm are retired.",
+   "source": "World Meteorological Organization",
+   "seen_at": "2027-01-02",
+   "url": "https://wmo.int/content/tropical-cyclone-naming/western-north-pacific-and-south-china-sea-names"
+  },
+  {
+   "claim": "In 2020 Krathon, another fruit, replaced Mangkhut on the list.",
+   "source": "Hong Kong Observatory, press release of 17 August 2020",
+   "seen_at": "2027-01-02",
+   "url": "https://www.info.gov.hk/gia/general/202008/17/P2020081700271p.htm"
+  },
+  {
+   "claim": "Mangkhut is Thai for mangosteen. The name replaced Durian and was used for storms in 2013 and 2018.",
+   "source": "Wikipedia, storms named Mangkhut",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/List_of_storms_named_Mangkhut"
+  },
+  {
+   "claim": "From the list of 2026 on, Burapha, the east, stands in the place of Krathon.",
+   "source": "Hong Kong Observatory, new names for 2026",
+   "seen_at": "2027-01-02",
+   "url": "https://www.hko.gov.hk/en/Press-Releases/110611/New-names-for-tropical-cyclones-in-2026"
+  },
+  {
+   "claim": "In Singapore an organization that corrects personal data on request also sends the corrected data to the organizations to which it gave them.",
+   "source": "Personal Data Protection Commission",
+   "seen_at": "2027-01-02",
+   "url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/obligations_edm_05.pdf"
+  }
+ ],
+ "settings": [
+  "copy 110, which the Uncle of Block 23 gives to Paati at ten past seven",
+  "three changes that start from the rows at noon, and the number of rows that each one meets",
+  "the Uncle of Block 23, who moves to Block 28",
+  "four changes that are looked at with a SELECT before they are sent",
+  "forty more of every card that has fewer than 200",
+  "four copies before and after, and the lost statements between them",
+  "Ah Boy, who moves to another town and gives two cards away",
+  "a toy shop in Sofia on the day on which the euro came",
+  "a sunflower contest that measures every week",
+  "a service that writes down every flash of lightning, and a page that explains the names of streets",
+  "a weather service, a typhoon name that is retired, and the storms that had it",
+  "the playgrounds of a town and their inspections",
+  "600,000 new place names for a map service in one night",
+  "a test of the program that changes the address of a hiking club’s member",
+  "medicine that is still brought to the old block"
+ ]
+}

@@ -55,6 +55,9 @@
 // address: of version 6 in every right form, the shortest and the full one, and of version 4 inside a network.
 // With "adt" it draws the lists, arrays, trees, hash tables and circles of tools/adt-samples.json, and those that the pages
 // print, through site/adt.js in the same way, and puts one of each kind into the model answer of a question.
+// With "db" it draws the tables, schemas, joins and diagrams of entities of tools/db-samples.json, and those that the pages
+// print, through site/tables.js in the same way: every cell, key, blank, ring and sign against the data, as it is seen and as a
+// screen reader hears it, and every line of a join at the middle of its two rows. One of each kind goes into a model answer.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -74,6 +77,7 @@ const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const NETWORK = require(path.join(ROOT, 'books', 'site', 'network.js'));
 const ADT = require(path.join(ROOT, 'books', 'site', 'adt.js'));
+const TABLES = require(path.join(ROOT, 'books', 'site', 'tables.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'blueprint', 'places.json'), 'utf8'));
 
@@ -87,13 +91,13 @@ const colourOf = code => blockOf(code) ? 'blk-' + blockOf(code).no : 'playground
 const levelOf = code => blockOf(code) ? blockOf(code).levels.indexOf(sectionOf(code)) + 1 : 0;      // the level of a section, also for its problem set
 const plateOf = code => spotOf(code).playground ? 'Playground' + (isSet(code) ? '' : ' ' + spotOf(code).playground) : '#' + two(spotOf(code).level) + '-' + two(spotOf(code).flat);
 const addressOf = code => (blockOf(code) ? 'Blk ' + blockOf(code).no + ' ' : '') + plateOf(code);
-const setNameOf = (code, whole) => !blockOf(code) ? 'Problems of the playground' : whole ? 'Problems for Levels 1 to ' + levelOf(code) : 'Problems for Level ' + levelOf(code);
+const setNameOf = (code, whole) => !blockOf(code) ? 'Problems of the playground' : whole ? 'Problems for Levels 1 to ' + blockOf(code).levels.length : 'Problems for Level ' + levelOf(code);
 const isOpen = code => INDEX.open.some(o => o.code === code) || INDEX.parties.some(p => p.code === code);
 const titleOf = code => isSet(code) ? setNameOf(code, INDEX.parties.some(p => p.code === code && p.whole)) : INDEX.flats.find(f => f[0] === code)[2];
 const bookletOf = code => Object.values(INDEX.booklets).find(b => isSet(code) ? b.problems.includes(code) : b.units.includes(sectionOf(code)));
 const dateOf = b => { const [y, m, d] = b.date.split('-').map(Number); return d + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y; };
 const tidy = s => String(s).replace(/\s+/g, ' ').trim();
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm' };
 
 function serve() {
   return new Promise(resolve => {
@@ -114,8 +118,8 @@ function serve() {
 
 // ---------- what to type ----------
 const commas = n => { const s = String(n).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s.join('.'); };
-const right = f => f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0]) : f.k === 'text' ? f.a[0] : f.a.join(', ');
-const wrong = f => f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
+const right = f => f.k === 'sql' ? f.lines.join('\n') : f.k === 'num' ? commas(f.a) : f.k === 'pick' ? String(f.a[0]) : f.k === 'text' ? f.a[0] : f.a.join(', ');
+const wrong = f => f.k === 'sql' ? ((f.bad || []).find(b => b[1] !== 'error') || [f.kind === 'query' ? 'SELECT 1, 2, 3, 4, 5, 6, 7' : 'SELECT 1'])[0] : f.k === 'pick' ? String(f.o.findIndex((o, i) => !f.a.includes(i))) : f.k === 'num' ? '987654321' : 'zzz';
 const trapText = (f, t) => Array.isArray(t.v) ? t.v.join(' ') : f.v4 ? NETWORK.caught(f, t) : String(t.v);   // a trap of an address may be a whole network: one address of it
 // the words that the page shows for a text of the data: as rich() in site/book.js reads it, code first and then bold
 const plain = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map(bit => /^`[^`]+`$/.test(bit) ? bit.slice(1, -1) : /^\*\*[^*]+\*\*$/.test(bit) ? bit.slice(2, -2).replace(/`/g, '') : bit).join('');
@@ -124,6 +128,7 @@ const exactSays = c => (c.others ? ' · ' + c.others + ' other right ' + (c.othe
   (c.codes ? ' · ' + c.codes + (c.codes === 1 ? ' line' : ' lines') + ' of code in small letters: nearly' : '') + (c.lows ? ' · ' + c.lows + (c.lows === 1 ? ' trap' : ' traps') + ' of a line of code in small letters: its hint' : '') + (c.spaced ? ' · ' + c.spaced + (c.spaced === 1 ? ' line' : ' lines') + ' of code with other spaces: right' : '') +
   (c.joined ? ' · ' + c.joined + ' with two words run together: wrong' : '') + (c.split ? ' · ' + c.split + ' with a space inside a sign: wrong' : '') + (c.quoted ? ' · ' + c.quoted + ' with a space put inside quotes: wrong' : '') +
   (c.logic ? ' · ' + c.logic + ' expressions in small letters, in signs and with a gate left out, and columns of truth tables typed in one go, with a wrong digit and with one too few' : '') + (c.addresses ? ' · ' + c.addresses + ' addresses of a network in other forms, at the ends of what is right and beyond' : '') +
+  (c.sql ? ' · ' + c.sql + ' answers in SQL: every wrong one that is listed gets its sentence, and the model in small letters is right' : '') +
   (c.umlSpaced ? ' · ' + c.umlSpaced + ' lines of a class box with other spaces round colons, or with none: right' : '') + (c.umlWrong ? ' · ' + c.umlWrong + ' with a space inside a name, as words that are no line, or as a trap with a real minus sign or a dash for its minus: wrong, each with its hint' : '');
 const NEARLY = 'Nearly. Here the capital letters and the spaces count. Check each one.';   // as in site/book.js
 const NEARLY_CODE = 'Nearly. In code the capital letters count. Check each one.';              // as in site/book.js
@@ -141,6 +146,9 @@ const formIn = (f, letter) => f.k === 'num' ? Object.keys(f.in).find(v => f.in[v
 const QUOTED = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/;   // text in quotes, for split()
 const fieldsOf = item => { const out = []; item.parts.forEach((p, pi) => p.mk.forEach((mk, mi) => (mk.f || []).forEach((f, fi) => out.push({ fk: pi + '.' + mi + '.' + fi, key: pi + '.' + mi, f, mk })))); return out; };
 const sel = id => '[id="' + id + '"]';
+// press Check. SQL is run by a database in a worker, so its marks come a moment later: the question is busy until then
+const press = async (page, id) => { await page.locator(sel(id) + ' .btn.check').click(); const busy = page.locator(sel(id) + '[aria-busy]'); if (await busy.count()) await busy.waitFor({ state: 'detached', timeout: 20000 }); };
+const isSql = x => x.f.k === 'sql';
 // an expression in the signs of algebra, as a learner may type it: A AND NOT B is A \u00b7 \u00acB
 const inSigns = a => a.replace(/\bNOT /g, '\u00ac').replace(/\bXOR\b/g, '\u2295').replace(/ AND /g, ' \u00b7 ').replace(/ OR /g, ' + ');
 
@@ -192,17 +200,48 @@ async function answer(page, id, item, spoil) {
     if (mode !== (minus ? 'text' : 'decimal')) throw new Error(id + ': the number box ' + x.fk + ' has the keyboard "' + mode + '"' + (minus ? ', which may lack the minus sign that an answer needs' : ''));
   }
   for (const x of all) await type(page, id, x, right(x.f));
-  const bad = spoil && spoil.how !== 'unticked' ? all.find(x => x.key === spoil.key && !x.f.guess) : null;
-  if (spoil && spoil.how !== 'unticked' && !bad) throw new Error(id + ': no blank to spoil in ' + spoil.key);
+  // a mark of typed SQL is a clause of the model: it is lost when the query is wrong, the answers come out, and the clause gets no tick
+  const at = spoil && spoil.key.split('.').map(Number), by = spoil && item.parts[at[0]].mk[at[1]].by, clause = by != null && spoil.how !== 'second', key = by != null ? at[0] + '.' + by : spoil && spoil.key;
+  const bad = spoil && (clause || spoil.how !== 'unticked') ? all.find(x => x.key === key && !x.f.guess) : null;
+  if (spoil && (clause || spoil.how !== 'unticked') && !bad) throw new Error(id + ': no blank to spoil in ' + spoil.key);
   if (bad) await type(page, id, bad, wrong(bad.f));
   if (all.length) {
     if (await page.locator(sel(id) + ' .btn.show').count()) throw new Error(id + ': the answers were on offer before any check');
-    await page.locator(sel(id) + ' .btn.check').click();
-    if (bad && spoil.how === 'shown') await page.locator(sel(id) + ' .btn.show').click();
-    if (bad && spoil.how === 'second') { await type(page, id, bad, right(bad.f)); await page.locator(sel(id) + ' .btn.check').click(); }
+    await press(page, id);
+    if (bad && (clause || spoil.how === 'shown')) { if (all.some(isSql)) await press(page, id); await page.locator(sel(id) + ' .btn.show').click(); }   // where SQL is typed the answers are on offer after the second check
+    if (bad && spoil.how === 'second') { await type(page, id, bad, right(bad.f)); await press(page, id); }
   } else await page.locator(sel(id) + ' .btn.compare').click();
-  await tickAll(page, id, spoil && spoil.how === 'unticked' ? spoil.key : null);
+  await tickAll(page, id, spoil && (clause || spoil.how === 'unticked') ? spoil.key : null);
   if (!(await page.locator(sel(id) + '.done').count())) throw new Error(id + ': not marked after its answers were typed');
+}
+
+// "Mark it again", and the same question once more
+async function answerAgain(page, id, item, spoil) { await page.locator(sel(id) + ' .acts .btn.link').click(); await answer(page, id, item, spoil); }
+
+// every wrong query that a blank for SQL lists gets the sentence that the judge gives it outside the page, and a hint where it has one.
+// The model in small letters, with curly quotes, is right
+let sqlOutside = null;
+function outside() { const C = require('./check-sql.js'), J = require(path.join(ROOT, 'books', 'site', 'sql-judge.js')); return sqlOutside || (sqlOutside = require(path.join(ROOT, 'lib', 'sqljs', 'sql-wasm.js'))({ locateFile: f => path.join(ROOT, 'lib', 'sqljs', f) }).then(SQL => (f, text) => J.judge(f, text, J.engine(SQL, C.database(f.db), f)))); }
+const small = text => text.split(/('[^']*')/).map((x, i) => i % 2 ? '\u2018' + x.slice(1, -1) + '\u2019' : x.toLowerCase()).join('');
+async function sqlTried(page, id, all, count, again) {
+  for (const x of all.filter(isSql)) {
+    const judge = await outside();
+    for (const [text] of (x.f.bad || [])) {
+      for (const y of all) await type(page, id, y, right(y.f));
+      await type(page, id, x, text);
+      await press(page, id);
+      const r = judge(x.f, text), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts(), says = await page.locator(sel(id) + ' .fld.sql.no .verdict').allInnerTexts();
+      if (!hints.includes(plain(r.say)) || says.join() !== (r.code === 'error' ? 'does not run' : 'not yet')) throw new Error(id + ' ' + x.fk + ': for "' + text + '" the page says ' + JSON.stringify(says.concat(hints)) + ', and the judge ' + JSON.stringify(r));
+      count.sql = (count.sql || 0) + 1;
+      await again();
+    }
+    for (const y of all) await type(page, id, y, right(y.f));
+    await type(page, id, x, small(right(x.f)));
+    await press(page, id);
+    if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the SQL in small letters, with curly quotes, was marked wrong');
+    count.sql = (count.sql || 0) + 1;
+    await page.locator(sel(id) + ' .acts .btn.link').click();
+  }
 }
 
 // every trap in turn, then a row of the learner's own, then a wrong answer everywhere
@@ -210,11 +249,13 @@ async function trapsAndWrongs(page, items, count) {
   for (const [id, item] of items) {
     const all = fieldsOf(item).filter(x => !x.f.guess);
     if (!all.length) continue;
-    const again = async () => { await page.locator(sel(id) + ' .btn.show').click(); await page.locator(sel(id) + ' .btn.link').click(); };
+    const show = async () => { if (!(await page.locator(sel(id) + ' .btn.show').count())) await press(page, id); await page.locator(sel(id) + ' .btn.show').click(); };   // after the second check where SQL is typed
+    const again = async () => { await show(); await page.locator(sel(id) + ' .acts .btn.link').click(); };
+    await sqlTried(page, id, all, count, again);
     for (const x of all) for (const t of (x.f.t || [])) {
       for (const y of all) await type(page, id, y, right(y.f));
       await type(page, id, x, trapText(x.f, t));
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
       if (!hints.includes(plain(t.say))) throw new Error(id + ' ' + x.fk + ': the hint for ' + JSON.stringify(t.v) + ' did not show: ' + JSON.stringify(hints));
       count.traps++;
@@ -227,7 +268,7 @@ async function trapsAndWrongs(page, items, count) {
       if (x.f.exact && near !== x.f.a[0] && !x.f.a.includes(near) && !(x.f.t || []).some(t => t.v === near)) {
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, near);
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
         if (!hints.includes(NEARLY)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters and spaces: ' + JSON.stringify(hints));
         count.nearly++;
@@ -239,22 +280,22 @@ async function trapsAndWrongs(page, items, count) {
         for (const [v, ok] of [[x.f.a[0].toLowerCase(), true], [inSigns(x.f.a[0]), true], [x.f.bool.vars.charAt(0) + ' ' + x.f.bool.vars.slice(-1), false]]) {
           for (const y of all) await type(page, id, y, right(y.f));
           await type(page, id, x, v);
-          await page.locator(sel(id) + ' .btn.check').click();
+          await press(page, id);
           const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
           if (ok ? no : !no || !hints.some(t => t.includes('Is a gate missing?'))) throw new Error(id + ' ' + x.fk + ': the expression "' + v + '" is ' + (no ? 'turned down' : 'taken') + ': ' + JSON.stringify(hints));
           count.logic = (count.logic || 0) + 1;
-          if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
+          if (no) await again(); else await page.locator(sel(id) + ' .acts .btn.link').click();
         }
       }
       // an address of a network is judged by its value
       if (x.f.v4 || x.f.v6) for (const [v, hint] of addressForms(x.f)) {
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, v);
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
         if (hint === '' ? no : !no || (hint !== true && !hints.some(t => t.includes(hint)))) throw new Error(id + ' ' + x.fk + ': the address "' + v + '" is ' + (no ? 'turned down' : 'taken') + ': ' + JSON.stringify(hints));
         count.addresses = (count.addresses || 0) + 1;
-        if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
+        if (no) await again(); else await page.locator(sel(id) + ' .acts .btn.link').click();
       }
       // a line of code is compared token by token: capital letters count, and a space counts between two words, inside
       // quotes and inside a sign such as !=. A right line in small letters is "nearly", and a trap in small letters
@@ -265,7 +306,7 @@ async function trapsAndWrongs(page, items, count) {
         if (near) {
           for (const y of all) await type(page, id, y, right(y.f));
           await type(page, id, x, near);
-          await page.locator(sel(id) + ' .btn.check').click();
+          await press(page, id);
           const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
           if (!hints.includes(x.f.uml ? NEARLY_UML : NEARLY_CODE)) throw new Error(id + ' ' + x.fk + ': "' + near + '" did not bring up the hint for capital letters in code: ' + JSON.stringify(hints));
           count.codes = (count.codes || 0) + 1;
@@ -276,7 +317,7 @@ async function trapsAndWrongs(page, items, count) {
           const first = x.f.t.find(t => t.v.toLowerCase() === low);
           for (const y of all) await type(page, id, y, right(y.f));
           await type(page, id, x, low);
-          await page.locator(sel(id) + ' .btn.check').click();
+          await press(page, id);
           const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
           if (!hints.includes(plain(first.say))) throw new Error(id + ' ' + x.fk + ': the trap "' + low + '" in small letters did not bring up its hint: ' + JSON.stringify(hints));
           count.lows = (count.lows || 0) + 1;
@@ -287,10 +328,10 @@ async function trapsAndWrongs(page, items, count) {
         const spaced = outside(x.f.a[0], bit => bit.replace(/([(),;.\[\]])/g, ' $1 '));
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, spaced);
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the line "' + spaced + '" with other spaces was marked wrong');
         count.spaced = (count.spaced || 0) + 1;
-        await page.locator(sel(id) + ' .btn.link').click();
+        await page.locator(sel(id) + ' .acts .btn.link').click();
         // a space that code needs, taken out: two words run together. A space that code forbids, put in: inside a sign,
         // and inside quotes. Each is wrong, and the page says that only the spaces differ
         const once = (line, find, put) => { let done = false; return outside(line, bit => done ? bit : bit.replace(find, m => { done = true; return put(m); })); };
@@ -302,7 +343,7 @@ async function trapsAndWrongs(page, items, count) {
           if (!wrong || taken(wrong)) continue;
           for (const y of all) await type(page, id, y, right(y.f));
           await type(page, id, x, wrong);
-          await page.locator(sel(id) + ' .btn.check').click();
+          await press(page, id);
           if (!(await page.locator(sel(id) + ' .fld.no').count())) throw new Error(id + ' ' + x.fk + ': the line "' + wrong + '" was marked right, and its spaces are not those of code (' + what + ')');
           const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
           if (!hints.includes(x.f.uml ? NEARLY_UML_SPACE : NEARLY_SPACE)) throw new Error(id + ' ' + x.fk + ': "' + wrong + '" did not bring up the hint for spaces in code: ' + JSON.stringify(hints));
@@ -317,10 +358,10 @@ async function trapsAndWrongs(page, items, count) {
           for (const v of [shown.replace(/\s*:\s*/g, '   :   '), shown.replace(/\s+/g, ''), shown.replace(/\s+/g, ' ').replace(/ ?: ?/g, ':')]) {
             for (const y of all) await type(page, id, y, right(y.f));
             await type(page, id, x, v);
-            await page.locator(sel(id) + ' .btn.check').click();
+            await press(page, id);
             if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the line of a class box "' + v + '" with other spaces was marked wrong');
             count.umlSpaced = (count.umlSpaced || 0) + 1;
-            await page.locator(sel(id) + ' .btn.link').click();
+            await page.locator(sel(id) + ' .acts .btn.link').click();
           }
           const name = /[A-Za-z_]{4,}/.exec(shown)[0], cut = shown.replace(name, name.slice(0, 2) + ' ' + name.slice(2));
           const wrongs = [[cut, NEARLY_UML_SPACE, 'a space inside the name ' + name], ['the machine weighs things', UML.NOT_A_LINE, 'words that are no line of a class box']];
@@ -330,7 +371,7 @@ async function trapsAndWrongs(page, items, count) {
           for (const [v, hint, what] of wrongs) {
             for (const y of all) await type(page, id, y, right(y.f));
             await type(page, id, x, v);
-            await page.locator(sel(id) + ' .btn.check').click();
+            await press(page, id);
             if (!(await page.locator(sel(id) + ' .fld.no').count())) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked right (' + what + ')');
             const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
             if (!hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': "' + v + '" did not bring up its hint (' + what + '): ' + JSON.stringify(hints));
@@ -343,20 +384,20 @@ async function trapsAndWrongs(page, items, count) {
       if (quoted) {
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, quoted.replace(/"([^"]*)"/g, '\u201c$1\u201d').replace(/'([^']*)'/g, '\u2018$1\u2019'));
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the answer in curly quotes was marked wrong');
         count.curly++;
-        await page.locator(sel(id) + ' .btn.link').click();
+        await page.locator(sel(id) + ' .acts .btn.link').click();
       }
     }
     // a row typed as a program shows a list, with brackets round it and quotes round each word, is right
     for (const x of all) if (x.f.k === 'seq') {
       for (const y of all) await type(page, id, y, right(y.f));
       await type(page, id, x, '[' + x.f.a.map(a => /^-?[\d.]+$/.test(a) || /["']/.test(a) ? a : '"' + a + '"').join(', ') + ']');
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the row typed as a list was marked wrong');
       count.lists = (count.lists || 0) + 1;
-      await page.locator(sel(id) + ' .btn.link').click();
+      await page.locator(sel(id) + ' .acts .btn.link').click();
     }
     // a column of a truth table: typed in one go it is right; with one wrong digit, or one too few, the page says so
     for (const x of all) if (x.f.bits) {
@@ -364,21 +405,21 @@ async function trapsAndWrongs(page, items, count) {
       for (const [v, ok, hint] of [[a, true], [flip, false, trap ? '' : '1 of the ' + a.length + what + ' is not right yet.'], [a.slice(1), false, 'Type one digit, 0 or 1, for each of the ' + a.length + what]]) {
         for (const y of all) await type(page, id, y, right(y.f));
         await type(page, id, x, v);
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         const no = await page.locator(sel(id) + ' .fld.no').count(), hints = (await page.locator(sel(id) + ' .hints li').allInnerTexts()).join(' ');
         if (ok ? no : !no || !hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': the column "' + v + '" is ' + (no ? 'turned down' : 'taken') + ', with the hint "' + hints + '"');
         count.logic = (count.logic || 0) + 1;
-        if (no) await again(); else await page.locator(sel(id) + ' .btn.link').click();
+        if (no) await again(); else await page.locator(sel(id) + ' .acts .btn.link').click();
       }
     }
     // a row with more than one right answer: each of them earns the mark
     for (const x of all) for (const row of (x.f.or || [])) {
       for (const y of all) await type(page, id, y, right(y.f));
       await type(page, id, x, row.join(', '));
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ' ' + x.fk + ': the other right row ' + row.join(', ') + ' was marked wrong');
       count.others = (count.others || 0) + 1;
-      await page.locator(sel(id) + ' .btn.link').click();
+      await page.locator(sel(id) + ' .acts .btn.link').click();
     }
     // numbers. A comma in the wrong place is refused, and the page says where commas stand. A space in place of the comma is
     // right. Where whole things are counted, and on a display that goes up in steps, both ends of a range are right, a
@@ -387,12 +428,12 @@ async function trapsAndWrongs(page, items, count) {
     const tryOne = async (x, v, ok, hint, what) => {
       for (const y of all) await type(page, id, y, right(y.f));
       await type(page, id, x, v);
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       const no = await page.locator(sel(id) + ' .fld.no').count(), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
       if (ok && no) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked wrong (' + what + ')');
       if (!ok && !no) throw new Error(id + ' ' + x.fk + ': "' + v + '" was marked right (' + what + ')');
       if (!ok && hint && !hints.includes(hint)) throw new Error(id + ' ' + x.fk + ': "' + v + '" did not bring up its hint (' + what + '): ' + JSON.stringify(hints));
-      if (ok) await page.locator(sel(id) + ' .btn.link').click(); else await again();
+      if (ok) await page.locator(sel(id) + ' .acts .btn.link').click(); else await again();
     };
     const long = numbers.find(x => /^\d{2,}$/.test(String(x.f.a))), thousands = numbers.find(x => /^\d{4,}$/.test(String(x.f.a)) && !x.f.in);
     if (long) { await tryOne(long, String(long.f.a).replace(/(\d)$/, ',$1'), false, COMMAS, 'a comma in the wrong place'); count.commas = (count.commas || 0) + 1; }
@@ -414,9 +455,9 @@ async function trapsAndWrongs(page, items, count) {
       const gaps = programs[name], rest = all.filter(y => !gaps.includes(y));
       for (const y of rest) await type(page, id, y, right(y.f));
       for (const x of gaps) await type(page, id, x, formIn(x.f, 'j') || formIn(x.f, 'b'));
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       if (await page.locator(sel(id) + ' .fld.no').count()) throw new Error(id + ': the program "' + name + '" all in Java was marked wrong');
-      await page.locator(sel(id) + ' .btn.link').click();
+      await page.locator(sel(id) + ' .acts .btn.link').click();
       for (const odd of gaps) for (const [main, other] of [['p', 'j'], ['j', 'p']]) {
         if (!formIn(odd.f, other)) continue;
         const letters = gaps.map(x => x === odd ? other : formIn(x.f, main) ? main : 'b');
@@ -425,14 +466,14 @@ async function trapsAndWrongs(page, items, count) {
         const wrong = gaps.filter((x, i) => letters[i] !== 'b' && letters[i] !== kept);
         for (const y of rest) await type(page, id, y, right(y.f));
         for (let i = 0; i < gaps.length; i++) await type(page, id, gaps[i], formIn(gaps[i].f, letters[i]));
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         const no = await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk'))), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
         if (no.join() !== wrong.map(x => x.fk).join()) throw new Error(id + ': in the program "' + name + '" with ' + letters.join('') + ' the page turned down ' + (no.join() || 'nothing') + ', not ' + wrong.map(x => x.fk).join());
         if (!hints.includes(plain((wrong[0].f.mix || MIXED)[kept]))) throw new Error(id + ': in the program "' + name + '" with ' + letters.join('') + ' the page did not say which language the rest is in: ' + JSON.stringify(hints));
         count.mixed = (count.mixed || 0) + 1;
         await page.locator(sel(id) + ' .btn.show').click();
         if ((await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk')))).join() !== wrong.map(x => x.fk).join()) throw new Error(id + ': with the answers shown, the gap in the other language is not the one marked wrong');
-        await page.locator(sel(id) + ' .btn.link').click();
+        await page.locator(sel(id) + ' .acts .btn.link').click();
       }
     }
     for (const x of all) if (x.f.k === 'own') {
@@ -442,17 +483,17 @@ async function trapsAndWrongs(page, items, count) {
       if (Object.keys(x.f.want).every(k => out[k] === x.f.want[k])) throw new Error(id + ': the row in order was meant to be wrong');
       const tell = x.f.tell.replace(/\{(\w+)\}/g, (m, k) => out[k]);
       await type(page, id, x, row.join(' '));
-      await page.locator(sel(id) + ' .btn.check').click();
+      await press(page, id);
       const hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
       if (!hints.includes(plain(tell))) throw new Error(id + ' ' + x.fk + ': the page did not say what the code did: ' + JSON.stringify(hints));
       count.owns++;
       await again();
     }
     for (const x of all) await type(page, id, x, wrong(x.f));
-    await page.locator(sel(id) + ' .btn.check').click();
+    await press(page, id);
     if (await page.locator(sel(id) + ' .fld.ok').count()) throw new Error(id + ': a wrong answer was marked right');
     if (await page.locator(sel(id) + ' .ans').count()) throw new Error(id + ': an answer showed before it was asked for');
-    await page.locator(sel(id) + ' .btn.show').click();
+    await show();
     const shown = await page.locator(sel(id) + ' .ans').count();
     if (shown !== all.length) throw new Error(id + ': ' + shown + ' answers shown for ' + all.length + ' blanks');
     const res = await page.locator(sel(id) + ' .result').count() ? await page.locator(sel(id) + ' .result').innerText() : '';
@@ -461,6 +502,33 @@ async function trapsAndWrongs(page, items, count) {
   }
 }
 
+// typed SQL: the unseen text behind the box breaks its lines where the box does, so each number stands beside its line, and nothing slides inside the box
+const SQL_FITS = () => {
+  const out = [];
+  document.querySelectorAll('.sqlbox').forEach((b, i) => {
+    const t = b.querySelector('textarea'), ol = b.querySelector('ol'), a = getComputedStyle(t), c = getComputedStyle(ol), at = 'box ' + (i + 1) + ': ';
+    if (parseFloat(a.fontSize) < 16) out.push(at + 'the letters are ' + a.fontSize + ', so a phone zooms in');
+    for (const k of ['fontFamily', 'fontSize', 'lineHeight', 'paddingLeft', 'paddingRight', 'paddingTop', 'whiteSpace', 'overflowWrap', 'wordBreak', 'letterSpacing', 'tabSize', 'fontVariantLigatures']) if (a[k] !== c[k]) out.push(at + k + ' is ' + a[k] + ' in the box and ' + c[k] + ' behind it');
+    if (Math.abs(t.clientWidth - ol.clientWidth) > 0.5) out.push(at + t.clientWidth + ' px wide, and the text behind it ' + ol.clientWidth);
+    if (t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1) out.push(at + 'its text slides: ' + t.scrollWidth + ' by ' + t.scrollHeight + ' px in ' + t.clientWidth + ' by ' + t.clientHeight);
+    if (ol.children.length !== t.value.split('\n').length) out.push(at + ol.children.length + ' numbers for ' + t.value.split('\n').length + ' lines');
+    // the height that the box itself needs for its text is the height of the list
+    const was = t.style.cssText; t.style.cssText = 'height: 0; min-height: 0'; const needs = t.scrollHeight; t.style.cssText = was;
+    const has = [...ol.children].reduce((n, l) => n + l.getBoundingClientRect().height, 0) + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom);
+    if (Math.abs(needs - has) > 2) out.push(at + 'its text is ' + needs + ' px high, and the text behind it ' + has);
+  });
+  document.querySelectorAll('.sqlbar .btn:not(.link)').forEach(x => { const r = x.getBoundingClientRect(); if (r.height < 38) out.push('the button "' + x.textContent + '" is ' + r.height + ' px high'); });
+  return out;
+};
+const SQL_CONTRAST = () => {
+  const nums = c => c.match(/[\d.]+/g).map(Number), lum = v => { const x = v.slice(0, 3).map(n => { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); }); return 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2]; };
+  const ratio = (a, b) => { const x = lum(nums(a)), y = lum(nums(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [];
+  // what lies under a word: the nearest colour that is not clear, or the two colours of the box (the strip of the numbers, and the text)
+  const under = (e, first) => { for (; e; e = e.parentElement) { const c = getComputedStyle(e), g = c.backgroundImage.match(/rgba?\([^)]+\)/g); if (g) return first ? g[0] : g[g.length - 1]; if (c.backgroundColor !== 'rgba(0, 0, 0, 0)') return c.backgroundColor; } return 'rgb(255, 255, 255)'; };
+  document.querySelectorAll('.sqlbox textarea, .sqlsay, .sqlnote, .sqlshown th, .sqlshown td, .sqlshown i, .sqlshown caption, .sqlbar .btn, .sqlbar .verdict, .sqlours .cap, .fld.sql > span:first-child').forEach(e => { if (e.textContent.trim() || e.value) out.push([ratio(getComputedStyle(e).color, under(e)), e.className + ' ' + (e.value || e.textContent).slice(0, 20)]); });
+  document.querySelectorAll('.sqlbox li').forEach(e => out.push([ratio(getComputedStyle(e, '::before').color, under(e, true)), 'the number of a line']));
+  return out.sort((a, b) => a[0] - b[0])[0];
+};
 // two measures of a narrow screen, taken inside the page
 // what reaches past the right edge of the screen (a box that scrolls inside itself does not count)
 const TOO_WIDE = () => {
@@ -981,6 +1049,146 @@ async function adtsMarked(page, items, name) {
   return n;
 }
 
+// ---------- tables, schemas, joins and diagrams of entities (site/tables.js) ----------
+// what each picture shows: its tables cell by cell, as they are seen and as they are heard, the lines of a join, its frame
+const DB_SHOWN = where => [...document.querySelectorAll(where + ' .d1')].map(fig => {
+  const clean = (e, without) => { if (!e) return null; const c = e.cloneNode(true); c.querySelectorAll(without).forEach(x => x.remove()); return c.textContent; };
+  const seen = e => clean(e, '.vh'), heard = e => clean(e, '[aria-hidden]'), css = e => getComputedStyle(e), all = (e, q) => e ? [...e.querySelectorAll(q)] : [];
+  const ring = e => { const r = getComputedStyle(e, '::after'); return r.content === 'none' ? '' : ['Top', 'Right', 'Bottom', 'Left'].filter(x => parseFloat(r['border' + x + 'Width']) >= 2).map(x => x[0]).join(''); };
+  const frame = fig.querySelector('.fcpic'), slide = fig.querySelector('.fcslide'), svg = fig.querySelector('svg.gk'), rel = fig.querySelector('.d-rel'), lines = fig.querySelector('.d-lines'), card = css(frame || fig).backgroundColor;
+  const tables = all(fig, 'table.d-t').map(t => {
+    const cap = t.querySelector('caption'), rows = all(t, 'tbody tr:not(.d-more)'), top = all(t, 'thead tr'), cells = tr => [...tr.children].filter(e => !e.matches('.d-lead'));
+    return { name: seen(cap && cap.querySelector('.d-name')), sub: seen(cap && cap.querySelector('.d-sub')), cap: cap ? heard(cap) : null, capGap: all(cap, '.d-gap').length, capRing: cap ? ring(cap) : '',
+      groups: top.length > 1 ? cells(top[0]).map(e => [e.textContent, e.colSpan]) : [],
+      heads: cells(top[top.length - 1]).map(e => ({ id: seen(e.querySelector('.d-id')), type: seen(e.querySelector('.d-type')), tags: all(e, '.d-tag').map(x => x.textContent), under: css(e.querySelector('.d-id')).textDecorationLine === 'underline', gaps: [all(e, '.d-id .d-gap').length, all(e, '.d-gap.tag').length, all(e, '.d-type .d-gap').length], right: css(e).textAlign === 'right', ring: ring(e), heard: heard(e), scope: e.getAttribute('scope') })),
+      rows: rows.map(tr => { const lead = tr.querySelector('.d-lead'), b = tr.getBoundingClientRect(); return { letter: lead && lead.querySelector('.d-let') ? lead.querySelector('.d-let').textContent : null, sign: all(lead, '.d-sign svg').length, heard: lead ? heard(lead) : '', scope: [...tr.children].filter(e => e.getAttribute('scope') === 'row').length, tall: b.height, middle: b.top + b.height / 2,
+        cells: cells(tr).map(e => ({ text: seen(e), heard: heard(e), gap: all(e, '.d-gap').length, bold: +css(e).fontWeight >= 600, lit: css(e).backgroundColor !== card, struck: css(e).textDecorationLine === 'line-through', right: css(e).textAlign === 'right', ring: ring(e), cut: e.scrollWidth > e.clientWidth + 1 })) }; }),
+      more: seen(t.querySelector('.d-more')) };
+  });
+  const texts = all(fig, '.d-t *, .d-rel, .d-rel *').filter(e => !e.closest('.vh') && [...e.childNodes].some(x => x.nodeType === 3 && x.textContent.trim())), q = lines && lines.getBoundingClientRect(), box = lines && lines.viewBox.baseVal;
+  return { kind: svg ? 'svg' : rel ? 'rel' : lines ? 'join' : 'table', cap: seen(fig.querySelector('.fctag')), tables, rel: rel && { seen: seen(rel), heard: heard(rel), under: all(rel, 'u').map(u => seen(u)), gaps: all(rel, '.d-gap').length },
+    lines: lines ? all(lines, 'line').map(l => ['1', '2'].map(k => [q.left + l['x' + k].baseVal.value * q.width / box.width, q.top + l['y' + k].baseVal.value * q.height / box.height])) : [], ends: lines ? all(lines, 'circle').length : 0, sides: lines ? all(fig, '.d-pair > table').map(t => { const b = t.querySelector('tbody').getBoundingClientRect(), a = t.querySelector('tbody td:not(.d-lead), tbody th:not(.d-lead)').getBoundingClientRect(); return [a.left, b.right]; }) : [],
+    least: Math.min(99, ...texts.map(e => parseFloat(css(e).fontSize))), out: [], rem: parseFloat(css(document.documentElement).fontSize), table: !lines, role: lines ? 'img' : null, name: frame ? frame.getAttribute('aria-label') || '' : '', group: frame ? frame.getAttribute('role') : null,
+    frame: frame ? frame.clientWidth : 0, needs: frame ? frame.scrollWidth : 0, slides: fig.classList.contains('slides'), says: !!slide && css(slide).display !== 'none', tab: frame ? frame.tabIndex : 0, words: all(fig, '.fcwords li').map(l => l.textContent) };
+});
+async function dbShown(page, where) {
+  const all = await page.evaluate(DB_SHOWN, where), drawn = all.some(g => g.kind === 'svg') ? await page.evaluate(NETWORK_SHOWN, [where, '.d1.er']) : [];
+  return all.map(g => g.kind === 'svg' ? Object.assign(drawn.shift(), { kind: 'svg', cap: g.cap }) : g);
+}
+// a column as a dictionary, and a place in a table, read here once more so that the script is not its own judge
+const dbCol = c => c === null ? { id: null, key: [] } : typeof c === 'string' ? { id: c.replace(/^_|\*$/g, ''), key: [/^_/.test(c) && 'pk', /\*$/.test(c) && 'fk'].filter(Boolean) } : Object.assign({}, c, { key: c.key ? c.key.split(' ') : [] });
+const dbList = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v];
+const dbAt = (places, r, c) => dbList(places).some(s => s === 'rows' || s === 'r' + r || s === 'c' + c || s === 'r' + r + 'c' + c);
+const dbText = v => v === null ? 'NULL' : v === true ? 'TRUE' : v === false ? 'FALSE' : String(v);
+const dbKeys = (c, n) => c.key.map(k => k === 'pk' ? (n > 1 ? 'part of the ' : '') + 'primary key' : k === 'fk' ? 'foreign key' + (c.to ? ' to ' + c.to : '') : 'unique').join(' and ');
+function dbTable(t, g, no) {
+  const cols = t.cols.map(dbCol), rows = t.rows || [], ask = dbList(t.ask), keyed = t.keys !== false, pks = cols.filter(c => c.key.includes('pk')).length, same = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) no(what + ', ' + JSON.stringify(a) + ' in place of ' + JSON.stringify(b)); };
+  const keyAsked = i => keyed && (ask.includes('keys') || ask.includes('k' + (i + 1))), lead = dbList(t.letters).length || dbList(t.on).some(s => /^r\d+$/.test(s)) || dbList(t.new).length || dbList(t.gone).length;
+  const right = i => cols[i].align ? cols[i].align === 'right' : !cols[i].key.length && rows.some(r => typeof r[i] === 'number') && rows.every(r => r[i] === null || r[i] === '' || typeof r[i] === 'number');
+  same([g.name, g.sub], [ask.includes('name') ? null : t.name == null ? null : t.name, t.sub || null], 'the bar'); same(g.capGap, ask.includes('name') ? 1 : 0, 'the place for its name');
+  if (dbList(t.mark).includes('name') !== (g.capRing === 'TRBL')) no('the ring round the name');
+  same(g.groups.filter(x => x[0]), dbList(t.groups).map(x => [x[0], x[2] - x[1] + 1]), 'the words over some columns'); if (t.groups) same(g.groups.reduce((n, x) => n + x[1], 0), cols.length, 'the width of the line over the heads');
+  same(g.heads.map(h => h.id), cols.map((c, i) => c.id == null ? '' : c.id), 'the names of the columns'); same(g.heads.map(h => h.scope), cols.map(() => 'col'), 'the scope of the heads');
+  same(g.heads.map(h => h.tags), cols.map((c, i) => keyed && !keyAsked(i) ? c.key.map(k => k.toUpperCase()) : []), 'the tags'); same(g.heads.map(h => h.under), cols.map(c => keyed && c.key.includes('pk')), 'the lines under the primary key');
+  same(g.heads.map(h => h.gaps), cols.map((c, i) => [c.id == null ? 1 : 0, keyAsked(i) ? 1 : 0, t.types && 'type' in c && c.type === null ? 1 : 0]), 'the places to write in the head');
+  same(g.heads.map(h => h.type), cols.map(c => t.types ? c.type || '' : null), 'the types'); same(g.heads.map(h => h.right), cols.map((c, i) => right(i)), 'the heads at the right'); same(g.heads.map(h => h.ring), cols.map((c, i) => dbList(t.mark).includes('h' + (i + 1)) ? 'TRBL' : ''), 'the rings in the head');
+  g.heads.forEach((h, i) => { const say = keyed && !keyAsked(i) ? dbKeys(cols[i], pks) : ''; if (say ? !h.heard.includes(say) : /primary|foreign/.test(h.heard)) no('the key of column ' + (i + 1) + ' is heard as "' + h.heard + '"'); if ((c => c.id == null)(cols[i]) && !h.heard.includes('name to fill in')) no('the empty head ' + (i + 1) + ' does not say so'); });
+  same(g.rows.length, rows.length, 'the number of rows'); same(g.more, t.more ? (t.more === true ? 'and so on' : t.more) : null, 'the last line');
+  rows.forEach((r, i) => {
+    const row = g.rows[i], n = i + 1, fresh = dbList(t.new).includes('r' + n), gone = dbList(t.gone).includes('r' + n), on = dbList(t.on).includes('r' + n), says = fresh ? 'new' : gone ? 'gone' : on ? 'picked' : '', letter = t.letters === true ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] : dbList(t.letters)[i] || null, whole = dbList(t.mark).includes('r' + n);
+    same(row.letter, letter, 'the letter of row ' + n); same(row.sign, says ? 1 : 0, 'the sign before row ' + n); if (says ? !row.heard.includes(says) : /new|gone|picked/.test(row.heard)) no('row ' + n + ' is heard as "' + row.heard + '"'); if (lead && !letter && !says && row.heard) no('the empty start of row ' + n);
+    same(row.cells.length, r.length, 'the cells of row ' + n); if (row.scope > 1) no('row ' + n + ' has ' + row.scope + ' heads');
+    row.cells.forEach((c, j) => {
+      const open = dbAt(t.ask, n, j + 1), lit = !open && (dbAt(t.on, n, j + 1) || dbAt(t.new, n, j + 1)), at = 'the cell r' + n + 'c' + (j + 1), col = dbList(t.mark).includes('c' + (j + 1)), ring = dbList(t.mark).includes('r' + n + 'c' + (j + 1)) ? 'TRBL' : 'TRBL'.split('').filter(x => (whole && (x === 'T' || x === 'B' || (x === 'L' && !j) || (x === 'R' && j === r.length - 1))) || (col && (x === 'L' || x === 'R' || (x === 'T' && !i) || (x === 'B' && n === rows.length)))).join('');
+      same([c.text, c.gap], open ? ['', 1] : [r[j] === '' ? '' : dbText(r[j]), 0], at); same([c.bold, c.lit], [lit, lit], at + ', bold and tinted'); same(c.struck, gone, at + ', struck through'); same(c.ring, ring, 'the ring at ' + at); same(c.right, right(j), at + ' at the right'); if (c.cut) no(at + ' is cut off');
+      if (open ? !/to fill in/.test(c.heard) : r[j] === '' && !/empty/.test(c.heard)) no(at + ' is heard as "' + c.heard + '"'); if (dbList(t.mark).includes('r' + n + 'c' + (j + 1)) && !/ringed/.test(c.heard)) no(at + ' has a ring that is not heard');
+    });
+    if (whole && !/ringed/.test(row.cells[0].heard)) no('the ring round row ' + n + ' is not heard');
+  });
+}
+function dbSame(it, g, where) {
+  const no = what => { throw new Error(where + ' (' + it.p + '): ' + what + ': ' + JSON.stringify(g).slice(0, 700)); }, n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+  if (g.kind !== { table: 'table', rel: 'rel', join: 'join' }[it.p] && (g.kind !== 'svg' || !['er', 'star', 'depends'].includes(it.p))) no('its kind');
+  if ((it.cap || null) !== g.cap) no('its label');
+  if (g.kind !== 'svg' && g.kind !== 'rel' && (g.group !== 'group' || !g.name)) no('its frame has no name');
+  if (it.p !== 'table' && it.p !== 'rel' && JSON.stringify(g.words) !== JSON.stringify(TABLES.inWords(it))) no('the words under the picture are not those of its data');
+  if (it.p === 'table') return dbTable(it, g.tables[0], no);
+  if (it.p === 'rel') {
+    const cols = it.cols.map(c => typeof c === 'number' ? { id: null, key: [] } : dbCol(c)), keyed = it.keys !== false, pks = cols.filter(c => c.key.includes('pk')).length;
+    if (g.rel.seen !== (typeof it.name === 'string' ? it.name : '') + '(' + cols.map(c => (c.id || '') + (keyed && c.key.includes('fk') ? '*' : '')).join(', ') + ')') no('the schema');
+    if (JSON.stringify(g.rel.under) !== JSON.stringify(keyed ? cols.filter(c => c.key.includes('pk')).map(c => c.id) : [])) no('the lines under the primary key');
+    if (g.rel.gaps !== cols.filter(c => c.id == null).length + (typeof it.name === 'string' ? 0 : 1)) no('the lines to write on');
+    return cols.forEach(c => { const say = keyed ? dbKeys(c, pks) : ''; if (say && !g.rel.heard.includes(c.id + ' (' + say + ')')) no('the key of ' + c.id + ' is not heard'); });
+  }
+  if (it.p === 'join') {                              // the rows that meet, found here by comparing every row with every row
+    const left = it.rows ? it.rows.map(v => it.left.rows.find(r => r[0] === v)) : it.left.rows, right = it.right.rows, ids = [it.left, it.right].map(t => t.cols.map(c => dbCol(c).id)), at = it.on ? [0, 1].map(k => ids[k].indexOf(it.on[k])) : null, pairs = [];
+    left.forEach((a, i) => right.forEach((b, j) => { if (!at || (a[at[0]] !== null && a[at[0]] === b[at[1]])) pairs.push([i, j]); }));
+    const lit = (t, k) => Object.assign({}, t, { rows: [left, right][k] }, at && it['show-on'] !== false ? { on: dbList(t.on).concat('c' + (at[k] + 1)) } : {});
+    dbTable(lit(it.left, 0), g.tables[0], no); dbTable(lit(it.right, 1), g.tables[1], no);
+    const near = (k, y) => g.tables[k].rows.findIndex(r => Math.abs(r.middle - y) < 1.5), got = g.lines.map(l => [near(0, l[0][1]), near(1, l[1][1])]);
+    if (JSON.stringify(got) !== JSON.stringify(it.lines === false ? [] : pairs)) no('its lines lead from row to row like this: ' + JSON.stringify(got) + ', and not ' + JSON.stringify(pairs));
+    if (g.ends !== 2 * g.lines.length) no('the ends of its lines'); g.lines.forEach(l => { if (l[0][0] < g.sides[0][1] - 1 || l[0][0] > g.sides[0][1] + 0.5 * g.rem || l[1][0] > g.sides[1][0] + 1 || l[1][0] < g.sides[1][0] - 3.5 * g.rem) no('a line that does not reach its tables'); });
+    if (!it.result) { if (g.tables.length !== 2) no('a third table that nobody asked for'); return; }
+    const from = it.result.map(name => { const q = name.split('.'), id = q.pop(), k = q.length ? [it.left.name, it.right.name].indexOf(q[0]) : ids.findIndex(l => l.includes(id)); return [k, ids[k].indexOf(id)]; });
+    const rows = it.ask ? [...Array(it.room || left.length)].map(() => from.map(() => null)) : [].concat(...left.map((a, i) => { const mine = pairs.filter(p => p[0] === i).map(p => right[p[1]]); return (mine.length || it.kind !== 'left' ? mine : [null]).map(b => from.map(([k, c]) => k ? (b ? b[c] : null) : a[c])); }));
+    return dbTable({ cols: it.result.map((id, i) => ({ id, align: dbCol([it.left, it.right][from[i][0]].cols[from[i][1]]).key.length ? 'left' : null })), rows, ask: it.ask ? ['rows'] : null }, g.tables[2], no);
+  }
+  const size = TABLES.size(it), texts = all => { const want = all.filter(x => x != null && x !== '').map(String).sort(), got = g.texts.slice().sort(); if (JSON.stringify(got) !== JSON.stringify(want)) no('its words are not those of the data, ' + JSON.stringify(want)); };
+  if (Math.abs(size[0] + 0.8 - g.size[0]) > 0.11 || Math.abs(size[1] + 0.8 - g.size[1]) > 0.11) no('its size'); if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
+  const ask = dbList(it.ask), keyed = it.keys !== false;
+  if (it.p === 'depends') {
+    const cols = it.cols.map(dbCol), keyAsked = i => keyed && (ask.includes('keys') || ask.includes('k' + (i + 1))), deps = dbList(it.deps), shown = deps.filter(p => !p.hide), ends = sum(shown, p => dbList(p.from).length), tips = sum(shown, p => dbList(p.to).length);
+    texts([ask.includes('name') ? null : it.name].concat(...cols.map((c, i) => [c.id].concat(keyed ? c.key.map(k => k.toUpperCase()) : [])), deps.map(p => p.mark)));
+    is('d-start', ends, 'the dots where lines start'); is('d-tip', tips, 'the arrowheads'); is('d-wire', shown.length + ends + tips, 'the lines'); is('d-ringlet', deps.filter(p => p.mark != null).length, 'the letters in rings');
+    is('d-rule', deps.length - shown.length + cols.filter(c => c.id == null).length + (ask.includes('name') ? 1 : 0), 'the lines to write on'); is('d-askbox', cols.filter((c, i) => keyAsked(i)).length, 'the boxes for a key'); return is('d-under', keyed ? cols.filter(c => c.key.includes('pk')).length : 0, 'the lines under the primary key');
+  }
+  // a star is told here as its own rule says: one line from each table round it to the middle, one at the far end and none or many at the middle
+  const boxes = it.p === 'er' ? it.boxes : Object.assign({ [it.name]: it.fields ? { fields: it.fields } : {} }, ...Object.keys(it.round).map(k => ({ [k]: Array.isArray(it.round[k]) ? { fields: it.round[k] } : it.round[k] || {} })));
+  const links = it.p === 'er' ? dbList(it.links) : Object.keys(it.round).map(() => ({ 'at-a': 'one', 'at-b': 'none-many', say: it.say })), gem = it.style === 'diamond', sign = (i, e) => ask.includes('l' + (i + 1) + 'ab'[e]) ? 'blank' : links[i]['at-' + 'ab'[e]] || null, signs = [].concat(...links.map((l, i) => [sign(i, 0), sign(i, 1)])), count = (...k) => signs.filter(x => k.includes(x)).length;
+  const fields = [].concat(...Object.keys(boxes).map(b => dbList(boxes[b].fields).map(dbCol).map((f, i) => Object.assign(f, { open: f.id == null, keyAsked: keyed && (ask.includes(b + '.keys') || ask.includes(b + '.k' + (i + 1))), typeAsked: it.types && (ask.includes(b + '.t' + (i + 1)) || ('type' in f && f.type === null)) })))), nameless = Object.keys(boxes).filter(b => ask.includes(b) || ('name' in boxes[b] && boxes[b].name == null)), verbs = links.filter((l, i) => l.say != null).length, asks = links.filter((l, i) => ask.includes('l' + (i + 1) + 'say')).length, many = x => ['many', 'none-many', 'foot'].includes(x);
+  texts(Object.keys(boxes).filter(b => !nameless.includes(b)).map(b => boxes[b].name || b).concat(...fields.map(f => [f.id].concat(keyed ? f.key.map(k => k.toUpperCase()) : [], it.types ? f.type : [])), links.map(l => l.say), links.map(l => l.mark), gem ? [].concat(...links.map((l, i) => [0, 1].map(e => sign(i, e)).map((x, e, two) => x === null || x === 'blank' ? null : !many(x) ? '1' : !e && many(two[1]) ? 'M' : 'N'))) : []));
+  is('d-frame', Object.keys(boxes).length, 'the boxes'); is('d-head', Object.keys(boxes).length - nameless.length, 'the heads'); is('d-cut', Object.values(boxes).filter(b => dbList(b.fields).length).length, 'the lines under the heads'); is('d-under', keyed ? fields.filter(f => f.key.includes('pk')).length : 0, 'the lines under the primary keys');
+  is('d-key', keyed ? sum(fields, f => f.key.length) : 0, 'the tags'); is('d-askbox', fields.filter(f => f.keyAsked).length + (gem ? count('blank') : 0), 'the boxes to write in'); is('d-rule', nameless.length + fields.filter(f => f.open).length + fields.filter(f => f.typeAsked).length + asks, 'the lines to write on'); is('d-ringlet', links.filter(l => l.mark != null).length, 'the letters in rings');
+  is('d-diamond', gem ? links.length : 0, 'the diamonds'); is('d-way', gem ? 0 : verbs, 'the small arrows beside the verbs');
+  if (!gem) { is('d-zero', count('none-one', 'none-many'), 'the rings of none'); is('d-blank', count('blank'), 'the rings to draw in'); is('d-wire', links.length + 2 * count('one') + count('none-one') + 3 * count('many') + 2 * count('none-many') + count('bar') + 2 * count('foot'), 'the lines, bars and feet'); } else is('d-wire', links.length, 'the lines');
+}
+// the least contrast between words or lines and what lies under them, in the diagrams and in the tables
+const DB_CONTRAST = () => {
+  const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [], solid = c => /^rgb\(/.test(c);
+  document.querySelectorAll('.d1 svg.gk').forEach(svg => {
+    const card = getComputedStyle(svg.closest('.fcpic')).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')], p = svg.createSVGPoint();
+    marks.forEach((t, i) => {
+      if (t.tagName === 'text') {
+        const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2;
+        const under = marks.slice(0, i).filter(e => e.matches('rect, circle, path') && solid(getComputedStyle(e).fill) && e.isPointInFill(p)).pop();
+        out.push([ratio(getComputedStyle(t).fill, under ? getComputedStyle(under).fill : card), t.getAttribute('class') + ' ' + t.textContent]);
+      } else if (solid(getComputedStyle(t).stroke) && !t.matches('.d-grey, .d-under-lane')) out.push([ratio(getComputedStyle(t).stroke, card), t.getAttribute('class')]);   // the pale lines between columns only help the eye, and a gap is a gap
+    });
+  });
+  document.querySelectorAll('.d-t *, .d-rel, .d-rel *').forEach(e => {
+    if (e.closest('.vh') || ![...e.childNodes].some(x => x.nodeType === 3 && x.textContent.trim())) return;
+    let a = e; while (a && !solid(getComputedStyle(a).backgroundColor)) a = a.parentElement;
+    out.push([ratio(getComputedStyle(e).color, getComputedStyle(a).backgroundColor), (e.className || e.tagName) + ' ' + e.textContent]);
+  });
+  return out.sort((a, b) => a[0] - b[0])[0];
+};
+// a picture that is wider than its frame slides. A schema has no frame: its line goes on in the next one
+const dbFits = (g, where) => g.kind === 'rel' ? false : g.kind === 'table' && g.least < 11.9 ? (() => { throw new Error(where + ': its smallest words are ' + g.least + ' px'); })() : logicFits(g, where);
+// every table and diagram of a database that a marked item shows in its model answers, against the data
+async function dbsMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'db').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await dbShown(page, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' tables and diagrams of a database drawn for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', table or diagram ' + (i + 1); dbSame(it, got[i], where); dbFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
+
 // every picture of logic that a marked item shows in its model answers, against the data
 async function logicMarked(page, items, name) {
   let n = 0;
@@ -1012,6 +1220,7 @@ async function narrow(page, name) {
     if (logic) (await page.evaluate(LOGIC_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of logic ' + (i + 1)));
     if (networks) (await page.evaluate(NETWORK_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a network ' + (i + 1)));
     (await adtShown(page, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a list or a tree ' + (i + 1)));
+    (await dbShown(page, 'body')).forEach((g, i) => dbFits(g, name + ': marked, at ' + width + ' px, table or diagram of a database ' + (i + 1)));
     if (pictures) {
       (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
       if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
@@ -1146,7 +1355,7 @@ async function narrow(page, name) {
     await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
-    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code), adts = await adtsMarked(page, itemsOf(data), code);
+    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code), adts = await adtsMarked(page, itemsOf(data), code), dbs = await dbsMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -1166,7 +1375,7 @@ async function narrow(page, name) {
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
       (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : '') +
-      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : '') + (adts ? ' · ' + adts + ' pictures of lists and trees in the model answers, in the same way' : ''));
+      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : '') + (adts ? ' · ' + adts + ' pictures of lists and trees in the model answers, in the same way' : '') + (dbs ? ' · ' + dbs + ' tables and diagrams of a database in the model answers, in the same way' : ''));
   }
 
   // ---------- a problem set ----------
@@ -1189,6 +1398,7 @@ async function narrow(page, name) {
     await logicMarked(page, itemsOf(data), code);  // and pictures of logic
     await networksMarked(page, itemsOf(data), code);  // and of networks
     await adtsMarked(page, itemsOf(data), code);      // and of lists and trees
+    await dbsMarked(page, itemsOf(data), code);       // and tables and diagrams of a database
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -1435,7 +1645,7 @@ async function narrow(page, name) {
       const data = JSON.parse(fs.readFileSync(path.join(DATA, o.door.toLowerCase() + '.json'), 'utf8'));
       for (const q of data.stairs) {
         const fl = fieldsOf(q), points = q.parts.reduce((n, p) => n + p.mk.filter(mk => mk.pt).length, 0);
-        if (!pick && fl.some(x => x.f.k === 'pick') && fl.some(x => x.f.k !== 'pick') && points && !fl.some(x => x.f.guess)) pick = { o, q, fl, points };
+        if (!pick && fl.some(x => x.f.k === 'pick') && fl.some(x => x.f.k !== 'pick') && points && !fl.some(x => x.f.guess || isSql(x))) pick = { o, q, fl, points };   // SQL has its own test: "sql"
       }
     }
     if (!pick) throw new Error('keys: no question has a choice, a typed blank and a point');
@@ -1472,7 +1682,7 @@ async function narrow(page, name) {
     const res = await page.locator(sel(id) + ' .result').innerText();
     if (res.indexOf(pick.q.marks + ' of ' + pick.q.marks) !== 0) throw new Error('keys: the keyboard earned ' + res + ', not all ' + pick.q.marks + ' marks');
     // Enter in a typed blank also checks
-    const other = itemsOf(JSON.parse(fs.readFileSync(path.join(DATA, pick.o.door.toLowerCase() + '.json'), 'utf8'))).find(x => x[0] !== id && fieldsOf(x[1]).length && fieldsOf(x[1]).every(y => y.f.k !== 'pick' && !y.f.guess));
+    const other = itemsOf(JSON.parse(fs.readFileSync(path.join(DATA, pick.o.door.toLowerCase() + '.json'), 'utf8'))).find(x => x[0] !== id && fieldsOf(x[1]).length && fieldsOf(x[1]).every(y => y.f.k !== 'pick' && !y.f.guess && !isSql(y)));
     if (other) {
       const fl = fieldsOf(other[1]);
       for (const y of fl) { await page.locator(sel(other[0]) + ' [data-fk="' + y.fk + '"]').focus(); await page.keyboard.type(right(y.f)); }
@@ -1486,7 +1696,7 @@ async function narrow(page, name) {
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
   // (a picture of checks in a row has two shapes, a wide one and an upright one for a phone: the one in sight is read)
-  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1)')).map(f => {
+  const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1):not(.d1)')).map(f => {
     const svg = f.matches('.n1, .a1') ? Array.from(f.querySelectorAll('.fcpic svg')).find(v => v.getBoundingClientRect().width > 0) || f.querySelector('.fcpic svg') : f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
     return { net: f.matches('.n1, .a1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
@@ -1597,11 +1807,20 @@ async function narrow(page, name) {
         want.forEach((it, i) => { adtSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
         count.adtsDrawn = (count.adtsDrawn || 0) + want.length;
       };
+      // and for every table and diagram of a database
+      const dbs = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'db').map(b => b.items));
+        if (!want.length) return;
+        const got = await dbShown(page, box + ' .stem'), where = at + ' No. ' + n + ', table or diagram ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' tables and diagrams of a database drawn for ' + want.length);
+        want.forEach((it, i) => { dbSame(it, got[i], where + (i + 1)); dbFits(got[i], where + (i + 1)); });
+        count.dbsDrawn = (count.dbsDrawn || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
-      await diagrams(q, 1); await logic(q, 1); await networks(q, 1); await adts(q, 1);
+      await diagrams(q, 1); await logic(q, 1); await networks(q, 1); await adts(q, 1); await dbs(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -1681,7 +1900,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + (count.adtsDrawn ? ' · ' + count.adtsDrawn + ' pictures of lists and trees as their data has them' : '') + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + (count.adtsDrawn ? ' · ' + count.adtsDrawn + ' pictures of lists and trees as their data has them' : '') + (count.dbsDrawn ? ' · ' + count.dbsDrawn + ' tables and diagrams of a database as their data has them' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -2000,7 +2219,7 @@ async function narrow(page, name) {
         const where = c.at + ' ' + id + ', ' + run.is + ' (' + Object.values(run.type).join(' · ') + ')';
         for (const fk of Object.keys(run.type).concat(run.wrong || [])) if (!all.some(x => x.fk === fk)) throw new Error(where + ': there is no blank ' + fk);
         for (const x of all) await type(page, id, x, run.type[x.fk] != null ? run.type[x.fk] : right(x.f));
-        await page.locator(sel(id) + ' .btn.check').click();
+        await press(page, id);
         const no = await page.locator(sel(id) + ' .fld.no [data-fk]').evaluateAll(l => l.map(e => e.getAttribute('data-fk'))), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts();
         if (no.join() !== (run.wrong || []).join()) throw new Error(where + ': the page turned down ' + (no.join() || 'nothing') + ', not ' + ((run.wrong || []).join() || 'nothing'));
         if (run.hint && !hints.includes(plain(run.hint))) throw new Error(where + ': its hint did not show: ' + JSON.stringify(hints));
@@ -2281,6 +2500,66 @@ async function narrow(page, name) {
     console.log('network   ' + count.pictures + ' pictures of networks (' + printed + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer; ' + count.typed + ' addresses typed into a question');
   }
 
+  // ---------- "db": tables with their keys, schemas, joins, diagrams of entities, and what hangs on what ----------
+  // the samples of the workshop, and every picture of this kind that the pages print
+  async function dbKit() {
+    const printed = require('./db-printed.js')().map(x => x[1]), all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'db-samples.json'), 'utf8')).samples).concat(printed), blocks = all.map(it => ({ t: 'db', items: [it] }));
+    const count = { views: 0, slides: 0, least: 99, contrast: [99, ''], sorts: {} };
+    all.forEach(it => { count.sorts[it.p] = (count.sorts[it.p] || 0) + 1; });
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        wrap.textContent = ''; wrap.className = 'wrap blk-3';
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_TABLES.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE), got = await dbShown(page, 'body');
+        if (wide.length) throw new Error('db: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        if (got.length !== blocks.length) throw new Error('db: ' + scheme + ', at ' + width + ' px, ' + got.length + ' pictures drawn for ' + blocks.length);
+        got.forEach((g, i) => {
+          const where = 'db: ' + scheme + ', at ' + width + ' px, picture ' + (i + 1);
+          dbSame(all[i], g, where);
+          if (dbFits(g, where)) count.slides++;
+          count.least = Math.min(count.least, g.least); count.views++;
+        });
+        const c = await page.evaluate(DB_CONTRAST);
+        if (c[0] < count.contrast[0]) count.contrast = c;
+      }
+      // letters made twice as large, as some readers have them: the lines of a join still meet their rows
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      await page.setViewportSize({ width: 900, height: 900 });
+      await page.waitForTimeout(150);
+      (await dbShown(page, 'body')).forEach((g, i) => { if (all[i].p === 'join') dbSame(all[i], g, 'db: ' + scheme + ', with letters twice as large, picture ' + (i + 1)); });
+      const wide = await page.evaluate(TOO_WIDE);
+      if (wide.length) throw new Error('db: ' + scheme + ', with letters twice as large, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+      await page.context().close();
+    }
+    if (count.contrast[0] < 4.5) throw new Error('db: the least contrast of words and lines is ' + count.contrast[0].toFixed(2) + ' to 1, for ' + count.contrast[1]);
+    if (!count.slides) throw new Error('db: no picture slides, so the sliding was not tried');
+    // a picture of each kind in the model answer of a question, in place of the first question of a unit
+    const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const items = Object.keys(count.sorts).map(p => all.find(it => it.p === p));
+    q.parts = [{ say: 'The number of rows', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'rows', a: 3 }] }], show: [{ t: 'db', items }], why: 'The head is no row.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('db: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (await dbsMarked(page, [[id, q]], 'db: the model answer') !== items.length) throw new Error('db: the model answer does not show its pictures');
+    await page.context().close();
+    const names = { table: 'tables', rel: 'schemas', join: 'joins', er: 'diagrams of entities', star: 'stars', depends: 'tables with lanes' };
+    console.log('db   ' + Object.keys(count.sorts).map(p => count.sorts[p] + ' ' + names[p]).join(', ') + ' (' + printed.length + ' of them as the pages print them), each against its data, as it is seen and as it is heard, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 · joins with letters twice as large · ' + items.length + ' of them in the model answer of a question');
+  }
+
   // ---------- "adt": lists, arrays, trees, hash tables and circles ----------
   // the samples of the workshop, and every picture of this kind that the pages print
   async function adtKit() {
@@ -2332,8 +2611,239 @@ async function narrow(page, name) {
     console.log('adt   ' + blocks.length + ' pictures of lists, arrays, trees, hash tables and circles (' + printed.length + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer');
   }
 
+  // ---------- typed SQL: the samples of tools/sql-samples.json on the page of a unit, in place of its own questions ----------
+  async function sqlKit() {
+    const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'sql-samples.json'), 'utf8')), C = require('./check-sql.js'), judge = await outside();
+    const unit = o => JSON.parse(fs.readFileSync(path.join(DATA, o.door.toLowerCase() + '.json'), 'utf8')), first = INDEX.open.find(o => o.fresh && unit(o).stairs.length >= S.samples.length), file = first.door.toLowerCase() + '.json', data = unit(first), count = { right: 0, wrong: 0, ran: 0, views: 0, contrast: [99, ''] };
+    const asPart = f => ({ say: 'What the question asks for', m: f.lines.length, mk: f.lines.map((l, i) => Object.assign(i ? {} : { f: [f] }, { pt: '`' + l.trim() + '` This line has a reason.', by: 0 })) });
+    data.stairs = data.stairs.slice(0, S.samples.length);
+    data.stairs.forEach((q, i) => { q.parts = [asPart(S.samples[i].f)]; q.marks = q.parts[0].m; });
+    const ids = data.stairs.map(q => 'q' + q.q), at = name => S.samples.findIndex(s => s.id === name), idOf = name => ids[at(name)], most = name => S.samples[at(name)].f.lines.length;
+    const json = x => r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) });
+    const BASE = /sql-wasm|sql-judge|sql-worker|\/db-/;
+    // the page, with what it asked the server for. more: routes of their own, before: a script that runs before the page's scripts
+    const visit = async (opts, more, before) => {
+      const ctx = await browser.newContext(Object.assign({ viewport: { width: 900, height: 1000 } }, opts || {})), page = await ctx.newPage(), asked = [], off = !!(more || before);
+      page.on('request', r => asked.push(r.url().split('?')[0].replace(base, '')));
+      const meant = t => off && /Failed to load resource|wasm|Aborted\(|ArrayBuffer/.test(t);   // where a file is taken away on purpose, SQLite says so itself
+      page.on('pageerror', e => { if (!meant(e.message)) errors.push('sql: pageerror: ' + e.message); });
+      page.on('console', m => { if (/^(error|warning)$/.test(m.type()) && !meant(m.text())) errors.push('sql: ' + m.text()); });   // a word about the page's policy would stand here too
+      if (before) await page.addInitScript(before);
+      await page.route('**/site/data/' + file + '*', json(data));
+      await page.route('**/site/data/db-samples.json*', json(S.db));
+      for (const [glob, does] of Object.entries(more || {})) await page.route(glob, does);
+      await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+      return { page, asked, ctx };
+    };
+    const box = (page, id) => page.locator(sel(id) + ' .sqlbox textarea'), marks = async (page, id) => tidy(await page.locator(sel(id) + ' .result').innerText());
+    const run = async (page, id, which) => { // press Run and wait for what it says
+      await page.locator(sel(id) + ' ' + (which || '.fld.sql > .sqlbar') + ' .btn.run').click();
+      await page.waitForFunction(i => { const s = document.querySelector('[id="' + i + '"] .sqlsay'); return s && s.textContent && !/starting or working/.test(s.textContent); }, id, { timeout: 30000 });
+      count.ran++;
+      return tidy(await page.locator(sel(id) + ' .sqlsay').first().innerText());
+    };
+    const same = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('sql: ' + what + ': ' + JSON.stringify(got) + ', not ' + JSON.stringify(want)); };
+    const rowsOf = (page, id) => page.locator(sel(id) + ' .sqlshown table').first().evaluate(t => [...t.rows].map(r => [...r.cells].map(c => c.textContent)));
+
+    // 1. Nothing of the database comes before the first Run, and the policy of the page is the one that it had before SQL
+    const { page, asked } = await visit();
+    const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+    if (/wasm|unsafe|blob:/.test(policy) || !/script-src 'self';/.test(policy)) throw new Error('sql: the policy of the page is now ' + policy);
+    same(asked.filter(u => BASE.test(u)), [], 'loaded before the first Run');
+    same([await page.locator('.sqlnote', { hasText: 'SQLite' }).count(), await page.locator(sel(ids[0]) + ' .sqlnote').count()], [1, 1], 'the note on the two buttons and on SQLite, on the page and in the first question');
+    // 2. Run shows the rows as a table, and is no try
+    const a = ids[0], t0 = Date.now();
+    await box(page, a).fill('SELECT kite_id, minutes, wind FROM Flight WHERE kite_id = 3 OR minutes = 40 ORDER BY flight_id');
+    const says = await run(page, a), started = Date.now() - t0;
+    same(says, 'It shows 3 rows and 3 columns.', 'the sentence beside a table');
+    same(await rowsOf(page, a), [['kite_id', 'minutes', 'wind'], ['2', '40', 'strong'], ['3', 'NULL', 'light'], ['2', '40', 'light']], 'the table of an answer');
+    same(await page.locator(sel(a) + ' .sqlshown table').evaluate(t => [t.caption.textContent, [...t.tHead.rows[0].cells].every(c => c.tagName === 'TH' && c.scope === 'col')]), ['What the SQL gives', true], 'the caption and the heads of the table');
+    same([...new Set(asked.filter(u => BASE.test(u)))].length, 5, 'the files of the database: ' + asked.filter(u => BASE.test(u)).join(', '));
+    await box(page, a).fill('   ');
+    same(await run(page, a), 'Type your SQL first.', 'an empty box');
+    await box(page, a).fill('SELECT kite_id FROM Kite WHERE colour = \'pink\'');
+    same(await run(page, a), 'It shows no rows and 1 column.', 'an answer without rows');
+    same([await page.locator(sel(a) + ' .btn.show').count(), await page.locator(sel(a) + ' .btn.check').innerText()], [0, 'Check'], 'after four times Run');
+    // a change shows the rows before and after, and what differs is bold
+    const c = idOf('mended');
+    await box(page, c).fill('UPDATE Kite SET tail = 75 WHERE kite_id = 3 OR tail = 120');
+    same(await run(page, c), 'In Kite, 2 rows changed.', 'the sentence beside a change');
+    same(await rowsOf(page, c), [['when', 'kite_id', 'colour', 'tail'], ['before', '1', 'red', '120'], ['after', '1', 'red', '75'], ['before', '3', 'red', '60'], ['after', '3', 'red', '75']], 'the rows before and after');
+    same(await page.locator(sel(c) + ' .sqlshown td b').allInnerTexts(), ['75', '75'], 'the cells in bold');
+    await box(page, c).fill('DELETE FROM Flight WHERE minutes > 30; INSERT INTO Kite VALUES (9, \'pink\', 5)');
+    same(await run(page, c), 'In Kite, 1 row came. In Flight, 2 rows went.', 'two tables that change');
+    // 3. A query without an end is stopped, and the next one runs
+    const endless = 'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT MAX(i) FROM n';
+    await box(page, a).fill(endless);
+    const t1 = Date.now(), ended = await run(page, a), took = Date.now() - t1;
+    if (!/^It ran for 3 seconds without an end, so the page stopped it\./.test(ended) || took < 2900 || took > 9000) throw new Error('sql: a query without an end ran ' + took + ' ms, and the page said "' + ended + '"');
+    await press(page, a);
+    same([await page.locator(sel(a) + ' .verdict').innerText(), await page.locator(sel(a) + ' .btn.show').count()], ['does not run', 0], 'a check of the query without an end');
+    // 4. Every sample: each right answer earns all marks, each wrong one gets the sentence of the judge, and its hint
+    await page.reload({ waitUntil: 'networkidle' });
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i], s = S.samples[i], full = s.f.lines.length + ' of ' + s.f.lines.length + ' mark' + (s.f.lines.length > 1 ? 's' : '');
+      for (const [text, note] of [[s.f.lines.join('\n'), '']].concat(s.right || [])) {
+        await box(page, id).fill(text);
+        await press(page, id);
+        if (!(await page.locator(sel(id) + '.done').count())) throw new Error('sql: ' + s.id + ': "' + text + '" is right, and the page says ' + (await page.locator(sel(id) + ' .hints').allInnerTexts()).join(' '));
+        same(await marks(page, id), full, s.id + ', the marks of "' + text + '"');
+        const beside = (await page.locator(sel(id) + ' .fld.sql > .sqlnote').allInnerTexts()).join(' ');
+        if (note ? !beside.includes(note) : beside) throw new Error('sql: ' + s.id + ': beside "' + text + '" stands "' + beside + '", not "' + note + '"');
+        if (await page.locator(sel(id) + ' .pt input').count()) throw new Error('sql: ' + s.id + ': a query that is right leaves points to tick');
+        count.right++;
+        await page.locator(sel(id) + ' .acts .btn.link').click();
+      }
+      for (const [text, code, hint] of s.f.bad) {
+        await box(page, id).fill(text);
+        await press(page, id);
+        const r = judge(s.f, text), hints = await page.locator(sel(id) + ' .hints li').allInnerTexts(), runs = r.code !== 'error';
+        if (r.code !== code || hints.join(' ') !== plain(r.say) || (hint && !hints.join(' ').includes(plain(hint)))) throw new Error('sql: ' + s.id + ': for "' + text + '" the page says "' + hints.join(' ') + '", and the judge "' + plain(r.say) + '" (' + r.code + ')');
+        same(await page.locator(sel(id) + ' .verdict').innerText(), runs ? 'not yet' : 'does not run', s.id + ', the word beside "' + text + '"');
+        if (await page.locator(sel(id) + ' .btn.show, ' + sel(id) + ' .ans').count()) throw new Error('sql: ' + s.id + ': the answers are on offer after one check');
+        count.wrong++;
+        // a wrong query costs one mark, which comes back on the second look. SQL that does not run costs nothing
+        await box(page, id).fill(s.f.lines.join('\n'));
+        await press(page, id);
+        same(await marks(page, id), runs ? (s.f.lines.length - 1) + full.slice(1) + '+1 on a second look' : full, s.id + ', the marks of the model after "' + text + '"');
+        await page.locator(sel(id) + ' .acts .btn.link').click();
+      }
+      // two checks, then the answers: the model and its clauses to tick. The same text checked again is no second wrong try
+      const [text] = s.f.bad.find(b => b[1] !== 'error');
+      await box(page, id).fill(text);
+      await press(page, id);
+      await press(page, id);
+      await page.locator(sel(id) + ' .btn.show').click();
+      same([await page.locator(sel(id) + ' .sqlours .listing li').evaluateAll(l => l.map(x => x.textContent.trim())), await page.locator(sel(id) + ' .pt input').count(), await marks(page, id)], [s.f.lines.map(l => l.trim()), s.f.lines.length, '0' + full.slice(1)], s.id + ', the model, its clauses and the marks before a tick');
+      await page.locator(sel(id) + ' .pt input').first().check();
+      same(await marks(page, id), '1' + full.slice(1), s.id + ', the marks after one tick');
+      await page.locator(sel(id) + ' .acts .btn.link').click();
+    }
+    // 5. A reload keeps the text, the marks and the sentence, and loads nothing of the database
+    const [done, shownOne, half] = [ids[0], ids[1], ids[2]];
+    await box(page, done).fill(right(S.samples[0].f)); await press(page, done);
+    await box(page, shownOne).fill(S.samples[1].f.bad[0][0]); await press(page, shownOne); await press(page, shownOne); await page.locator(sel(shownOne) + ' .btn.show').click(); await page.locator(sel(shownOne) + ' .pt input').nth(1).check();
+    await box(page, half).fill(S.samples[2].f.bad[0][0]); await press(page, half);
+    const look = () => page.evaluate(list => list.map(i => { const q = document.getElementById(i); return [q.querySelector('textarea').value, q.querySelector('textarea').readOnly, q.className, [...q.querySelectorAll('.verdict, .result, .hints li, .sqlours .listing li')].map(x => x.textContent), [...q.querySelectorAll('.pt input')].map(x => x.checked)]; }), [done, shownOne, half]);
+    const before = await look();
+    asked.length = 0;
+    await page.reload({ waitUntil: 'networkidle' });
+    const after = await look();
+    after[2][3] = before[2][3];   // the sentences of a check that was not finished go with a reload, as in every other question
+    same(after, before, 'what a reload keeps');
+    same(asked.filter(u => BASE.test(u)), [], 'loaded after a reload, before any Run');
+    const kept = await page.evaluate(() => localStorage.getItem('ssbd.v1'));
+    if (/kite_id\W+\d/.test(kept) && /"rows"/.test(kept)) throw new Error('sql: the rows of an answer are kept in the store of the browser');
+
+    // 6. The keyboard: Tab leaves the box, the ring can be seen, Ctrl and Enter is Run, and a check brings the focus back to the box
+    const k = ids[3];
+    await box(page, k).click();
+    await page.keyboard.type('SELECT flight_id, minutes');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('FROM Flight');
+    const ring = await page.locator(sel(k) + ' .sqlbox').evaluate(e => { const c = getComputedStyle(e); return [c.outlineStyle, parseFloat(c.outlineWidth) >= 2]; });
+    same(ring, ['solid', true], 'the ring round the box');
+    await page.keyboard.press('Control+Enter');
+    await page.waitForFunction(i => /^It shows 5 rows/.test(document.querySelector('[id="' + i + '"] .sqlsay').textContent), k);
+    same(await box(page, k).inputValue(), 'SELECT flight_id, minutes\nFROM Flight', 'the text after Ctrl and Enter');
+    await page.keyboard.press('Tab');
+    same(await page.evaluate(() => document.activeElement.textContent), 'Run', 'where Tab goes from the box');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Control+End');
+    await page.keyboard.type(';');
+    await press(page, k);
+    same([await page.locator(sel(k) + ' .verdict').innerText(), await page.evaluate(() => document.activeElement.tagName)], ['not yet', 'TEXTAREA'], 'the word and the focus after a check');
+    same(await box(page, k).evaluate(e => [e.getAttribute('autocapitalize'), e.getAttribute('autocorrect'), e.spellcheck, e.autocomplete, document.getElementById(e.getAttribute('aria-labelledby')).textContent]), ['off', 'off', false, 'off', 'your SQL'], 'what a phone may do with the text, and the name of the box');
+    // the text that stands in a box at the start is no answer yet, and it comes back at a press
+    const m = idOf('mended'), start = S.samples[at('mended')].f.start.join('\n');
+    same(await box(page, m).inputValue(), start, 'the text at the start');
+    await box(page, m).fill('SELECT 1');
+    await page.locator(sel(m) + ' .sqlbar .btn.link').click();
+    same([await box(page, m).inputValue(), await page.evaluate(() => document.activeElement.tagName)], [start, 'TEXTAREA'], 'the first text, put back');
+    await page.context().close();
+
+    // 7. Narrow pages, light and dark: nothing wider than the screen, each number beside its line, the box as high as its text
+    const long = "SELECT Kite.kite_id, colour, minutes, wind\n\nFROM Kite JOIN Flight ON Flight.kite_id = Kite.kite_id AND Flight.minutes IS NOT NULL\nWHERE colour = 'red' OR colour = 'blue'\n  AND 'averylongwordthatgoesonandonwithoutanyspaceinit' <> wind\nORDER BY minutes DESC;";
+    await Promise.all(['light', 'dark'].map(async scheme => {
+      const { page } = await visit({ colorScheme: scheme, isMobile: true, hasTouch: true });
+      const [q1, q2, q3] = [ids[0], ids[4], ids[1]];
+      await box(page, q1).fill(long); await run(page, q1); await press(page, q1);
+      await box(page, q2).fill('UPDATE Kite SET tail = 75 WHERE kite_id = 3 OR tail = 120'); await run(page, q2);
+      await box(page, q3).fill('SELECT colour FORM Kite'); await run(page, q3); await press(page, q3); await press(page, q3); await page.locator(sel(q3) + ' .btn.show').click();
+      for (const width of [900, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(120);
+        const wide = await page.evaluate(TOO_WIDE), where = 'sql: ' + scheme + ', at ' + width + ' px: ';
+        if (wide.length) throw new Error(where + 'the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        const bad = await page.evaluate(SQL_FITS);
+        if (bad.length) throw new Error(where + bad.join(' \u00b7 '));
+        const least = await page.evaluate(SQL_CONTRAST);
+        if (least[0] < count.contrast[0]) count.contrast = least;
+        count.views++;
+      }
+      await page.context().close();
+    }));
+    if (count.contrast[0] < 4.5) throw new Error('sql: the least contrast is ' + count.contrast[0].toFixed(2) + ' to 1, for ' + count.contrast[1]);
+
+    // 8. No worker, an old browser, or a file that does not come: one plain sentence, the model and its clauses to tick, and another go after a reload
+    const gone = r => r.fulfill({ status: 404, body: 'not here' }), OLD = 'This browser is too old to run SQL on the page.', NONE = 'The database did not load. Check the connection.';
+    await Promise.all([
+      ['no worker', OLD, null, 'delete window.Worker'], ['no WebAssembly', OLD, null, 'delete window.WebAssembly'],
+      ['no file of the worker', NONE, { '**/site/sql-worker.js*': gone }], ['no file of SQLite', NONE, { '**/sql-wasm.wasm': gone }],
+      ['no script of SQLite', NONE, { '**/sql-wasm.js': gone }], ['no rows', NONE, { '**/site/data/db-samples.json*': gone }], ['no judge', NONE, { '**/site/sql-judge.js*': gone }], ['no script of the page', NONE, { '**/site/sql.js*': gone }]
+    ].map(async ([what, sentence, more, before]) => {
+      const { page } = await visit(null, more, before), id = ids[0], n = S.samples[0].f.lines.length;
+      await box(page, id).fill(S.samples[0].f.bad[0][0]);
+      const said = await run(page, id);
+      if (!said.startsWith(sentence)) throw new Error('sql: ' + what + ': Run says "' + said + '"');
+      await press(page, id);
+      const told = tidy(await page.locator(sel(id)).innerText());
+      if (!told.includes(sentence) || await page.locator(sel(id) + ' .btn.check').count()) throw new Error('sql: ' + what + ': after Check the question says "' + told + '"');
+      await page.locator(sel(id) + ' .btn.compare').click();
+      same([await page.locator(sel(id) + ' .pt input').count(), await page.locator(sel(id) + ' .sqlours .listing li').count()], [n, n], what + ', the clauses to tick and the model');
+      for (const t of await page.locator(sel(id) + ' .pt input').all()) await t.check();
+      same(await marks(page, id), n + ' of ' + n + ' marks', what + ', the marks after the ticks');
+      const other = ids[1];
+      await box(page, other).fill('SELECT 1'); await press(page, other);
+      await page.unroute('**/*').catch(() => 0);
+      await page.reload({ waitUntil: 'networkidle' });
+      same([await page.locator(sel(other) + ' .btn.check').count(), await box(page, other).inputValue(), await marks(page, id)], [1, 'SELECT 1', n + ' of ' + n + ' marks'], what + ', after a reload');
+      count.without = (count.without || 0) + 1;
+      await page.context().close();
+    }));
+
+    // 9. SQL in a fresh question and in a problem set
+    const spec = S.samples[at('counted')].f, kind = { db: 'samples', bad: spec.bad };
+    const script = "(function (kinds) { kinds(window.SSBD_FRESH.kit); })(function (K) { K.listings(" + JSON.stringify(first.code) + ", {}, {}); K.kind(" + JSON.stringify(first.code) + ", { id: 'typed', q: " + data.stairs[0].q + ", land: 1, form: 'Write', tag: 'the colour', keeps: 'the kites', list: [2, 3], make: function (r, item) { return { spec: { n: item }, stem: [K.P('Kites again.')], parts: [K.part('The colours of which there are ' + item + ' kites or more', [[K.SQL('your SQL', " + JSON.stringify(spec.lines.slice(0, 3)) + ".concat('HAVING COUNT(*) >= ' + item), " + JSON.stringify(kind) + ")]])] }; } }); });";
+    const fr = await visit(null, { ['**/site/fresh/' + first.door.toLowerCase() + '.js*']: r => r.fulfill({ contentType: 'text/javascript', body: script }) });
+    await fr.page.goto(base + '?u=' + first.code + '&do=fresh', { waitUntil: 'networkidle' });
+    const fid = await fr.page.locator('article.q:has(.fld.sql)').first().getAttribute('id');
+    same(await fr.page.locator('.fld.sql .sqlnote').count(), 1, 'the note on a page of fresh questions');
+    await box(fr.page, fid).fill(spec.lines.slice(0, 3).join('\n')); await press(fr.page, fid);
+    same(await fr.page.locator(sel(fid) + ' .verdict').innerText(), 'not yet', 'a wrong answer to a fresh question');
+    const model = async () => { const n = /there are (\d)/.exec(await fr.page.locator(sel(fid)).innerText())[1]; await box(fr.page, fid).fill('SELECT colour, COUNT(*) FROM Kite GROUP BY colour HAVING COUNT(*) >= ' + n); await press(fr.page, fid); };
+    await model();
+    same(await marks(fr.page, fid), '0 of 1 mark+1 on a second look', 'the marks of a fresh question');
+    await fr.page.locator(sel(fid) + ' .btn.another, ' + sel(fid) + ' .acts .btn:not(.link)').last().click();
+    await fr.page.waitForFunction(i => !document.querySelector('[id="' + i + '"].done'), fid);
+    same([await box(fr.page, fid).inputValue(), await fr.page.evaluate(() => document.activeElement.tagName)], ['', 'TEXTAREA'], 'the box of the next fresh question');
+    await model();
+    same(await marks(fr.page, fid), '1 of 1 mark', 'the marks of the next fresh question');
+    await fr.ctx.close();
+    const set = INDEX.parties[0], setFile = set.door.toLowerCase() + '.json', paper = JSON.parse(fs.readFileSync(path.join(DATA, setFile), 'utf8')), pq = paper.questions[0];
+    pq.parts = [asPart(S.samples[0].f)]; pq.marks = pq.parts[0].m; pq.parts[0].mk.forEach(mk => { mk.src = [pq.from[0]]; });
+    const ps = await visit(null, { ['**/site/data/' + setFile + '*']: json(paper) });
+    await ps.page.goto(base + '?u=' + set.code, { waitUntil: 'networkidle' });
+    await answer(ps.page, 'q' + pq.q, pq);
+    same(await marks(ps.page, 'q' + pq.q), pq.marks + ' of ' + pq.marks + ' marks', 'the marks in a problem set');
+    await answerAgain(ps.page, 'q' + pq.q, pq, { key: '0.2', how: 'unticked' });
+    same(await marks(ps.page, 'q' + pq.q), (pq.marks - 1) + ' of ' + pq.marks + ' marks', 'the marks in a problem set with one clause left without its tick');
+    await ps.ctx.close();
+    console.log('sql   ' + S.samples.length + ' samples of typed SQL on a page: ' + count.right + ' right answers with all marks, ' + count.wrong + ' wrong ones with the sentence of the judge and the marks of a second look; nothing of the database loads before the first Run, which took ' + started + ' ms, and the policy of the page is as it was; a query without an end is stopped after ' + (took / 1000).toFixed(1) + ' s; ' + count.without + ' ways to have no database fall back to points to tick; ' + count.views + ' views at 900, 390 and 320 px in light and dark, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); Tab, Ctrl and Enter, the text at the start, a reload, a fresh question and a problem set');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'ADT', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'ADT', 'DB', 'SQL', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -2344,7 +2854,9 @@ async function narrow(page, name) {
     if (asked.includes('UML') || !asked.length) await umlKit();
     if (asked.includes('GATES') || !asked.length) await logicKit();
     if (asked.includes('NETWORK') || !asked.length) await networkKit();
+    if (asked.includes('DB') || !asked.length) await dbKit();
     if (asked.includes('ADT') || !asked.length) await adtKit();
+    if (asked.includes('SQL') || !asked.length) await sqlKit();
     if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);

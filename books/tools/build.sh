@@ -55,6 +55,9 @@ python3 code/make_a2_0402_data.py       # flat A2.4.2: a table full of empty car
 python3 code/make_a2_0403_data.py       # flat A2.4.3: two checks in a row, one missing, the other order and a flood, 40 odd notes, passwords, six measures, 1,000 parking machines and a false mail as a test, from two_checks.py
 python3 code/make_a2_0404_data.py       # flat A2.4.4: one key and two keys by remainders of 31, stamps, five certificates, from two_keys.py
 python3 code/make_a2_04_party_data.py   # the problem set of A2.4: five messages, a list that comes late and the log of a bank, from one_evening.py
+python3 code/picture_cards.py           # the rows of Blk 3, an estate's picture cards: its own checks, each count by SQL and again in plain Python
+python3 tools/make-db.py                # the rows that typed SQL runs on, each database with a second set of rows
+python3 code/make_a3_0101_data.py       # flat A3.1.1: one sheet and three tables with the same facts, a table of wishes, four places that had to do without, five kinds of data and the pots of a kiln, from picture_cards.py
 python3 code/make_b2_0101_data.py       # flat B2.1.1: runs the printed listings in Python and in Java
 python3 code/make_b2_0102_data.py       # flat B2.1.2: runs the printed listings and cuts the lines of the chat
 python3 code/make_b2_0103_data.py       # flat B2.1.3: runs the printed listings to their end, or to the message that stops them
@@ -107,6 +110,7 @@ python3 code/make_b4_0106_data.py       # flat B4.1.6: the hash table in both la
 python3 code/make_b4_01_party_data.py   # the problem set of B4.1: a dry cleaner's shop in both languages, with its rail, its table and its tree at noon, and the listings that the questions are about
 sh tools/get-fonts.sh                   # the open fonts, checked by checksum
 python3 tools/make-signs.py             # the signs for union, intersection and subset, drawn for print and for the site (needs fonttools and brotli)
+python3 tools/make-cards.py             # the eight picture cards of Blk 3 and their back (needs fonttools)
 
 # The plans are read from blueprint/, so the root of every Typst run is the books folder.
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.

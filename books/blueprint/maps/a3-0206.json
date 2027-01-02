@@ -1,0 +1,245 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.2.6",
+ "door": "A3-0206",
+ "title": "Normalizing a real database to 3NF",
+ "level": "SL and HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and two homeworks",
+ "before": [
+  "A3.2.5"
+ ],
+ "goals": [
+  "bring a typed sheet to 1NF, 2NF and 3NF, one step after the other",
+  "leave behind in each table what is needed to put the rows together again",
+  "tell two facts with the same name apart",
+  "check a finished plan: the rows come back, keys and stars are there, every fact has one place",
+  "say what normalizing gains, and what it does not"
+ ],
+ "can": [
+  "take a sheet apart in three steps",
+  "leave the right foreign key behind",
+  "check that the rows come back",
+  "say what is gained"
+ ],
+ "shown_as": [
+  "typed sheet",
+  "schemas in one line",
+  "two tables joined",
+  "counted cells"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Predict",
+   "dial": "tables that nobody has filled yet",
+   "keeps": "the log of last Saturday",
+   "marks": 5,
+   "setting": "the rows of six tables, before anybody fills them"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Gostan",
+   "dial": "from the tables back to the sheet",
+   "keeps": "one swap, one line",
+   "marks": 4,
+   "setting": "a swap of a later Saturday that stands in five tables"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Compare",
+   "dial": "the same word, asked by two people",
+   "keeps": "six tables",
+   "marks": 4,
+   "setting": "two wishes for one more column about how good a copy is"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Zhng it",
+   "dial": "a ring of three people",
+   "keeps": "one swap, the six tables",
+   "marks": 4,
+   "setting": "three people who give a card to each other in a ring"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Trace",
+   "dial": "the cells of one table and of six",
+   "keeps": "rows times columns",
+   "marks": 5,
+   "setting": "the room that one table and six tables take, last Saturday and after a year"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "one column that was forgotten",
+   "keeps": "three swaps, six copies",
+   "marks": 5,
+   "setting": "a cut of the log that puts strangers together",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Why like that?",
+   "dial": "one name, two tables",
+   "keeps": "one value, its key",
+   "marks": 4,
+   "setting": "an online shop for teapots and the price of a January order"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "two right ways to keep people",
+   "keeps": "teachers and learners",
+   "marks": 4,
+   "setting": "an evening school whose teachers take courses too"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from a list to four tables",
+   "keeps": "three steps, keys and stars",
+   "marks": 6,
+   "setting": "the store of props of a theatre"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "advice before the cut",
+   "keeps": "one fact, one place",
+   "marks": 4,
+   "setting": "advice for four tables: a singing circle, the currencies of a cashier, a home for tortoises, a cat café"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "the case: stolen bicycles",
+   "keeps": "one table, three steps",
+   "marks": 12,
+   "setting": "the reports of a police force on stolen bicycles"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Predict",
+   "marks": 3,
+   "setting": "the old address list of a rice merchant who delivers"
+  },
+  {
+   "door": 2,
+   "form": "Sabo",
+   "marks": 3,
+   "setting": "a log in which every row gets a number of its own"
+  },
+  {
+   "door": 10,
+   "form": "Zhng it",
+   "marks": 3,
+   "setting": "an answer about the trainers of a swimming club"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B1.1.2",
+   "as": "Abstraction, decomposition, algorithms, patterns",
+   "marks": 1
+  },
+  {
+   "from": "A1.1.8",
+   "as": "Compression",
+   "marks": 1
+  },
+  {
+   "from": "A3.2.5",
+   "as": "Normal forms: 1NF, 2NF and 3NF",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "one word is one column",
+   "caught_at": [
+    "Q3(a)",
+    "Q3(c)"
+   ]
+  },
+  {
+   "believes": "a new case needs new columns",
+   "caught_at": [
+    "Q4(b)"
+   ]
+  },
+  {
+   "believes": "more tables need more space",
+   "caught_at": [
+    "Q5(a)",
+    "Q5(c)"
+   ]
+  },
+  {
+   "believes": "tables may be cut anywhere, they can always be joined again",
+   "caught_at": [
+    "Q6(b)",
+    "Q6(c)"
+   ]
+  },
+  {
+   "believes": "the price on the order repeats the price of the product",
+   "caught_at": [
+    "Q7(b)",
+    "Q7(d)"
+   ]
+  },
+  {
+   "believes": "3NF in every table means that no fact stands twice",
+   "caught_at": [
+    "Q8(c)"
+   ]
+  },
+  {
+   "believes": "nothing repeats today, so the table is fine",
+   "caught_at": [
+    "Q10(d)"
+   ]
+  }
+ ],
+ "settings": [
+  "the rows of six tables, before anybody fills them",
+  "a swap of a later Saturday that stands in five tables",
+  "two wishes for one more column about how good a copy is",
+  "three people who give a card to each other in a ring",
+  "the room that one table and six tables take, last Saturday and after a year",
+  "a cut of the log that puts strangers together",
+  "an online shop for teapots and the price of a January order",
+  "an evening school whose teachers take courses too",
+  "the store of props of a theatre",
+  "advice for four tables: a singing circle, the currencies of a cashier, a home for tortoises, a cat café",
+  "the reports of a police force on stolen bicycles",
+  "the old address list of a rice merchant who delivers",
+  "a log in which every row gets a number of its own",
+  "an answer about the trainers of a swimming club"
+ ],
+ "built_on_the_site": "Lesson A3.2.6 on the site takes the record of a school library to the third normal form, with the sentence about the key. The flat leaves it behind. Here a sheet that somebody typed in an evening becomes six tables; a cut is put together again, a ring of three people swaps, and a price, a phone and the state of a copy are looked at twice.",
+ "facts": [
+  {
+   "claim": "The first normal forms in plain words: one value for each column, every other column says something about the whole key and about nothing but the key; what goes wrong when a fact stands beside the wrong key; independent lists of several values in one table. Nobody is obliged to normalize everything when speed asks otherwise.",
+   "source": "W. Kent, A Simple Guide to Five Normal Forms in Relational Database Theory, Communications of the ACM 26(2), 1983, 120-125",
+   "seen_at": "2027-01-02",
+   "url": "https://www.bkent.net/Doc/simple5.htm"
+  }
+ ]
+}

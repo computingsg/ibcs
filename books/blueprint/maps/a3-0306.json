@@ -1,0 +1,84 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.3.6",
+ "door": "A3-0306",
+ "title": "Transactions and ACID",
+ "level": "HL",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A3.3.1", "A3.3.3", "A1.3.5"],
+ "goals": [
+  "write a change of several rows as one transaction",
+  "work out what stands in the book after a power cut at any line",
+  "say which promise of ACID an accident has broken",
+  "explain how two programs that are each right can be wrong together, and what a lock costs"
+ ],
+ "can": ["say where BEGIN and COMMIT belong", "trace a power cut", "name the broken promise", "find what two at once can spoil"],
+ "shown_as": ["listing", "table", "log", "orders of steps", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Sabo", "dial": "three ways to type one swap", "keeps": "the swap of 102 and 105", "marks": 4, "bug": true, "setting": "three ways to type one swap"},
+  {"q": 2, "landing": 1, "form": "Zhng it", "dial": "a place to go back to", "keeps": "the same swap", "marks": 4, "setting": "a second pair of cards that somebody takes back after all"},
+  {"q": 3, "landing": 1, "form": "Like that also can?", "dial": "three transactions, or one", "keeps": "three swaps, twelve lines", "marks": 4, "setting": "three swaps of an evening, one of them called off"},
+  {"q": 4, "landing": 2, "form": "Predict", "dial": "two helpers, one gecko", "keeps": "copy 103, new", "marks": 5, "setting": "two helpers who promise the same card in the same minute"},
+  {"q": 5, "landing": 2, "form": "Compare", "dial": "who thinks while the row is locked", "keeps": "copy 103, two ways to work", "marks": 5, "setting": "a question to a collector in the middle of a change"},
+  {"q": 6, "landing": 2, "form": "Trace", "dial": "from the log to the book", "keeps": "two swaps, one plug", "marks": 5, "setting": "a log with two swaps under way when it goes dark"},
+  {"q": 7, "landing": 3, "form": "Gostan", "dial": "back from a wrong sum", "keeps": "a move between two stores", "marks": 4, "setting": "camp beds of a relief organization in two stores, counted during a drill"},
+  {"q": 8, "landing": 3, "form": "Why like that?", "dial": "at least one has to stay", "keeps": "count first, then change", "marks": 5, "setting": "two pharmacists who sign off at 17:58, because the other one is there"},
+  {"q": 9, "landing": 3, "form": "Can or not?", "dial": "with BEGIN and COMMIT, or without", "keeps": "four jobs of one shop", "marks": 4, "setting": "the four jobs of an online shop for vinyl records"},
+  {"q": 10, "landing": 3, "form": "Translate", "dial": "from a complaint to a letter", "keeps": "A, C, I and D", "marks": 5, "setting": "five complaints to a music school that hires out practice rooms"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "everything, for one vote", "keeps": "nothing: this is the exam", "marks": 12, "setting": "a school votes for its student council on tablets"}
+ ],
+ "doors": [
+  {"door": 1, "form": "Compare", "marks": 3, "setting": "1,000 index cards and an old disk that manages 50 COMMITs a second"},
+  {"door": 3, "form": "Predict", "marks": 2, "setting": "a sword that a friend gets in an online game, in two steps"},
+  {"door": 9, "form": "Why like that?", "marks": 3, "setting": "the books of the British post offices, and a gap of 4,000 pounds"},
+  {"door": 10, "form": "Sabo", "marks": 2, "setting": "two answers on isolation, and how they are marked"}
+ ],
+ "letters": [
+  {"from": "A1.3.5", "as": "Multitasking and deadlock", "marks": 1},
+  {"from": "A2.1.4", "as": "Protocols", "marks": 1},
+  {"from": "A3.2.7", "as": "When to denormalize", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "all lines are typed, so it is done", "caught_at": ["worked example", "Q11(d)"]},
+  {"believes": "with BEGIN and COMMIT anywhere it is safe", "caught_at": ["Q1(a)"]},
+  {"believes": "the order of the two lines decides", "caught_at": ["Q1(c)"]},
+  {"believes": "a savepoint saves something", "caught_at": ["Q2(c)"]},
+  {"believes": "one big transaction is the safest", "caught_at": ["Q3(b)"]},
+  {"believes": "who looks first has it", "caught_at": ["Q4(b)"]},
+  {"believes": "a transaction may wait for a person", "caught_at": ["Q5(a)", "Q5(d)"]},
+  {"believes": "what has been typed stands on the disk", "caught_at": ["Q6(d)"]},
+  {"believes": "two right programs make a right result", "caught_at": ["Q7(b)", "Q8(b)"]},
+  {"believes": "a lock on the row that I change is enough", "caught_at": ["Q8(c)"]},
+  {"believes": "every change needs BEGIN", "caught_at": ["Q9(a)"]},
+  {"believes": "everything that stops breaks the same promise", "caught_at": ["Q10(b)"]}
+ ],
+ "settings": [
+  "a swap that is half typed when the laptop goes dark",
+  "three ways to type one swap",
+  "a second pair of cards that somebody takes back after all",
+  "three swaps of an evening, one of them called off",
+  "two helpers who promise the same card in the same minute",
+  "a question to a collector in the middle of a change",
+  "a log with two swaps under way when it goes dark",
+  "camp beds of a relief organization in two stores, counted during a drill",
+  "two pharmacists who sign off at 17:58, because the other one is there",
+  "the four jobs of an online shop for vinyl records",
+  "five complaints to a music school that hires out practice rooms",
+  "a school votes for its student council on tablets",
+  "1,000 index cards and an old disk that manages 50 COMMITs a second",
+  "a sword that a friend gets in an online game, in two steps",
+  "the books of the British post offices, and a gap of 4,000 pounds",
+  "two answers on isolation, and how they are marked",
+  "two friends: one reads the lines of some swaps aloud, and the other one pulls the plug"
+ ],
+ "built_on_the_site": "Lesson A3.3.6 on the site moves 20 dollars out of somebody's savings to pay a fine and lets the computer crash in between, steps through BEGIN, SAVEPOINT, ROLLBACK and COMMIT, and talks about locks. The flat leaves the money behind. Two people swap cards, which is one handshake and two lines, and the laptop goes dark after the first. The learner says what stands in the book after a cut at any line, goes back to a savepoint, writes down all the orders in which two helpers can look and write, sees what a lock costs while a person is thinking, and puts a book right from its log. Then a count is wrong although two programs are right, two pharmacists both go home, and a music school's complaints get their letters. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "Each statement alone is a transaction, with a BEGIN before it and a COMMIT after it that nobody has to type. What an open transaction has changed cannot be seen by others until it is complete. All its changes are in a log on the disk before it is reported complete.", "source": "PostgreSQL documentation, tutorial, transactions", "seen_at": "2027-01-02", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"},
+  {"claim": "On 2 March 2010 the system of the British post offices crashed while £4,000 were being moved into the main stock. Two receipts for £4,000 were printed, and £4,000 were missing afterwards. Hundreds of people were convicted over such gaps, and thousands more had to pay.", "source": "S. J. Murdoch, What went wrong with Horizon, 15 July 2021", "seen_at": "2027-01-02", "url": "https://www.benthamsgaze.org/2021/07/15/what-went-wrong-with-horizon-learning-from-the-post-office-trial/"},
+  {"claim": "A turning disk limits a database to about 60 transactions a second, because it waits until the data are safe on the disk. Many INSERTs in one transaction wait once. Disks of today are far faster.", "source": "SQLite, frequently asked questions, number 19", "seen_at": "2027-01-02", "url": "https://www.sqlite.org/faq.html"},
+  {"claim": "By 15 September 2026 the Act of 2024 had quashed at least one conviction of 620 people.", "source": "UK government, quashed convictions management information, 24 September 2026", "seen_at": "2027-01-02", "url": "https://www.gov.uk/government/publications/post-office-horizon-system-offences-act-2024-quashed-convictions-management-information/summary-quashed-convictions-management-information-24-september-2026"}
+ ]
+}

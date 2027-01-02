@@ -190,6 +190,46 @@ html.on-flat #home { display: none; }
 .zero code, .zero .listing, .zero .fld input, .zero .fld .ans { font-family: var(--mono); font-feature-settings: "zero"; }
 .zero .fld .ans { font-size: 1rem; }
 .fld .told { flex-basis: 100%; margin-top: 0.15rem; font-size: 1.05rem; }
+
+/* ---------- a box for SQL ---------- */
+/* the text stands twice in one cell of a grid: in the box, and unseen behind it in a list that numbers its lines and makes the
+   box as high as the text. Both must break their lines at the same places, so every rule here that touches a width holds for both */
+.flds.sqlrow { display: block; }
+.fld.sql { display: flex; margin-right: 0; }
+.sqlbox { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0.12rem; border: 1.5px solid var(--soft); border-radius: 5px; background: linear-gradient(to right, var(--pale) 2.2rem, var(--card) 2.2rem); color: var(--ink); overflow: hidden; }
+.sqlbox:focus-within { outline: 3px solid var(--main); outline-offset: 2px; }
+.sqlbox > * { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 0.5rem 0.5rem 0.5rem 2.7rem; border: 0; font: 400 1rem/1.5 var(--mono); font-variant-ligatures: none; letter-spacing: 0; tab-size: 4; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+.sqlbox ol { list-style: none; counter-reset: ln; min-height: 8.5rem; }   /* five lines for every box, so that its height does not say how long the answer is */
+.sqlbox li { counter-increment: ln; position: relative; visibility: hidden; }
+.sqlbox li::before { content: counter(ln); visibility: visible; position: absolute; left: -2.7rem; width: 1.8rem; text-align: right; color: var(--soft); font-size: 0.86em; line-height: 1.75; }
+.sqlbox textarea { display: block; width: 100%; height: 100%; background: none; color: inherit; border-radius: 0; resize: none; overflow: hidden; -webkit-appearance: none; appearance: none; }
+.sqlbox textarea:focus-visible { outline: none; }   /* the ring is round the whole box */
+.fld.sql.ok .sqlbox { border-color: var(--good); background: linear-gradient(to right, var(--pale) 2.2rem, var(--good-bg) 2.2rem); }
+.fld.sql.no .sqlbox { border-color: var(--notyet); background: linear-gradient(to right, var(--pale) 2.2rem, var(--notyet-bg) 2.2rem); }
+.sqlbar { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.45rem; }
+.sqlbar .btn { margin: 0 0.8rem 0 0; }
+.sqlbar .btn.small { min-height: 2.4rem; }
+.sqlbar .verdict { margin-left: 0; }
+.sqlsay { color: var(--ink); font-size: 0.97rem; margin-top: 0.4rem; }
+.sqlsay:empty { margin: 0; }
+.sqlsay.no { background: var(--notyet-bg); border-left: 3px solid var(--notyet); border-radius: 3px; padding: 0.3rem 0.55rem; }
+.sqlshown .tbl { margin-top: 0.4rem; color: var(--ink); background: var(--card); }
+.sqlshown table.t th { font: 400 0.84rem/1.4 var(--mono); letter-spacing: 0; white-space: nowrap; }   /* the names of the columns as the query gives them */
+.sqlshown caption { font: 700 0.84rem/1.4 var(--mono); text-align: left; padding: 0.1rem 0.6rem; }
+.sqlshown td { overflow-wrap: normal; }
+.sqlshown td i { color: var(--soft); }
+.sqlshown .is-gone td:not(:first-child) { color: var(--soft); text-decoration: line-through; }
+.sqlshown .is-before td { color: var(--soft); }
+.sqlshown .is-new td, .sqlshown .is-after td { background: var(--good-bg); }
+.sqlnote { font-size: 0.93rem; margin: 0.15rem 0 0.35rem; max-width: 46rem; }
+.sqlnote strong { color: var(--ink); }
+.sqlours { margin-top: 0.55rem; color: var(--ink); }
+.sqlours .listing li { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2.3rem; text-indent: -2.3rem; }
+.sqlours .listing li::before { text-indent: 0; }
+.fld.sql .sqlours.ans { margin-left: 0; font-size: inherit; }
+@media (max-width: 30rem) { .sqlbox { background: linear-gradient(to right, var(--pale) 1.7rem, var(--card) 1.7rem); } .sqlbox > * { padding-left: 2.1rem; } .sqlbox li::before { left: -2.1rem; width: 1.35rem; }
+  .fld.sql.ok .sqlbox { background: linear-gradient(to right, var(--pale) 1.7rem, var(--good-bg) 1.7rem); } .fld.sql.no .sqlbox { background: linear-gradient(to right, var(--pale) 1.7rem, var(--notyet-bg) 1.7rem); } }
+
 .hints { margin: 0 0 0.4rem; padding: 0; list-style: none; }
 .hints li { background: var(--notyet-bg); color: var(--ink); border-left: 3px solid var(--notyet); border-radius: 3px; padding: 0.3rem 0.55rem; margin: 0.25rem 0; font-size: 0.95rem; }
 .why { border-left: 3px solid var(--pen); padding: 0.1rem 0 0.1rem 0.6rem; margin: 0.2rem 0 0.5rem; font-size: 0.97rem; }
@@ -636,6 +676,107 @@ svg.gk.tall { display: none; }
 .a-item { font-family: var(--sans); fill: var(--ink); }
 .a-let, .a-num { font-family: var(--sans); font-weight: 700; }
 .a-num { fill: var(--on-deep); }
+
+/* ---------- databases (site/tables.js): tables with their keys, schemas and joins as text, and diagrams of entities in
+   millimetres, as typeset/tables.typ prints them, in the frames of the flowcharts. A key is told by its tag and its line, a row
+   that is picked, new or gone by the sign before it, and nothing by its colour alone. The script sets the heights of the rows ---------- */
+.d-pic { position: relative; width: max-content; }
+.d-t { --lead: 0rem; border-collapse: separate; border-spacing: 0; width: max-content; font: 400 0.95rem/1.25 var(--sans); color: var(--ink); }
+.d-t.signs { --lead: 1.2rem; }
+.d-t.letters { --lead: 1.8rem; }
+.d-t.letters.signs { --lead: 2.9rem; }
+.d-t caption { margin-left: var(--lead); padding: 0; background: var(--ink); color: var(--card); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 3px 3px 0 0; position: relative; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.d-t caption.open { background: var(--card); color: var(--ink); }
+.d-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; height: 100%; padding: 0 0.5rem; white-space: nowrap; }
+.d-name { font: 700 0.9rem/1.2 var(--mono); font-variant-ligatures: none; }
+.d-sub { font: 700 0.8rem/1.2 var(--cond); }
+.d-t th, .d-t td { position: relative; border: 0 solid var(--rule); border-width: 0 0 1px 1px; padding: 0 0.5rem; background: var(--card); font-weight: 400; text-align: left; vertical-align: middle; white-space: nowrap; }
+.d-t.tight th, .d-t.tight td { padding: 0 0.35rem; }
+.d-t .num { text-align: right; }
+.d-t .mid { text-align: center; }
+.d-t .wrap { white-space: normal; }
+.d-t td.wrap { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.d-t .d-first { border-left: 1.5px solid var(--ink); }
+.d-t tr > :last-child { border-right: 1.5px solid var(--ink); }
+.d-t thead th, .d-t thead td { background: var(--pale); }
+.d-t thead tr:last-child > *, .d-t tbody tr:last-child > * { border-bottom: 1.5px solid var(--ink); }
+.d-t.nobar thead tr:first-child > * { border-top: 1.5px solid var(--ink); }
+.d-t .d-none { border-width: 0; }
+.d-t .d-none + .d-none { border-left: 0; }
+.d-t .d-none.d-first { border-left-width: 1.5px; }
+.d-t .d-none:last-child { border-right-width: 1.5px; }
+.d-t .d-group { font: 700 0.86rem/1.2 var(--cond); text-align: center; }
+.d-t .d-lead.d-lead { width: var(--lead); min-width: var(--lead); padding: 0; border: 0; background: none; font-weight: 400; }
+.d-stack { display: flex; flex-direction: column; align-items: flex-start; }
+.num .d-stack { align-items: flex-end; }
+.mid .d-stack { align-items: center; }
+.d-tags { display: flex; align-items: flex-end; gap: 0.2rem; height: 1.3rem; }
+.d-tag { font: 700 0.75rem/1 var(--sans); padding: 0.12rem 0.24rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--card); color: var(--ink); }
+.d-tag.pk { background: var(--ink); color: var(--card); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.d-id { font: 400 0.86rem/1.4rem var(--mono); font-variant-ligatures: none; height: 1.4rem; }
+.d-id.pk { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.d-type { font: 400 0.8rem/1.15rem var(--mono); font-variant-ligatures: none; height: 1.15rem; color: var(--soft); }
+.d-gap { display: inline-block; min-width: 2.8rem; height: 1.15rem; border-bottom: 2px dotted var(--soft); vertical-align: baseline; }
+.d-gap.long { min-width: 7rem; }
+.d-gap.tag { min-width: 0; width: 1.9rem; height: 1.15rem; border: 1.5px dashed var(--ink); border-radius: 2px; background: var(--card); }
+.d-open .d-gap { display: block; height: 1.35rem; }
+.d-t .d-on { background: var(--tint); font-weight: 700; }
+.d-null { font: 400 0.8rem/1.2 var(--mono); color: var(--soft); }
+.d-t .d-gone > :not(.d-lead) { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.d-t .d-more > td { height: 1.6rem; font-size: 0.9rem; color: var(--soft); }
+.d-ring::after { content: ""; position: absolute; inset: 0 0 -1px -1px; border: 0 solid var(--deep); pointer-events: none; }
+.d-ring.t::after { border-top-width: 3px; }
+.d-ring.r::after { border-right-width: 3px; }
+.d-ring.b::after { border-bottom-width: 3px; }
+.d-ring.l::after { border-left-width: 3px; }
+.d-let { display: inline-block; width: 1.4rem; height: 1.4rem; border: 1.5px solid var(--deep); border-radius: 50%; background: var(--card); color: var(--deep); font: 700 0.8rem/1.22rem var(--sans); text-align: center; }
+.d-sign { display: inline-block; margin-left: 0.28rem; }
+.d-sign svg { display: block; width: 0.64rem; height: 0.64rem; fill: var(--deep); }
+.letters .d-sign { vertical-align: middle; }
+.d1.line { flex: 1 0 100%; }
+.d-rel { font: 400 0.95rem/1.75 var(--mono); font-variant-ligatures: none; }
+.d-rel u { text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+.d-part { white-space: nowrap; }
+.d-pair { display: flex; align-items: flex-start; width: max-content; }
+.d-lines { flex: none; display: block; }
+.d-lines line { stroke: var(--ink); stroke-width: 1; stroke-linecap: round; }
+.d-lines circle, .d-then svg { fill: var(--ink); }
+.d-then { padding: 0.45rem 0 0.35rem 1.6rem; }
+.d-then svg { display: block; width: 0.95rem; height: 1.33rem; }
+@media (max-width: 520px) {
+  .stem .d-pic { width: auto; }
+  .stem .d-pic > .d-t, .stem .d-pic > svg { margin-left: auto; margin-right: auto; }
+  .stem .d-rel { margin-left: 0.9rem; margin-right: 0.9rem; }
+  .d-t th, .d-t td, .d-bar { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
+.d-wire, .d-frame, .d-cut, .d-under, .d-thin, .d-rule { fill: none; stroke: var(--ink); stroke-width: 0.318; stroke-linecap: round; stroke-linejoin: round; }
+.d-cut { stroke-width: 0.282; stroke-linecap: butt; }
+.d-under { stroke-width: 0.247; stroke-linecap: butt; }
+.d-thin { stroke: var(--soft); stroke-width: 0.247; }
+.d-rule { stroke: var(--soft); stroke-width: 0.3; stroke-dasharray: 0.01 0.8; }
+.d-frame, .d-diamond { stroke-width: 0.353; }
+.d-ground, .d-zero, .d-blank, .d-askbox, .d-diamond, .d-ringlet { fill: var(--card); }
+.d-head { fill: var(--tint); }
+.d-zero, .d-diamond { stroke: var(--ink); }
+.d-zero { stroke-width: 0.318; }
+.d-blank { stroke: var(--deep); stroke-width: 0.318; stroke-dasharray: 0.635 0.53; }
+.d-askbox { stroke: var(--ink); stroke-width: 0.247; stroke-dasharray: 0.6 0.4; }
+.d-key { fill: var(--card); stroke: var(--ink); stroke-width: 0.212; }
+.d-key.pk { fill: var(--ink); }
+.d-keyname, .d-number, .d-letter { font-family: var(--sans); font-weight: 700; fill: var(--ink); }
+.d-keyname.pk { fill: var(--card); }
+.d-title, .d-field, .d-kind { font-family: var(--mono); font-variant-ligatures: none; fill: var(--ink); }
+.d-title { font-weight: 700; }
+.d-kind { fill: var(--soft); }
+.d-verb { font-family: var(--cond); font-weight: 700; fill: var(--ink); }
+.d-way { fill: var(--deep); }
+.d-ringlet { stroke: var(--deep); stroke-width: 0.282; }
+.d-letter { fill: var(--deep); }
+.d-pale { fill: var(--pale); }
+.d-black, .d-start, .d-tip { fill: var(--ink); }
+.d-title.on { fill: var(--card); }
+.d-grey { stroke: var(--rule); stroke-width: 0.176; }
+.d-under-lane { stroke: var(--card); stroke-width: 1.9; }
 
 /* ---------- the labs ---------- */
 .ctrl { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 0.7rem; }

@@ -169,9 +169,9 @@ for (const file of maps) {
 /* 5b. Every problem set that has a plan follows the rules of a set: the mixed review of a section, which is a level of a
        block. It has two pages, its questions draw on every flat of the level and most of them on two flats or more,
        no form is asked twice, and the questions for SL come first and draw on no flat that is HL only.
-       A last level with one flat has nothing to mix: its set is the mixed review of the whole block. Its questions
-       may draw on any flat of the block, and they draw on that one flat and on every level.
-       (A first level with one flat, as in Blk 3, is not decided: its set has no plan yet.)
+       A level with one flat has nothing to mix: its set is the mixed review of the whole block. Its questions may draw
+       on any flat of the block, and they draw on that one flat and on every level. In Blk 1 and Blk 5 it is the last
+       level, in Blk 3 the first one: there the set stands first and is done last.
        A level whose flats are all HL only has a set for HL: one paper, with no question and no boxes for SL.
        A plan holds no answers. tools/check-site.js adds up the boxes with a thick edge in the site's data and
        compares them with box_totals here. */
@@ -187,7 +187,7 @@ for (const file of partyFiles) {
   const door = `${block}-${String(floorNo).padStart(2, '0')}`;
   must(p.door === door && file === door.toLowerCase() + '.json', at + `the door code should be ${door} and the file ${door.toLowerCase()}.json`);
   must(p.pages === 2, at + 'a problem set has two pages');
-  const whole = floor.length === 1 && !flats.some((f) => f.block === block && f.floor > +floorNo);
+  const whole = floor.length === 1;
   const pool = whole ? flats.filter((f) => f.block === block) : floor;
   const hlPaper = pool.every((f) => f.hl);
   const storeys = [...new Set(pool.map((f) => f.floor))];

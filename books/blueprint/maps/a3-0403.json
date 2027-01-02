@@ -1,0 +1,306 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.4.3",
+ "door": "A3-0403",
+ "title": "OLAP and data mining",
+ "level": "HL only",
+ "kind": "concept",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A3.3.4",
+  "A3.4.2"
+ ],
+ "decides": "from which side you look at the numbers, and what a pattern does not prove",
+ "goals": [
+  "move through a small cube by hand, and say which move answers a question",
+  "read a star schema and its query",
+  "count support and confidence of a rule, and say what they leave open",
+  "choose a technique of data mining for a job",
+  "say who is missing from the data, and who can be picked out"
+ ],
+ "can": [
+  "roll up, slice and drill down",
+  "count support and confidence",
+  "choose a technique",
+  "say what numbers do not prove"
+ ],
+ "shown_as": [
+  "cube and layers",
+  "tables",
+  "star of tables",
+  "points",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the side that you add up",
+   "keeps": "the 27 numbers",
+   "marks": 4,
+   "setting": "27 numbers of swaps, added up in another way"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Translate",
+   "dial": "from a wish to a move, and to SQL",
+   "keeps": "the 27 numbers",
+   "marks": 5,
+   "setting": "wishes for a poster, and a query"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Gostan",
+   "dial": "backwards: from the sums to the parts",
+   "keeps": "a table of sums",
+   "marks": 4,
+   "setting": "two reports that got wet"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "tables made for questions",
+   "keeps": "the same swaps",
+   "marks": 4,
+   "setting": "the tables behind the 27 numbers"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "one album more",
+   "keeps": "ten albums and one rule",
+   "marks": 4,
+   "setting": "ten albums and one album more"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "what the number is compared with",
+   "keeps": "ten albums and one rule",
+   "marks": 4,
+   "setting": "a poster about the House gecko and Chapteh",
+   "bug": true
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "the technique for the job",
+   "keeps": "many rows, one question",
+   "marks": 6,
+   "setting": "six jobs and a technique for each"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Compare",
+   "dial": "who sends the data",
+   "keeps": "holes in the road, one app",
+   "marks": 4,
+   "setting": "a city whose app feels holes in the road"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "what the report may show",
+   "keeps": "one small team",
+   "marks": 5,
+   "setting": "a maker of teddy bears asks its people"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "three groups, or four",
+   "keeps": "twelve hands",
+   "marks": 4,
+   "setting": "a maker of gloves and twelve hands"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for an airline's bags",
+   "keeps": "nothing: this is the exam",
+   "marks": 13,
+   "setting": "an airline's late bags at two airports"
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Gostan",
+   "marks": 3,
+   "setting": "trains that lost their signal in 2016"
+  },
+  {
+   "door": 6,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a map that says something about a block"
+  },
+  {
+   "door": 9,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "bicycles at the rail and swaps"
+  },
+  {
+   "door": 10,
+   "form": "Compare",
+   "marks": 2,
+   "setting": "two answers about OLAP"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.2.2",
+   "as": "Lists of lists",
+   "marks": 1
+  },
+  {
+   "from": "B1.1.2",
+   "as": "The four big ideas",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.4",
+   "as": "Aggregate functions",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "if the sums are level, the parts are level",
+   "caught_at": [
+    "worked example"
+   ]
+  },
+  {
+   "believes": "from the sums you can work out every part",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "every fact must stand in one place only, everywhere",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "100% means for certain",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "the albums show what people want",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "a high confidence says that one thing brings the other",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "clustering finds names",
+   "caught_at": [
+    "Q7"
+   ]
+  },
+  {
+   "believes": "most reports come from the worst roads",
+   "caught_at": [
+    "Q8"
+   ]
+  },
+  {
+   "believes": "without names nobody can be hurt",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "the program knows how many groups there are",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "the airport with more late bags works worse",
+   "caught_at": [
+    "Q11"
+   ]
+  }
+ ],
+ "settings": [
+  "a cube of swaps: three series, three months, three estates",
+  "27 numbers of swaps, added up in another way",
+  "wishes for a poster, and a query",
+  "two reports that got wet",
+  "the tables behind the 27 numbers",
+  "ten albums and one album more",
+  "a poster about the House gecko and Chapteh",
+  "six jobs and a technique for each",
+  "a city whose app feels holes in the road",
+  "a maker of teddy bears asks its people",
+  "a maker of gloves and twelve hands",
+  "an airline's late bags at two airports",
+  "trains that lost their signal in 2016",
+  "a map that says something about a block",
+  "bicycles at the rail and swaps",
+  "two answers about OLAP"
+ ],
+ "built_on_the_site": "Lesson A3.4.3 on the site sells durians and ice cream, fills breakfast baskets, finds a pipe that bursts at night, and lists the techniques of data mining with four kinds of bias. The flat uses none of these cases. It rolls one cube of 27 numbers up in two ways by hand, turns wishes into moves and into SQL, asks which washed-out cells can be found again, and reads a star schema. Ten albums give a rule, one album more changes it, and a poster claims too much. Real cases are a city that counts reports and not phones, a small team that a sum gives away, a maker of gloves, and an airline whose worse airport is the better one.",
+ "facts": [
+  {
+   "claim": "A slice takes one value of a side, a dice a smaller cube. Drill-down and roll-up go between detail and sum, and a pivot turns the cube.",
+   "source": "Wikipedia on the OLAP cube",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/OLAP_cube"
+  },
+  {
+   "claim": "Support, confidence and the comparison with the base belong to association rules, which three researchers introduced in 1993 for supermarket receipts.",
+   "source": "Wikipedia on association rule learning",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/Association_rule_learning"
+  },
+  {
+   "claim": "A hidden number can be found by subtraction from the sums, so others have to be hidden with it.",
+   "source": "UK Government Analysis Function, disclosure control",
+   "seen_at": "2027-01-02",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/statistical-disclosure-control-for-tables-produced-from-surveys/"
+  },
+  {
+   "claim": "In 2016 trains in Singapore lost their signal again and again. Drawn by station and time, some cases lay on a straight line, and one train was the cause.",
+   "source": "GovTech Singapore (2016)",
+   "seen_at": "2027-01-02",
+   "url": "https://www.tech.gov.sg/technews/rogue-train-a-big-data-story/"
+  },
+  {
+   "claim": "An app of a city felt bumps in the road through the sensors of a phone. Sunken covers of manholes turned up four times as often as holes.",
+   "source": "City of Boston, Street Bump",
+   "seen_at": "2027-01-02",
+   "url": "https://boston.gov/departments/new-urban-mechanics/street-bump"
+  },
+  {
+   "claim": "The app heard little from parts of the city with few smartphones or with many old people.",
+   "source": "Education Week (2013), after Kate Crawford",
+   "seen_at": "2027-01-02",
+   "url": "https://www.edweek.org/education/opinion-street-bumps-big-data-and-educational-inequality/2013/03"
+  }
+ ]
+}

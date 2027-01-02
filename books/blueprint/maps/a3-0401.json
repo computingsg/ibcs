@@ -1,0 +1,324 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.4.1",
+ "door": "A3-0401",
+ "title": "Beyond relational: NoSQL, cloud, spatial, in-memory",
+ "level": "HL only",
+ "kind": "design decision",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A3.1.1",
+  "A3.3.2",
+  "A3.3.6"
+ ],
+ "decides": "which shape of store fits these data and the question that is asked most, and what you give up for it",
+ "goals": [
+  "write the same facts as rows and as documents, and say what each way costs",
+  "match data and their main question to a kind of store",
+  "say what is given up with each choice",
+  "say what a rented database takes off your hands, and what it does not"
+ ],
+ "can": [
+  "write rows as documents",
+  "choose a store for a question",
+  "say what is given up",
+  "say who looks after what in the cloud"
+ ],
+ "shown_as": [
+  "table",
+  "documents",
+  "arrows",
+  "map in squares",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "a fifth card, and it has a film",
+   "keeps": "a table and four documents",
+   "marks": 4,
+   "setting": "the back of a fifth card, with a film of a gecko on a lamp"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "one page to show, one title to mend",
+   "keeps": "who has which copy",
+   "marks": 4,
+   "setting": "a page for each person, and a title that is mended"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Sabo",
+   "dial": "one field, and how it is spelled",
+   "keeps": "two cards with a sound or a film",
+   "marks": 4,
+   "setting": "two backs, and one field with another name",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Like that also can?",
+   "dial": "one table for every kind of back",
+   "keeps": "the four backs",
+   "marks": 3,
+   "setting": "one table for every kind of back"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "the minute, and a power cut",
+   "keeps": "three promises with an end",
+   "marks": 4,
+   "setting": "three promises at a swap, and a power cut"
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Gostan",
+   "dial": "backwards: from arrows to wants",
+   "keeps": "five people, 11 arrows",
+   "marks": 5,
+   "setting": "five people and who wants a card from whom"
+  },
+  {
+   "q": 7,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "nine squares, not the whole map",
+   "keeps": "12 tables on one estate",
+   "marks": 4,
+   "setting": "covered tables on the map of an estate"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from a list to arrows, in a hospital",
+   "keeps": "who can help whom",
+   "marks": 5,
+   "setting": "pairs of donors and patients who exchange kidneys"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "the key of each row",
+   "keeps": "3,000 escalators, ten machines",
+   "marks": 6,
+   "setting": "readings from 3,000 escalators"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "who does the work, and what it costs",
+   "keeps": "one busy evening in a year",
+   "marks": 5,
+   "setting": "the site of a dance competition"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for a carrier of odd things",
+   "keeps": "nothing: this is the exam",
+   "marks": 13,
+   "setting": "a carrier of bees, paintings and blades of wind turbines, with planes of its own"
+  }
+ ],
+ "doors": [
+  {
+   "door": 2,
+   "form": "Zhng it",
+   "marks": 2,
+   "setting": "a store of promises that can be asked by copy only"
+  },
+  {
+   "door": 4,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a canal between a person and the nearest table"
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "ten machines for 3,000 escalators, bought or rented"
+  },
+  {
+   "door": 8,
+   "form": "Can or not?",
+   "marks": 2,
+   "setting": "a classmate who wants to forget SQL"
+  }
+ ],
+ "letters": [
+  {
+   "from": "B4.1.6",
+   "as": "Hash tables",
+   "marks": 1
+  },
+  {
+   "from": "A1.1.4",
+   "as": "Primary memory",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.2",
+   "as": "SQL queries",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a new field changes every document",
+   "caught_at": [
+    "Q1"
+   ]
+  },
+  {
+   "believes": "a document is simply better than a row",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "without a schema there is nothing to plan",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "the database would tell me",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "no empty cells, so it is a good table",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "in memory is the same database, only quicker",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "whoever cannot swap two and two cannot swap at all",
+   "caught_at": [
+    "Q6"
+   ]
+  },
+  {
+   "believes": "every distance has to be worked out",
+   "caught_at": [
+    "Q7"
+   ]
+  },
+  {
+   "believes": "one key is good for every question",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "in the cloud somebody else is responsible",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "copies are a back-up",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "one store must do everything",
+   "caught_at": [
+    "Q11"
+   ]
+  }
+ ],
+ "settings": [
+  "the backs of four picture cards: rules, a mosaic, the stops of a lift, the call of a bird",
+  "the back of a fifth card, with a film of a gecko on a lamp",
+  "a page for each person, and a title that is mended",
+  "two backs, and one field with another name",
+  "one table for every kind of back",
+  "three promises at a swap, and a power cut",
+  "five people and who wants a card from whom",
+  "covered tables on the map of an estate",
+  "pairs of donors and patients who exchange kidneys",
+  "readings from 3,000 escalators",
+  "the site of a dance competition",
+  "a carrier of bees, paintings and blades of wind turbines, with planes of its own",
+  "a store of promises that can be asked by copy only",
+  "a canal between a person and the nearest table",
+  "ten machines for 3,000 escalators, bought or rented",
+  "a classmate who wants to forget SQL"
+ ],
+ "built_on_the_site": "Lesson A3.4.1 on the site follows a food app that runs on four databases at once, writes a recipe as a document, and lets the learner design a study app. The flat takes none of these. It writes the backs of picture cards once as a wide table and once as documents, counts what a mended title costs, loses a card through one misspelled field, and lets a store in memory forget. Then the learner reads arrows between people backwards, sees why a map is cut into squares, and chooses the key of a row for a flood of readings. Real cases are rings of donors, a firm with escalators, one busy evening in a rented database, and a carrier of bees, paintings and blades with planes of its own.",
+ "facts": [
+  {
+   "claim": "The first database with the name NoSQL came out in 1998. It was relational and left SQL out.",
+   "source": "Wikipedia on Strozzi NoSQL",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/Strozzi_NoSQL"
+  },
+  {
+   "claim": "NoSQL stores keep key-value pairs, wide columns, graphs or documents. Today the name is read as not only SQL, and some of them take a language like SQL. Most cannot join.",
+   "source": "Wikipedia on NoSQL",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/NoSQL"
+  },
+  {
+   "claim": "What is read together is best kept in one document. A copy in many documents costs at each change.",
+   "source": "MongoDB manual, embedding and references",
+   "seen_at": "2027-01-02",
+   "url": "https://mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/"
+  },
+  {
+   "claim": "The time never stands at the front of a row key, or all new rows go to one place.",
+   "source": "Google Cloud, schema design for time series",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.cloud.google.com/bigtable/docs/schema-design-time-series"
+  },
+  {
+   "claim": "A spatial index first finds the rows whose boxes overlap, and only these get the exact test.",
+   "source": "PostGIS documentation",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.pgedge.com/postgis/v3-5-5/spatial-queries/using-spatial-indexes/"
+  },
+  {
+   "claim": "In a kidney exchange a donor gives to the patient of another pair, and only if their own patient gets a kidney too. Three pairs can form a ring.",
+   "source": "University of Glasgow, IP-MATCH",
+   "seen_at": "2027-01-02",
+   "url": "https://www.dcs.gla.ac.uk/research/algorithms/IP-MATCH/kidney_exchange_game"
+  },
+  {
+   "claim": "The operations of such an exchange usually take place at the same time, so that nobody backs out.",
+   "source": "Stanford Health Care on paired exchanges",
+   "seen_at": "2027-01-02",
+   "url": "https://stanfordhealthcare.org/medical-treatments/k/kidney-transplant-surgery/complications/paired-exchanges.html"
+  },
+  {
+   "claim": "The firm that runs a database in the cloud installs its updates. Who may read the data stays with the customer.",
+   "source": "Google Cloud SQL, shared responsibility",
+   "seen_at": "2027-01-02",
+   "url": "https://docs.cloud.google.com/sql/docs/shared-responsibility"
+  }
+ ]
+}

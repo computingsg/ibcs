@@ -72,11 +72,10 @@
   let here = flat-list.filter(f => { let p = places.units.at(f.code); p.at("block", default: 0) == no and p.level == level })
   here.map(f => places.units.at(f.code).flat).dedup().sorted().map(n => (flat: n, units: here.filter(f => places.units.at(f.code).flat == n)))
 }
-// A problem set mixes the units of one section. The last level of a block may hold one unit only, and then there is nothing
-// to mix: its set is the mixed review of the whole block
+// A problem set mixes the units of one section. The first or the last level of a block may hold one unit only, and then there
+// is nothing to mix: its set is the mixed review of the whole block
 #let whole-set(section) = {
-  let home = block-of(section.split(".").first())
-  home != none and home.levels.last() == section and flat-list.filter(f => section-of(f) == section).len() == 1
+  block-of(section.split(".").first()) != none and flat-list.filter(f => section-of(f) == section).len() == 1
 }
 // the problem sets of a block, in the order of their doors on the top level
 #let sets-of(no) = places.problems.pairs().filter(((k, p)) => p.at("block", default: 0) == no).sorted(key: ((k, p)) => p.flat).map(((k, p)) => k)

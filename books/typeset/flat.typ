@@ -217,7 +217,7 @@
           set-title(s)
         }
         v(-10pt)
-        [#miniplate(code) #h(3pt) #cond([#map.level#sep;about #map.time#sep#if map.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+        [#miniplate(code) #h(3pt) #cond([#map.level#sep;about #map.time#sep#if map.has_code [Python and Java] else if map.at("sql", default: false) [SQL] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
       })
     v(-1.5mm)
     line(length: 100%, stroke: 1.2pt + c.deep)
@@ -317,13 +317,16 @@
   let can-table(inset-y: 3.2pt, widths: (1fr, 12mm, 12mm, 19mm)) = table(columns: widths, align: (left + horizon, center + horizon, center + horizon, center + horizon), inset: (x: 3pt, y: inset-y),
     ..thead([I can], [not yet], [almost], [can teach it]),
     ..map.can.map(x => (text(size: 9.2pt, tx(x)), tick-box, tick-box, tick-box)).flatten())
-  // the flat that comes next on this level, or the problem set of the level, which is up the lift
+  // the flat that comes next on this level, or the problem set of the level, which is up the lift. A level with one flat has
+  // nothing to mix yet, so from there the way goes up to the first flat of the next level, if the block has one
   let next = flat-list.find(x => x.block == f.block and x.floor == f.floor and x.flat == f.flat + 1)
+  let above = if next == none and f.flat == 1 and not play { flat-list.find(x => x.block == f.block and x.floor == f.floor + 1 and x.flat == 1) }
   let set-code = section-of(f)
   let next-label = if next != none { [#miniplate(if play { upper(door-no(next)) } else { door-no(next) }) #h(3pt) #text(weight: 700, next.title)#if next.hl [ #h(2pt) #hl-tag]] }
+    else if above != none { [#miniplate(door-no(above)) #h(3pt) #text(weight: 700, above.title)] }
     else if play { [#miniplate[PROBLEMS] #h(3pt) #text(weight: 700)[The problems of the playground]] }
     else { [#miniplate(number-of(set-code)) #h(3pt) #text(weight: 700)[Problems for #if whole-set(set-code) [the whole block] else [Level #place-of(code).level]]] }
-  let next-word = if play { [NEXT ALONG] } else if next == none { [UP THE LIFT] } else { [NEXT DOOR ALONG] }
+  let next-word = if play { [NEXT ALONG] } else if above != none { [UP TO LEVEL #place-of(above.code).level] } else if next == none { [UP THE LIFT] } else { [NEXT DOOR ALONG] }
   let next-door(body) = block(width: 100%, above: 1.3em, fill: pale, radius: 3pt, inset: (x: 9pt, y: 7pt),
     grid(columns: (auto, 1fr), column-gutter: 7mm, align: (left + horizon, left + horizon),
       [#cond(next-word, weight: 700, size: 7.4pt, fill: soft-ink, track: 0.1em) \ #next-label],
@@ -441,7 +444,7 @@
   let level = level-of-section(code)         // the level whose flats the set mixes
   let no = if play { "PROBLEMS" } else { number-of(code) }
   let flats = flat-list.filter(x => x.block == block-id and x.floor == floor)
-  // A last level with one flat has nothing to mix. Its set is the mixed review of the whole block: the questions
+  // A level with one flat has nothing to mix. Its set is the mixed review of the whole block: the questions
   // draw on every level, and a window of the set or a column of its key plan stands for a level.
   let whole = whole-set(code)
   let pool = if whole { flat-list.filter(x => x.block == block-id) } else { flats }
@@ -493,7 +496,7 @@
         v(-7pt)
         text(weight: 700, size: 23pt, tracking: -0.01em, p.title)
         v(-10pt)
-        [#miniplate(code) #h(3pt) #cond([#if hl-paper [HL only: #qs.len() questions, about #p.time.hl] else if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
+        [#miniplate(code) #h(3pt) #cond([#if hl-paper [HL only: #qs.len() questions, about #p.time.hl] else if one-paper [SL and HL: #qs.len() questions, about #p.time.sl] else [SL: questions 1 to #sl-last, about #p.time.sl#sep;HL: all #qs.len(), about #p.time.hl]#sep#if p.has_code [Python and Java] else if p.at("sql", default: false) [SQL] else [no code]], weight: 500, size: 8.4pt, fill: soft-ink, track: 0.02em)]
       })
     v(-1.5mm)
     bunting
@@ -522,7 +525,8 @@
     }))
   let qr(width: 13.5mm) = site-page(code, image("art/qr-" + file + ".svg", width: width, alt: "QR code that opens the answers of this problem set"))
   // where the book goes on after the set: to the first flat of the next level, which is down the lift, or to the next home
-  let on = if home != none { home.levels.at(level, default: none) }
+  // (the set of a whole block is done last, so it leads to the next home, also when it stands for Level 1)
+  let on = if home != none and not whole { home.levels.at(level, default: none) }
   let down = if on != none { flat-list.find(x => section-of(x) == on) }
   let along = homes.at(home-place(block-id) + 1, default: none)
   let next-word = if down != none { [DOWN TO LEVEL #(level + 1)] } else if along == none { [THE LAST STOP] } else if at-play(along) { [NEXT ALONG] } else { [NEXT BLOCK ALONG] }

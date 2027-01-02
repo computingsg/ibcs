@@ -1,0 +1,244 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.3.1",
+ "door": "A3-0301",
+ "title": "SQL’s languages: DDL, DML, DCL and TCL",
+ "level": "SL and HL",
+ "kind": "concept",
+ "has_code": true,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": [
+  "A3.1.1"
+ ],
+ "goals": [
+  "say what a statement touches: the shape, the rows, the rights or the moment that counts",
+  "name the language of a statement from its first word",
+  "tell DELETE, TRUNCATE and DROP apart",
+  "say what COMMIT and ROLLBACK do to the changes before them",
+  "say who needs which right, and why"
+ ],
+ "can": [
+  "name the language of a statement",
+  "say what a statement touches",
+  "tell DELETE from DROP",
+  "say who needs which right"
+ ],
+ "shown_as": [
+  "table",
+  "listing",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Translate",
+   "dial": "six wishes, six first words",
+   "tag": "from a wish to its first word",
+   "keeps": "the five tables of the book",
+   "marks": 3,
+   "setting": "six people who want something from the book, from a question to a wrong line"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "the slips: five new ones",
+   "keeps": "tables, columns and rows",
+   "marks": 4,
+   "setting": "five slips that come in one after the other, and three numbers"
+  },
+  {
+   "q": 3,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "where COMMIT stands",
+   "keeps": "one line, one change",
+   "marks": 3,
+   "setting": "eight lines on the list of wants, with COMMIT and ROLLBACK between them"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "a trial run at noon",
+   "keeps": "the list of wants",
+   "marks": 4,
+   "setting": "a trial at noon: empty the list of wants, look, and take it back",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "who may do what, and until when",
+   "keeps": "one table of points",
+   "marks": 4,
+   "setting": "the tablets of a baking contest, whose judging ends at four"
+  },
+  {
+   "q": 6,
+   "landing": 3,
+   "form": "Zhng it",
+   "dial": "a new rule, and a table without room",
+   "keeps": "one table of drinks",
+   "marks": 4,
+   "setting": "a maker of drinks who needs a place for the grade on the label"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Compare",
+   "dial": "three ways to empty a table",
+   "keeps": "numbers given by the database",
+   "marks": 4,
+   "setting": "a race up the stairs of a tower after a trial with 47 made-up runners, and the X-rays of an animal clinic"
+  },
+  {
+   "q": 8,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "all at once, for a thrift shop",
+   "keeps": "nothing: this is the exam",
+   "marks": 8,
+   "setting": "a thrift shop, its used clothes and its volunteers"
+  }
+ ],
+ "doors": [
+  {
+   "door": 5,
+   "form": "Like that also can?",
+   "marks": 3,
+   "setting": "nine pet sitters who share one login with every right"
+  },
+  {
+   "door": 7,
+   "form": "Why like that?",
+   "marks": 2,
+   "setting": "a language with English words, shown in 1974"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.4.1",
+   "as": "Firewalls and NAT",
+   "marks": 1
+  },
+  {
+   "from": "B2.2.2",
+   "as": "Arrays and lists (1D and 2D)",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "a new column comes in with INSERT",
+   "caught_at": [
+    "Q1(c)"
+   ]
+  },
+  {
+   "believes": "SELECT takes the rows that it shows out of the table",
+   "caught_at": [
+    "Q2(c)"
+   ]
+  },
+  {
+   "believes": "DELETE takes the table away",
+   "caught_at": [
+    "worked example",
+    "Q7(a)"
+   ]
+  },
+  {
+   "believes": "ROLLBACK takes back the last line only",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "TRUNCATE is only a faster DELETE",
+   "caught_at": [
+    "Q4(a)",
+    "Q7(a)"
+   ]
+  },
+  {
+   "believes": "whoever may add may also correct",
+   "caught_at": [
+    "Q5(a)"
+   ]
+  },
+  {
+   "believes": "a right to change the rows is a right to change the table",
+   "caught_at": [
+    "Q5(a)"
+   ]
+  },
+  {
+   "believes": "a new column brings new rows",
+   "caught_at": [
+    "Q6(b)"
+   ]
+  },
+  {
+   "believes": "DROP is a stronger word for DELETE",
+   "caught_at": [
+    "Q8(c)"
+   ]
+  }
+ ],
+ "built_on_the_site": "Lesson A3.3.1 on the site tells how one order without its last line emptied a table of a big web firm in 2017, lets the learner sort eight statements of a school library into four boxes, build and change a table, and asks who may delete the loans. The flat counts tables, columns and rows after each statement, puts COMMIT and ROLLBACK between single lines, compares three ways to empty a table by the number that the next runner gets, and hands out rights at a baking contest. It repeats none of the site’s activities.",
+ "facts": [
+  {
+   "claim": "TRUNCATE TABLE is classed as DDL, not DML. It drops the table and makes it again, commits by itself and cannot be rolled back, and the counter of an AUTO_INCREMENT column starts again. Tried in MySQL 8.0: after TRUNCATE and ROLLBACK 0 rows, after DELETE and ROLLBACK 7.",
+   "source": "MySQL 8.4 Reference Manual, TRUNCATE TABLE",
+   "seen_at": "2027-01-02",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/truncate-table.html"
+  },
+  {
+   "claim": "SQLite has no GRANT and no REVOKE. So the site marks rights by choices.",
+   "source": "SQLite, SQL features that SQLite does not implement",
+   "seen_at": "2027-01-02",
+   "url": "https://sqlite.org/omitted.html"
+  },
+  {
+   "claim": "SEQUEL (1974, Chamberlin and Boyce) was meant for the professional programmer and for the more infrequent user of a database.",
+   "source": "IBM Research, abstract of the paper",
+   "seen_at": "2027-01-02",
+   "url": "https://research.ibm.com/publications/sequel-a-struciured-english-query-language"
+  },
+  {
+   "claim": "The name SEQUEL was a trademark of another company, so it became SQL. SELECT is sometimes given a language of its own, DQL.",
+   "source": "Wikipedia, SQL",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/SQL"
+  },
+  {
+   "claim": "SQL has been a standard since 1986 (ANSI) and 1987 (ISO).",
+   "source": "ANSI blog on ISO/IEC 9075:2023",
+   "seen_at": "2027-01-02",
+   "url": "https://blog.ansi.org/ansi/sql-standard-iso-iec-9075-2023-ansi-x3-135/"
+  },
+  {
+   "claim": "Since 30 December 2022 prepacked drinks in Singapore are graded from A to D, and a drink with C or D has to show its grade.",
+   "source": "Ministry of Health, Singapore",
+   "seen_at": "2027-01-02",
+   "url": "https://www.moh.gov.sg/newsroom/rollout-of-nutri-grade-mark-on-30-december-2022/"
+  }
+ ],
+ "settings": [
+  "five tables, 15 columns and 39 rows at noon, and a table for one evening with ideas for new cards",
+  "six people who want something from the book, from a question to a wrong line",
+  "five slips that come in one after the other, and three numbers",
+  "eight lines on the list of wants, with COMMIT and ROLLBACK between them",
+  "a trial at noon: empty the list of wants, look, and take it back",
+  "the tablets of a baking contest, whose judging ends at four",
+  "a maker of drinks who needs a place for the grade on the label",
+  "a race up the stairs of a tower after a trial with 47 made-up runners, and the X-rays of an animal clinic",
+  "a thrift shop, its used clothes and its volunteers",
+  "nine pet sitters who share one login with every right",
+  "a language with English words, shown in 1974"
+ ]
+}

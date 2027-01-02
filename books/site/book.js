@@ -6,6 +6,7 @@
    No answer is shown before an attempt. That is a nudge and not a lock: the data files are public.
    With &do=fresh the page of a unit gives fresh questions of each kind (site/fresh.js makes them), and with
    &do=lab it opens the unit's lab (site/labs.js). Both are marked by the same code as the book's questions.
+   SQL that a learner types is run by a small database in a worker (site/sql.js) and marked by what it gives.
    In the code and in the data files a unit has the kind "flat" and a problem set the kind "party". <door> is the old
    door code of a unit, such as b2-0402. It names the data file and the marks that a browser keeps, and no page shows it. */
 (function () {
@@ -293,7 +294,7 @@
     var out = {}, progs = {};
     item.parts.forEach(function (p, pi) { p.mk.forEach(function (mk, mi) { (mk.f || []).forEach(function (f, fi) {
       var key = pi + '.' + mi, fk = key + '.' + fi, raw = st.v && st.v[fk] != null ? st.v[fk] : '', had = st.st ? st.st[key] : '';
-      out[fk] = judge(f, raw);
+      out[fk] = f.k === 'sql' ? judgeSql(f, st, fk) : judge(f, raw);
       var l = f.prog && out[fk].ok ? langOf(f, raw) : '';
       if (!l) return;
       var g = progs[f.prog] || (progs[f.prog] = { kept: '', first: l, p: [], j: [] });
@@ -316,7 +317,21 @@
     var ok = Object.keys(f.want).every(function (k) { return out[k] === f.want[k]; });
     return { ok: ok, hint: ok ? null : tell, tell: tell };
   }
+  // ---------- SQL: run by SQLite in a worker (site/sql.js) and marked by what it gives (site/sql-judge.js) ----------
+  // The marks of such a part share one box. It stands in the first of them, and "by" of each mark says which one that is.
+  // A right query earns them all, less one for each check at which it was wrong. Where the learner asks for the answer, or the
+  // database does not start, the marks are the clauses of the model, one by one, for the learner to tick
+  function isSql(mk) { return !!(mk.f && mk.f[0] && mk.f[0].k === 'sql'); }
+  function hasSql(item) { return item.parts.some(function (p) { return p.mk.some(isSql); }); }
+  function typedIn(f, st, fk) { return st.v && st.v[fk] != null ? st.v[fk] : (f.start || []).join('\n'); }   // what stands in the box
+  function judgeSql(f, st, fk) { // what the database said of this text. It is kept with the answer, for a page that is loaded again
+    var text = typedIn(f, st, fk), j = st.sql && st.sql[fk];
+    if (!text.trim()) return { blank: true };
+    return j && j.t === text ? { ok: j.ok, hint: j.ok ? null : j.say, free: j.free } : { ok: false, hint: null, free: 1 };
+  }
+  function rightSql(mk, pi, st) { var s = mk.by != null && st.st && st.st[pi + '.' + mk.by]; return s === 'r' || s === 'f'; }
   function answerOf(f) { // the right answer, as the page shows it
+    if (f.k === 'sql') return f.lines.join('\n');
     if (f.d) return f.d;
     if (f.k === 'num') return num(f.a).replace('-', '\u2212');
     if (f.k === 'pick') return f.o[f.a[0]];
@@ -335,6 +350,10 @@
   function earned(mk, key, st) {
     var fs = st.st ? st.st[key] : '';
     var ticked = !!(st.ticks && st.ticks[key]);
+    if (mk.by != null) {
+      var at = key.split('.'), slips = (st.bad && st.bad[at[0] + '.' + mk.by]) || 0;
+      return rightSql(mk, at[0], st) ? (at[1] - mk.by < slips ? 'f' : 'r') : ticked ? 'r' : '';
+    }
     if (mk.f && mk.pt) return ticked && (fs === 'r' || fs === 'f') ? fs : '';
     if (mk.f) return fs === 'r' || fs === 'f' ? fs : '';
     return ticked ? 'r' : '';
@@ -356,16 +375,20 @@
     });
     return s;
   }
-  function autoKeys(item) { // the things to mark that have blanks
+  function autoKeys(item, st) { // the things to mark that have blanks. SQL is not among them when the database does not start
     var keys = [];
-    item.parts.forEach(function (p, pi) { p.mk.forEach(function (mk, mi) { if (mk.f && mk.f.length) keys.push([pi + '.' + mi, mk]); }); });
+    item.parts.forEach(function (p, pi) { p.mk.forEach(function (mk, mi) { if (mk.f && mk.f.length && !(st.off && isSql(mk))) keys.push([pi + '.' + mi, mk]); }); });
     return keys;
   }
   function hasPoints(item) {
     return item.parts.some(function (p) { return p.mk.some(function (mk) { return !!mk.pt; }); });
   }
   function settled(item, st) {
-    return autoKeys(item).every(function (k) { return st.st && st.st[k[0]]; });
+    return autoKeys(item, st).every(function (k) { return st.st && st.st[k[0]]; });
+  }
+  function openUp(item, st) { // the answers come out. SQL that the page could not run is ticked clause by clause
+    st.open = 1;
+    if (st.off) item.parts.forEach(function (p, pi) { p.mk.forEach(function (mk, mi) { if (isSql(mk)) { if (!st.st) st.st = {}; if (!st.st[pi + '.' + mi]) st.st[pi + '.' + mi] = 's'; } }); });
   }
   function itemDone(item, st) { return !!st.open && settled(item, st); }
   // what the marks say about one goal of a flat. A part names its own goals when its question tests more than one
@@ -393,6 +416,7 @@
   function drawItem(u, focus) {
     var st = u.state();
     var item = u.item;
+    if (!u.node && st.off && !st.open) { delete st.off; delete st.msg; }   // the page was loaded again: the database gets another chance
     var done = itemDone(item, st);
     var score = itemScore(item, st);
     var art = el('article', 'q' + (done ? ' done' : ''));
@@ -424,7 +448,7 @@
       var wrap = el('div', 'mk');
       var fs = st.st ? st.st[key] : '';
       if (mk.f && mk.f.length) {
-        var row = el('div', 'flds');
+        var row = el('div', isSql(mk) ? 'flds sqlrow' : 'flds');
         var hints = [];
         mk.f.forEach(function (f, fi) {
           var fk = key + '.' + fi;
@@ -434,10 +458,13 @@
           if (!fs && last && last.hint && last.hint !== hints[hints.length - 1]) hints.push(last.hint);   // two boxes, one after the other, with the same hint: it is said once
         });
         add(wrap, row);
-        if (hints.length) add(wrap, el('ul', 'hints', hints.map(function (h) { return el('li', '', rich(h)); })));
+        if (hints.length) {
+          var told = add(wrap, el('ul', 'hints', hints.map(function (h) { return el('li', '', rich(h)); }))).lastChild;
+          if (isSql(mk)) { told.id = u.id + '-' + key + '-told'; row.querySelector('textarea').setAttribute('aria-describedby', told.id); }
+        }
       }
       if (fs && mk.why) add(wrap, el('p', 'why', [el('span', 'tag', fs === 'g' ? 'the ' + guessWord([mk]) : 'working'), rich(mk.why)]));
-      if (mk.pt && st.open) {
+      if (mk.pt && st.open && !rightSql(mk, pi, st)) {
         if (part.m > 0) {
           if (!askedTick) { add(wrap, el('p', 'tickask', 'Tick what your answer has')); askedTick = true; }
           var lab = el('label', 'pt' + (st.ticks && st.ticks[key] ? ' on' : ''));
@@ -478,6 +505,7 @@
     }); }); });
   }
   function drawField(u, f, fk, raw, fs, last) {
+    if (f.k === 'sql') return drawSql(u, f, fk, fs, last);
     var nest = f.nest && window.SSBD_NETWORK;   // letterboxes to choose: a picture with boxes to tap stands over the line to type in
     var lab = el(nest ? 'div' : 'label', 'fld');
     add(lab, el('span', '', rich(f.l)));
@@ -558,6 +586,134 @@
     }
     add(lab, row);
     return lab;
+  }
+
+  // ---------- a box for SQL ----------
+  // The box grows with its text: the same text stands behind it, unseen, in a list whose numbers are the numbers of the lines.
+  // So a long line wraps on a phone, its number stays beside it, and nothing has to slide
+  var sqlFirst = '';   // the first box for SQL that waits for an answer says what its two buttons do
+  function drawSql(u, f, fk, fs, last) {
+    var st = u.state(), id = u.id + '-' + fk, mine = (st.sql && st.sql[fk]) || {}, text = typedIn(f, st, fk);
+    var box = el('div', 'fld sql'), name = el('span', '', rich(f.l)), lines = el('ol'), verdict = el('span', 'verdict');
+    var input = el('textarea');
+    name.id = id + '-name';
+    lines.setAttribute('aria-hidden', 'true');
+    input.rows = 1;
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('aria-labelledby', name.id);
+    input.setAttribute('data-fk', fk);
+    input.readOnly = !!fs;
+    input.value = text;
+    var number = function () { lines.textContent = ''; add(lines, input.value.split('\n').map(function (x) { return el('li', '', x || '\u200b'); })); };
+    var save = function () {
+      var s = u.state();
+      if (!s.v) s.v = {};
+      s.v[fk] = input.value;
+      if (s.last) delete s.last[fk];
+      box.className = 'fld sql';
+      if (verdict.parentNode) verdict.parentNode.removeChild(verdict);
+      number();
+      saveStore();
+    };
+    input.oninput = input.onchange = save;
+    number();
+    add(box, name);
+    if (!fs && (!sqlFirst || sqlFirst === id)) {
+      sqlFirst = id;
+      add(box, el('p', 'sqlnote', rich('**Run** shows what your SQL does with the rows in your book. It is not a try, so use it as often as you like. **Check** marks it, and tries it on other rows too. The database here is SQLite. Other databases write a few things in another way.')));
+    }
+    add(box, el('div', 'sqlbox', [lines, input]));
+    var run = runner(f, function () { return input.value; }, 'Run', u, fk), bar = el('div', 'sqlbar', run.button);
+    input.onkeydown = function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run.button.click(); } };
+    if (f.start && !fs) {
+      var back = el('button', 'btn link', 'Put the first text back');
+      back.type = 'button';
+      back.addEventListener('click', function () { input.value = f.start.join('\n'); save(); input.focus(); });
+      add(bar, back);
+    }
+    if (fs) {
+      box.className = 'fld sql ' + (fs === 's' ? 'no' : 'ok');
+      if (fs !== 's') add(bar, add(verdict, [tick(), ' right']));
+    } else if (last && last.hint !== null) {
+      box.className = 'fld sql ' + (last.ok ? 'ok' : 'no');
+      add(bar, add(verdict, last.ok ? [tick(), ' right'] : last.free ? 'does not run' : 'not yet'));
+    }
+    add(box, [bar, run.out]);
+    if (fs && fs !== 's') {
+      if (mine.note) add(box, el('p', 'sqlnote', rich(mine.note)));
+      var bare = function (x) { return x.toLowerCase().replace(/\s+/g, ' ').replace(/ ?;? ?$/, '').trim(); };
+      if (bare(text) !== bare(answerOf(f))) add(box, el('div', 'sqlours', [el('p', 'cap', 'Another way to write it'), listing(f.lines)]));
+    } else if (fs) {
+      var ours = runner(f, function () { return answerOf(f); }, 'Run ours', u, fk + ' ours');
+      add(box, el('div', 'sqlours ans', [el('p', 'cap', 'One way to write it'), listing(f.lines), el('div', 'sqlbar', ours.button), ours.out]));
+    }
+    return box;
+  }
+  // a button that runs SQL on the rows in the book, and the place for what comes out: a sentence that a screen reader says,
+  // and a table for each answer. It stays when the question is drawn again with the same text, and it is not saved
+  function runner(f, text, word, u, name) {
+    var b = el('button', 'btn ghost small run', word), said = el('p', 'sqlsay'), shown = el('div', 'sqlshown'), turn = 0, kept = u.ran || (u.ran = {});
+    b.type = 'button';
+    said.setAttribute('role', 'status');
+    var clear = function () { shown.textContent = ''; said.textContent = ''; said.className = 'sqlsay'; };
+    var show = function (r) {
+      clear();
+      if (!r.ok) { said.className = 'sqlsay no'; add(said, rich(r.say)); return; }
+      add(said, rich(r.shows.map(sqlSays).join(' ')));
+      add(shown, r.shows.map(sqlTable));
+    };
+    b.addEventListener('click', function () {
+      var t = ++turn, sql = text(), slow = setTimeout(function () { if (t === turn) said.textContent = 'The database is starting or working.'; }, 250);
+      clear();
+      (sql.trim() ? sqlDoes('run', f, sql) : Promise.resolve({ ok: false, say: 'Type your SQL first.' })).then(function (r) {
+        clearTimeout(slow);
+        if (t !== turn) return;
+        kept[name] = { t: sql, f: f, r: r };
+        show(r);
+      });
+    });
+    if (kept[name] && kept[name].t === text() && kept[name].f === f) show(kept[name].r);
+    return { button: b, out: [said, shown] };
+  }
+  function sqlDoes(job, f, text) { return window.SSBD_SQL ? window.SSBD_SQL[job](f, text) : Promise.resolve({ ok: false, code: 'off', say: 'The database did not load. Check the connection.' }); }
+  function some(n, word) { return (n ? num(n) : 'no') + ' ' + word + (n === 1 ? '' : 's'); }
+  var SQL_ROWS = 50;   // so many rows of an answer are drawn
+  function sqlSays(x) {
+    if (x.t === 'say') return x.x;
+    if (x.t === 'made') return 'The ' + x.what + ' `' + x.name + '` is made' + (x.what === 'table' ? ', with the columns ' + x.cols.map(function (c) { return '`' + c[0] + '`'; }).join(', ') + ' and no rows yet' : '') + '.';
+    if (x.t === 'change') {
+      var g = x.gone.length, c = x.came.length;
+      return 'In `' + x.table + '`, ' + (g === c ? some(g, 'row') + ' changed' : [g ? some(g, 'row') + ' went' : '', c ? some(c, 'row') + ' came' : ''].filter(Boolean).join(' and ')) + '.';
+    }
+    var n = x.rows.length;
+    return (x.of ? '`' + x.of + '` shows ' : 'It shows ') + some(n, 'row') + ' and ' + some(x.cols.length, 'column') + (n > SQL_ROWS ? ', and the first ' + SQL_ROWS + ' rows stand here' : '') + '.';
+  }
+  function sqlTable(x) {
+    if (x.t !== 'rows' && x.t !== 'change') return null;
+    var change = x.t === 'change', rows = x.rows, head = change ? [''].concat(x.cols) : x.cols;
+    if (change) { // rows that came and went. Where each one has its partner with the same key, the two stand one under the other
+      var g = x.gone, c = x.came, first = function (list) { return list.map(function (r) { return String(r[0]); }); }, one = function (list) { return list.every(function (k, i) { return list.indexOf(k) === i; }); };
+      var pairs = g.length && one(first(g)) && one(first(c)) && first(g).slice().sort().join() === first(c).slice().sort().join();
+      var both = g.length && c.length, went = function (r) { return [both ? 'before' : 'gone'].concat(r); }, came = function (r) { return [both ? 'after' : 'new'].concat(r); };
+      rows = pairs ? [].concat.apply([], g.map(function (r) { return [went(r), came(c[first(c).indexOf(String(r[0]))])]; })) : g.map(went).concat(c.map(came));
+    }
+    var t = el('table', 't'), numbers = head.map(function (h, i) { return rows.length > 0 && rows.every(function (r) { return r[i] === null || typeof r[i] === 'number'; }); });
+    add(t, el('caption', change ? '' : 'vh', change ? x.table : 'What the SQL gives'));
+    add(t, el('thead', '', el('tr', '', head.map(function (h, i) { var th = el('th', numbers[i] ? 'num' : '', h || el('span', 'vh', 'when')); th.scope = 'col'; return th; }))));
+    add(t, el('tbody', '', rows.slice(0, SQL_ROWS).map(function (r, n) {
+      return el('tr', change ? 'is-' + r[0] : '', r.map(function (v, i) {
+        var said = v === null ? el('i', '', 'NULL') : typeof v === 'number' ? String(v).replace('-', '\u2212') : String(v);
+        return el('td', (numbers[i] ? 'num' : '') + (v !== null && String(v).length <= 24 ? ' nw' : ''), pairs && n % 2 && i && v !== rows[n - 1][i] ? el('b', '', said) : said);
+      }));
+    })));
+    var frame = el('div', 'tbl', t);
+    frame.setAttribute('role', 'group');
+    frame.setAttribute('aria-label', change ? 'The rows of ' + x.table + ' that changed' : 'What the SQL gives');
+    watchFrame(frame);
+    return frame;
   }
 
   var listings = [];   // every listing on the page that comes in Python and in Java: { node, set }
@@ -648,6 +804,8 @@
       add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     } else if (b.t === 'adt') {       // lists, arrays, trees, hash tables, sets as circles: site/adt.js draws them
       add(box, window.SSBD_ADT ? window.SSBD_ADT.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+    } else if (b.t === 'db') {        // tables with their keys, schemas, joins, diagrams of entities: site/tables.js draws them
+      add(box, window.SSBD_TABLES ? window.SSBD_TABLES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     }
     return box;
   }
@@ -708,7 +866,7 @@
   function drawActions(u, st, done, score) {
     var item = u.item;
     var box = el('div', 'acts');
-    var auto = autoKeys(item);
+    var auto = autoKeys(item, st);
     var status = el('p', 'status');
     status.setAttribute('role', 'status');
     status.tabIndex = -1;
@@ -737,14 +895,14 @@
       check.type = 'button';
       check.addEventListener('click', function () { checkItem(u); });
       add(box, check);
-      if (st.checks) {
+      if (answersOut(item, st)) {
         var show = el('button', 'btn ghost show', 'Show the answers');
         show.type = 'button';
         show.addEventListener('click', function () {
           var s = u.state();
           if (!s.st) s.st = {};
           auto.forEach(function (k) { if (!s.st[k[0]]) s.st[k[0]] = isGuess(k[1]) ? 'g' : 's'; });
-          s.open = 1; delete s.msg; delete s.last;
+          openUp(item, s); delete s.msg; delete s.last;
           u.changed();
           drawItem(u, '.status');
         });
@@ -755,7 +913,7 @@
       cmp.type = 'button';
       cmp.addEventListener('click', function () {
         var s = u.state();
-        s.open = 1; delete s.msg;
+        openUp(item, s); delete s.msg;
         u.changed();
         drawItem(u, '.pt input, .status');
       });
@@ -764,32 +922,78 @@
     return box;
   }
 
+  // the answers are on offer after the first check, and where SQL is typed after the second
+  function answersOut(item, st) { return (st.checks || 0) >= (hasSql(item) && !st.off ? 2 : 1); }
+  // SQL is asked of the database first, one box after the other. Everything else is marked at once
   function checkItem(u) {
+    var st = u.state(), jobs = [];
+    if (u.busy) return;
+    autoKeys(u.item, st).forEach(function (k) {
+      if (!isSql(k[1]) || (st.st && st.st[k[0]])) return;
+      k[1].f.forEach(function (f, fi) {
+        var fk = k[0] + '.' + fi, text = typedIn(f, st, fk), old = st.sql && st.sql[fk];
+        if (!text.trim()) return;
+        if (old && old.t === text && !old.again) old.free = 1;   // the same text once more is no second slip
+        else jobs.push([f, fk, text]);
+      });
+    });
+    if (!jobs.length) { markItem(u); return; }
+    u.busy = true;
+    u.node.setAttribute('aria-busy', 'true');
+    var check = u.node.querySelector('.btn.check'), boxes = [].slice.call(u.node.querySelectorAll('textarea:not([readonly])'));
+    var word = check.textContent, slow = setTimeout(function () { check.textContent = 'Checking'; }, 250);
+    boxes.forEach(function (x) { x.readOnly = true; });
+    jobs.reduce(function (before, j) {
+      return before.then(function () { return st.off ? null : sqlDoes('judge', j[0], j[2]); }).then(function (r) {
+        if (!r) return;
+        if (r.code === 'off') { st.off = r.say; return; }
+        if (!st.sql) st.sql = {};
+        st.sql[j[1]] = { t: j[2], ok: r.ok ? 1 : 0, say: r.say };
+        if (r.note) st.sql[j[1]].note = r.note;
+        if (/^(error|empty|slow|broken)$/.test(r.code)) st.sql[j[1]].free = 1;    // it did not run: no wrong answer
+        if (/^(slow|broken)$/.test(r.code)) st.sql[j[1]].again = 1;
+      });
+    }, Promise.resolve()).then(function () {
+      clearTimeout(slow);
+      check.textContent = word;
+      boxes.forEach(function (x) { x.readOnly = false; });
+      u.busy = false;
+      u.node.removeAttribute('aria-busy');
+      if (u.state() === st) markItem(u);
+    });
+  }
+  function markItem(u) {
     var st = u.state();
-    var blank = 0, wrong = 0, right = 0;
+    var blank = 0, wrong = 0, right = 0, free = 0;
     if (!st.st) st.st = {};
     if (!st.bad) st.bad = {};
     st.last = {};
     st.checks = (st.checks || 0) + 1;
-    var all = judgeItem(u.item, st);
-    autoKeys(u.item).forEach(function (k) {
+    var all = judgeItem(u.item, st), auto = autoKeys(u.item, st);
+    auto.forEach(function (k) {
       var key = k[0], mk = k[1];
       if (st.st[key]) return;
       var res = mk.f.map(function (f, fi) { return all[key + '.' + fi]; });
       if (res.some(function (r) { return r.blank; })) { blank++; res.forEach(function (r, fi) { if (!r.blank && !isGuess(mk)) st.last[key + '.' + fi] = r; }); return; }
       if (isGuess(mk)) { st.st[key] = 'g'; return; }
       res.forEach(function (r, fi) { st.last[key + '.' + fi] = r; });
-      if (res.every(function (r) { return r.ok; })) { st.st[key] = st.bad[key] ? 'f' : 'r'; right++; } else { st.bad[key] = (st.bad[key] || 0) + 1; wrong++; }
+      if (res.every(function (r) { return r.ok; })) { st.st[key] = st.bad[key] ? 'f' : 'r'; right++; }
+      else if (res.some(function (r) { return r.free; })) free++;
+      else { st.bad[key] = (st.bad[key] || 0) + 1; wrong++; }
     });
+    var off = st.off && hasSql(u.item) ? st.off + ' Compare your SQL with ours, clause by clause.' : '';
+    if (off && !auto.length) { st.msg = ['notyet', off]; u.changed(); drawItem(u, '.btn.compare'); return; }   // as with an answer in words: the model comes when the learner asks for it
     if (settled(u.item, st)) {
-      st.open = 1; delete st.msg; delete st.last;
+      openUp(u.item, st); delete st.msg; delete st.last;
       u.changed();
       drawItem(u, hasPoints(u.item) ? '.pt input, .status' : '.status');
       return;
     }
-    st.msg = wrong ? ['notyet', 'Not yet. Look again at the boxes marked "not yet", or see the answers.'] : ['notyet', 'Fill in the empty boxes, or see the answers.'];
+    var see = answersOut(u.item, st) ? ', or see the answers.' : '.', sqlOnly = auto.every(function (k) { return isSql(k[1]); });
+    st.msg = ['notyet', (off ? off + ' ' : '') + (wrong ? (sqlOnly ? 'Not yet. Change your SQL and check it again' : 'Not yet. Look again at the boxes marked "not yet"') : free ? 'This check does not count. Change your SQL and check it again' : 'Fill in the empty boxes') + see];
     u.changed();
-    drawItem(u, wrong ? '.fld.no [data-box][tabindex="0"], .fld.no input, .fld.no select' : '.status');
+    var finger = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;   // on a phone a box for SQL with the focus brings up the keyboard, which would cover what the page says
+    drawItem(u, !wrong && !free || finger && sqlOnly ? '.status' : '.fld.no [data-box][tabindex="0"], .fld.no input, .fld.no select, .fld.no textarea');
   }
 
   // the way from the landing page to this page, with a link to the block in the picture of the estate
@@ -988,7 +1192,8 @@
       add(nextBox, [el('span', 'n', along + (lift ? ', or ' + up.toLowerCase() : '')),
         el('p', 'way', [el('span', 'hl', 'SL'), lift ? setWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to) : flatWay(d.sl.code)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
     } else if (P.isSet(nx)) add(nextBox, [el('span', 'n', up), setWay(nx, '')]);
-    else add(nextBox, [el('span', 'n', along), flatWay(nx), P.unit(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null]);
+    else add(nextBox, [el('span', 'n', here.no && P.level(nx) !== P.level(d.code) ? 'Up to Level ' + P.level(nx) : along), flatWay(nx),   // a level with one unit leads up to the next level
+       P.unit(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null]);
     if (!(P.isSet(nx) ? P.openSet(nx) : P.openUnit(nx)) && !(d.sl && (P.isSet(d.sl.code) ? P.openSet(d.sl.code) : P.openUnit(d.sl.code)))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
@@ -1087,7 +1292,7 @@
           delete ks.counted;
           saveStore();
           fresh();
-          var first = sec.querySelector('input, select');
+          var first = sec.querySelector('input, select, textarea');
           if (first) first.focus({ preventScroll: true });
           sec.scrollIntoView();
         });

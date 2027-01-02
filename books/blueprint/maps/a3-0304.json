@@ -1,0 +1,78 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.3.4",
+ "door": "A3-0304",
+ "title": "Aggregate functions",
+ "level": "HL",
+ "kind": "procedure",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": ["A3.3.2", "A3.2.1"],
+ "goals": [
+  "work out COUNT, SUM, AVG, MIN and MAX for the groups of a small table by hand",
+  "write a query with two tables, groups and a limit for the groups",
+  "say what NULL does to a count and to an average, and how somebody without a row comes back",
+  "explain which question a total answers, and whom it leaves out"
+ ],
+ "can": ["say which rows are counted together", "tell an empty cell from a zero", "choose between WHERE and HAVING", "say who is missing from a total"],
+ "shown_as": ["tables", "listing", "stations of a query", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Compare", "dial": "three queries, one COUNT(*)", "keeps": "COUNT(*) and GROUP BY", "marks": 4, "setting": "the copies in the book by state and by block, and the collectors by block"},
+  {"q": 2, "landing": 1, "form": "Why like that?", "dial": "a limit for rows, a limit for groups", "keeps": "the fourteen copies", "marks": 5, "setting": "cards with more than one copy that is not worn"},
+  {"q": 3, "landing": 1, "form": "Trace", "dial": "nothing written down, or a zero", "keeps": "one small table", "marks": 5, "setting": "a helper's tally at the two tables by the playground, every half hour"},
+  {"q": 4, "landing": 2, "form": "Zhng it", "dial": "one word more: LEFT", "keeps": "a count for each person", "marks": 5, "setting": "a collector without a copy, who wants to stand in the list with a 0"},
+  {"q": 5, "landing": 2, "form": "Like that also can?", "dial": "WHERE in one, HAVING in the other", "keeps": "the copies by state", "marks": 4, "setting": "two helpers count the copies of each state, without the worn ones"},
+  {"q": 6, "landing": 2, "form": "Sabo", "dial": "one column more in line 1", "keeps": "a query that was right", "marks": 5, "bug": true, "setting": "how many cards of each series were printed, asked after a join with the copies"},
+  {"q": 7, "landing": 3, "form": "Can or not?", "dial": "three totals make one, or they do not", "keeps": "all five functions", "marks": 5, "setting": "a chain with three swimming pools for dogs"},
+  {"q": 8, "landing": 3, "form": "Gostan", "dial": "backwards: from an average to one person", "keeps": "COUNT and AVG", "marks": 5, "setting": "a school's board with the average grade of each subject group"},
+  {"q": 9, "landing": 3, "form": "Translate", "dial": "from a sentence to a query", "keeps": "two tables and a limit", "marks": 6, "setting": "corals that a team grows on frames in the sea"},
+  {"q": 10, "landing": 3, "form": "Predict", "dial": "one value, six names", "keeps": "MAX", "marks": 4, "setting": "a shop for second-hand cameras and its dearest one"},
+  {"q": 11, "landing": 4, "form": "Exam style", "dial": "everything, for the lamps of a town", "keeps": "nothing: this is the exam", "marks": 12, "setting": "street lamps that are out of order, in three streets of a town"}
+ ],
+ "doors": [
+  {"door": 6, "form": "Why like that?", "marks": 3, "setting": "a year's power cuts: 12 seconds on average, and half an hour in your block"},
+  {"door": 9, "form": "Compare", "marks": 3, "setting": "two averages in an estate's newsletter, 2.8 and 2.33 copies"},
+  {"door": 10, "form": "Sabo", "marks": 2, "setting": "two answers on each street's longest repair, and how they are marked"}
+ ],
+ "letters": [
+  {"from": "B2.3.3", "as": "Loops", "marks": 1},
+  {"from": "B4.1.5", "as": "Sets", "marks": 1},
+  {"from": "A3.3.2", "as": "Querying two tables", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "one word in a column is one person", "caught_at": ["worked example"]},
+  {"believes": "COUNT(*) always counts the same thing", "caught_at": ["Q1(c)"]},
+  {"believes": "an empty cell counts as 0", "caught_at": ["Q3(b)", "Q11(d)"]},
+  {"believes": "the average of the averages is the average", "caught_at": ["Q3(c)", "Q7(a)"]},
+  {"believes": "COUNT(*) of somebody who has nothing is 0", "caught_at": ["Q4(c)"]},
+  {"believes": "HAVING is a WHERE that stands later", "caught_at": ["Q5(c)", "Q9(b)"]},
+  {"believes": "DISTINCT mends a sum after a join", "caught_at": ["Q6(c)"]},
+  {"believes": "a total without names gives nobody away", "caught_at": ["Q8(a)", "Q8(b)", "Q8(c)"]},
+  {"believes": "MAX gives the row, and not only the number", "caught_at": ["Q10(a)", "Q10(b)"]}
+ ],
+ "settings": [
+  "the organizer looks for whoever has the most cards in the book, and the answer says Uncle, 6",
+  "the copies in the book by state and by block, and the collectors by block",
+  "cards with more than one copy that is not worn",
+  "a helper's tally at the two tables by the playground, every half hour",
+  "a collector without a copy, who wants to stand in the list with a 0",
+  "two helpers count the copies of each state, without the worn ones",
+  "how many cards of each series were printed, asked after a join with the copies",
+  "a chain with three swimming pools for dogs",
+  "a school's board with the average grade of each subject group",
+  "corals that a team grows on frames in the sea",
+  "a shop for second-hand cameras and its dearest one",
+  "street lamps that are out of order, in three streets of a town",
+  "a year's power cuts: 12 seconds on average, and half an hour in your block",
+  "two averages in an estate's newsletter, 2.8 and 2.33 copies",
+  "two answers on each street's longest repair, and how they are marked",
+  "two friends who guess each other's five numbers from a count, a sum, a smallest and a largest"
+ ],
+ "built_on_the_site": "Lesson A3.3.4 on the site lets the learner sort the sales of a stall into groups and try the five functions on them. The flat leaves that stall behind. It begins with a wrong answer that is not a mistake in the counting: two people share one word, so six cards seem to belong to one person. Then the learner says for each query which rows are counted together, traces a count from station to station, sees an empty cell and a zero make two different averages, brings back somebody who has no row, and finds a sum that a join has made too large. Three totals of dog pools make one or do not, a school's board gives a student away, corals are counted by kind and by reef, and lamps that are still dark are missing from an average. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "COUNT gives 0 when no row is there, and the other functions give NULL. AVG is the mean of all values that are not NULL.", "source": "PostgreSQL documentation, aggregate functions", "seen_at": "2027-01-02", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"},
+  {"claim": "A column that stands in SELECT, outside a function and not in GROUP BY, is refused by most products. SQLite gives the value of some row, and with MAX or MIN that of a row which has it.", "source": "SQLite documentation, quirks, section 6", "seen_at": "2027-01-02", "url": "https://www.sqlite.org/quirks.html"},
+  {"claim": "The average interruption time is the minutes without electricity of all homes added up and divided by the number of all homes, with and without a cut.", "source": "Energy Market Authority, Singapore, on the index SAIDI", "seen_at": "2027-01-02", "url": "https://ema.gov.sg/resources/statistics/system-average-interruption-duration-index-system-average-interruption-frequency-index"}
+ ]
+}

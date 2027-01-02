@@ -48,14 +48,13 @@
     function address(code) { var at = spot(code); return (at.playground ? '' : 'Blk ' + at.block + ' ') + plate(code); }   // Blk 1 #03-04
 
     // ---------- names ----------
-    // The last level of a block mixes nothing when it has one unit. Its problem set is then the mixed review of the whole block
+    // A level with one unit mixes nothing. Its problem set is then the mixed review of the whole block
     function whole(code) {
-      var b = building(code);
-      return !!b.no && b.levels[b.levels.length - 1] === code && index.flats.filter(function (f) { return section(f[0]) === code; }).length === 1;
+      return !!building(code).no && index.flats.filter(function (f) { return section(f[0]) === code; }).length === 1;
     }
     function setName(code) {
       var n = level(code);
-      return !n ? 'Problems of the playground' : whole(code) ? 'Problems for Levels 1 to ' + n : 'Problems for Level ' + n;
+      return !n ? 'Problems of the playground' : whole(code) ? 'Problems for Levels 1 to ' + building(code).levels.length : 'Problems for Level ' + n;
     }
     function name(code) { return isSet(code) ? setName(code) : unit(code)[2]; }
     function booklet(sec, sets) { // the PDF with the units of a section, or the one with its problem set. The sets of a block have a booklet of their own

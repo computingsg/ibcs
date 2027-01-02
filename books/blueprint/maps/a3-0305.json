@@ -1,0 +1,66 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.3.5",
+ "door": "A3-0305",
+ "title": "Database views",
+ "level": "HL",
+ "kind": "design decision",
+ "has_code": false,
+ "pages": 4,
+ "time": "one lesson and one homework",
+ "before": ["A3.3.2", "A3.3.3", "A3.3.4"],
+ "goals": [
+  "construct a view that gives a reader what the reader needs, and no more",
+  "work out what a view shows after a change, and what a kept answer shows",
+  "say which views can be changed, and which cannot",
+  "choose between a question that is asked anew and an answer that is kept"
+ ],
+ "can": ["say what a view stores", "predict what a board shows now", "write a view for one reader", "say when an old answer is good enough"],
+ "shown_as": ["board", "listing", "table", "words"],
+ "questions": [
+  {"q": 1, "landing": 1, "form": "Can or not?", "dial": "four things happen at the tables", "keeps": "the view Board", "marks": 4, "setting": "four things that happen at the tables, and a board on the wall"},
+  {"q": 2, "landing": 1, "form": "Compare", "dial": "asked anew, or kept", "keeps": "one line of the board", "marks": 5, "setting": "two screens beside the tables, one of them refreshed on the hour"},
+  {"q": 3, "landing": 2, "form": "Why like that?", "dial": "a change that goes through the view", "keeps": "the table Copy behind it", "marks": 4, "setting": "a view of the worn copies, and changes that go through it"},
+  {"q": 4, "landing": 2, "form": "Like that also can?", "dial": "three boards, other columns", "keeps": "a count for each line", "marks": 4, "setting": "three boards by three helpers, with and without the block"},
+  {"q": 5, "landing": 3, "form": "Zhng it", "dial": "the table is split, the name stays", "keeps": "what three programs ask", "marks": 3, "setting": "the props of a theatre, their boxes and the shelves"},
+  {"q": 6, "landing": 3, "form": "Translate", "dial": "from a job to a view", "keeps": "hide what is not needed", "marks": 3, "setting": "the judges of an essay contest, who must not see who wrote it"},
+  {"q": 7, "landing": 3, "form": "Predict", "dial": "all answers come from last night", "keeps": "one database, six readers", "marks": 3, "setting": "a container terminal with six readers of one database"},
+  {"q": 8, "landing": 4, "form": "Exam style", "dial": "everything, for rare birds", "keeps": "nothing: this is the exam", "marks": 9, "setting": "a nature group's sightings of rare birds, without the places of the nests"}
+ ],
+ "doors": [
+  {"door": 4, "form": "Why like that?", "marks": 3, "setting": "a list on a screen that moves while a finger comes down"},
+  {"door": 6, "form": "Can or not?", "marks": 3, "setting": "Singapore's company register in December 2024, and numbers that used to be masked"}
+ ],
+ "letters": [
+  {"from": "B3.1.5", "as": "Encapsulation", "marks": 1},
+  {"from": "A3.3.2", "as": "Querying two tables", "marks": 1}
+ ],
+ "wrong_ideas": [
+  {"believes": "the database stores the lines of a view", "caught_at": ["worked example", "Q8(a)"]},
+  {"believes": "every change of a table changes the view", "caught_at": ["Q1"]},
+  {"believes": "a kept answer is a right answer", "caught_at": ["Q2(b)", "Q7"]},
+  {"believes": "every view can be changed", "caught_at": ["Q3(a)"]},
+  {"believes": "who deletes a line in a view harms nothing", "caught_at": ["Q3(b)"]},
+  {"believes": "a number in place of a name is enough", "caught_at": ["Q6(b)"]},
+  {"believes": "a view hides the table, whoever may read it", "caught_at": ["Q6(c)"]}
+ ],
+ "settings": [
+  "a screen beside the tables that shows who is here and how many cards each person has",
+  "four things that happen at the tables, and a board on the wall",
+  "two screens beside the tables, one of them refreshed on the hour",
+  "a view of the worn copies, and changes that go through it",
+  "three boards by three helpers, with and without the block",
+  "the props of a theatre, their boxes and the shelves",
+  "the judges of an essay contest, who must not see who wrote it",
+  "a container terminal with six readers of one database",
+  "a nature group's sightings of rare birds, without the places of the nests",
+  "a list on a screen that moves while a finger comes down",
+  "Singapore's company register in December 2024, and numbers that used to be masked"
+ ],
+ "built_on_the_site": "Lesson A3.3.5 on the site puts a window in front of a shop's tables, lets the learner compare a virtual view with a materialized one, and shows how a view hides a column. The flat leaves the shop behind. A board hangs on the wall beside the tables, and its question gets a name. The learner says which changes somebody in front of it can notice, sets a question that is asked anew against an answer that is kept, sends changes through a view into the table behind it, and finds out which board still works when one more person comes. Then a theatre splits a table and its programs do not notice, judges read essays without the writers, a container terminal lives on last night's answers, and a nature group shows its birds and keeps the places of the nests. It repeats none of the site's activities.",
+ "facts": [
+  {"claim": "A view can be changed if each of its rows belongs to one row of the table. With COUNT, DISTINCT, GROUP BY or HAVING it cannot.", "source": "MySQL 8.4 Reference Manual, updatable and insertable views", "seen_at": "2027-01-02", "url": "https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html"},
+  {"claim": "A materialized view keeps the rows of its query until it is refreshed. PostgreSQL has them, MySQL and SQLite have not.", "source": "PostgreSQL documentation, materialized views", "seen_at": "2027-01-02", "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html"},
+  {"claim": "From 9 to 13 December 2024 the search of Singapore's company register showed full identity card numbers to everybody. More than 500,000 searches came in those days, where 2,000 to 3,000 a day are usual.", "source": "Ministry of Finance, Singapore, statement in Parliament", "seen_at": "2027-01-02", "url": "https://www.mof.gov.sg/news-resources/newsroom/ministerial-statement-by-second-minister-for-finance-ms-indranee-rajah-on-nric-numbers-in-acra-s-bizfile-service/"}
+ ]
+}

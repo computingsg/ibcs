@@ -1,0 +1,292 @@
+{
+ "note": "The plan of one flat: what each question changes and what it keeps. typeset/flat.typ makes the tags, the doors, the letters and the key plan from it. This plan holds no answers.",
+ "code": "A3.4.4",
+ "door": "A3-0404",
+ "title": "Distributed databases",
+ "level": "HL only",
+ "kind": "system",
+ "has_code": false,
+ "pages": 6,
+ "time": "two lessons and one homework",
+ "before": [
+  "A2.1.4",
+  "A3.3.6"
+ ],
+ "decides": "where each row lives, how many copies of it there are, and what happens when the line is cut: an answer now, or the right one later",
+ "goals": [
+  "place rows on machines by a rule, and count how many machines a question wakes",
+  "follow a change over two machines, and say what silence means at each moment",
+  "say what each city sees when the line is cut",
+  "choose how right an answer has to be for a case"
+ ],
+ "can": [
+  "place rows by a rule",
+  "follow a two-phase commit",
+  "say what a cut line does",
+  "choose a promise for a case"
+ ],
+ "shown_as": [
+  "rows on machines",
+  "ladder of messages",
+  "timetable",
+  "words"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "landing": 1,
+   "form": "Trace",
+   "dial": "three new copies",
+   "keeps": "two rules, three machines",
+   "marks": 4,
+   "setting": "three new copies for three machines"
+  },
+  {
+   "q": 2,
+   "landing": 1,
+   "form": "Compare",
+   "dial": "what people ask",
+   "keeps": "14 copies, two rules",
+   "marks": 4,
+   "setting": "three questions about 14 copies"
+  },
+  {
+   "q": 3,
+   "landing": 1,
+   "form": "Zhng it",
+   "dial": "a fourth machine",
+   "keeps": "14 copies, by the copy's number",
+   "marks": 5,
+   "setting": "a fourth machine and twelve slots"
+  },
+  {
+   "q": 4,
+   "landing": 2,
+   "form": "Predict",
+   "dial": "when somebody falls silent",
+   "keeps": "a swap between two cities",
+   "marks": 5,
+   "setting": "a swap by post between Singapore and Penang"
+  },
+  {
+   "q": 5,
+   "landing": 2,
+   "form": "Sabo",
+   "dial": "a rule for a cut line",
+   "keeps": "one copy, two cities",
+   "marks": 5,
+   "setting": "a rule for the minutes when a line is cut",
+   "bug": true
+  },
+  {
+   "q": 6,
+   "landing": 2,
+   "form": "Why like that?",
+   "dial": "how many machines must have heard",
+   "keeps": "three machines with every row",
+   "marks": 4,
+   "setting": "two machines of three have to know"
+  },
+  {
+   "q": 7,
+   "landing": 3,
+   "form": "Translate",
+   "dial": "from a wish to a cut",
+   "keeps": "one table, three countries",
+   "marks": 5,
+   "setting": "a school for guide dogs in three countries"
+  },
+  {
+   "q": 8,
+   "landing": 3,
+   "form": "Gostan",
+   "dial": "backwards: from answers to machines",
+   "keeps": "one price, three cities",
+   "marks": 5,
+   "setting": "the price of a bed in a hostel, seen from Oslo, Lima and Perth"
+  },
+  {
+   "q": 9,
+   "landing": 3,
+   "form": "Can or not?",
+   "dial": "one machine more, one line less",
+   "keeps": "copies on several machines",
+   "marks": 4,
+   "setting": "one copy more, one line less"
+  },
+  {
+   "q": 10,
+   "landing": 3,
+   "form": "Like that also can?",
+   "dial": "shut the door, or look again at the end",
+   "keeps": "two people, one row",
+   "marks": 4,
+   "setting": "30 architects and a plan of a hospital"
+  },
+  {
+   "q": 11,
+   "landing": 4,
+   "form": "Exam style",
+   "dial": "everything, for a car hire firm",
+   "keeps": "nothing: this is the exam",
+   "marks": 13,
+   "setting": "car hire in 12 countries"
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 3,
+   "setting": "a line that was cut for 43 seconds in October 2018"
+  },
+  {
+   "door": 3,
+   "form": "Trace",
+   "marks": 3,
+   "setting": "a test with three machines in one room"
+  },
+  {
+   "door": 9,
+   "form": "Compare",
+   "marks": 3,
+   "setting": "a web shop that never refuses a basket"
+  }
+ ],
+ "letters": [
+  {
+   "from": "A2.2.3",
+   "as": "Client-server and peer-to-peer",
+   "marks": 1
+  },
+  {
+   "from": "A2.1.4",
+   "as": "Transport protocols",
+   "marks": 1
+  },
+  {
+   "from": "A3.3.6",
+   "as": "Transactions and ACID",
+   "marks": 1
+  }
+ ],
+ "wrong_ideas": [
+  {
+   "believes": "evenly spread is best",
+   "caught_at": [
+    "Q2"
+   ]
+  },
+  {
+   "believes": "one machine more, so a few rows move",
+   "caught_at": [
+    "Q3"
+   ]
+  },
+  {
+   "believes": "yes means done",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "no answer means: not done",
+   "caught_at": [
+    "Q4"
+   ]
+  },
+  {
+   "believes": "the later one is right",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "a good database does not notice a cut line",
+   "caught_at": [
+    "Q5"
+   ]
+  },
+  {
+   "believes": "a copy is always up to date",
+   "caught_at": [
+    "Q6",
+    "Q8"
+   ]
+  },
+  {
+   "believes": "distributed means copied",
+   "caught_at": [
+    "Q7"
+   ]
+  },
+  {
+   "believes": "strong is always better",
+   "caught_at": [
+    "Q8"
+   ]
+  },
+  {
+   "believes": "more copies make everything quicker",
+   "caught_at": [
+    "Q9"
+   ]
+  },
+  {
+   "believes": "only a lock can keep two people apart",
+   "caught_at": [
+    "Q10"
+   ]
+  },
+  {
+   "believes": "every table of a database needs the same promise",
+   "caught_at": [
+    "Q11"
+   ]
+  }
+ ],
+ "settings": [
+  "14 copies of picture cards on three machines, by two rules",
+  "three new copies for three machines",
+  "three questions about 14 copies",
+  "a fourth machine and twelve slots",
+  "a swap by post between Singapore and Penang",
+  "a rule for the minutes when a line is cut",
+  "two machines of three have to know",
+  "a school for guide dogs in three countries",
+  "the price of a bed in a hostel, seen from Oslo, Lima and Perth",
+  "one copy more, one line less",
+  "30 architects and a plan of a hospital",
+  "car hire in 12 countries",
+  "a line that was cut for 43 seconds in October 2018",
+  "a test with three machines in one room",
+  "a web shop that never refuses a basket"
+ ],
+ "built_on_the_site": "Lesson A3.4.4 on the site follows a messaging app in three countries and a chain of climbing gyms, and lists the ways to share out rows, the kinds of consistency and the locks. The flat uses none of them. It places 14 copies on three machines by two rules, counts how many machines a question wakes, adds a fourth machine, and follows a swap by post through eight messages while one city falls silent. A cut line gives one card two owners, and two machines of three know better than one. Real cases are a school for guide dogs, the price of a bed seen from three cities, a plan of a hospital, and car hire in 12 countries.",
+ "facts": [
+  {
+   "claim": "In a two-phase commit one program asks all the others, decides, and tells them. Who has said yes and hears nothing more has to wait.",
+   "source": "Wikipedia on the two-phase commit protocol",
+   "seen_at": "2027-01-02",
+   "url": "https://en.wikipedia.org/wiki/Two-phase_commit_protocol"
+  },
+  {
+   "claim": "A large store shares its keys out over 16,384 slots. A new machine takes some slots from each of the others.",
+   "source": "Redis documentation, scaling",
+   "seen_at": "2027-01-02",
+   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/"
+  },
+  {
+   "claim": "On 21 October 2018 a line between two coasts was cut for 43 seconds. Both sides then had changes that the other lacked, and service was poor for 24 hours and 11 minutes, because whole data came before a quick return.",
+   "source": "GitHub, October 21 post-incident analysis (2018)",
+   "seen_at": "2027-01-02",
+   "url": "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/"
+  },
+  {
+   "claim": "A large web shop's store never refuses to put something into a basket. When two versions are merged, nothing added is lost, and something taken out can come back.",
+   "source": "DeCandia and others, Dynamo (2007)",
+   "seen_at": "2027-01-02",
+   "url": "https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/dynamo.pdf"
+  }
+ ]
+}

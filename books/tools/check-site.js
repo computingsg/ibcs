@@ -58,6 +58,15 @@
       size, the boxes, the arrows and the rows that the printed half gives it (tools/adt-sizes.json), the planted faults
       are turned down with the sentence that says why, and every picture of this kind in the data of the printed pages is
       one that the site can draw too.
+  12. Typed SQL, in Blk 3: every blank for SQL is run here in the SQLite that the page uses, by tools/check-sql.js. The model
+      is right on the rows in the book and on a second set of rows, and its answer depends on that second set. Each wrong
+      query that a blank lists gets its code and its hint. The second answer to a fresh question, which Python finds without
+      the page's code, has the same rows. The judge itself (site/sql-judge.js) is tried on tools/sql-samples.json. The
+      rows, site/data/db-<name>.json, are those of code/<name>.json.
+  13. site/tables.js, the tables, schemas, joins and diagrams of entities of Blk 3: a block of type "db" is one that the
+      page can draw, with no answer to a blank in its data. In every picture of tools/db-samples.json the boxes, lines and
+      words of a diagram stand where typeset/tables.typ puts them (tools/db-sizes.json), a join finds the same rows, the
+      planted faults are turned down, and every picture of this kind in the data of the printed pages can be drawn.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -71,7 +80,9 @@ const SIMS = require(path.join(books, 'site', 'sims.js'));
 const UML = require(path.join(books, 'site', 'uml.js'));
 const GATES = require(path.join(books, 'site', 'gates.js'));
 const NETWORK = require(path.join(books, 'site', 'network.js'));
+const TABLES = require(path.join(books, 'site', 'tables.js'));
 const ADT = require(path.join(books, 'site', 'adt.js'));
+const SQLCHECK = require('./check-sql.js');
 
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
@@ -93,12 +104,12 @@ if (!same(index.floors, floors)) fail('index.json: the names of the levels diffe
 if (!same(Object.keys(index.forms), formNames)) fail('index.json: the forms differ from blueprint/registers.json');
 if (!same(index.landings.map(l => l.name), reg.landings.map(l => l.name))) fail('index.json: the landings differ from blueprint/registers.json');
 if (!same(index.doors, reg.doors)) fail('index.json: the doors differ from blueprint/registers.json');
-const dataFiles = fs.readdirSync(path.join(books, 'site', 'data')).filter(f => f !== 'index.json').sort();
+const dataFiles = fs.readdirSync(path.join(books, 'site', 'data')).filter(f => f !== 'index.json' && !f.startsWith('db-')).sort();   // db-<name>.json: the rows that typed SQL runs on
 const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index.parties || []).map(p => p.door.toLowerCase() + '.json')).sort();
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0, adtBlocks: 0, adtPictures: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0, adtBlocks: 0, adtPictures: 0, dbBlocks: 0, dbPictures: 0 };
 // An address that a text names is one of the estate, and no text has an address of the first booklets. Blk 12 or Blk 204A in a
 // story is somebody's home, and not a place of the estate
 const ADDRESSES = new Set([...index.flats.map(f => f[0]), ...Object.keys(floors)].map(P.address)), stale = new Map();
@@ -145,6 +156,7 @@ function runTogether(word, pieces) {
 const pageUml = s => pageCode(UML.plain(s));
 const formOf = f => f.bool ? t => GATES.typed(f, t) : f.v4 || f.v6 ? t => /\//.test(t) ? t : NETWORK.typed(f, t) : f.exact ? pageExact : f.code ? (f.uml ? pageUml : pageCode) : pageText;
 const pageItem = s => typeof s === 'string' && s !== '' && !/[\s,;\u2212]/.test(s);
+const sqlBlanks = [];   // { at, f, want }: want is the second answer to a fresh question
 function field(where, f, guessOk) {
   count.blanks++;
   words(where + ' label', f.l);
@@ -223,6 +235,13 @@ function field(where, f, guessOk) {
     Object.keys(f.want).forEach(k => { if (out[k] !== f.want[k]) fail(where + ': the example ' + f.a.join(', ') + ' gives ' + k + ' = ' + out[k] + ', not ' + f.want[k]); });
     (f.tell.match(/\{(\w+)\}/g) || []).forEach(m => { if (!(m.slice(1, -1) in out)) fail(where + ': "' + f.sim + '" gives no ' + m); });
     words(where + ' tell', f.tell);
+  } else if (f.k === 'sql') {   // run at the end of this script: SQLite starts in its own time
+    const bad = SQLCHECK.fault(f);
+    if (bad) fail(where + ': ' + bad);
+    f.lines.forEach(l => words(where + ' model', l, true));
+    (f.bad || []).forEach(b => { if (b[2]) words(where + ' hint', b[2]); });
+    (f.tries || []).forEach(t => words(where + ' row', t[2]));
+    sqlBlanks.push({ at: where, f });
   } else fail(where + ': a blank of kind "' + f.k + '"');
   if ((f.prog != null) !== (f.in != null)) fail(where + ': a gap of a program has its name (prog) and the language of each right form (in)');
   if (f.prog != null) {
@@ -249,12 +268,13 @@ function block(where, b) {
   if (b.t === 'p') words(where, b.x);
   else if (b.t === 'grid') { if (!b.rows.length || b.rows.some(r => r.length !== b.rows[0].length || /[^#.]/.test(r))) fail(where + ': a grid that is not a rectangle of # and .'); }
   else if (b.t === 'table') { b.head.forEach(h => h && words(where + ' head', h)); b.rows.forEach(r => { if (r.length !== b.head.length) fail(where + ': a row of ' + r.length + ' cells under ' + b.head.length + ' heads'); r.forEach(c => c && c.split('\n').forEach(line => words(where + ' cell', line))); }); }
-  else if (b.t === 'code') { if (!['python', 'java', 'text', 'file'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
+  else if (b.t === 'code') { if (!['python', 'java', 'text', 'file', 'sql'].includes(b.lang)) fail(where + ': code in "' + b.lang + '"'); b.lines.forEach(l => words(where + ' code', l, true)); (b.mark || []).forEach(n => { if (!(n >= 1 && n <= b.lines.length)) fail(where + ': a marked line that is not there'); }); }
   else if (b.t === 'ul') b.items.forEach(x => words(where + ' item', x));
   else if (b.t === 'uml') umlBlock(where, b);
   else if (b.t === 'gates') logicBlock(where, b);
   else if (b.t === 'network') networkBlock(where, b);
   else if (b.t === 'adt') adtBlock(where, b);
+  else if (b.t === 'db') dbBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
 }
 // a typed expression of logic: judged by its truth table, so the answers and the traps are tried as the page tries them
@@ -358,6 +378,21 @@ function adtBlock(where, b) {
   b.items.forEach((it, i) => { adtPicture(where + ', picture ' + (i + 1), it); count.adtPictures++; });
   count.adtBlocks++;
 }
+// a block of tables, schemas, joins or diagrams of entities: one that site/tables.js can draw. A table and a schema are text of
+// the page, and the other kinds have a name and sentences for a reader who cannot see them
+function dbPicture(at, it) {
+  try { TABLES.check({ t: 'db', items: [it] }); } catch (e) { fail(at + ': ' + e.message); }
+  if (it.cap) words(at + ' label', it.cap);
+  if (it.p === 'table' || it.p === 'rel') return;
+  words(at + ' name', TABLES.label(it));
+  if (!TABLES.inWords(it).length) fail(at + ': the picture is not said in words');
+  TABLES.inWords(it).forEach(line => words(at + ' in words', line));
+}
+function dbBlock(where, b) {
+  if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of tables without items');
+  b.items.forEach((it, i) => { dbPicture(where + ', picture ' + (i + 1), it); count.dbPictures++; });
+  count.dbBlocks++;
+}
 // a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
 // that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
 function umlBlock(where, b) {
@@ -387,6 +422,10 @@ function item(where, it, marks, set) {
     if (!p.mk.length) fail(at + ': nothing to mark');
     if (p.mk.length < p.m) fail(at + ': ' + p.mk.length + ' things to mark for ' + p.m + ' marks');
     let seenPoint = false;
+    // typed SQL: all marks of its part share the one box in the first of them, and the others are the clauses of the model
+    const sql = p.mk.some(mk => (mk.f || []).some(f => f.k === 'sql'));
+    if (sql && p.mk.some((mk, mi) => mk.by !== (p.mk.length > 1 || mk.pt ? 0 : undefined) || (p.mk.length > 1 && !mk.pt) || (mk.f || []).length !== (mi ? 0 : 1))) fail(at + ': a part with SQL has one box, in its first mark, and a clause of the model for every mark, each with by: 0');
+    if (!sql && p.mk.some(mk => mk.by != null)) fail(at + ': "by" is for the marks of typed SQL');
     p.mk.forEach((mk, mi) => {
       const mat = at + ', mark ' + (mi + 1);
       if (!(mk.f && mk.f.length) && !mk.pt) fail(mat + ': neither a blank nor a point');
@@ -525,7 +564,8 @@ for (const o of index.open) {
   if (!same(d.marks, sum)) fail(at + ': the marks ' + JSON.stringify(d.marks) + ' are not the plan\'s ' + JSON.stringify(sum));
   if (!same(o.marks, sum)) fail(at + ': index.json has other marks than the unit');
   const last = !flats.some(x => x.block === f.block && x.floor === f.floor && x.flat === f.flat + 1);
-  const nextWant = last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next unit of the level, or the problem set of the level after its last one
+  const above = last && f.flat === 1 && flats.find(x => x.block === f.block && x.floor === f.floor + 1 && x.flat === 1);   // a level with one flat: the way goes up to the next level, because its problem set looks back at the whole block
+  const nextWant = above ? above.code : last ? f.block + '.' + f.floor : f.block + '.' + f.floor + '.' + (f.flat + 1);   // the next unit of the level, or the problem set of the level after its last one
   if (d.next !== nextWant) fail(at + ': the next one is ' + d.next + ', not ' + nextWant);
   // a unit for SL and HL, with a unit for HL only after it: an SL learner goes on to the next unit of the level that is for both.
   // After the last one of these come the SL questions of the problem set, if the site has its page. A unit may be open while the
@@ -549,8 +589,8 @@ for (const p of (index.parties || [])) {
   const at = 'problem set ' + p.code;
   const [pBlock, pFloor] = p.code.split('.');
   const ofFloor = flats.filter(f => f.code.startsWith(p.code + '.')).map(f => f.code);
-  // the last level of a block mixes nothing when it has one unit: its set is the mixed review of the whole block, with a window for each level
-  const whole = ofFloor.length === 1 && !flats.some(f => f.block === pBlock && f.floor > +pFloor);
+  // a level with one unit mixes nothing: its set is the mixed review of the whole block, with a window for each level
+  const whole = ofFloor.length === 1;
   const onFloor = whole ? flats.filter(f => f.block === pBlock).map(f => f.code) : ofFloor;
   if (d.v !== 1 || d.kind !== 'party') fail(at + ': not the data of a problem set, version 1');
   if (d.whole !== (whole ? true : undefined) || p.whole !== (whole ? true : undefined)) fail(at + ': whole is ' + JSON.stringify(d.whole) + ' in its data and ' + JSON.stringify(p.whole) + ' in the index, and the blueprint says ' + whole);
@@ -1175,6 +1215,32 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   console.log(`site/adt.js draws as the printed half does: ${names.length} pictures of one size in both, ${rows.length} rows and ${trees.length} trees with every box in one place, ${faults.length} planted faults turned down; the pages print ${pages.length} lists, trees, tables and circles that the site can draw`);
 }
 
+// ---------- 13. site/tables.js against typeset/tables.typ, and the printed pages ----------
+{
+  const { samples, faults } = read('tools/db-samples.json'), printed = read('tools/db-sizes.json'), names = Object.keys(samples);
+  const near = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 0.011 : Array.isArray(a) && Array.isArray(b) ? a.length === b.length && a.every((x, i) => near(x, b[i])) : a === b;
+  const other = (k, what, mine, theirs) => { if (!near(mine, theirs)) fail('site/tables.js gives the picture "' + k + '" other ' + what + ' than typeset/tables.typ: ' + JSON.stringify(mine).slice(0, 300) + ' / ' + JSON.stringify(theirs).slice(0, 300)); };
+  if (!same(Object.keys(printed), names)) fail('tools/db-sizes.json does not belong to these samples: write it again as tools/db-sizes.typ says');
+  names.forEach(k => {
+    const it = samples[k], want = printed[k];
+    dbPicture('tools/db-samples.json, ' + k, it);
+    if (it.p === 'er' || it.p === 'star') { const mine = TABLES.plan(it); ['edges', 'boxes', 'paths', 'says'].forEach(x => other(k, { edges: 'edges', boxes: 'boxes', paths: 'lines', says: 'places for its words' }[x], mine[x], want[x])); }
+    else if (it.p === 'depends') { const mine = TABLES.plan(it); ['edges', 'lanes', 'letters'].forEach(x => other(k, x, mine[x], want[x])); }
+    else if (it.p === 'join') { other(k, 'pairs', TABLES.pairs(it), want.pairs.filter(x => x[1] !== null)); if (it.result) other(k, 'rows in the third table', TABLES.result(it).rows, want.rows); }
+    else if (it.p === 'table') other(k, 'columns at the right', TABLES.right(it), want.right);
+  });
+  // data that is not sound is refused, and the sentence says why
+  faults.forEach(([why, it], i) => {
+    let said = null;
+    try { TABLES.check({ t: 'db', items: [it] }); } catch (e) { said = e.message; }
+    if (said === null || !said.includes(why)) fail('tools/db-samples.json, fault ' + (i + 1) + ': site/tables.js ' + (said === null ? 'takes this picture' : 'says "' + said + '"') + ', and it should say "' + why + '"');
+  });
+  // what the pages print: a picture of this kind in typeset/gen is one that the site draws too, and holds no answer to its blanks
+  const pages = require(path.join(__dirname, 'db-printed.js'))(), of = p => names.filter(k => p.includes(samples[k].p)).length;
+  pages.forEach(([at, it]) => dbPicture('typeset/gen/' + at, it));
+  console.log(`site/tables.js draws as typeset/tables.typ does: ${of(['er', 'star'])} diagrams with every box, line and word in one place, ${of(['depends'])} tables with their lanes, ${of(['join'])} joins with the same rows, ${of(['table'])} tables and ${of(['rel'])} schemas, ${faults.length} planted faults turned down; the pages print ${pages.length} tables, joins and diagrams that the site can draw`);
+}
+
 // ---------- 7. the fresh questions ----------
 const FRESH = require(path.join(__dirname, 'fresh-all.js'));
 const marking = Object.assign({}, count);   // what sections 2 to 4 counted, before the fresh questions add theirs
@@ -1349,7 +1415,10 @@ for (const code of FRESH.flats().filter(c => !ONLY.length || ONLY.includes(c))) 
     const want = mirror[i];
     if (want.length !== a.fields.length) fail(a.at + ': ' + a.fields.length + ' blanks, and tools/fresh_answers.py answers ' + want.length);
     a.fields.forEach((f, j) => {
-      const w = want[j], at = a.at + ', blank ' + (j + 1) + ' (' + f.l + ')', no = () => fail(at + ': the page holds ' + JSON.stringify(f.a) + (f.lo != null ? ' (' + f.lo + ' to ' + f.hi + ')' : '') + ', and the printed code gives ' + JSON.stringify(w));
+      const w = want[j], at = a.at + ', blank ' + (j + 1) + ' (' + f.l + ')';
+      if ((f.k === 'sql') !== !!(w && w.sql)) fail(at + ': a blank for SQL and a second answer with rows (tools/sql_rows.py) belong together');
+      if (f.k === 'sql') { sqlBlanks.find(x => x.f === f).want = w; return; }
+      const no = () => fail(at + ': the page holds ' + JSON.stringify(f.a) + (f.lo != null ? ' (' + f.lo + ' to ' + f.hi + ')' : '') + ', and the printed code gives ' + JSON.stringify(w));
       if (typeof w === 'number') { if (f.k !== 'num' || f.a !== w || f.lo != null || f.hi != null || f.also) no(); }
       else if (typeof w === 'string') { if (f.k !== 'pick' || f.a.length !== 1 || f.o[f.a[0]] !== w) no(); }
       else if (Array.isArray(w)) { if (f.k !== 'seq' || f.set || !same(f.a, w)) no(); }
@@ -1386,4 +1455,9 @@ console.log(`All the site's data agrees with the plans: ${index.open.length} uni
   (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
   (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : '') +
   (count.networkBlocks || count.typedAddresses ? ` Networks: ${count.networkPictures} pictures in ${count.networkBlocks} blocks, and ${count.typedAddresses} blanks for an address.` : '') +
+  (count.dbBlocks ? ` Databases: ${count.dbPictures} tables and diagrams in ${count.dbBlocks} blocks.` : '') +
   (count.adtBlocks ? ` Lists and trees: ${count.adtPictures} pictures in ${count.adtBlocks} blocks.` : ''));
+
+// ---------- 12. typed SQL ----------
+try { execFileSync('python3', [path.join(__dirname, 'make-db.py'), '--check'], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }); } catch (e) { fail('tools/make-db.py: ' + String(e.stderr || e.message).trim().split('\n').pop()); }
+SQLCHECK.run(sqlBlanks, fail).then(n => console.log(`Typed SQL: the judge gives ${n.samples} sample answers their ${n.codes} kinds of verdict. ${n.blanks ? n.blanks + ' blanks for SQL: each model is right on both sets of rows, ' + n.wrong + ' wrong queries are turned down as listed, ' + n.hints + ' of them with a hint, and ' + n.again + ' fresh questions are answered again in Python.' : 'No page has a blank for SQL yet.'}`)).catch(e => fail('typed SQL: ' + (e && e.stack || e)));

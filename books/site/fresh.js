@@ -8234,6 +8234,9 @@
     typedLine: function (l, forms, wrong, shown) { var f = typedCode(l, forms, wrong, shown); f.uml = true; f.w = 'line'; return f; },
     UML: function (items, cap) { var b = { t: 'uml', items: items }; if (cap) b.cap = cap; return b; },   // pictures as site/uml.js draws them
     edited: edited,
+    // a box for SQL, one mark. lines: the model, a clause to a line. more: { db, kind, order, start, before, bad }, as the head of
+    // site/sql-judge.js has them. Without more, a query on the rows of the cards. The second answer comes from tools/sql_rows.py
+    SQL: function (l, lines, more) { var f = { k: 'sql', l: l, db: 'cards', kind: 'query', lines: lines }, key; for (key in more) f[key] = more[key]; return f; },
     // the listings that this flat prints, by the names that they have in typeset/gen without "py_" and "jv_". Gives back CODE for them
     listings: function (code, py, jv) { OWN[code] = { py: py, jv: jv || {} }; return function (name, more) { return listing(name, py[name], (jv || {})[name], more); }; }
   };

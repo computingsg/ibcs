@@ -1,0 +1,200 @@
+{
+  "note": "The plan of one problem set: the mixed review of a level. Its questions come from all the flats of the level, in no order, and no question says which flat it comes from. typeset/flat.typ makes the title, the tags and the key from this plan. Text between backticks is set as code. This plan holds no answers.",
+  "code": "A3.2",
+  "door": "A3-02",
+  "title": "One line for each sale",
+  "pages": 2,
+  "has_code": false,
+  "time": {
+    "sl": "40 minutes",
+    "hl": "40 minutes"
+  },
+  "questions": [
+    {
+      "q": 1,
+      "form": "Can or not?",
+      "from": [
+        "A3.2.4"
+      ],
+      "sl": 4,
+      "hl": 0,
+      "boxes": {
+        "sl": 0,
+        "hl": 0
+      },
+      "mixes": "six real lines, two of them nearly the same",
+      "checks": "what makes a primary key, today and next year"
+    },
+    {
+      "q": 2,
+      "form": "Gostan",
+      "from": [
+        "A3.2.3",
+        "A3.2.6"
+      ],
+      "sl": 5,
+      "hl": 0,
+      "boxes": {
+        "sl": 3,
+        "hl": 0
+      },
+      "mixes": "from what is left of a lease back to the month it began",
+      "checks": "a date, a year, and what need not be kept"
+    },
+    {
+      "q": 3,
+      "form": "Predict",
+      "from": [
+        "A3.2.5",
+        "A3.2.7"
+      ],
+      "sl": 4,
+      "hl": 0,
+      "boxes": {
+        "sl": 2,
+        "hl": 0
+      },
+      "mixes": "one wrong lease, a new block, and a sale by mistake",
+      "checks": "what changes, and what cannot be written down"
+    },
+    {
+      "q": 4,
+      "form": "Zhng it",
+      "from": [
+        "A3.2.1",
+        "A3.2.2",
+        "A3.2.4"
+      ],
+      "sl": 5,
+      "hl": 0,
+      "boxes": {
+        "sl": 0,
+        "hl": 0
+      },
+      "mixes": "how far it is from a block to the schools",
+      "checks": "many to many, and which schema a change is in"
+    },
+    {
+      "q": 5,
+      "form": "Exam style",
+      "from": [
+        "A3.2.5",
+        "A3.2.6",
+        "A3.2.7"
+      ],
+      "sl": 8,
+      "hl": 0,
+      "boxes": {
+        "sl": 0,
+        "hl": 0
+      },
+      "mixes": "eleven columns become tables, and a file stays one table",
+      "checks": "third normal form, and a judgement with reasons"
+    }
+  ],
+  "box_totals": {
+    "sl": 624,
+    "all": 624
+  },
+  "met_again": [
+    {
+      "flat": "A3.2.4",
+      "believes": "all rows differ today, so the columns are a key",
+      "at": [
+        "Q1"
+      ]
+    },
+    {
+      "flat": "A3.2.3",
+      "believes": "a day that is typed as a text is still a day",
+      "at": [
+        "Q2"
+      ]
+    },
+    {
+      "flat": "A3.2.5",
+      "believes": "who deletes a swap loses the swap only",
+      "at": [
+        "Q3"
+      ]
+    },
+    {
+      "flat": "A3.2.1",
+      "believes": "a change at the machine means a new plan",
+      "at": [
+        "Q4"
+      ]
+    },
+    {
+      "flat": "A3.2.2",
+      "believes": "a fact about a pair belongs to one of the two",
+      "at": [
+        "Q4"
+      ]
+    },
+    {
+      "flat": "A3.2.6",
+      "believes": "tables may be cut anywhere, they can always be joined again",
+      "at": [
+        "Q5"
+      ]
+    },
+    {
+      "flat": "A3.2.7",
+      "believes": "3NF is always the better plan",
+      "at": [
+        "Q5"
+      ]
+    }
+  ],
+  "new_here": [
+    {
+      "believes": "a real file has its key already",
+      "at": [
+        "Q1"
+      ]
+    }
+  ],
+  "short": {
+    "A3.2.1": "Three schemas",
+    "A3.2.2": "ER diagrams",
+    "A3.2.3": "Data types",
+    "A3.2.4": "Keys",
+    "A3.2.5": "Normal forms",
+    "A3.2.6": "To 3NF",
+    "A3.2.7": "Denormalizing"
+  },
+  "settings": [
+    "the public file of resale flats, with one line for each sale",
+    "the month in which a lease of 99 years began, worked out from what is left of it",
+    "a block with 300 sales whose lease is written down wrong",
+    "how far a block of flats is from the primary schools around it",
+    "a public file that stays one table, so that anybody can open it"
+  ],
+  "facts": [
+    {
+      "claim": "The file of resale flats holds one line for each sale registered since January 2017: 11 columns and about 248,000 lines.",
+      "source": "Housing & Development Board, data.gov.sg",
+      "url": "https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view",
+      "seen_at": "2027-01-02"
+    },
+    {
+      "claim": "Open data of Singapore may be copied, changed and used by anybody, with a notice that names the source, the day and the licence.",
+      "source": "Singapore Open Data Licence, version 1.0",
+      "url": "https://data.gov.sg/open-data-licence",
+      "seen_at": "2027-01-02"
+    },
+    {
+      "claim": "Flats of the Housing & Development Board are sold with a lease of 99 years.",
+      "source": "Gov.sg, March 2023",
+      "url": "https://www.gov.sg/article/do-hdb-flat-buyers-own-their-flat",
+      "seen_at": "2027-01-02"
+    },
+    {
+      "claim": "A child who lives within 1 km of a primary school comes before one who lives 1 to 2 km away, when places are short.",
+      "source": "Ministry of Education: How distance affects priority admission",
+      "url": "https://moe.gov.sg/primary/p1-registration/distance",
+      "seen_at": "2027-01-02"
+    }
+  ]
+}
