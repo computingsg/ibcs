@@ -5,7 +5,7 @@
 `places.js` knows where each of them stands in the estate (`P.address('A1.3.4')` is `Blk 1 #03-04`), what it is called,
 and what a learner means who types a code or an address (`P.find('1-0304')` is `{ go: 'A1.3.4' }`).
 `book.css` is the look of the book on a screen. `sims.js` follows the printed sorts, searches and recursive
-functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix and the letterboxes of a block, and judges a typed address of a network, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
+functions step by step, and loads the trolley of B1.1.2 by the steps on its page, `chart.js` walks a flowchart and draws it, `uml.js` draws the class boxes of Blk 6 and reads a typed line of one, `gates.js` draws circuits, truth tables and Karnaugh maps and judges a typed expression of logic, `network.js` draws maps of networks, ladders of messages, labels inside labels, bits with a prefix, the letterboxes of a block, strips of minutes, rounds, the front of a switch and a medium with its signals, and judges a typed address of a network and the letterboxes that a learner chooses, `adt.js` draws linked lists, arrays, trees, hash tables and sets as circles, `fresh.js` makes the fresh questions, and `labs.js` holds the labs. Nothing here is
 built: the files are served as they are.
 
 A unit's page has up to three views, as tabs under its title: `?u=B2.4.2` marks the book, `?u=B2.4.2&do=fresh`
@@ -75,7 +75,7 @@ A blank has a kind `k`, a label `l` and an answer `a`:
 | `num` | A number | `lo` and `hi` for a range that is accepted, `also` for more ranges, `u` for a unit, `d` for how to show it. Every number box has one width, so that a longer box does not say that its answer is a long one: an answer has at most 8 characters. A range says which of its numbers are right: `step: 1` takes whole numbers only, another `step` comes with `stepsay`, the hint for a number between two steps, and `about: true` is for an estimate, where every number of the range is right. A comma counts only where it stands before three digits |
 | `pick` | The indexes of the right options | `o`, the options |
 | `text` | The spellings that are accepted | Spaces and capital letters are ignored, unless `exact: true`: then both count, and an answer that differs only in them brings up a hint. `code: true` is for a line of code, which is compared token by token (`codeForm` in `book.js`): capital letters count, and a space counts only between two words, inside quotes and inside a sign such as `!=`. The answers and traps are stored in that form, with a space only where two tokens would run together. A line that differs only in its capital letters brings up a hint, one that differs only in its spaces brings up another, and a trap is also met without its capital letters and spaces. `site/fresh.js` holds the same lines of code as `book.js` for this, and `tools/check-site.js` fails if the two differ, or if a stored line has two words run together. With `uml: true` as well, the line is a line of a class box: a minus sign of any kind is read as the keyboard's, the two hints speak of a class box, a typed line that is not in the notation at all brings up a hint that says how a line reads (`parse` in `uml.js`), every stored answer must be a line that `parse` reads, and the box has the width `w: "line"`, one width for every line. The box is as wide as the longest answer that is expected, right or wrong. `w` (`long` or `wide`) sets the width where the boxes of one question would still differ with their answers, and so give something away. With `bool: { vars: "ABC", most: 2, only: ["NAND"] }` the line is an expression of logic in the words of the exam, and `judgeTyped` in `gates.js` takes every expression with the same truth table: `a` holds one such expression in words, `vars` its inputs, `most` the largest number of gates that earns the mark, `only` the gates that may be used. Small letters and the signs of algebra (`·`, `+`, `¬`, `⊕`, an overline typed as `'`) are read too. A trap is met by its truth table, so one trap stands for every way to write it. Without a trap the hint names a row to test, says that it can be done with fewer gates, or says where the expression cannot be read. Every such box has the width `w: "wide"`. With `v6: true` the blank takes an address of version 6 in every right form, and with `v4` one of version 4: `judgeTyped` in `network.js` compares them by their value and says what is wrong with a form that is not right. `v6: "short"` asks for the shortest way to write it, and `v6: "full"` for eight groups of four digits. `v4: true` takes one address. `v4: { in: "192.0.2.64/26", host: true, not: ["192.0.2.65"] }` takes every address of that network, or of a list of networks: with `host` not the first and not the last one, which no device may have, and never one of `not`, which other devices have. `a` holds one address, `d` says which others are right, and the page sets the width. A trap is met by its value, and beside `in` it may be a whole network. Every address is one that is set aside for examples, or a private one |
-| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count. `or` holds other rows that are right too, for a question whose own code may be written in more than one way, and then `d` says in words when each is right. `bits: true` is for a column of a truth table, from the top row down: the digits may be typed in one go, as in `10111011`, and the hint counts the rows that are not right without naming them |
+| `seq` | A row of items, in order | Typed with spaces or commas between them. Capital letters are ignored, and so are brackets round the row and quotes round an item, so `["red", "blue"]` is read as `red blue`. With `set: true` the order does not count. `or` holds other rows that are right too, for a question whose own code may be written in more than one way, and then `d` says in words when each is right. `bits: true` is for a column of a truth table, from the top row down: the digits may be typed in one go, as in `10111011`, and the hint counts the rows that are not right without naming them. `set: true` with `nest: { p: "nest", n: 64, high: 8 }` is for letterboxes to choose: `a` holds the numbers of the right ones and `d` says them (`32 to 47`). The learner taps boxes, moves over them with the arrow keys and the space bar, or types `32 to 47`, and a hint says how many do not belong, never which |
 | `own` | An example of a right row | The learner makes up a row. `sim` names a function in `sims.js`, which runs the printed code on it. `want` is what must come out, and `tell` is the sentence that reports it |
 
 `t` lists traps: wrong answers that we expect, each with the hint that it brings up. `guess: true` marks a
@@ -199,7 +199,10 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   `{ p: "ladder", who, steps }` is two to four lines with the messages between them, in the order of time.
   `{ p: "wrap", layers, style }` is a message with its labels, one inside the other (`"nest"`), side by side (`"bar"`) or
   one label more in every bar (`"steps"`). `{ p: "bits", n, prefix, rows }` is rows of 2 to 8 bits, or of 32, with the
-  prefix shaded. `{ p: "nest", n, high, parts }` is the letterboxes of a block in parts. Any picture may have a `cap`.
+  prefix shaded. `{ p: "nest", n, high, parts }` is the letterboxes of a block in parts. `{ p: "minutes", from, to, rows }`
+  is bars, or cells with a number, over one scale of time. `{ p: "rounds", rounds, labels, wrong }` is who has a copy after
+  each round. `{ p: "ports", n, groups, plugs }` is the front of a switch with its groups of ports, and `{ p: "medium", kind }`
+  a strip for copper, fibre or radio. Any picture may have a `cap`.
   The script refuses an option that it does not know, an answer that stands beside its own blank (`ask`), things that lie
   on each other and a line that runs through words, each in one sentence. `loose: true` lets a map, a ladder or labels pass
   that somebody has looked at. The words under a picture are made from its data and tell no answer: a blank is called a
@@ -207,6 +210,21 @@ questions it has (`of`). `FRESH.make(code, id, n)` makes question `n` of a kind:
   Both halves reckon with the same widths of words, so a picture has one size on paper and here.
   `tools/check-site.js` compares them on the pictures of `tools/network-samples.json`. A new shape goes into
   `typeset/art/network.json` and, line for line, into `SHAPES` in `network.js`.
+- An `adt` block draws lists, arrays, trees, hash tables and sets, in a model answer (`show`) or in a stem: `items` is a
+  list, and `adt.js` draws each from the dictionary that the printed drawing takes. The heads of `typeset/lists.typ`,
+  `trees.typ`, `slots.typ` and `circles.typ` are the manual for both, option by option, and the head of `adt.js` says what
+  is added: a length is a number of millimetres, and `null` is Typst's `none`.
+  `{ p: "list", values, ... }` is a row of nodes with the options of `chain`, and `{ p: "list", size, boxes, arrows }` any
+  picture of a list, as `linked` takes it, with `cells` and `places` beside them. `{ p: "array", values, ... }` is boxes side
+  by side. `{ p: "tree", nodes, ... }` is a tree from its nodes, and `{ p: "tree", grow: [38, 24, 65] }` the search tree that
+  grows from these keys. `{ p: "slots", keys, kind, ... }` is a hash table with linear probing or with chains, and
+  `{ p: "circles", names, first, both, second, ... }` two sets. Any picture may have a `cap`.
+  The script refuses an option that it does not know, a node, an arrow or a slot that is not there, an answer that stands
+  beside its own blank (a node to fill in has a key such as `"x"`), and things that lie on each other or do not fit, each
+  in one sentence. `loose: true` lets a picture pass that somebody has looked at. In words, a list is told from its head to
+  its end only where its nodes already stand in that order. Any other picture is told box by box, as it is read, so that the
+  words do not put the list in order. A tree has one line for each node.
+  `tools/check-site.js` compares the sizes and the places with those of the printed half on `tools/adt-samples.json`.
 - `parts` are parts as above, with blanks only. A question that needs a point to be ticked stays in the book.
 - `spec` is the question as plain data: the row, the target, the changed line. It is all that
   `tools/fresh_answers.py` is given when it answers the question again.
@@ -230,13 +248,14 @@ computing.sg sites share one origin, so the key has its own prefix and holds not
 ## Tests
 
 ```sh
-node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library
+node books/tools/check-site.js              # the data against the plans; sims.js and fresh.js against the printed Python; chart.js against the model of a flowchart; uml.js against the class boxes of the pages; gates.js against the model of logic; network.js against the sizes and flaws that typeset/network.typ gives, and its reading of addresses against Python's library; adt.js against the sizes and the places that the printed drawings of lists, trees, hash tables and circles give
 node books/tools/test-site.js               # every open page, the landing page and the keyboard, in a browser
 node books/tools/test-site.js B2.4 keys     # only the problem set B2.4 and the keyboard test
 node books/tools/test-site.js fresh labs    # only the fresh questions and the labs
 node books/tools/test-site.js uml           # the class boxes, objects, arrows and diagrams of several classes of uml.js, light and dark, at 900, 390, 360 and 320 px
 node books/tools/test-site.js gates         # the circuits, gates, truth tables, Karnaugh maps and human gates of gates.js, in the same way, and expressions typed into a question
-node books/tools/test-site.js network       # the maps, ladders, labels, bits and letterboxes of network.js, in the same way, five of them in a model answer, and addresses typed into a question
+node books/tools/test-site.js network       # all pictures of network.js, in the same way, nine of them in a model answer, with addresses and letterboxes typed and tapped in a question
+node books/tools/test-site.js adt           # the lists, arrays, trees, hash tables and circles of adt.js, in the same way, five of them in a model answer
 node books/tools/test-site.js phone         # every page at the width of a phone, before any marking: nothing is wider than the screen
 node books/tools/test-site.js cases         # the answers in tools/cases.json, typed one by one: each must be taken or turned down as the file says
 node books/tools/test-site.js goals B2.4.2  # the "I can" rows when one blank of each question is right only at the second check, and when that is so in one question of three

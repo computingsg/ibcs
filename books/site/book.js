@@ -36,12 +36,20 @@
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     return add(e, kids);
   }
+  // the signs for sets are read aloud as words
+  var SPOKEN = { '\u222a': 'union', '\u2229': 'intersection', '\u2286': 'is a subset of' };
+  function spoken(y) {
+    var e = el('span', '', y);
+    e.setAttribute('role', 'img');
+    e.setAttribute('aria-label', SPOKEN[y]);
+    return e;
+  }
   // text from the data: `code` between backticks, **bold** between stars; everything else is plain text
   function rich(s) {
     var f = document.createDocumentFragment();
     var code = function (x) { return el('code', x.length <= 18 ? 'whole' : '', x.slice(1, -1)); }; // a short piece of code is not broken at its spaces
     var plain = function (to, x) { // an address, such as Blk 1 #03-04 or Playground 2, is not broken at its spaces or its hyphen
-      x.split(/((?:Blk \d+ )?#\d\d-\d{2,3}|\b(?:Blk|Level|Playground) \d+\b)/).forEach(function (y, i) { if (y) to.appendChild(i % 2 ? el('span', 'nb', y) : document.createTextNode(y)); });
+      x.split(/((?:Blk \d+ )?#\d\d-\d{2,3}|\b(?:Blk|Level|Playground) \d+\b|[\u2229\u222a\u2286])/).forEach(function (y, i) { if (y) to.appendChild(i % 2 ? SPOKEN[y] ? spoken(y) : el('span', 'nb', y) : document.createTextNode(y)); });
     };
     String(s).split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (bit) {
       if (!bit) return;
@@ -251,6 +259,7 @@
     if (v === null) return { blank: true };
     if (f.bool && window.SSBD_GATES) return window.SSBD_GATES.judgeTyped(f, raw);   // any expression with the same truth table is right
     if ((f.v4 || f.v6) && window.SSBD_NETWORK) return window.SSBD_NETWORK.judgeTyped(f, raw);   // an address is compared by its value
+    if (f.nest && window.SSBD_NETWORK) return window.SSBD_NETWORK.judgeChosen(f, raw);   // letterboxes: tapped, or typed as "32 to 47"
     if (f.k === 'num') {
       if (isNaN(v)) return { ok: false, hint: String(raw).indexOf(',') >= 0 ? COMMAS : 'Type a number only, such as 12.' };
       ok = f.lo != null ? (v >= f.lo && v <= f.hi) || (f.also || []).some(function (run) { return v >= run[0] && v <= run[1]; }) : v === f.a;
@@ -467,7 +476,8 @@
     }); }); });
   }
   function drawField(u, f, fk, raw, fs, last) {
-    var lab = el('label', 'fld');
+    var nest = f.nest && window.SSBD_NETWORK;   // letterboxes to choose: a picture with boxes to tap stands over the line to type in
+    var lab = el(nest ? 'div' : 'label', 'fld');
     add(lab, el('span', '', rich(f.l)));
     var row = el('span', 'row');
     var input;
@@ -517,6 +527,11 @@
         if (b) b.click();
       }
     });
+    if (nest) {
+      input.setAttribute('aria-label', lab.textContent + ', typed');
+      add(lab, nest.boxes(f, input, watchFrame, !!fs));
+      add(row, el('span', 'nbor', fs ? 'your boxes:' : 'or type them, such as ' + nest.sample(f.nest) + ':'));
+    }
     add(row, input);
     if (f.u) add(row, el('span', 'un', f.u));
     var verdict = el('span', 'verdict');
@@ -629,6 +644,8 @@
       add(box, window.SSBD_GATES ? window.SSBD_GATES.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     } else if (b.t === 'network') {   // maps of networks, ladders of messages, labels, bits, letterboxes: site/network.js draws them
       add(box, window.SSBD_NETWORK ? window.SSBD_NETWORK.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
+    } else if (b.t === 'adt') {       // lists, arrays, trees, hash tables, sets as circles: site/adt.js draws them
+      add(box, window.SSBD_ADT ? window.SSBD_ADT.draw(b, watchFrame) : el('p', 'hand', 'The picture did not load. Load the page again.'));
     }
     return box;
   }
@@ -770,7 +787,7 @@
     }
     st.msg = wrong ? ['notyet', 'Not yet. Look again at the boxes marked "not yet", or see the answers.'] : ['notyet', 'Fill in the empty boxes, or see the answers.'];
     u.changed();
-    drawItem(u, wrong ? '.fld.no input, .fld.no select' : '.status');
+    drawItem(u, wrong ? '.fld.no [data-box][tabindex="0"], .fld.no input, .fld.no select' : '.status');
   }
 
   // the way from the landing page to this page, with a link to the block in the picture of the estate
@@ -969,7 +986,7 @@
         el('p', 'way', [el('span', 'hl', 'SL'), setWay(d.sl.code, ', questions ' + d.sl.from + ' to ' + d.sl.to)]), el('p', 'way', [el('span', 'hl', 'HL'), flatWay(nx)])]);
     } else if (P.isSet(nx)) add(nextBox, [el('span', 'n', up), setWay(nx, '')]);
     else add(nextBox, [el('span', 'n', along), flatWay(nx), P.unit(nx)[3] ? [' ', el('span', 'hl', 'HL')] : null]);
-    if (!P.isSet(nx) && !P.openUnit(nx) && !(d.sl && P.openSet(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
+    if (!(P.isSet(nx) ? P.openSet(nx) : P.openUnit(nx)) && !(d.sl && P.openSet(d.sl.code))) add(nextBox, el('p', 'way', link('./', 'All the units that are here')));   // the next one is not on the site yet
     add(dc, nextBox);
     if (d.bye && d.bye.length) add(dc, drawItem(unit('bye', { parts: d.bye }, simpleHead('The question at the foot of the last page. No marks.'))));
     var wipe = el('button', 'btn link', 'Clear my marks for this ' + w);

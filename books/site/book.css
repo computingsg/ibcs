@@ -3,6 +3,9 @@
    Fonts: site/fonts (made by tools/make-web-fonts.py, SIL Open Font License 1.1). No other server is asked for anything. */
 @font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url(fonts/fira-sans-400.woff2) format('woff2'); }
 @font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url(fonts/fira-sans-700.woff2) format('woff2'); }
+/* the signs for union, intersection and subset, which Fira Sans does not have: drawn by tools/make-signs.py */
+@font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url(fonts/ssbd-signs-400.woff2) format('woff2'); unicode-range: U+2229-222A, U+2286; }
+@font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url(fonts/ssbd-signs-700.woff2) format('woff2'); unicode-range: U+2229-222A, U+2286; }
 @font-face { font-family: 'Fira Sans Condensed'; font-weight: 700; font-display: swap; src: url(fonts/fira-sans-condensed-700.woff2) format('woff2'); }
 @font-face { font-family: 'Fira Sans Extra Condensed'; font-weight: 800; font-display: swap; src: url(fonts/fira-sans-extra-condensed-800.woff2) format('woff2'); }
 @font-face { font-family: 'Fira Mono'; font-weight: 400; font-display: swap; src: url(fonts/fira-mono-400.woff2) format('woff2'); }
@@ -509,6 +512,62 @@ table.gt tr.on td { background: var(--tint); }
 .n-wall { fill: var(--rule); stroke: var(--ink); stroke-width: 0.3; }
 .n-slot { fill: var(--ink); }
 .n-slot.on { fill: var(--on-deep); }
+/* a strip of minutes: bars with a tip where something arrives, or cells with a number. An empty place is dashed */
+.n-bar { fill: var(--tint); stroke: var(--ink); stroke-width: 0.35; stroke-linejoin: round; }
+.n-bar.on { fill: color-mix(in srgb, var(--tint), var(--main) 32%); stroke-width: 0.7; }
+.n-bar.open { fill: var(--card); }
+.n-place { fill: none; stroke: var(--ink); stroke-width: 0.32; stroke-dasharray: 0.85 0.64; }
+.n-axis { stroke: var(--ink); stroke-width: 0.42; }
+.n-rule.on { stroke: var(--deep); stroke-width: 0.39; }
+/* who has a copy after each round: what was there before is filled, what is new is white. A cross has a rim, so that it is seen on both */
+.n-copy { fill: var(--card); stroke: var(--ink); stroke-width: 0.25; stroke-linejoin: round; }
+.n-copy.old { fill: var(--main); }
+.n-cross.rim { stroke: var(--card); stroke-width: 1.15; }
+/* the front of a switch: a port that is in use is filled. Each group of ports has a ground of its own */
+.n-case { fill: var(--pale); stroke: var(--ink); stroke-width: 0.39; }
+.n-port { fill: var(--card); stroke: var(--ink); stroke-width: 0.318; stroke-linejoin: miter; }
+.n-port.on { fill: var(--ink); }
+.n-trunk { stroke: var(--ink); stroke-width: 0.776; }
+.n-bars { fill: var(--deep); fill-opacity: 0.55; }
+/* three ways to carry bits: two wires of a pair differ in light and dark, and the waves behind a wall are thin */
+.n-jacket { fill: var(--main); }
+.n-dot.ring { fill: var(--card); stroke-width: 0.318; }
+.n-signal { fill: none; stroke: var(--deep); stroke-width: 0.46; }
+.n-signal.light { stroke-width: 0.53; stroke-linecap: round; stroke-linejoin: round; }
+.n-signal.wave { stroke-width: 0.6; stroke-linecap: round; }
+.n-signal.thin { stroke-width: 0.212; stroke-linecap: round; }
+.n-strand { fill: none; stroke: var(--ink); stroke-width: 0.67; stroke-linecap: round; }
+.n-strand.back { stroke: var(--card); stroke-width: 1.06; stroke-linecap: butt; }
+.n-strand.rim { stroke-width: 0.811; stroke-linecap: butt; }
+.n-strand.core { stroke: var(--card); stroke-width: 0.388; stroke-linecap: butt; }
+.n-mast { fill: none; stroke: var(--ink); stroke-width: 0.46; stroke-linecap: round; stroke-linejoin: round; }
+.n-mast.leg { stroke-width: 0.35; }
+.n-bricks { fill: var(--pale); stroke: var(--ink); stroke-width: 0.318; }
+/* letterboxes to choose: a box is filled when it is chosen. When the answer is out, a box that was left out has a tick and a
+   thick edge, and one too many a cross */
+.n-hit { fill: transparent; }
+.n-pick[data-box] { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.n-pick[data-box]:hover .n-cell { stroke-width: 0.6; }
+.n-pick.on .n-cell { fill: var(--deep); }
+.n-pick.on .n-slot { fill: var(--on-deep); }
+.n-pick.on .n-number { font-weight: 700; fill: var(--on-deep); }
+.n-pick:focus { outline: none; }
+.n-focus { display: none; fill: none; pointer-events: none; }
+.n-focus.here { display: block; }
+.n-gap { stroke: var(--card); stroke-width: 1.7; }
+.n-line { stroke: var(--main); stroke-width: 0.8; }
+.n-miss { fill: none; stroke: var(--good); stroke-width: 0.75; }
+.n-yes { fill: none; stroke: var(--good); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.n-no { fill: none; stroke: var(--on-deep); stroke-width: 0.5; stroke-linecap: round; }
+.nbox { margin: 0.3rem -0.9rem 0 0; max-width: calc(100% + 0.9rem); }   /* as far as the margin of its blank, so that 64 boxes are in view as a whole on a screen of 360 px */
+.nbox .fcpic { width: fit-content; padding: 0.35rem; }
+@media (max-width: 30rem) { .nbox .fcpic { border: 0; padding: 0.1rem; } }
+.nbbar { display: flex; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; }
+.nbsay, .nbkey, .nbor { color: var(--ink); font-size: 0.92rem; }
+.nbsay { margin-bottom: 0.5rem; }
+.nbkey { margin: 0.4rem 0 0.2rem; }
+.nbor { margin-right: 0.5rem; }
+@media print { .nbbar { display: none; } }
 .n-name, .n-note, .n-title { font-family: var(--cond); font-weight: 700; fill: var(--ink); }
 .n-note { fill: var(--soft); }
 .n-title { fill: var(--deep); }
@@ -521,6 +580,54 @@ table.gt tr.on td { background: var(--tint); }
 .n-weight { font-family: var(--sans); fill: var(--soft); }
 .n-addr, .n-bit { font-family: var(--mono); fill: var(--ink); }
 .n-hand { font-family: var(--hand); font-weight: 500; fill: var(--pen); }
+
+/* ---------- lists, arrays, trees, hash tables and circles (site/adt.js) in millimetres, as typeset/lists.typ, trees.typ,
+   slots.typ and circles.typ print them, in the frames of the flowcharts. Nothing is told by its colour alone: what is new is
+   thick, what is gone is dashed and crossed out, an empty slot has nothing in it, a shaded part has lines ---------- */
+.a-box, .a-node, .a-in, .a-slot, .a-ring { fill: var(--card); stroke: var(--ink); stroke-width: 0.318; }
+.a-box.start { fill: var(--ink); }
+.a-box.end, .a-box.gone, .a-node.gone { stroke: var(--soft); stroke-width: 0.282; stroke-dasharray: 0.56 0.56; }
+.a-box.end { fill: none; }
+.a-node.gone { stroke-dasharray: 0.78 0.56; }
+.a-box.new { fill: var(--tint); stroke-width: 0.635; }
+.a-node.on, .a-node.new, .a-in.new { stroke: var(--deep); stroke-width: 0.67; }
+.a-node.new, .a-in.new { fill: var(--tint); }
+.a-in { stroke-width: 0.282; }
+.a-slot.empty { fill: var(--wall); }
+.a-cut { stroke: var(--ink); stroke-width: 0.247; }
+.a-cut.new { stroke-width: 0.423; }
+.a-cut.gone { stroke: var(--soft); }
+.a-spot, .a-head { fill: var(--ink); }
+.a-line, .a-cross { fill: none; stroke: var(--ink); stroke-width: 0.318; stroke-linejoin: round; }
+.a-line.old { stroke: var(--soft); stroke-width: 0.247; stroke-dasharray: 0.71 0.56; }
+.a-line.strong { stroke: var(--deep); stroke-width: 0.6; }
+.a-head.old, .a-head.soft { fill: var(--soft); }
+.a-head.strong { fill: var(--deep); }
+.a-cross { stroke-width: 0.388; }
+.a-cross.gone { stroke: var(--soft); }
+.a-rule { stroke: var(--ink); stroke-width: 0.22; }
+.a-step { fill: var(--deep); stroke: var(--card); stroke-width: 0.247; }
+.a-ring { stroke: var(--deep); }
+.a-link { stroke: var(--ink); stroke-width: 0.318; }
+.a-link.on { stroke: var(--deep); stroke-width: 0.67; }
+.a-link.gone { stroke: var(--soft); stroke-width: 0.282; stroke-dasharray: 0.78 0.56; }
+.a-row { stroke: var(--soft); stroke-width: 0.18; stroke-dasharray: 0.21 0.78; }
+.a-try { stroke: var(--soft); stroke-width: 0.282; }
+.a-back { fill: var(--card); }
+.a-back.tint, .a-part { fill: var(--tint); }
+.a-hatch { stroke: var(--deep); stroke-width: 0.194; }
+.a-hatch.small { stroke-width: 0.229; }
+.a-circle { fill: none; stroke: var(--ink); stroke-width: 0.388; }
+.a-circle.small { stroke-width: 0.282; }
+.a-name, .a-note { font-family: var(--cond); font-weight: 700; fill: var(--ink); }
+.a-name.gone, .a-key.gone, .a-note { fill: var(--soft); }
+.a-key, .a-word, .a-mark { font-family: var(--xcond); font-weight: 800; fill: var(--ink); }
+.a-mark, .a-let { fill: var(--deep); }
+.a-code { font-family: var(--mono); fill: var(--soft); }
+.a-code.start { fill: var(--card); }
+.a-item { font-family: var(--sans); fill: var(--ink); }
+.a-let, .a-num { font-family: var(--sans); font-weight: 700; }
+.a-num { fill: var(--on-deep); }
 
 /* ---------- the labs ---------- */
 .ctrl { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 0.7rem; }

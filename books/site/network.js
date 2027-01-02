@@ -9,18 +9,25 @@
      { p: "wrap", layers: [...], style, w, wide, scale }                 labels inside labels, or side by side as a bar
      { p: "bits", n: 6, prefix: 2, rows: [...], weights, names }         bits with a prefix
      { p: "nest", n: 64, high: 8, parts: [...], mark, ask, numbers }     the letterboxes of a block
+     { p: "minutes", from: 1, to: 13, rows: [...], rule, every, unit }   bars, or cells with a number, over one scale of minutes
+     { p: "medium", kind: "copper" }                                     a strip for a way to carry bits: copper, fibre, radio
+     { p: "rounds", rounds: 5, labels, wrong, ask, legend }              who has a copy after each round
+     { p: "ports", n: 12, groups: [...], plugs, mark, ask, joined }      the front of a switch, and which ports belong together
    What stands in them is said option by option at the head of typeset/network.typ, and nothing else may stand in them:
    a blank is an "ask" and never its answer. A picture in which things lie on each other, or a line runs through words,
    is refused, as it is in print.
 
-   Two kinds of blank are judged here as well, for book.js. What is typed into them is compared by its value:
+   Three kinds of blank are judged here as well, for book.js. What is typed into the first two is compared by its value:
      { k: "text", l, a: ["2001:db8::7"], v6: true }      an address of version 6, in every right form
            v6: "short": only the shortest way to write it. v6: "full": eight groups of four digits
      { k: "text", l, a: ["192.0.2.70"], v4: true }       this one address of version 4
            v4: { in: "192.0.2.64/26", host: true, not: ["192.0.2.65"] }: every address of that network, or of a list of
            networks. host: one that a device may have, so not the first and not the last. not: what other devices have
    A trap t: [{ v, say }] is an address, met by its value too. Beside a v4 with "in" it may also be a network, such as
-   "192.0.2.128/26": every address in it brings up the hint, unless it is right. */
+   "192.0.2.128/26": every address in it brings up the hint, unless it is right.
+     { k: "seq", set: true, l, a: ["32", ..., "47"], d: "32 to 47", nest: { p: "nest", n: 64, high: 8 }, t }   letterboxes to choose
+   The learner taps boxes of the nest, moves over them with the arrow keys and the space bar, or types "32 to 47" or
+   "0, 16, 32". The boxes and the typed numbers follow each other. A trap is a set of boxes too: t: [{ v: ["0", "1"], say }]. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;
@@ -321,21 +328,125 @@
     return !d.small && !has(d.ask || [], v) && (has(d.mark || [], v) || how === 'all' || (Array.isArray(how) ? has(how, v) : how === 'ends' && (d.parts || []).some(function (p) { return v === p[0] || v === p[0] + p[1] - 1; })));
   }
 
+  // ---------- 6. a strip of minutes ----------
+  function minutesPlan(d) {
+    var M = { from: d.from, to: d.to, step: or(d.u, 9.4), head: or(d.head, 18), row: or(d.row, 5.4), rule: d.rule || [], unit: or(d.unit, 'minute'), scale: d.scale }, every = or(d.every, 1), m;
+    M.rows = d.rows.map(function (r) { return { name: r.name || '', bars: r.bars || [], cells: r.cells || [] }; });
+    M.celled = M.rows.some(function (r) { return r.cells.length; });   // with cells a number stands under the middle of its cell, with bars under its line
+    if (!M.scale) for (M.scale = [], m = d.from; m <= d.to; m += 1) if (m % every === 0) M.scale.push([m, String(m)]);
+    M.top = M.rule.length ? 4.6 : 0;
+    M.x = function (v) { return M.head + (v - M.from) * M.step; };
+    M.y = function (i) { return M.top + M.row * i; };
+    M.mid = M.celled ? M.step / 2 : 0;
+    M.end = M.x(M.to) + (M.celled ? M.step : 0);
+    M.foot = M.y(M.rows.length);
+    M.w = M.x(M.to) + (M.celled ? M.step + 0.4 : 2.4);
+    M.h = M.foot + 6;
+    M.over = function (r) { var half = wide(r[1], 7.8) / 2; return Math.max(half, Math.min(M.w - half, M.x(r[0]) + M.mid)); };   // the words over an upright line never leave the picture
+    return M;
+  }
+  // ---------- 7. a way to carry bits ----------
+  // three strips on a field of 42 x 13 mm, as medium() prints them. w: the width of the strip in mm
+  function mediumPlan(d) { var w = or(d.w, 42); return { w: w, h: w * 13 / 42 }; }
+  // what is seen, and never the name of the medium: a question may ask for it
+  var MEDIA = {
+    copper: ['a cable with two twisted pairs of wires', ['A cable, cut open at its end.', 'Two pairs of wires come out of it. The two wires of a pair are twisted round each other.', 'Over the wires stands a line that jumps between two heights.']],
+    fibre: ['a cable with one thin glass thread', ['A cable, cut open at its end.', 'One thin glass thread comes out of it.', 'A ray of light goes zigzag inside the glass and leaves it as an arrow.']],
+    radio: ['waves between two aerials, with a wall in the way', ['Two aerials, one at each end.', 'Waves run from the left one to the right one.', 'A brick wall stands in the middle. Behind it the waves are thinner.']]
+  };
+  // ---------- 8. who has a copy after each round ----------
+  function roundsOf(d) {                              // one entry for each round: n copies, so many of them new, and the places of the wrong ones
+    var alone = d['one-by-one'] === true, have = or(d.start, 1), bad = [], out = [{ n: have, fresh: 0, bad: [] }], r, add;
+    function into(list, v) { if (!has(list, v)) list.push(v); }
+    for (r = 1; r <= or(d.rounds, 5); r += 1) {
+      add = alone ? 1 : have;
+      if (d.most != null) add = Math.max(0, Math.min(add, d.most - have));
+      bad = bad.slice();
+      bad.slice().forEach(function (b) { if (!alone && b < add) into(bad, have + b); });       // the new copy number i is made from the old one number i. One writer copies the first
+      if (alone && has(bad, 0)) into(bad, have);
+      list(d.wrong).forEach(function (w) { if (w[0] !== r) return; need(w[1] >= 1 && w[1] <= add, 'round ' + r + ' has ' + add + ' new sheets, and no number ' + w[1]); into(bad, have + w[1] - 1); });   // eslint-disable-line no-loop-func
+      bad.sort(function (a, b) { return a - b; });
+      have += add;
+      out.push({ n: have, fresh: add, bad: bad });
+    }
+    return out;
+  }
+  function roundsPlan(d) {
+    var R = { rows: roundsOf(d), per: or(d.per, 16), dot: d.kind === 'dot' }, y = 0;
+    R.cw = R.dot ? 3.1 : 3.5; R.ch = R.dot ? 3.5 : 4.7;
+    R.words = R.rows.map(function (q, r) { return r ? or(d.labels, 'round {n}').replace('{n}', r).replace('{t}', r * or(d.every, 1)) : or(d.first, 'at the start'); });
+    R.lead = most(R.words.map(function (t) { return wide(t, 8.4); })) + 1.6;
+    R.lines = R.rows.map(function (q) { return Math.ceil(q.n / R.per); });
+    R.y = R.lines.map(function (n) { var at = y; y += n * R.ch + 1; return at; });
+    R.w = R.lead + Math.min(R.per, most(R.rows.map(function (q) { return q.n; }))) * R.cw + 10;
+    R.h = y - 1 + (d.legend ? 6 : 0);
+    return R;
+  }
+  // ---------- 9. the front of a switch ----------
+  var HUNG = 0.66, GROUNDS = 4;                        // a device under a port is drawn at this part of its size. Four grounds, so four groups
+  function inRows(ports, per) {                       // neighbours, as [first, last]. per: a row has so many ports, and a run ends with its row
+    return ports.slice().sort(function (a, b) { return a - b; }).reduce(function (out, v) {
+      var last = out[out.length - 1];
+      if (last && last[1] === v - 1 && (!per || (v - 1) % per)) last[1] = v; else out.push([v, v]);
+      return out;
+    }, []);
+  }
+  function caseOf(d) {
+    var rows = d.n > 12 ? 2 : 1, per = Math.ceil(d.n / rows), groups = d.groups || [], ask = list(d.ask), plugs = d.plugs || {}, deep = keys(plugs).map(function (k) { return SHAPES[plugs[k]].h * HUNG; });
+    var over = ask.length || groups.some(function (g) { return g.name; }) ? 5.8 : 0.5;
+    return { n: d.n, rows: rows, per: per, groups: groups, ask: ask, plugs: plugs, mark: d.mark || {}, over: over, tall: rows * 10.4 + 2.4, under: rows === 2 ? over : deep.length ? 4.4 + most(deep) : 0.5, w: per * 9 + 5 };
+  }
+  function portsPlan(d) {
+    var cases = [d].concat(d.joined ? [d.joined] : []).map(caseOf), gap = d.joined ? or(d.joined.gap, 18) : 0, over = most(cases.map(function (c) { return c.over; })), names = [];
+    cases.forEach(function (c) { c.groups.forEach(function (g) { if (g.name && !has(names, g.name)) names.push(g.name); }); });
+    return { cases: cases, gap: gap, names: names, over: over, w: sum(cases.map(function (c) { return c.w; })) + gap, h: over + most(cases.map(function (c) { return c.tall + c.under; })) };
+  }
+
+  function repr(v) { return typeof v === 'string' ? JSON.stringify(v) : String(v); }
+  function minutesFlaws(d) {                          // as minutes-flaws() of the printed half, in the same order
+    var M = minutesPlan(d), bad = [], lowest;
+    function mm(v) { return one(v) + ' mm'; }
+    M.rows.forEach(function (r) {
+      var bars;
+      if (r.bars.length && M.celled) bad.push('the row ' + repr(r.name) + ' has bars, and another row has cells');
+      if (wide(r.name, 8.2) > M.head - 1) bad.push('the name ' + repr(r.name) + ' needs a head of ' + mm(wide(r.name, 8.2) + 1));
+      r.bars.forEach(function (b) {
+        if (b.ask === true) return;
+        var room = (b.to - b.from) * M.step, want = wide(b.say, 7.8) + (b.lost ? 3.6 : 2.6);
+        if (b.from < M.from || b.to > M.to || b.to <= b.from) bad.push('the bar ' + b.from + ' to ' + b.to + ' of ' + repr(r.name) + ' does not lie on the scale');
+        if (or(b.say, '') !== '' && want > room) bad.push('the words ' + repr(b.say) + ' need ' + mm(want) + ', and their bar has ' + mm(room));
+      });
+      bars = r.bars.filter(function (b) { return b.ask !== true; }).sort(function (a, b) { return a.from - b.from; });
+      bars.slice(1).forEach(function (b, i) { if (bars[i].to > b.from) bad.push('two bars of ' + repr(r.name) + ' lie on each other'); });
+      r.cells.forEach(function (v) { if (v !== null && v !== 'ask' && wide(v, 8) > M.step - 0.8) bad.push('the cell ' + repr(v) + ' of ' + repr(r.name) + ' is too narrow for it'); });
+      if (r.cells.length > M.to - M.from + 1) bad.push('the row ' + repr(r.name) + ' has more cells than the scale has minutes');
+    });
+    function meets(words, what) { words.slice(1).forEach(function (b, i) { var a = words[i]; if (b[0] - a[0] < (wide(a[1], 7.8) + wide(b[1], 7.8)) / 2 + 0.8) bad.push(repr(a[1]) + ' and ' + repr(b[1]) + ' meet ' + what); }); }
+    meets(M.scale.map(function (p) { return [M.x(p[0]) + M.mid, p[1]]; }), 'on the scale');
+    meets(M.rule.map(function (p) { return [M.over(p), p[1]]; }).sort(function (a, b) { return a[0] - b[0]; }), 'over the rows');
+    lowest = M.scale[0];
+    if (lowest && wide(M.unit, 7.8) > M.x(lowest[0]) + M.mid - wide(lowest[1], 7.8) / 2 - 0.8) bad.push('the word ' + repr(M.unit) + ' needs more room before the first number');
+    return bad;
+  }
+
   N.size = function (it) {                            // width and height in mm
     var e, q;
+    if (PLANS[it.p]) { q = PLANS[it.p](it); return [one(q.w), one(q.h)]; }
     if (it.p === 'net') { e = edges(it); return [one(e[2] - e[0]), one(e[3] - e[1])]; }
-    if (it.p === 'ladder') { q = plan(it); return [one(q.w), one(q.h)]; }
-    if (it.p === 'bits') { q = bitsPlan(it); return [one(q.w), one(q.h)]; }
-    if (it.p === 'nest') { q = nestPlan(it); return [one(q.w), one(q.h)]; }
     if (or(it.style, 'nest') === 'nest') return [or(it.w, 84), one(nestOf(it)[0][3])];
     return [or(it.wide, 150), one(it.style === 'bar' ? 9.6 + below(it) : 10.6 * it.layers.length - 1 + below(it))];
   };
-  N.flaws = function (it) { return it.p === 'net' ? netFlaws(it) : it.p === 'ladder' ? ladderFlaws(it) : it.p === 'wrap' ? wrapFlaws(it) : []; };
+  var PLANS = { ladder: plan, bits: bitsPlan, nest: nestPlan, minutes: minutesPlan, medium: mediumPlan, rounds: roundsPlan, ports: portsPlan };
+  var FLAWS = { net: netFlaws, ladder: ladderFlaws, wrap: wrapFlaws, minutes: minutesFlaws };
+  N.flaws = function (it) { return FLAWS[it.p] ? FLAWS[it.p](it) : []; };
 
   // ---------- data that is not sound is refused, with a sentence that says what is wrong ----------
   var TAKES = {
     net: ['p', 'cap', 'nodes', 'links', 'zones', 'loose'], ladder: ['p', 'cap', 'who', 'steps', 'row', 'gap', 'rows', 'clock', 'loose'], wrap: ['p', 'cap', 'layers', 'style', 'w', 'wide', 'scale', 'loose'],
     bits: ['p', 'cap', 'n', 'prefix', 'rows', 'weights', 'names', 'cell'], nest: ['p', 'cap', 'n', 'high', 'first', 'parts', 'mark', 'ask', 'numbers', 'cell', 'small'],
+    minutes: ['p', 'cap', 'from', 'to', 'rows', 'rule', 'every', 'unit', 'scale', 'u', 'head', 'row', 'loose'], strip: ['name', 'bars', 'cells'], medium: ['p', 'cap', 'kind', 'w'],
+    rounds: ['p', 'cap', 'start', 'rounds', 'most', 'labels', 'first', 'every', 'one-by-one', 'wrong', 'ask', 'kind', 'per', 'legend'],
+    ports: ['p', 'cap', 'n', 'groups', 'plugs', 'mark', 'ask', 'joined'], joined: ['n', 'groups', 'plugs', 'mark', 'ask', 'say', 'gap'], group: ['name', 'ports'], bar: ['from', 'to', 'say', 'on', 'lost', 'ask'],
     node: ['at', 'kind', 'name', 'sub', 'side', 'in', 'mark', 'ask', 'off', 'on', 'size'], link: ['a', 'b', 'kind', 'say', 't', 'ask', 'mark', 'on', 'cut', 'hide', 'arrow', 'bend', 'via'], zone: ['around', 'name', 'kind', 'side', 'pad', 'box'],
     who: ['name', 'kind', 'in', 'ask'], message: ['from', 'to', 'say', 'kind', 'at', 'takes', 'lost', 't', 'ask', 'wide', 'mark', 'hide'], wait: ['wait', 'at', 'to', 'say', 'ask', 'wide', 'side'], note: ['note', 'at', 'say', 'ask', 'wide', 'side'], band: ['band', 'to', 'say'],
     layer: ['name', 'say', 'bytes', 'tail', 'ask', 'wide'], row: ['value', 'bits', 'name', 'ask', 'number', 'ask-number', 'pen']
@@ -396,6 +507,47 @@
       (it.parts || []).forEach(function (p) { var i = p[0] - q.first; need(p.length === 2 && i >= 0 && i + p[1] <= it.n && (p[1] >= q.high ? i % q.high === 0 && p[1] % q.high === 0 : i % q.high + p[1] <= q.high), 'the part ' + p.join(', ') + ' is no rectangle of boxes'); });
       (it.mark || []).concat(it.ask || [], Array.isArray(it.numbers) ? it.numbers : []).forEach(function (v) { need(whole(v, q.first, q.first + it.n - 1), 'there is no letterbox ' + v); });
       need(it.numbers == null || Array.isArray(it.numbers) || has(['all', 'ends', 'none'], it.numbers), 'numbers');
+    },
+    minutes: function (it) {
+      function pairs(l, what) { need(l == null || (Array.isArray(l) && l.every(function (p) { return Array.isArray(p) && p.length === 2 && amount(p[0]) && typeof p[1] === 'string' && p[0] >= it.from && p[0] <= it.to; })), what + ' takes (a place on the scale, words)'); }
+      need(amount(it.from) && amount(it.to) && it.to > it.from, 'a scale goes from a number to a larger one'); need(Array.isArray(it.rows) && it.rows.length, 'a strip without rows');
+      need(it.every == null || whole(it.every, 1, 1e6), 'every'); pairs(it.scale, 'scale'); pairs(it.rule, 'rule');
+      it.rows.forEach(function (r, i) {
+        var where = 'row ' + (i + 1);
+        only(r, 'strip', where); need((r.bars || r.cells) && !(r.bars && r.cells), where + ': bars or cells');
+        (r.bars || []).forEach(function (b) { only(b, 'bar', where + ', a bar'); need(b.ask == null || b.ask === true, where + ': ask: true'); need(b.ask === true ? !('from' in b || 'to' in b || b.say) : amount(b.from) && amount(b.to), where + ': ' + (b.ask === true ? 'the answer to an empty place stands in the data' : 'a bar goes from a place to a place')); });
+        (r.cells || []).forEach(function (v) { need(v === null || typeof v === 'string' || amount(v), where + ': a cell holds a number, a word, "ask" or nothing'); });
+      });
+    },
+    rounds: function (it) {
+      var rounds = or(it.rounds, 5), last;
+      need(whole(rounds, 1, 12) && whole(or(it.start, 1), 1, 64) && whole(or(it.per, 16), 2, 32) && whole(or(it.every, 1), 1, 1e6), 'rounds, start, per and every are whole numbers'); need(it.most == null || whole(it.most, 1, 256), 'most'); oneOf(it.kind, ['sheet', 'dot'], 'the kind');
+      need(it['one-by-one'] == null || it['one-by-one'] === true, 'one-by-one is true or left out'); need([it.labels, it.first].every(function (t) { return t == null || (typeof t === 'string' && t); }), 'labels and first are words');
+      need(it.legend == null || (Array.isArray(it.legend) && it.legend.length === 2 && it.legend.every(Boolean)), 'legend takes words for a filled and for a white sheet');
+      need(list(it.wrong).every(function (w) { return Array.isArray(w) && w.length === 2 && whole(w[0], 1, rounds) && whole(w[1], 1, 256); }), 'wrong takes (a round, the number of a new sheet)'); need(list(it.ask).every(function (r) { return whole(r, 0, rounds); }), 'ask takes rounds');
+      last = roundsOf(it).pop(); need(last.n <= 256, 'a picture of ' + last.n + ' copies');
+    },
+    medium: function (it) { need(MEDIA[it.kind], 'there is no medium called "' + it.kind + '"'); need(it.w == null || (amount(it.w) && it.w > 0), 'the width of a medium'); },
+    ports: function (it) {
+      var names = [];
+      [it].concat(it.joined ? [it.joined] : []).forEach(function (d, i) {
+        var seen = [], per = Math.ceil(d.n / (d.n > 12 ? 2 : 1));
+        if (i) only(d, 'joined', 'the second switch');
+        need(whole(d.n, 4, 24), 'a switch here has 4 to 24 ports'); need(d.groups == null || (Array.isArray(d.groups) && d.groups.length <= GROUNDS), 'there are four grounds, so four groups at most');
+        function take(v) { need(whole(v, 1, d.n), 'this switch has no port ' + v); need(!has(seen, v), 'the port ' + v + ' stands in two groups, or in a group and under an empty box'); seen.push(v); }
+        (d.groups || []).forEach(function (g) {
+          only(g, 'group', 'a group'); need(Array.isArray(g.ports) && g.ports.length, 'a group without ports'); g.ports.forEach(take);
+          if (!g.name) return;
+          if (!has(names, g.name)) names.push(g.name);
+          need(wide(g.name, 8.4) <= most(inRows(g.ports, per).map(function (r) { return (r[1] - r[0] + 1) * 9; })), 'the name "' + g.name + '" is wider than its ports');
+        });
+        list(d.ask).forEach(take);
+        keys(d.plugs).concat(keys(d.mark)).forEach(function (k) { need(/^\d+$/.test(k) && whole(+k, 1, d.n), 'this switch has no port ' + k); });
+        keys(d.plugs).forEach(function (k) { need(SHAPES[d.plugs[k]], 'there is no shape called "' + d.plugs[k] + '"'); }); need(d.n <= 12 || !keys(d.plugs).length, 'devices hang only under a single row of ports');
+      });
+      need(names.length <= GROUNDS, 'there are four grounds, so four groups at most');
+      if (it.joined) need(it.joined.gap == null || amount(it.joined.gap), 'gap is in millimetres');
+      if (it.joined && it.joined.say) need(wide(it.joined.say, 8) + 2 <= or(it.joined.gap, 18), 'the words on the cable are wider than the gap between the two switches');
     }
   };
   N.check = function (b) {
@@ -416,6 +568,11 @@
   function andList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function quote(t) { return '\u201c' + t + '\u201d'; }
+  // whole numbers as a person says them: 32 to 47; 0, 16, 32 and 48. With plain set, as they are typed: 32 to 47, 52
+  function spoken(numbers, plain) {
+    var bits = inRows(numbers).reduce(function (out, r) { return out.concat(r[1] - r[0] > 1 ? r[0] + ' to ' + r[1] : r[1] > r[0] ? [String(r[0]), String(r[1])] : String(r[0])); }, []);
+    return plain ? bits.join(', ') : andList(bits);
+  }
   function namesOf(d) {                               // what each node is called in a sentence. Two with one name are numbered
     var out = {}, seen = {};
     keys(d.nodes).forEach(function (k) {
@@ -519,6 +676,59 @@
       if (seen.length) out.push((seen.length === 1 ? 'One box is filled' : seen.length + ' boxes are filled') + (seen.some(function (v) { return printed(it, v); }) ? ': ' + andList(seen.map(function (v) { return printed(it, v) ? String(v) : 'one without its number'; })) : '') + '.');
       if (list(it.ask).length) out.push(it.ask.length === 1 ? 'One box is left without its number, for you to work out.' : it.ask.length + ' boxes are left without their numbers, for you to work out.');
       return out;
+    },
+    minutes: function (it) {
+      var M = minutesPlan(it), out = [];
+      function clock(t) { var q = /^(\d{1,2})([.:])(\d\d)$/.exec(t); return q && [q[1] * 60 + +q[3], q[2]]; }
+      function at(m) {                                // what the scale calls a place on it. Between two times, such as 7.00 and 7.10, the time is worked out
+        var low, high, a, b, t;
+        if (!it.scale) return M.unit + ' ' + m;
+        low = it.scale.filter(function (p) { return p[0] <= m; }).pop(); high = it.scale.filter(function (p) { return p[0] >= m; })[0];
+        if (low && low[0] === m) return low[1];
+        if (!low || !high) return low ? 'after ' + low[1] : 'before ' + high[1];
+        a = clock(low[1]); b = clock(high[1]); t = a && b && b[0] - a[0] === high[0] - low[0] ? a[0] + m - low[0] : null;
+        return t === null ? 'between ' + low[1] + ' and ' + high[1] : Math.floor(t / 60) + a[1] + ('0' + t % 60).slice(-2);
+      }
+      out.push('The scale goes from ' + at(M.from) + ' to ' + at(M.to) + '.');
+      M.rows.forEach(function (r, i) {
+        var name = r.name ? capital(r.name) : 'Row ' + (i + 1), got = M.celled ? r.cells.map(function (v, k) { return v === null ? null : (v === 'ask' ? 'an empty box' : v) + ' in ' + at(M.from + k); }).filter(Boolean)
+          : r.bars.map(function (b) { return b.ask === true ? 'an empty place, where you draw the bar' : 'a ' + (b.on ? 'thick ' : '') + 'bar' + (or(b.say, '') !== '' ? ' ' + quote(b.say) : '') + ' from ' + at(b.from) + (b.lost ? ', which ends in a cross at ' : ' to ') + at(b.to); });
+        out.push(name + ': ' + (got.length ? got.join(M.celled ? ', ' : ', then ') : 'nothing') + '.');
+      });
+      M.rule.forEach(function (p) { out.push('An upright line stands at ' + at(p[0]) + (p[1] ? ': ' + quote(p[1]) : '') + '.'); });
+      return out;
+    },
+    medium: function (it) { return MEDIA[it.kind][1].slice(); },
+    rounds: function (it) {
+      var R = roundsPlan(it), what = R.dot ? 'dot' : 'sheet', out = [];
+      function some(n) { return n + ' ' + what + (n === 1 ? '' : 's'); }
+      R.rows.forEach(function (q, r) {
+        var old = q.n - q.fresh, asked = has(list(it.ask), r);
+        out.push(capital(R.words[r]) + ': ' + (r ? some(old) + ' from before and ' + q.fresh + ' new' : some(q.n)) + (asked ? '. A line stands where their number belongs' : r ? ', ' + q.n + ' in all' : '') + (q.bad.length ? '. There is a cross on ' + what + (q.bad.length > 1 ? 's ' : ' ') + andList(q.bad.map(function (b) { return String(b + 1); })) : '') + '.');
+      });
+      if (it.legend) out.push('A filled ' + what + ' means ' + quote(it.legend[0]) + ', and a white one ' + quote(it.legend[1]) + '.');
+      return out;
+    },
+    ports: function (it) {
+      var out = [], P = portsPlan(it);
+      function ports(l) { return (l.length === 1 ? 'port ' : 'ports ') + spoken(l); }
+      P.cases.forEach(function (c, i) {
+        var kinds = [], all = [], used = keys(c.plugs).map(Number), v, free, who = P.cases.length < 2 ? '' : i ? 'Right switch: ' : 'Left switch: ';
+        for (v = 1; v <= c.n; v += 1) all.push(v);
+        function say(t) { out.push(who ? who + t : capital(t)); }
+        out.push((who || 'A switch with ') + c.n + ' ports' + (c.rows > 1 ? ' in two rows: 1 to ' + c.per + ' above, and ' + (c.per + 1) + ' to ' + c.n + ' below.' : ' in one row.'));
+        c.groups.forEach(function (g) { say(ports(g.ports) + (g.name ? (g.ports.length > 1 ? ' are marked ' : ' is marked ') + quote(g.name) + '.' : g.ports.length > 1 ? ' belong together.' : ' stands alone.')); });
+        if (c.ask.length) say(ports(c.ask) + (c.ask.length > 1 ? ' each have' : ' has') + ' an empty box, for the name of the group.');
+        free = all.filter(function (x) { return !has(c.ask, x) && !c.groups.some(function (g) { return has(g.ports, x); }); });
+        if (free.length && free.length < c.n) say(ports(free) + (free.length > 1 ? ' have no group.' : ' has no group.'));
+        used.forEach(function (x) { if (!has(kinds, c.plugs[x])) kinds.push(c.plugs[x]); });
+        kinds.forEach(function (k) { var at = used.filter(function (x) { return c.plugs[x] === k; }); say(SHAPES[k].say + ' hangs at ' + (at.length > 1 ? 'each of the ' : '') + ports(at) + '.'); });
+        free = all.filter(function (x) { return !has(used, x); });
+        if (used.length && free.length) say('nothing hangs at ' + ports(free) + '.');
+        keys(c.mark).forEach(function (k) { say('port ' + k + ' has the letter ' + c.mark[k] + '.'); });
+      });
+      if (it.joined) out.push('A cable joins the two switches' + (it.joined.say ? ', with ' + quote(it.joined.say) + ' on it' : '') + '.');
+      return out;
     }
   };
   N.inWords = function (it) { return WORDS[it.p](it); };
@@ -528,6 +738,10 @@
     if (it.p === 'ladder') return 'Messages between ' + andList(it.who.map(function (w) { return typeof w === 'string' ? w : w.name || 'a line without its name'; }));
     if (it.p === 'wrap') return or(it.style, 'nest') === 'nest' ? 'A message with labels round it' : it.style === 'bar' ? 'A message and its labels as a bar' : 'A message that gets its labels one by one';
     if (it.p === 'bits') return it.n + ' bits' + (it.prefix ? ', the first ' + it.prefix + ' of them shaded' : '');
+    if (it.p === 'medium') return capital(MEDIA[it.kind][0]);
+    if (it.p === 'rounds') return 'How many copies there are at the start and after each of ' + or(it.rounds, 5) + ' rounds';
+    if (it.p === 'ports') return it.joined ? 'The fronts of two switches, with a cable between them' : 'The front of a switch with ' + it.n + ' ports';
+    if (it.p === 'minutes') return 'A strip of ' + or(it.unit, 'minute') + 's: ' + andList(it.rows.map(function (r, i) { return r.name || 'row ' + (i + 1); }));
     return it.n + ' letterboxes in ' + it.n / nestPlan(it).high + ' columns';
   };
 
@@ -541,19 +755,19 @@
     [].concat(kids == null ? [] : kids).forEach(function (k) { if (k != null) e.appendChild(typeof k === 'string' ? root.document.createTextNode(k) : k); });
     return e;
   }
-  function pen(it) {                                  // an empty picture with a narrow edge for the lines that run along it, and the marks that every drawing is made of
-    var size = N.size(it).map(function (v) { return v + 2 * EDGE; }), svg = root.document.createElementNS(NS, 'svg'), small = 99, P;
+  function pen(it, field) {                           // an empty picture with a narrow edge for the lines that run along it, and the marks that every drawing is made of. field: a drawing with measures of its own
+    var real = N.size(it), size = (field || real).map(function (v) { return v + 2 * EDGE; }), by = field ? real[0] / field[0] : 1, svg = root.document.createElementNS(NS, 'svg'), small = 99, P;
     function put(tag, cls, attrs, text, into) {
       var e = root.document.createElementNS(NS, tag);
       if (cls) e.setAttribute('class', cls);
       keys(attrs).forEach(function (k) { e.setAttribute(k, typeof attrs[k] === 'number' ? f(attrs[k]) : attrs[k]); });
       if (text != null) e.textContent = text;
-      (into || svg).appendChild(e);
+      (into || (P && P.to) || svg).appendChild(e);    // P.to: a group that takes what is drawn until it is set free
       return e;
     }
     svg.setAttribute('class', 'gk');
     svg.setAttribute('viewBox', -EDGE + ' ' + -EDGE + ' ' + f(size[0]) + ' ' + f(size[1]));
-    svg.setAttribute('width', f(size[0] * SCALE)); svg.setAttribute('height', f(size[1] * SCALE));
+    svg.setAttribute('width', f(size[0] * by * SCALE)); svg.setAttribute('height', f(size[1] * by * SCALE));
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', N.label(it) + '. The same is given in words under the picture.');
     P = {
@@ -572,6 +786,12 @@
       box: function (x, y, w, hh) { P.rect('n-ask', x - w / 2, y - hh / 2, w, hh, 0.6); },
       rule: function (x, y, w) { P.line('n-rule', x, y, x + w, y); },
       letter: function (x, y, words, dark) { P.dot('n-ring' + (dark ? ' dark' : ''), x, y, 2.1); P.text('n-let' + (dark ? ' dark' : ''), x, y, 7.8, String(words)); },
+      ground: function (kind) {                       // a ground that is seen without its colour: 1 hatched, 2 dotted, 3 barred. What it gives goes into fill
+        var id = 'n-hatch-' + (hatches += 1), w = kind === 1 ? 1.5 : 1.8, pat = put('pattern', '', { id: id, width: w, height: w, patternUnits: 'userSpaceOnUse' }, null, put('defs', '', {}));
+        put('rect', kind === 1 ? 'n-ft' : 'n-fw', { width: w, height: w }, null, pat);
+        if (kind === 1) put('line', 'n-hatch', { x1: 0, y1: 1.5, x2: 1.5, y2: 0 }, null, pat); else if (kind === 2) put('circle', 'n-fd', { cx: 0.88, cy: 0.88, r: 0.38 }, null, pat); else put('rect', 'n-bars', { y: 0.5, width: w, height: 0.7 }, null, pat);
+        return 'url(#' + id + ')';
+      },
       head: function (cls, x, y, dx, dy, long) { var bx = x - dx * long, by = y - dy * long, s = long * 0.46; P.path('n-head' + cls, ['M', x, y, 'L', bx - dy * s, by + dx * s, 'L', bx + dy * s, by - dx * s, 'Z']); },
       cross: function (cls, x, y, r) { P.path('n-cross' + cls, ['M', x - r, y - r, 'L', x + r, y + r, 'M', x - r, y + r, 'L', x + r, y - r]); },
       shape: function (kind, x, y, s, word) {         // one shape round its middle, and a short word on it
@@ -585,9 +805,19 @@
         });
         if (word != null) P.text('n-let' + (at[3] === 'w' ? ' light' : '') + (String(word).length > 2 ? ' thin' : ''), x + at[0] * s, y + at[1] * s, at[2] * s, String(word));
       },
-      done: function () { svg.style.minWidth = f(size[0] * Math.max(FLOOR, LEAST / small)) + 'px'; return svg; }
+      done: function () { svg.style.minWidth = f(size[0] * by * Math.max(FLOOR, LEAST / small)) + 'px'; return svg; }
     };
     return P;
+  }
+  function letterbox(P, it, q, v, on) {
+    var p = q.at(v);
+    if (it.small) { P.rect('n-cell' + on, p[0] + 0.15, p[1] + 0.15, q.bw - 0.3, q.bh - 0.3); return; }
+    P.rect('n-cell' + on, p[0] + 0.35, p[1] + 0.35, q.bw - 0.7, q.bh - 0.7, 0.35);
+    P.rect('n-slot' + on, p[0] + 1.6, p[1] + 1.05, q.bw - 3.2, 0.6, 0.3);
+    if (printed(it, v)) P.text('n-number' + on, p[0] + q.bw / 2, p[1] + 3.75, 7.8, String(v));
+  }
+  function thickEdges(P, it, q) {
+    (it.parts || []).forEach(function (r) { var p = q.at(r[0]); P.rect('n-part edge' + (it.small ? ' small' : ''), p[0], p[1], r[1] >= q.high ? r[1] / q.high * q.bw : q.bw, Math.min(r[1], q.high) * q.bh); });
   }
   function run(pts) { return [].concat.apply([], pts.map(function (p, i) { return [i ? 'L' : 'M', p[0], p[1]]; })); }
   var DRAW = {
@@ -687,11 +917,7 @@
       return P.done();
     },
     bits: function (it) {
-      var P = pen(it), B = bitsPlan(it), n = it.n, p = or(it.prefix, 0), i, id = 'n-hatch-' + (hatches += 1), pat;
-      if (p > 0) {                                    // the prefix is shaded with lines, so that it is seen without its colour
-        pat = P.put('pattern', '', { id: id, width: '1.5', height: '1.5', patternUnits: 'userSpaceOnUse' }, null, P.put('defs', '', {}));
-        P.put('rect', 'n-ft', { width: '1.5', height: '1.5' }, null, pat); P.put('line', 'n-hatch', { x1: '0', y1: '1.5', x2: '1.5', y2: '0' }, null, pat);
-      }
+      var P = pen(it), B = bitsPlan(it), n = it.n, p = or(it.prefix, 0), i, shaded = p > 0 && P.ground(1);   // the prefix is shaded with lines, so that it is seen without its colour
       if (it.weights) for (i = 0; i < n; i += 1) P.text('n-weight', B.x(i) + B.cw / 2, 1.8 + (B.over ? 3.8 : 0), B.big ? 6.2 : 7.6, String(Math.pow(2, (n - 1 - i) % 8)));
       it.rows.forEach(function (r, j) {
         var q = B.rows[j], y = q.cells, v = bitsOf(r, n), m = y + B.ch / 2, k, g, xa, xb, asked = r['ask-number'];
@@ -699,7 +925,7 @@
         for (k = 0; k < n; k += 1) {
           g = gapAt(it, r, k); xa = B.x(k);
           P.rect('n-cell' + (g ? ' open' : ''), xa, y, B.cw, B.ch);
-          if (!g && k < p) { P.put('rect', 'n-shade', { x: xa, y: y, width: B.cw, height: B.ch, fill: 'url(#' + id + ')' }); P.rect('n-ft', xa + B.cw / 2 - 1.25, m - 1.7, 2.5, 3.4, 0.4); }
+          if (!g && k < p) { P.put('rect', 'n-shade', { x: xa, y: y, width: B.cw, height: B.ch, fill: shaded }); P.rect('n-ft', xa + B.cw / 2 - 1.25, m - 1.7, 2.5, 3.4, 0.4); }
           if (!g) P.text(r.pen ? 'n-hand' : 'n-bit', xa + B.cw / 2, m, r.pen ? (B.big ? 9 : 11) : B.big ? 8.6 : 11, v.charAt(k));
         }
         if (B.edge !== null) P.line('n-edge', B.edge, y - 0.8, B.edge, y + B.ch + 0.8);
@@ -723,22 +949,129 @@
       return P.done();
     },
     nest: function (it) {
-      var P = pen(it), q = nestPlan(it), v, p, on;
+      var P = pen(it), q = nestPlan(it), v;
       P.rect('n-wall', 0.15, 0.15, q.w - 0.3, q.h - 0.3, 0.7);
-      for (v = q.first; v < q.first + it.n; v += 1) {
-        p = q.at(v); on = has(it.mark || [], v) ? ' on' : '';
-        if (it.small) { P.rect('n-cell' + on, p[0] + 0.15, p[1] + 0.15, q.bw - 0.3, q.bh - 0.3); continue; }
-        P.rect('n-cell' + on, p[0] + 0.35, p[1] + 0.35, q.bw - 0.7, q.bh - 0.7, 0.35);
-        P.rect('n-slot' + on, p[0] + 1.6, p[1] + 1.05, q.bw - 3.2, 0.6, 0.3);
-        if (printed(it, v)) P.text('n-number' + on, p[0] + q.bw / 2, p[1] + 3.75, 7.8, String(v));
+      for (v = q.first; v < q.first + it.n; v += 1) letterbox(P, it, q, v, has(it.mark || [], v) ? ' on' : '');
+      thickEdges(P, it, q);
+      return P.done();
+    },
+    minutes: function (it) {
+      var P = pen(it), M = minutesPlan(it), floor = M.foot + 0.6;
+      if (!M.celled) M.scale.forEach(function (p) { P.line('n-hair', M.x(p[0]), M.top, M.x(p[0]), floor); });
+      M.rule.forEach(function (p) { var x = M.x(p[0]) + M.mid; P.line('n-rule on', x, M.top - 0.5, x, floor); P.text('n-title', M.over(p), 2, 7.8, p[1]); });
+      M.rows.forEach(function (r, i) {
+        var a = M.y(i) + 0.65, b = M.y(i) + M.row - 0.65, m = (a + b) / 2;
+        if (r.name) P.text('n-name', 0, m, 8.2, r.name, 'start');
+        r.bars.forEach(function (s) {
+          var x0, x1, neck;
+          if (s.ask === true) { P.rect('n-place', M.head, a, M.end - M.head, b - a, 0.6); return; }
+          x0 = M.x(s.from); x1 = M.x(s.to); neck = x1 - (s.lost ? 3.2 : 1.9);
+          P.path('n-bar' + (s.on ? ' on' : ''), ['M', x0, a, 'L', neck, a].concat(s.lost ? [] : ['L', x1, m], ['L', neck, b, 'L', x0, b, 'Z']));
+          if (s.lost) P.cross('', x1 - 1.3, m, 1.3);
+          if (or(s.say, '') !== '') P.text('n-name', (x0 + neck) / 2, m, 7.8, s.say);
+        });
+        r.cells.forEach(function (v, k) {
+          var x = M.x(M.from + k);
+          if (v === null) return;
+          P.rect('n-bar cell' + (v === 'ask' ? ' open' : ''), x, a - 0.25, M.step, b - a + 0.5);
+          if (v !== 'ask') P.text('n-name', x + M.step / 2, m, 8, String(v));
+        });
+      });
+      P.line('n-axis', M.head, floor, M.end, floor);
+      M.scale.forEach(function (p) { var x = M.x(p[0]) + M.mid; if (!M.celled) P.line('n-axis', x, floor, x, floor + 1.2); P.text('n-name', x, floor + 3.2, 7.8, p[1]); });
+      P.text('n-note', 0, floor + 3.2, 7.8, M.unit, 'start');
+      return P.done();
+    },
+    rounds: function (it) {
+      var P = pen(it), R = roundsPlan(it), x, y;
+      function copy(a, b, old, bad) {                 // a sheet with a folded corner, or a dot. (a, b) is its upper left corner
+        var cls = 'n-copy' + (old ? ' old' : ''), m = R.dot ? [a + 1.55, b + 1.75, 1.3] : [a + 1.4, b + 2, 1.5];
+        if (R.dot) P.dot(cls, m[0], m[1], 1.25); else P.path(cls, ['M', a, b, 'L', a + 1.9, b, 'L', a + 2.8, b + 0.9, 'L', a + 2.8, b + 3.9, 'L', a, b + 3.9, 'Z']);
+        if (bad) { P.cross(' rim', m[0], m[1], m[2]); P.cross('', m[0], m[1], m[2]); }
       }
-      (it.parts || []).forEach(function (r) { p = q.at(r[0]); P.rect('n-part edge' + (it.small ? ' small' : ''), p[0], p[1], r[1] >= q.high ? r[1] / q.high * q.bw : q.bw, Math.min(r[1], q.high) * q.bh); });
+      R.rows.forEach(function (q, r) {
+        var i, mid = R.y[r] + (R.lines[r] * R.ch - 0.8) / 2, end = R.lead + Math.min(q.n, R.per) * R.cw + 0.8;
+        P.text('n-name', 0, R.y[r] + (R.ch - 0.8) / 2, 8.4, R.words[r], 'start');
+        for (i = 0; i < q.n; i += 1) copy(R.lead + i % R.per * R.cw, R.y[r] + Math.floor(i / R.per) * R.ch, i < q.n - q.fresh, has(q.bad, i));
+        if (has(list(it.ask), r)) P.rule(end, mid + 2.1, 8); else P.text('n-name', end, mid, 9.6, String(q.n), 'start');
+      });
+      if (it.legend) {
+        x = R.lead; y = R.h - 3.9;
+        it.legend.forEach(function (t, i) { copy(x, y, !i, false); P.text('n-note', x + 4, y + 1.95, 8, t, 'start'); x += 4 + wide(t, 8) + 5; });
+      }
+      return P.done();
+    },
+    medium: function (it) {
+      var P = pen(it, [42, 13]), i, x;
+      function way(cls, pts) { P.path(cls, run(pts)); }
+      function bow(cls, q) { P.path(cls, ['M', q[0][0], q[0][1], 'C', q[1][0], q[1][1], q[2][0], q[2][1], q[3][0], q[3][1]]); }
+      function oval(x0, y0, w, hh) { var m = y0 + hh / 2; P.path('n-dot ring', ['M', x0, m, 'A', w / 2, hh / 2, 0, 1, 0, x0 + w, m, 'A', w / 2, hh / 2, 0, 1, 0, x0, m, 'Z']); }
+      function jacket(y, hh) { P.path('n-jacket', ['M', 0.2, y, 'L', 13, y, 'L', 13, y + hh, 'L', 0.2, y + hh, 'Z']); [y, y + hh].forEach(function (v) { P.line('n-lm', 0.2, v, 13, v); }); oval(11.7, y, 2.6, hh); }
+      function wave(x0, yc, s) { return [[x0, yc + s * 1.15], [x0 + 0.3642 * 3.4, yc + s * 1.15], [x0 + 0.6358 * 3.4, yc - s * 1.15], [x0 + 3.4, yc - s * 1.15]]; }
+      function dark(q) { bow('n-strand back', q); bow('n-strand', q); }
+      function light(q) { bow('n-strand back', q); bow('n-strand rim', q); bow('n-strand core', q); }
+      function arc(r, half) { var k = 4 / 3 * Math.tan(half / 2), a = r * Math.cos(half), b = r * Math.sin(half); return [[3 + a, 6.2 + b], [3 + a + k * b, 6.2 + b - k * a], [3 + a + k * b, 6.2 - b + k * a], [3 + a, 6.2 - b]]; }
+      function aerial(v) { P.line('n-mast', v, 12.6, v, 6.2); way('n-mast leg', [[v - 1.9, 12.6], [v, 8.2], [v + 1.9, 12.6]]); P.dot('n-fi', v, 6.2, 0.8); }
+      if (it.kind === 'copper') {
+        way('n-signal', [[15.5, 3.4], [18.5, 3.4], [18.5, 0.6], [21.5, 0.6], [21.5, 3.4], [24.5, 3.4], [24.5, 0.6], [30.5, 0.6], [30.5, 3.4], [36.5, 3.4], [36.5, 0.6], [39.5, 0.6], [39.5, 3.4], [41.6, 3.4]]);
+        jacket(5, 7.6);
+        [6.9, 10.7].forEach(function (yc) { for (i = 0; i < 8; i += 1) { x = 13 + i * 3.4; if (i % 2) { dark(wave(x, yc, -1)); light(wave(x, yc, 1)); } else { light(wave(x, yc, -1)); dark(wave(x, yc, 1)); } } });   // the wire that lies on top changes from one crossing to the next
+      } else if (it.kind === 'fibre') {
+        jacket(2.7, 7.6);
+        P.path('n-ft', ['M', 13, 4.5, 'L', 35.4, 4.5, 'L', 35.4, 8.5, 'L', 13, 8.5, 'Z']);
+        [4.5, 8.5].forEach(function (y) { P.line('n-lm', 13, y, 35.4, y); });
+        oval(34.5, 4.5, 1.8, 4);
+        way('n-signal light', [[13.4, 6.5], [15.6, 4.8], [20.4, 8.2], [25.2, 4.8], [30, 8.2], [34.2, 5.2], [35.4, 6.1], [39.6, 6.5]]);
+        P.head(' on', 41.8, 6.7, 0.999, 0.04, 2.6);
+      } else {
+        aerial(3); aerial(39);
+        [4, 7.5, 11, 14.5].forEach(function (r) { bow('n-signal wave', arc(r, r < 10.6 ? 32 * Math.PI / 180 : Math.asin(5.6 / r))); });
+        [24.5, 28, 31.5].forEach(function (r) { bow('n-signal thin', arc(r, Math.asin(5 / r))); });
+        P.rect('n-bricks', 19.4, 0.4, 4, 12.2);
+        for (i = 1; i < 5; i += 1) P.line('n-lt', 19.4, 0.4 + i * 2.44, 23.4, 0.4 + i * 2.44);
+        for (i = 0; i < 5; i += 1) { x = i % 2 ? 20.9 : 21.9; P.line('n-lt', x, 0.4 + i * 2.44, x, 0.4 + (i + 1) * 2.44); }
+      }
+      return P.done();
+    },
+    ports: function (it) {
+      var P = pen(it), M = portsPlan(it), x0 = 0.5, grounds = [];
+      M.cases.forEach(function (c, number) {
+        var v, q, foot = M.over + c.tall, edge;
+        function at(i) { return [x0 + 2 + (i - 1) % c.per * 9, M.over + 1.2 + Math.floor((i - 1) / c.per) * 10.4]; }
+        function low(y) { return c.rows === 2 && y > M.over + 2; }
+        P.rect('n-case', x0, M.over, c.w - 1, c.tall, 1.2);
+        c.groups.forEach(function (g, j) {             // the ground of a group goes with its name, so that it is the same in both switches
+          var kind = g.name ? M.names.indexOf(g.name) : j;
+          inRows(g.ports, c.per).forEach(function (r) {
+            var p = at(r[0]), w = (r[1] - r[0] + 1) * 9, down = low(p[1]), line = down ? foot + 1.4 : M.over - 1.4, leg = down ? line - 0.9 : line + 0.9;
+            if (kind) P.put('rect', 'n-shade', { x: p[0], y: p[1], width: w, height: 10.4, fill: grounds[kind] || (grounds[kind] = P.ground(kind)) }); else P.rect('n-cell', p[0], p[1], w, 10.4);
+            if (!g.name) return;
+            P.path('n-brace', run([[p[0] + 0.8, leg], [p[0] + 0.8, line], [p[0] + w - 0.8, line], [p[0] + w - 0.8, leg]]));
+            if (wide(g.name, 8.4) <= w) P.text('n-name', p[0] + w / 2, down ? line + 2.3 : line - 2.3, 8.4, g.name);
+          });
+        });
+        for (v = 1; v <= c.n; v += 1) {
+          q = at(v); edge = c.plugs[v];
+          if (!c.groups.some(function (g) { return has(g.ports, v); })) P.rect('n-cell', q[0], q[1], 9, 10.4);   // eslint-disable-line no-loop-func
+          P.rect('n-fw', q[0] + 4.5 - wide(v, 7.8) / 2 - 0.7, q[1] + 0.65, wide(v, 7.8) + 1.4, 2.9, 0.5);
+          P.text('n-let thin', q[0] + 4.5, q[1] + 2.1, 7.8, String(v));
+          if (edge) { P.line('n-stem', q[0] + 4.5, q[1] + 7, q[0] + 4.5, foot + 4.3); P.shape(edge, q[0] + 4.5, foot + 4 + SHAPES[edge].h * HUNG / 2, HUNG); }
+          P.path('n-port' + (edge ? ' on' : ''), run([[0, 0], [5.2, 0], [5.2, 3.7], [3.8, 3.7], [3.8, 4.8], [1.4, 4.8], [1.4, 3.7], [0, 3.7]].map(function (k) { return [q[0] + 1.9 + k[0], q[1] + 4.3 + k[1]]; })).concat('Z'));   // eslint-disable-line no-loop-func
+          if (has(c.ask, v)) P.box(q[0] + 4.5, low(q[1]) ? foot + 3.1 : M.over - 3.1, 7.6, 4.8);
+        }
+        keys(c.mark).forEach(function (k) { q = at(+k); P.dot('n-ring', q[0] + 7.6, q[1] + 4.6, 1.9); P.text('n-let', q[0] + 7.6, q[1] + 4.6, 7.2, String(c.mark[k])); });   // last, because a letter reaches into the next port
+        x0 += c.w + M.gap;
+        if (number === 0 && M.cases.length === 2) {
+          P.line('n-trunk', x0 - M.gap - 1, M.over + 6.4, x0, M.over + 6.4);
+          if (it.joined.say) P.text('n-name', x0 - (M.gap + 1) / 2, M.over + 3.8, 8, it.joined.say);
+        }
+      });
       return P.done();
     }
   };
   // One picture with its heading, its frame and its words. watch(frame) is the page's own: it lets a frame that is too narrow slide.
   N.picture = function (it, watch) {
-    var fig = h('figure', 'fc1 n1'), frame = h('div', 'fcpic', DRAW[it.p](it)), name = it.cap || { net: 'The map', ladder: 'The messages', wrap: 'The labels', bits: 'The bits', nest: 'The letterboxes' }[it.p];
+    var fig = h('figure', 'fc1 n1'), frame = h('div', 'fcpic', DRAW[it.p](it)), name = it.cap || { net: 'The map', ladder: 'The messages', wrap: 'The labels', bits: 'The bits', nest: 'The letterboxes', minutes: 'The strip', medium: 'The picture', rounds: 'The rounds', ports: 'The switch' }[it.p];
     if (it.cap) fig.appendChild(h('figcaption', 'fctag', it.cap));
     frame.setAttribute('role', 'group');
     frame.setAttribute('aria-label', name + ', as a picture');
@@ -849,6 +1182,94 @@
     var r = N.net4(trap.v), tries = r.slice();
     [].concat(f.v4['in'], f.t.map(function (o) { return o.v; }).filter(function (v) { return v.indexOf('/') >= 0; })).forEach(function (s) { var q = N.net4(s); tries.push(q[0] - 1, q[1] + 1); });
     return tries.filter(function (v) { return v >= r[0] && v <= r[1]; }).map(dots).filter(function (v) { return N.judgeTyped(f, v).hint === trap.say; })[0] || null;
+  };
+
+  // ---------- letterboxes that somebody chooses ----------
+  // the boxes that a typed line names, each once and in their order. It throws an Error whose words are the hint
+  N.chosen = function (it, raw) {
+    var q = nestPlan(it), last = q.first + it.n - 1, out = [], v;
+    String(or(raw, '')).toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\[\](){}"'\u2018\u2019\u201c\u201d]/g, ' ').replace(/(\d)\s*(?:to|-|\.{2,}|\u2026)\s*(?=\d)/g, '$1~').split(/[\s,;]+/).forEach(function (x) {
+      var m = /^(\d{1,4})(?:~(\d{1,4}))?$/.exec(x), ends;
+      if (!x || x === 'and') return;
+      need(m, 'Type the numbers of the boxes, such as ' + andList([2, 5, 11].map(function (k) { return String(q.first + k); })) + ', or a run such as ' + N.sample(it) + '.');
+      ends = [+m[1], +or(m[2], m[1])].sort(function (a, b) { return a - b; });
+      ends.forEach(function (w) { need(w >= q.first && w <= last, 'There is no box ' + w + '. The boxes go from ' + q.first + ' to ' + last + '.'); });
+      for (v = ends[0]; v <= ends[1]; v += 1) if (!has(out, v)) out.push(v);
+    });
+    return out.sort(function (a, b) { return a - b; });
+  };
+  N.sample = function (it) { var at = nestPlan(it).first; return (at + 2) + ' to ' + (at + 5); };     // never a part whose size is a power of two at its place
+  N.spoken = spoken;
+  // the chosen boxes against the right ones: { ok, hint }. A hint says how many are wrong, and never which
+  N.judgeChosen = function (f, raw) {
+    var v, right = f.a.map(Number), over, lost, trap;
+    try { v = N.chosen(f.nest, raw); need(v.length, 'Choose at least one box.'); } catch (e) { return { ok: false, hint: e.message }; }
+    over = v.filter(function (x) { return !has(right, x); }).length; lost = right.some(function (x) { return !has(v, x); });
+    if (!over && !lost) return { ok: true, hint: null };
+    trap = (f.t || []).filter(function (t) { return t.v.length === v.length && t.v.every(function (x) { return has(v, +x); }); })[0];
+    return { ok: false, hint: trap ? trap.say : !over ? (v.length > 1 ? 'All the boxes that you chose belong here.' : 'The box that you chose belongs here.') + ' Something is still missing.'
+      : over === v.length ? (over > 1 ? 'None of the boxes that you chose belongs here.' : 'The box that you chose does not belong here.') : over + ' of the ' + v.length + ' boxes that you chose ' + (over > 1 ? 'do' : 'does') + ' not belong here' + (lost ? ', and something is missing.' : '. The others are right, and none is missing.') };
+  };
+  // The nest over the line to type in. input: that line, whose own listeners keep what was typed. closed: the answer is out, so each
+  // box that was left out gets a tick, and each one too many a cross
+  N.boxes = function (blank, input, watch, closed) {
+    var it = blank.nest, q = nestPlan(it), last = q.first + it.n - 1, P = pen(it), svg = P.svg, cells = {}, now = [], at = q.first, before = null, mine = false, right = blank.a.map(Number), frame = h('div', 'fcpic'), all = h('div', 'fc1 nbox', frame), say, ring, v;
+    function count() { return now.length ? now.length + (now.length > 1 ? ' boxes chosen' : ' box chosen') : 'no box chosen'; }
+    function paint() {
+      keys(cells).forEach(function (k) { var on = has(now, +k); cells[k].setAttribute('class', 'n-pick' + (on ? ' on' : '')); if (!closed) cells[k].setAttribute('aria-checked', String(on)); });
+      if (say) say.textContent = count();
+    }
+    function read() { try { now = N.chosen(it, input.value); } catch (e) { return; } paint(); }        // half a number on the way to a whole one: the boxes wait
+    function tell(list) {
+      now = list.slice().sort(function (a, b) { return a - b; }); paint(); mine = true;
+      input.value = spoken(now, true); input.dispatchEvent(new root.Event('input', { bubbles: true })); mine = false;
+    }
+    function between(a, b) { var out = now.slice(), k; for (k = Math.min(a, b); k <= Math.max(a, b); k += 1) if (!has(out, k)) out.push(k); return out; }
+    function go(to) { if (to < q.first || to > last) return; cells[at].setAttribute('tabindex', '-1'); at = to; cells[at].setAttribute('tabindex', '0'); }
+    function turn(k, run) { go(k); tell(run && before !== null ? between(before, k) : has(now, k) ? now.filter(function (x) { return x !== k; }) : now.concat(k)); before = k; }
+    function button(words, act) { var b = h('button', 'btn ghost small', words); b.type = 'button'; b.addEventListener('click', act); return b; }
+    P.rect('n-wall', 0.15, 0.15, q.w - 0.3, q.h - 0.3, 0.7);
+    for (v = q.first; v <= last; v += 1) {
+      P.to = null; P.to = cells[v] = P.put('g', 'n-pick', closed ? {} : { role: 'checkbox', 'aria-checked': 'false', 'aria-label': 'box ' + v, 'data-box': String(v), tabindex: v === at ? '0' : '-1' });
+      P.rect('n-hit', q.at(v)[0], q.at(v)[1], q.bw, q.bh); letterbox(P, it, q, v, '');
+    }
+    P.to = null; thickEdges(P, it, q);
+    if (!closed) {                                    // the ring round the box that the keys stand on: over everything, so that no neighbour covers it
+      ring = P.to = P.put('g', 'n-focus', { 'aria-hidden': 'true' });
+      P.rect('n-gap', 0, 0, q.bw, q.bh, 0.7); P.rect('n-line', 0, 0, q.bw, q.bh, 0.7); P.to = null;
+      svg.addEventListener('focusin', function () { var p = q.at(at); ring.setAttribute('transform', 'translate(' + f(p[0]) + ' ' + f(p[1]) + ')'); ring.setAttribute('class', 'n-focus' + (cells[at].matches(':focus-visible') ? ' here' : '')); });
+      svg.addEventListener('focusout', function () { ring.setAttribute('class', 'n-focus'); });
+    }
+    try { now = N.chosen(it, input.value); } catch (e) { now = []; }
+    if (closed) {
+      right.concat(now).forEach(function (x) {
+        var p = q.at(x), r = p[0] + q.bw - 2.8, y = p[1] + 3.75;
+        if (!has(now, x)) { P.rect('n-miss', p[0] + 0.55, p[1] + 0.55, q.bw - 1.1, q.bh - 1.1, 0.35); P.path('n-yes', ['M', r, y + 0.1, 'L', r + 0.5, y + 0.8, 'L', r + 1.4, y - 0.8]); }
+        if (!has(right, x)) P.path('n-no', ['M', r, y - 0.7, 'L', r + 1.4, y + 0.7, 'M', r, y + 0.7, 'L', r + 1.4, y - 0.7]);
+      });
+      svg.setAttribute('aria-label', N.label(it) + '. ' + (now.length ? 'You chose ' + spoken(now) : 'You chose no box') + '. Right: ' + spoken(right) + '.');
+      v = [right.some(function (x) { return !has(now, x); }) ? 'A tick: this box belongs here too.' : '', now.some(function (x) { return !has(right, x); }) ? 'A cross: this box does not belong here.' : ''].filter(Boolean).join(' ');
+      if (now.length && v) all.appendChild(h('p', 'nbkey', v));
+    } else {
+      svg.setAttribute('role', 'group');
+      svg.setAttribute('aria-label', N.label(it) + ', to choose from. The arrow keys move, and the space bar chooses.');
+      svg.addEventListener('click', function (e) { var g = e.target.closest('[data-box]'); if (g) { turn(+g.getAttribute('data-box'), e.shiftKey); cells[at].focus(); } });
+      svg.addEventListener('keydown', function (e) {
+        var step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: q.high, ArrowLeft: -q.high, Home: q.first - at, End: last - at }[e.key];
+        if (e.ctrlKey || e.altKey || e.metaKey || (step == null && e.key !== ' ')) return;
+        e.preventDefault();
+        if (step == null) turn(at, e.shiftKey); else { go(at + step); cells[at].focus(); }
+      });
+      say = h('span', 'nbsay'); say.setAttribute('role', 'status');
+      all.appendChild(h('p', 'fcslide', 'Slide the boxes sideways to see the rest of them.'));
+      all.appendChild(h('div', 'nbbar', [button('Fill in between', function () { if (now.length > 1) tell(between(now[0], now[now.length - 1])); }), button('Clear', function () { before = null; tell([]); }), say]));
+      input.addEventListener('input', function () { if (!mine) { before = null; read(); } });
+    }
+    paint();
+    frame.appendChild(P.done());
+    if (!closed) svg.style.minWidth = Math.ceil((q.w + 2 * EDGE) * Math.max(FLOOR, 24.2 / q.bh)) + 'px';    // a box to tap is never less than 24 px high
+    if (watch) watch(frame);
+    return all;
   };
 
   if (node) module.exports = N; else root.SSBD_NETWORK = N;

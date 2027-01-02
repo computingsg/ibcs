@@ -53,6 +53,8 @@
 // those that the pages print, through site/network.js in the same way: each against its data, no word on another word or
 // past the edge. Then it puts such a picture into the model answer of a question, and into another question blanks for an
 // address: of version 6 in every right form, the shortest and the full one, and of version 4 inside a network.
+// With "adt" it draws the lists, arrays, trees, hash tables and circles of tools/adt-samples.json, and those that the pages
+// print, through site/adt.js in the same way, and puts one of each kind into the model answer of a question.
 // With "phone" it opens every page, every set of fresh questions and every lab at the width of a small phone
 // (320 px) and of a common one (390 px), and checks that nothing makes the page wider than the screen. A row or
 // a table that is too wide must scroll inside its own box.
@@ -71,6 +73,7 @@ const CHART = require(path.join(ROOT, 'books', 'site', 'chart.js'));
 const UML = require(path.join(ROOT, 'books', 'site', 'uml.js'));
 const GATES = require(path.join(ROOT, 'books', 'site', 'gates.js'));
 const NETWORK = require(path.join(ROOT, 'books', 'site', 'network.js'));
+const ADT = require(path.join(ROOT, 'books', 'site', 'adt.js'));
 const INDEX = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8'));
 const PLACES = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'blueprint', 'places.json'), 'utf8'));
 
@@ -798,7 +801,8 @@ function logicSame(it, g, where) {
 
 // ---------- maps of networks, ladders, labels, bits and letterboxes (site/network.js) ----------
 // what each picture shows: its words and where they stand in mm, how many marks of each kind, and how it sits in its frame
-const NETWORK_SHOWN = where => [...document.querySelectorAll(where + ' .n1')].map(fig => {
+// (with a second word in a list, the same for the pictures of another script: ['#q4', '.a1'])
+const NETWORK_SHOWN = where => [...document.querySelectorAll([].concat(where)[0] + ' ' + ([].concat(where)[1] || '.n1'))].map(fig => {
   const frame = fig.querySelector('.fcpic'), svg = frame.querySelector('svg'), slide = fig.querySelector('.fcslide'), box = svg.viewBox.baseVal, all = svg.getBoundingClientRect(), px = all.width / box.width;
   const mm = e => { const b = e.getBoundingClientRect(); return [(b.left - all.left) / px, (b.top - all.top) / px, (b.right - all.left) / px, (b.bottom - all.top) / px]; };
   const marks = [...svg.querySelectorAll('text, rect, circle, path, line')].filter(e => !e.closest('defs')), texts = marks.filter(e => e.tagName === 'text'), count = {};
@@ -816,7 +820,7 @@ function networkSame(it, g, where) {
   const n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], asks = (o, w) => list(o.ask).includes(w);
   const sum = (a, f) => a.reduce((t, x) => t + f(x), 0), left = g.texts.slice(), take = (x, what) => { const i = left.indexOf(String(x)); if (i < 0) no(what + ' "' + x + '" is missing'); left.splice(i, 1); };
   if (JSON.stringify(g.words) !== JSON.stringify(NETWORK.inWords(it))) no('the words under the picture are not those of its data');
-  if (NETWORK.size(it).some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');
+  if ((it.p === 'medium' ? [42, 13] : NETWORK.size(it)).some((v, i) => Math.abs(v + 0.8 - g.size[i]) > 0.06)) no('its size');   // a medium is drawn on one field, and made larger or smaller as a whole
   if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
   if (it.p === 'net') {
     const nodes = Object.values(it.nodes), links = (it.links || []).filter(l => !l.hide), zones = it.zones || [];
@@ -848,13 +852,39 @@ function networkSame(it, g, where) {
     is('n-ask', sum(it.rows, r => r['ask-number'] === true ? (it.n === 32 ? 4 : 1) : list(r['ask-number']).length), 'the boxes to fill in'); is('n-weight', it.weights ? it.n : 0, 'the values over the cells');
     const fours = it.n === 32 ? it.rows.filter(r => r.number === true || r['ask-number'] === true || list(r['ask-number']).length) : [];
     is('n-bit', sum(it.rows.filter(r => !r.pen), r => it.n - open(r)) + sum(fours, r => 7 - (r['ask-number'] === true ? 4 : list(r['ask-number']).length)), 'the digits'); is('n-hand', sum(it.rows.filter(r => r.pen), r => it.n - open(r)), 'the digits in pen');
+  } else if (it.p === 'minutes') {
+    const bars = [].concat(...it.rows.map(r => r.bars || [])), sent = bars.filter(b => b.ask !== true), cells = [].concat(...it.rows.map(r => r.cells || [])).filter(v => v !== null), every = it.every || 1;
+    it.rows.forEach(r => { if (r.name) take(r.name, 'the name'); }); sent.forEach(b => { if (b.say) take(b.say, 'the words on a bar'); }); cells.forEach(v => { if (v !== 'ask') take(v, 'the number in a cell'); }); list(it.rule).forEach(r => { if (r[1]) take(r[1], 'the words over a line'); });
+    (it.scale ? it.scale.map(p => p[1]) : [...Array(it.to - it.from + 1).keys()].map(i => it.from + i).filter(v => v % every === 0)).forEach(v => take(v, 'the scale')); take(it.unit || 'minute', 'the unit');
+    is('n-bar', sent.length + cells.length, 'the bars and the cells'); is('n-bar.on', bars.filter(b => b.on).length, 'the thick bars'); is('n-bar.open', cells.filter(v => v === 'ask').length, 'the empty cells'); is('n-place', bars.length - sent.length, 'the empty places'); is('n-cross', bars.filter(b => b.lost).length, 'the crosses'); is('n-rule.on', list(it.rule).length, 'the upright lines');
+  } else if (it.p === 'rounds') {
+    // copied here once more, sheet by sheet: true is a sheet with the slip
+    let have = Array(it.start || 1).fill(false), sheets = have.length, old = have.length, wrong = 0;
+    const open = list(it.ask), number = r => { if (!open.includes(r)) take(have.length, 'the number'); }, words = r => r ? (it.labels || 'round {n}').replace('{n}', r).replace('{t}', r * (it.every || 1)) : it.first || 'at the start';
+    take(words(0), 'the words'); number(0);
+    for (let r = 1; r <= (it.rounds || 5); r++) {
+      const fresh = (it['one-by-one'] ? have.slice(0, 1) : have.slice()).slice(0, it.most ? Math.max(0, it.most - have.length) : undefined);
+      list(it.wrong).forEach(w => { if (w[0] === r) fresh[w[1] - 1] = true; });
+      old += have.length; have = have.concat(fresh); sheets += have.length; wrong += have.filter(Boolean).length; take(words(r), 'the words'); number(r);
+    }
+    list(it.legend).forEach(x => take(x, 'the legend'));
+    is('n-copy', sheets + list(it.legend).length, 'the copies'); is('n-copy.old', old + (it.legend ? 1 : 0), 'the copies from before'); is('n-cross.rim', wrong, 'the crosses'); is('n-rule', open.length, 'the lines to write on');
+  } else if (it.p === 'medium') {
+    const want = { copper: { 'n-jacket': 1, 'n-strand.back': 32, 'n-signal': 1 }, fibre: { 'n-jacket': 1, 'n-signal.light': 1, 'n-head': 1 }, radio: { 'n-mast.leg': 2, 'n-signal': 7, 'n-signal.thin': 3, 'n-bricks': 1 } }[it.kind];
+    Object.keys(want).forEach(c => is(c, want[c], 'the parts of the picture (' + c + ')'));
+  } else if (it.p === 'ports') {
+    const cases = [it].concat(list(it.joined)), all = k => sum(cases, c => Array.isArray(c[k]) || typeof c[k] === 'number' ? list(c[k]).length : Object.keys(c[k] || {}).length), names = [].concat(...cases.map(c => (c.groups || []).map(x => x.name).filter(Boolean)));
+    cases.forEach(c => { for (let v = 1; v <= c.n; v++) take(v, 'the port'); Object.values(c.mark || {}).forEach(v => take(v, 'the letter')); }); if (it.joined && it.joined.say) take(it.joined.say, 'the words on the cable');
+    names.forEach(x => { if (!left.includes(x)) no('the name of the group "' + x + '" is missing'); }); names.forEach(x => { while (left.includes(x)) left.splice(left.indexOf(x), 1); });   // over two pieces of a group the name stands twice
+    is('n-case', cases.length, 'the cases'); is('n-port', sum(cases, c => c.n), 'the ports'); is('n-port.on', all('plugs'), 'the ports in use'); is('n-ask', all('ask'), 'the boxes to fill in'); is('n-ring', all('mark'), 'the letters in circles'); is('n-trunk', it.joined ? 1 : 0, 'the cable between them');
+    if ((n('n-shade') > 0) !== cases.some(c => (c.groups || []).length > 1)) no('the grounds of the groups');
   } else {
     const edge = v => (it.parts || []).some(q => v === q[0] || v === q[0] + q[1] - 1), all = [...Array(it.n).keys()].map(i => i + (it.first || 0)), how = it.numbers || 'all';
     is('n-cell', it.n, 'the letterboxes'); is('n-cell.on', list(it.mark).length, 'the filled ones'); is('n-part.edge', (it.parts || []).length, 'the thick edges');
     const want = it.small ? [] : all.filter(v => !list(it.ask).includes(v) && (list(it.mark).includes(v) || how === 'all' || (Array.isArray(how) ? how.includes(v) : how === 'ends' && edge(v)))).map(String);
     if (JSON.stringify(g.texts) !== JSON.stringify(want)) no('the numbers');
   }
-  if (['net', 'ladder'].includes(it.p) && left.length) no('words that are not in the data: ' + left.join(', '));
+  if (['net', 'ladder', 'minutes', 'rounds', 'medium', 'ports'].includes(it.p) && left.length) no('words that are not in the data: ' + left.join(', '));
 }
 // every picture of a network that a marked item shows in its model answers, against the data
 async function networksMarked(page, items, name) {
@@ -865,6 +895,73 @@ async function networksMarked(page, items, name) {
     const got = await page.evaluate(NETWORK_SHOWN, sel(id));
     if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' pictures of networks drawn for ' + want.length);
     want.forEach((it, i) => { const where = name + ' ' + id + ', picture of a network ' + (i + 1); networkSame(it, got[i], where); logicFits(got[i], where); });
+    n += want.length;
+  }
+  return n;
+}
+
+// ---------- lists, arrays, trees, hash tables and circles (site/adt.js) ----------
+const adtShown = (page, where) => page.evaluate(NETWORK_SHOWN, [where, '.a1']);
+// a picture against its data: every word once, and as many marks of each kind as the data asks for
+function adtSame(it, g, where) {
+  const no = what => { throw new Error(where + ': ' + what + ': ' + JSON.stringify({ texts: g.texts, count: g.count }).slice(0, 700)); }, list = v => v == null || v === false ? [] : Array.isArray(v) ? v : [v], sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+  const n = c => g.count[c] || 0, is = (c, want, what) => { if (n(c) !== want) no(what + ', ' + n(c) + ' in place of ' + want); }, r = ADT.reach(it);
+  const texts = all => { const want = all.map(String).sort(), got = g.texts.slice().sort(); if (JSON.stringify(got) !== JSON.stringify(want)) no('its words are not those of the data, ' + JSON.stringify(want)); };
+  if (JSON.stringify(g.words) !== JSON.stringify(ADT.inWords(it))) no('the words under the picture are not those of its data');
+  if (Math.abs(r[2] - r[0] + 0.8 - g.size[0]) > 0.06 || Math.abs(r[3] - r[1] + 0.8 - g.size[1]) > 0.06) no('its size');
+  if (g.met.length) no('words lie on each other (' + g.met.join(', ') + ')');
+  if (it.p === 'list') {
+    const p = it.values ? ADT.chain(it) : it, all = p.boxes, arrows = (p.arrows || []).filter(a => !a.blank), nodes = all.filter(b => (b.kind || 'node') === 'node'), kind = k => all.filter(b => b.kind === k).length, refs = p.cells === 'both' ? ['prev', 'next'] : p.cells ? ['next'] : [];
+    texts([].concat(...all.map(b => [b.holds, p.places ? b.place : null, b.note, b.letter])).concat(arrows.map(a => a.step)).filter(x => x != null && x !== ''));
+    is('a-box', all.length, 'the boxes'); ['start', 'end', 'block'].forEach(k => is('a-box.' + k, kind(k), 'the boxes of the kind ' + k)); is('a-box.new', all.filter(b => b.new && !b.gone).length, 'the new boxes'); is('a-box.gone', all.filter(b => b.gone).length, 'the boxes that are gone');
+    is('a-line', arrows.length, 'the arrows'); is('a-head', arrows.length, 'their heads'); is('a-line.old', arrows.filter(a => a.old).length, 'the old arrows'); is('a-line.strong', arrows.filter(a => a.strong && !a.old).length, 'the thick arrows'); is('a-cross', arrows.filter(a => a.old).length + all.filter(b => b.gone).length, 'the crosses');
+    is('a-rule', all.filter(b => b.holds == null).length, 'the lines to write on'); is('a-cut', nodes.length * refs.length, 'the parts of the nodes'); is('a-spot', sum(nodes, b => refs.filter(x => arrows.some(a => a.from === b.id && a.ref === x)).length), 'the spots where arrows start'); is('a-step', arrows.filter(a => a.step != null).length, 'the numbers'); is('a-ring', all.filter(b => b.letter).length, 'the letters in circles');
+  } else if (it.p === 'array') {
+    const open = (v, i) => v === null || list(it.blank).includes(i), start = 'start' in it ? it.start : 0;
+    texts(it.values.filter((v, i) => !open(v, i) && v !== '').concat(start === null ? [] : it.values.map((v, i) => start + i)));
+    is('a-box', it.values.length, 'the boxes'); is('a-box.new', list(it.mark).length, 'the thick boxes'); is('a-rule', it.values.filter(open).length, 'the lines to write on'); is('a-line', list(it.moves).length, 'the arrows'); is('a-head', list(it.moves).length, 'their heads');
+  } else if (it.p === 'tree') {
+    const nodes = it.grow ? ADT.grow(it.grow) : it.nodes, at = ADT.places(it), rows = Math.max(...Object.values(at).map(p => p.row)) + 1, on = (k, l) => list(it[l]).includes(k), sub = nodes.filter(x => x.parent != null);
+    texts(nodes.filter(x => !on(x.key, 'blank')).map(x => x.key).concat(Object.values(it.words || {}), Object.values(it.notes || {}), it.heights ? [...Array(rows).keys()] : []));
+    is('a-node', nodes.length, 'the nodes'); is('a-link', nodes.length - 1, 'the lines'); is('a-link.gone', sub.filter(x => on(x.key, 'gone')).length, 'the dashed lines'); is('a-link.on', sub.filter(x => !on(x.key, 'gone') && (on(x.key, 'new') || (on(x.key, 'way') && on(x.parent, 'way')))).length, 'the thick lines');
+    is('a-node.gone', list(it.gone).length, 'the dashed nodes'); is('a-node.new', nodes.filter(x => on(x.key, 'new') && !on(x.key, 'gone')).length, 'the new nodes'); is('a-row', it.heights ? rows : 0, 'the lines of the rows');
+  } else if (it.p === 'slots') {
+    const first = it.first || 0, chain = it.kind === 'chain', rows = chain ? Math.max(it.rows || 1, 1, ...it.keys.map(k => k.length)) : 1, asked = it.keys.filter((k, i) => it.ask === 'all' || list(it.ask).includes(i + first)).length, all = [].concat(...it.keys);
+    texts(it.keys.map((k, i) => i + first).concat(all, Object.values(it.under || {}), Object.values(it.mark || {})));
+    is('a-slot', it.keys.length, 'the slots'); is('a-slot.empty', it.keys.filter(k => !k.length).length - asked, 'the empty slots'); is('a-rule', asked * rows, 'the lines to write on'); is('a-in', chain ? all.length : list(it.new).length, 'the boxes round the keys'); is('a-in.new', list(it.new).length, 'the new keys');
+    is('a-line', chain ? sum(it.keys, k => Math.max(0, k.length - 1)) : 0, 'the arrows of the lists'); is('a-head', n('a-line') + n('a-try'), 'the heads of the arrows'); is('a-ring', Object.keys(it.mark || {}).length, 'the letters in circles');
+  } else {
+    const items = k => list(it[k]), fill = list(it.fill);
+    texts(list(it.names).filter(x => x != null).concat(items('first'), items('both'), items('second')));
+    is('a-circle', 2, 'the circles'); is('a-part', fill.length, 'the shaded parts'); is('a-rule', sum(Object.values(it.ask || {}), x => x), 'the lines to write on'); is('a-back', sum(fill, k => items(k).length) + (it.inside && fill.includes('both') && list(it.names)[0] != null ? 1 : 0), 'the grounds behind words');
+    if (fill.length ? n('a-hatch') < 3 * fill.length : n('a-hatch')) no('the lines across the shaded parts');
+  }
+}
+// the least contrast between the words and lines of these pictures and what was painted last under them
+const ADT_CONTRAST = () => {
+  const lum = c => { const v = c.match(/[\d.]+/g).map(Number).slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }, out = [];
+  document.querySelectorAll('.a1 .fcpic').forEach(f => {
+    const svg = f.querySelector('svg'), card = getComputedStyle(f).backgroundColor, marks = [...svg.querySelectorAll('text, rect, circle, path, line')], p = svg.createSVGPoint();
+    marks.forEach((t, i) => {
+      if (t.tagName === 'text') {
+        const b = t.getBBox(); p.x = b.x + b.width / 2; p.y = b.y + b.height / 2;
+        const under = marks.slice(0, i).filter(e => e.matches('rect, circle, path') && /^rgb/.test(getComputedStyle(e).fill) && e.isPointInFill(p)).pop();
+        out.push([ratio(getComputedStyle(t).fill, under ? getComputedStyle(under).fill : card), t.getAttribute('class') + ' ' + t.textContent]);
+      } else if (/^rgb/.test(getComputedStyle(t).stroke) && !t.matches('.a-step')) out.push([ratio(getComputedStyle(t).stroke, t.matches('.a-hatch') ? getComputedStyle(svg.querySelector('.a-part')).fill : card), t.getAttribute('class')]);   // a dot with a number has an edge in the colour of the card
+    });
+  });
+  return out.sort((a, b) => a[0] - b[0])[0];
+};
+// every picture of a list or a tree that a marked item shows in its model answers, against the data
+async function adtsMarked(page, items, name) {
+  let n = 0;
+  for (const [id, item] of items) {
+    const want = [].concat(...item.parts.map(p => [].concat(...(p.show || []).filter(b => b.t === 'adt').map(b => b.items))));
+    if (!want.length) continue;
+    const got = await adtShown(page, sel(id));
+    if (got.length !== want.length) throw new Error(name + ' ' + id + ': ' + got.length + ' pictures of lists and trees drawn for ' + want.length);
+    want.forEach((it, i) => { const where = name + ' ' + id + ', picture of a list or a tree ' + (i + 1); adtSame(it, got[i], where); logicFits(got[i], where); });
     n += want.length;
   }
   return n;
@@ -900,6 +997,7 @@ async function narrow(page, name) {
     if (cut.length) throw new Error(name + ': marked, at ' + width + ' px, code in a table is cut inside a word: ' + cut.slice(0, 6).join(' · '));
     if (logic) (await page.evaluate(LOGIC_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of logic ' + (i + 1)));
     if (networks) (await page.evaluate(NETWORK_SHOWN, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a network ' + (i + 1)));
+    (await adtShown(page, 'body')).forEach((g, i) => logicFits(g, name + ': marked, at ' + width + ' px, picture of a list or a tree ' + (i + 1)));
     if (pictures) {
       (await page.evaluate(UML_SHOWN, 'body')).forEach((g, i) => umlFits(g, name + ': marked, at ' + width + ' px, class diagram ' + (i + 1)));
       if (width === 320) await umlSlides(page, name + ': marked, at 320 px');
@@ -1029,7 +1127,7 @@ async function narrow(page, name) {
     await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
-    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code);
+    const diagrams = await umlsMarked(page, itemsOf(data), code), logic = await logicMarked(page, itemsOf(data), code), networks = await networksMarked(page, itemsOf(data), code), adts = await adtsMarked(page, itemsOf(data), code);
     await narrow(page, code);
     await page.reload({ waitUntil: 'networkidle' });
     if ((await cellOf(page, 'The stairs', 2)) !== want.stairs + ' of ' + want.stairs || !(await page.locator('#confirm .window.lit').count())) throw new Error(code + ': the marks were lost on a reload');
@@ -1049,7 +1147,7 @@ async function narrow(page, name) {
     const blanks = itemsOf(data).reduce((n, x) => n + fieldsOf(x[1]).length, 0);
     console.log(code + '  full marks ' + rows.map(r => r[1]).join(' + ') + ' · ' + blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' items wrong, then shown, no marks' + exactSays(count) +
       (diagrams ? ' · ' + diagrams + ' class diagrams in the model answers: as the data says, words of 12 px or more at 320, 360 and 390 px' : '') + (logic ? ' · ' + logic + ' pictures of logic in the model answers: as the data says, words of 9 px or more at 320, 360 and 390 px' : '') +
-      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : ''));
+      (networks ? ' · ' + networks + ' pictures of networks in the model answers, in the same way' : '') + (adts ? ' · ' + adts + ' pictures of lists and trees in the model answers, in the same way' : ''));
   }
 
   // ---------- a problem set ----------
@@ -1071,6 +1169,7 @@ async function narrow(page, name) {
     await umlsMarked(page, itemsOf(data), code);   // class diagrams in the model answers, as the data says
     await logicMarked(page, itemsOf(data), code);  // and pictures of logic
     await networksMarked(page, itemsOf(data), code);  // and of networks
+    await adtsMarked(page, itemsOf(data), code);      // and of lists and trees
     if ((await cellOf(page, slRow, 2)) !== marks.sl + ' of ' + marks.sl) throw new Error(code + ': SL marks show ' + await cellOf(page, slRow, 2));
     if (hl.length && (await cellOf(page, hlRow, 2)) !== marks.hl + ' of ' + marks.hl) throw new Error(code + ': HL marks show ' + await cellOf(page, hlRow, 2));
     let w = await wins(page);
@@ -1368,11 +1467,11 @@ async function narrow(page, name) {
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
   const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1)')).map(f => {
-    const svg = f.querySelector(f.classList.contains('n1') ? '.fcpic svg' : '.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
+    const svg = f.querySelector(f.matches('.n1, .a1') ? '.fcpic svg' : '.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
-    return { net: f.classList.contains('n1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
+    return { net: f.matches('.n1, .a1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
       wide, high: svg ? svg.getBoundingClientRect().height : 0, room: f.getBoundingClientRect().width, texts: svg ? svg.querySelectorAll('text').length : 0,
-      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : f.classList.contains('n1') && svg ? Math.min(...Array.from(svg.querySelectorAll('text')).map(t => parseFloat(t.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width)) : 0,   // a picture of a network: its smallest word
+      px: w ? parseFloat(w.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width : f.matches('.n1, .a1') && svg ? Math.min(...Array.from(svg.querySelectorAll('text')).map(t => parseFloat(t.getAttribute('font-size')) * wide / svg.viewBox.baseVal.width)) : 0,   // a picture of a network: its smallest word
       frame: frame ? frame.getBoundingClientRect().width : 0, inner: frame ? frame.clientWidth : 0, full: frame ? frame.scrollWidth : 0,
       reach: frame ? frame.getAttribute('tabindex') : null, group: frame ? frame.getAttribute('role') + ': ' + frame.getAttribute('aria-label') : '',
       hint: hint ? getComputedStyle(hint).display !== 'none' : null,
@@ -1469,11 +1568,20 @@ async function narrow(page, name) {
         want.forEach((it, i) => { networkSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
         count.networksDrawn = (count.networksDrawn || 0) + want.length;
       };
+      // and for every list, array, tree, hash table and pair of circles
+      const adts = async (q, n) => {
+        const want = [].concat(...q.stem.filter(b => b.t === 'adt').map(b => b.items));
+        if (!want.length) return;
+        const got = await adtShown(page, box + ' .stem'), where = at + ' No. ' + n + ', picture of a list or a tree ';
+        if (got.length !== want.length) throw new Error(at + ' No. ' + n + ': ' + got.length + ' pictures of lists and trees drawn for ' + want.length);
+        want.forEach((it, i) => { adtSame(it, got[i], where + (i + 1)); logicFits(got[i], where + (i + 1)); });
+        count.adtsDrawn = (count.adtsDrawn || 0) + want.length;
+      };
       // No. 1: the answers of site/fresh.js earn every mark
       if ((await no()) !== 'No. 1 of ' + k.of) throw new Error(at + ': it starts at ' + await no());
       let q = FRESH.make(code, k.id, 1);
       await charts(q, 1);
-      await diagrams(q, 1); await logic(q, 1); await networks(q, 1);
+      await diagrams(q, 1); await logic(q, 1); await networks(q, 1); await adts(q, 1);
       const words = async () => (await page.locator(box + ' .stem, ' + box + ' .phead, ' + box + ' .fld > span:first-child').allInnerTexts()).join(' | ');
       const first = await words();
       await full(q, 1);
@@ -1553,7 +1661,7 @@ async function narrow(page, name) {
     await page.waitForSelector('#k-' + k.id);
     if (!/do=fresh/.test(page.url()) || !(await page.locator('#k-' + k.id).isVisible())) throw new Error(code + ': the link did not open the fresh questions');
     await page.context().close();
-    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + exactSays(count));
+    console.log(code + '  fresh: ' + kinds.length + ' kinds · ' + count.questions + ' questions answered in full, ' + count.blanks + ' blanks · ' + count.traps + ' traps · ' + count.owns + ' rows of the learner\'s own · ' + count.wrongs + ' wrong, then shown, no marks' + (count.charts ? ' · ' + count.charts + ' flowcharts drawn, each with the same chart in words' : '') + (count.logicDrawn ? ' · ' + count.logicDrawn + ' pictures of logic as their data has them' : '') + (count.networksDrawn ? ' · ' + count.networksDrawn + ' pictures of networks as their data has them' : '') + (count.adtsDrawn ? ' · ' + count.adtsDrawn + ' pictures of lists and trees as their data has them' : '') + exactSays(count));
   }
 
   // ---------- the labs ----------
@@ -1998,12 +2106,12 @@ async function narrow(page, name) {
   // every sample of the kit, and every picture of this kind that the pages of Blk 2 print
   function networkSamples() {
     const all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'network-samples.json'), 'utf8')).samples), dir = path.join(ROOT, 'books', 'typeset', 'gen'), printed = [];
-    const kind = { nodes: 'net', who: 'ladder', layers: 'wrap', rows: 'bits', parts: 'nest' };
+    const kinds = [['nodes', 'net'], ['who', 'ladder'], ['layers', 'wrap'], ['rows', 'bits'], ['rows', 'minutes'], ['parts', 'nest'], ['rounds', 'rounds'], ['groups', 'ports'], ['kind', 'medium']];
     const walk = x => {
       if (Array.isArray(x)) { x.forEach(walk); return; }
       if (!x || typeof x !== 'object') return;
-      for (const k of Object.keys(kind)) for (const style of kind[k] === 'wrap' && k in x && !x.style ? ['nest', 'bar'] : [null]) {
-        const it = Object.assign({ p: kind[k] }, x, style ? { style } : {});
+      for (const [k, p] of kinds) for (const style of p === 'wrap' && k in x && !x.style ? ['nest', 'bar'] : [null]) {
+        const it = Object.assign({ p }, x, style ? { style } : {});
         if (k in x) try { NETWORK.check({ t: 'network', items: [it] }); printed.push(it); return; } catch (e) { /* not a picture, or not in this style: tools/check-site.js says which pictures cannot be drawn */ }
       }
       Object.keys(x).forEach(k => walk(x[k]));
@@ -2024,7 +2132,7 @@ async function narrow(page, name) {
         const q = t.transform.baseVal.length ? p.matrixTransform(t.transform.baseVal[0].matrix) : p, under = marks.slice(0, i).filter(e => e.tagName !== 'text' && e.tagName !== 'line' && /^rgb/.test(getComputedStyle(e).fill) && e.isPointInFill(q)).pop();
         out.push([ratio(getComputedStyle(t).fill, under ? getComputedStyle(under).fill : card), t.getAttribute('class') + ' ' + t.textContent]);
       });
-      svg.querySelectorAll('.n-wire, .n-pipe.mid, .n-arrow, .n-stem, .n-ask, .n-rule, .n-cross:not(.back), .n-brace, .n-round, .n-part, .n-cell, .n-edge, .n-ring, .n-dot, .n-zone').forEach(l => out.push([ratio(getComputedStyle(l).stroke, card), l.getAttribute('class')]));
+      svg.querySelectorAll('.n-wire, .n-pipe.mid, .n-arrow, .n-stem, .n-ask, .n-rule, .n-cross:not(.back):not(.rim), .n-brace, .n-round, .n-part, .n-cell, .n-edge, .n-ring, .n-dot, .n-zone, .n-bar, .n-place, .n-axis, .n-copy, .n-case, .n-port, .n-trunk, .n-signal, .n-strand:not(.back):not(.core), .n-mast, .n-bricks').forEach(l => out.push([ratio(getComputedStyle(l).stroke, card), l.getAttribute('class')]));
     });
     return out.sort((a, b) => a[0] - b[0])[0];
   };
@@ -2066,7 +2174,7 @@ async function narrow(page, name) {
     if (!count.slides) throw new Error('network: no picture of the kit slides, so the sliding was not tried');
     // a picture of each kind in the model answer of a question, in place of the first question of a unit
     const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
-    const items = ['net', 'ladder', 'wrap', 'bits', 'nest'].map(p => blocks.map(b => b.items[0]).find(it => it.p === p));
+    const items = ['net', 'ladder', 'wrap', 'bits', 'nest', 'minutes', 'medium', 'rounds', 'ports'].map(p => blocks.map(b => b.items[0]).find(it => it.p === p));
     q.parts = [{ say: 'The number of cards', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'cards', a: 6 }] }], show: [{ t: 'network', items }], why: 'Card 3 goes twice.' }];
     const page = await browser.newPage();
     page.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
@@ -2107,11 +2215,105 @@ async function narrow(page, name) {
       await second.locator(sel(id) + ' .btn.link').click();
     }
     await second.context().close();
+    // letterboxes to choose, in place of the same question: tapped, moved over with the keys, and typed. The boxes and the line follow each other
+    const row = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i)), nest = { p: 'nest', n: 64, high: 8 };
+    const chosen = [{ k: 'seq', set: true, l: 'the column of box 42', nest, a: row(40, 47), d: '40 to 47', t: [{ v: row(48, 55), say: 'That is the next column.' }] }, { k: 'seq', set: true, l: 'the four corners', nest: Object.assign({ parts: [[0, 32], [32, 32]] }, nest), a: ['0', '7', '56', '63'], d: '0, 7, 56 and 63' }];
+    q.parts = [{ say: 'The boxes', m: 2, p: 'a', mk: chosen.map(f => ({ f: [f] })), why: 'A column has eight boxes.' }];
+    for (const [width, scheme, touch] of [[1000, 'light', false], [360, 'dark', true], [320, 'light', true]]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: scheme, hasTouch: touch }), third = await ctx.newPage(), at = 'network: letterboxes at ' + width + ' px: ';
+      third.on('pageerror', e => errors.push('network: pageerror: ' + e.message));
+      await third.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+      await third.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+      await third.evaluate(() => document.fonts.ready);
+      const field = k => third.locator(sel(id) + ' .nbox').nth(k), box = (k, v) => field(k).locator('[data-box="' + v + '"]'), line = k => third.locator(sel(id) + ' [data-fk="0.' + k + '.0"]'), hit = l => touch ? l.tap() : l.click(), on = async k => (await field(k).locator('[aria-checked="true"]').evaluateAll(l => l.map(e => e.getAttribute('aria-label').replace('box ', '')))).join(' ');
+      const is = async (k, text, want, what) => { const got = [await line(k).inputValue(), await on(k), await field(k).locator('.nbsay').innerText()], n = want.length; if (got[0] !== text || got[1] !== want.join(' ') || got[2] !== (n ? n + (n > 1 ? ' boxes' : ' box') + ' chosen' : 'no box chosen')) throw new Error(at + what + ': ' + JSON.stringify(got)); count.boxes = (count.boxes || 0) + 1; };
+      const small = await field(0).locator('.n-hit').evaluateAll(l => Math.min(...l.map(e => { const b = e.getBoundingClientRect(); return Math.min(b.width, b.height); })));
+      if (small < 24) throw new Error(at + 'a box to tap is only ' + small.toFixed(1) + ' px high');
+      const wide = await third.evaluate(TOO_WIDE);
+      if (wide.length) throw new Error(at + 'the page is wider than the screen: ' + wide.join(' \u00b7 '));
+      await is(0, '', [], 'at the start');
+      await hit(box(0, 47)); await hit(box(0, 40)); await is(0, '40, 47', ['40', '47'], 'two taps');
+      await hit(field(0).getByText('Fill in between')); await is(0, '40 to 47', row(40, 47), 'filled in between');
+      await hit(box(0, 43)); await is(0, '40 to 42, 44 to 47', row(40, 42).concat(row(44, 47)), 'one box taken out again');
+      await hit(field(0).getByText('Clear')); await is(0, '', [], 'cleared');
+      await line(0).fill('48-55'); await is(0, '48-55', row(48, 55), 'a run that is typed');
+      await line(0).fill('48-55, 5x'); await is(0, '48-55, 5x', row(48, 55), 'half a number, for which the boxes wait');
+      await line(0).fill('48 to 55');
+      await box(1, 0).focus();
+      for (const key of ['ArrowUp', 'ArrowLeft', ' ', 'ArrowRight', 'ArrowLeft', ...Array(7).fill('ArrowDown'), ' ', 'End', ' ', ...Array(7).fill('ArrowUp'), ' ', 'Home']) await third.keyboard.press(key === ' ' ? 'Space' : key);
+      await is(1, '0, 7, 56, 63', ['0', '7', '56', '63'], 'chosen with the keys');
+      if (await third.evaluate(() => document.activeElement.getAttribute('data-box')) !== '0' || await field(1).locator('[data-box][tabindex="0"]').count() !== 1) throw new Error(at + 'the keys lose their place');
+      const ring = await field(1).evaluate(e => { const r = e.querySelector('.n-focus.here .n-line'), a = r && r.getBoundingClientRect(), b = e.querySelector('[data-box="0"] .n-hit').getBoundingClientRect(); return !!a && Math.abs(a.left - b.left) < 4 && Math.abs(a.top - b.top) < 4; });
+      if (!ring) throw new Error(at + 'no ring shows the box that the keys stand on');
+      if (!touch) { await box(0, 48).click(); await box(0, 52).click({ modifiers: ['Shift'] }); await is(0, '48 to 55', row(48, 55), 'a run with the shift key'); }
+      await third.locator(sel(id) + ' .btn.check').click();
+      const no = await third.locator(sel(id) + ' .fld.no').count(), hints = await third.locator(sel(id) + ' .hints li').allInnerTexts();
+      if (no !== 1 || hints.join() !== 'That is the next column.') throw new Error(at + no + ' blanks are not right yet, with the hints ' + JSON.stringify(hints));
+      const seen = await third.waitForFunction(() => { const e = document.activeElement, b = e.getBoundingClientRect(), top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return e.hasAttribute('data-box') && !!top && e.contains(top); }, null, { timeout: 4000 }).then(() => true, () => false);   // the page glides there
+      if (!seen) throw new Error(at + 'after a check the learner does not stand on a box that can be seen');
+      await third.locator(sel(id) + ' .btn.show').click();
+      const shut = await field(0).evaluate(e => [e.querySelectorAll('.n-miss').length, e.querySelectorAll('.n-yes').length, e.querySelectorAll('.n-no').length, e.querySelectorAll('[data-box], button').length, e.querySelector('svg').getAttribute('role'), e.querySelector('svg').getAttribute('aria-label')]);
+      if (JSON.stringify(shut) !== JSON.stringify([8, 8, 8, 0, 'img', '64 letterboxes in 8 columns. You chose 48 to 55. Right: 40 to 47.'])) throw new Error(at + 'with the answer out, the boxes show ' + JSON.stringify(shut));
+      if (await field(1).locator('.n-miss, .n-no').count() || await third.locator(sel(id) + ' .fld.ok').count() !== 1) throw new Error(at + 'the boxes that are right do not say so');
+      await ctx.close();
+    }
+    console.log('network   letterboxes to choose at 1000, 360 and 320 px: tapped, filled in between, typed and reached with the keys, looked at ' + count.boxes + ' times');
     console.log('network   ' + count.pictures + ' pictures of networks (' + printed + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer; ' + count.typed + ' addresses typed into a question');
   }
 
+  // ---------- "adt": lists, arrays, trees, hash tables and circles ----------
+  // the samples of the workshop, and every picture of this kind that the pages print
+  async function adtKit() {
+    const printed = require('./adt-printed.js')().map(x => x[1]), all = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'books', 'tools', 'adt-samples.json'), 'utf8')).samples).concat(printed), blocks = all.map((it, i) => ({ t: 'adt', items: [i % 3 ? it : Object.assign({ cap: 'Picture ' + (i + 1) }, it)] }));
+    const count = { views: 0, slides: 0, least: 99, contrast: [99, ''] };
+    for (const scheme of ['light', 'dark']) {
+      const page = await open('', { colorScheme: scheme });
+      await page.evaluate(list => {
+        const wrap = document.querySelector('.wrap'), watch = new ResizeObserver(l => l.forEach(x => { const e = x.target, on = e.scrollWidth > e.clientWidth + 1; if (on) e.tabIndex = 0; else e.removeAttribute('tabindex'); e.parentNode.classList.toggle('slides', on); }));
+        wrap.textContent = ''; wrap.className = 'wrap blk-6';
+        list.forEach((block, i) => {
+          const q = document.createElement('div'), stem = document.createElement('div'), box = document.createElement('div');
+          q.className = 'q'; q.id = 'kit-' + i; stem.className = 'stem';
+          box.appendChild(window.SSBD_ADT.draw(block, f => watch.observe(f))); stem.appendChild(box); q.appendChild(stem); wrap.appendChild(q);
+        });
+      }, blocks);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [900, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(150);
+        const wide = await page.evaluate(TOO_WIDE), got = await adtShown(page, 'body');
+        if (wide.length) throw new Error('adt: ' + scheme + ', at ' + width + ' px, the page is wider than the screen: ' + wide.join(' \u00b7 '));
+        if (got.length !== blocks.length) throw new Error('adt: ' + scheme + ', at ' + width + ' px, ' + got.length + ' pictures drawn for ' + blocks.length);
+        got.forEach((g, i) => {
+          const where = 'adt: ' + scheme + ', at ' + width + ' px, picture ' + (i + 1);
+          adtSame(blocks[i].items[0], g, where);
+          if (logicFits(g, where)) count.slides++;
+          count.least = Math.min(count.least, g.least); count.views++;
+        });
+        const c = await page.evaluate(ADT_CONTRAST);
+        if (c[0] < count.contrast[0]) count.contrast = c;
+      }
+      await page.context().close();
+    }
+    if (count.contrast[0] < 4.5) throw new Error('adt: the least contrast of words and lines is ' + count.contrast[0].toFixed(2) + ' to 1, for ' + count.contrast[1]);
+    if (!count.slides) throw new Error('adt: no picture slides, so the sliding was not tried');
+    // a picture of each kind in the model answer of a question, in place of the first question of a unit
+    const first = INDEX.open[0], file = 'site/data/' + first.door.toLowerCase() + '.json', data = JSON.parse(fs.readFileSync(path.join(ROOT, 'books', file), 'utf8')), q = data.stairs[0], id = 'q' + q.q;
+    const items = ['list', 'array', 'tree', 'slots', 'circles'].map(p => all.find(it => it.p === p));
+    q.parts = [{ say: 'The number of nodes', m: 1, p: 'a', mk: [{ f: [{ k: 'num', l: 'nodes', a: 3 }] }], show: [{ t: 'adt', items }], why: 'The end is no node.' }];
+    const page = await browser.newPage();
+    page.on('pageerror', e => errors.push('adt: pageerror: ' + e.message));
+    await page.route('**/' + file + '*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(data) }));
+    await page.goto(base + '?u=' + first.code, { waitUntil: 'networkidle' });
+    await page.locator(sel(id) + ' [data-fk="0.0.0"]').fill('3');
+    await page.locator(sel(id) + ' .btn.check').click();
+    if (await adtsMarked(page, [[id, q]], 'adt: the model answer') !== items.length) throw new Error('adt: the model answer does not show its pictures');
+    await page.context().close();
+    console.log('adt   ' + blocks.length + ' pictures of lists, arrays, trees, hash tables and circles (' + printed.length + ' of them as the pages print them), each against its data, in light and dark at 900, 390, 360 and 320 px: ' + count.views + ' views, ' + count.slides + ' slide in their frame, the smallest words are ' + count.least.toFixed(1) + ' px, the least contrast is ' + count.contrast[0].toFixed(1) + ' to 1 (' + count.contrast[1].trim() + '); ' + items.length + ' pictures in a model answer');
+  }
+
   const asked = process.argv.slice(2).map(a => a.toUpperCase());
-  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
+  const ALONE = ['FRESH', 'LABS', 'PHONE', 'UML', 'GATES', 'NETWORK', 'ADT', 'CASES', 'GOALS'];            // these ask for that test alone ("fresh" and "goals" for all units or for the ones named)
   const only = ALONE.some(a => asked.includes(a));
   const named = asked.filter(a => !ALONE.includes(a));
   const wanted = code => only ? false : !asked.length || asked.includes(code);
@@ -2122,6 +2324,7 @@ async function narrow(page, name) {
     if (asked.includes('UML') || !asked.length) await umlKit();
     if (asked.includes('GATES') || !asked.length) await logicKit();
     if (asked.includes('NETWORK') || !asked.length) await networkKit();
+    if (asked.includes('ADT') || !asked.length) await adtKit();
     if (asked.includes('CASES') || !asked.length) await cases();
     for (const o of INDEX.open) if (asked.includes('GOALS') ? !named.length || named.includes(o.code) : !asked.length) await goals(o.code, o.door);
     for (const o of INDEX.open) if (wanted(o.code)) await flat(o.code, o.door);

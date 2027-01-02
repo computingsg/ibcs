@@ -45,12 +45,19 @@
       works out circuits, drawings and Karnaugh maps as code/logic_model.py does, and it places every circuit
       that the pages print as the printed page has it.
   10. site/network.js, the networks of Blk 2: a block of type "network" is one that the page can draw, said in words
-      too, with no answer to a blank in its data. The script has the shapes of typeset/art/network.json. It gives every
+      too, with no answer to a blank in its data. A blank for letterboxes (a row with set and nest) shows all its boxes
+      and fills none, takes its answer as the boxes and as words, and shows the hint of each of its traps.
+      The script has the shapes of typeset/art/network.json. It gives every
       picture of tools/network-samples.json the size that typeset/network.typ gives it, and it turns down the planted
       faults with the same sentences (tools/network-sizes.json holds what the printed half says). Every picture of this
       kind in the data of the printed pages is one that the site can draw too. A blank for an address (a text blank with
       v4 or v6) takes its own answer, names an address that is set aside for examples or a private one, and shows the hint
       of each of its traps. The page reads some thousands of typed addresses, right and wrong, as Python's library does.
+  11. site/adt.js, the lists, arrays, trees, hash tables and circles of Blk 6: a block of type "adt" is one that the page
+      can draw, said in words too, with no answer to a blank in its data. Every picture of tools/adt-samples.json has the
+      size, the boxes, the arrows and the rows that the printed half gives it (tools/adt-sizes.json), the planted faults
+      are turned down with the sentence that says why, and every picture of this kind in the data of the printed pages is
+      one that the site can draw too.
    It stops with an error at the first difference. */
 'use strict';
 const fs = require('fs');
@@ -64,6 +71,7 @@ const SIMS = require(path.join(books, 'site', 'sims.js'));
 const UML = require(path.join(books, 'site', 'uml.js'));
 const GATES = require(path.join(books, 'site', 'gates.js'));
 const NETWORK = require(path.join(books, 'site', 'network.js'));
+const ADT = require(path.join(books, 'site', 'adt.js'));
 
 const index = read('site/data/index.json');
 const flats = read('blueprint/flats.json').flats;
@@ -90,7 +98,7 @@ const listed = index.open.map(o => o.door.toLowerCase() + '.json').concat((index
 if (!same(dataFiles, listed)) fail('site/data holds ' + dataFiles.join(', ') + ' and index.json opens ' + listed.join(', '));
 
 // ---------- 4 and 5. blanks and words ----------
-const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0 };
+const count = { steps: 0, rows: 0, progs: 0, blanks: 0, points: 0, traps: 0, owns: 0, picks: 0, umlLines: 0, umlBlocks: 0, classes: 0, objects: 0, names: 0, lines: 0, diagrams: 0, logicBlocks: 0, logicPictures: 0, expressions: 0, networkBlocks: 0, networkPictures: 0, typedAddresses: 0, adtBlocks: 0, adtPictures: 0 };
 // An address that a text names is one of the estate, and no text has an address of the first booklets. Blk 12 or Blk 204A in a
 // story is somebody's home, and not a place of the estate
 const ADDRESSES = new Set([...index.flats.map(f => f[0]), ...Object.keys(floors)].map(P.address)), stale = new Map();
@@ -200,6 +208,7 @@ function field(where, f, guessOk) {
   } else if (f.k === 'seq') {
     if (!Array.isArray(f.a) || !f.a.length || f.a.some(a => !pageItem(a))) fail(where + ': the answer is not a row of items that the page can match');
     if (f.set != null && f.set !== true) fail(where + ': set is true or left out');
+    if (f.nest != null) { const bad = nestFault(f); if (bad) fail(where + ': ' + bad); count.boxFields++; }
     if (f.bits != null && ((f.bits !== true && f.bits !== 'cells') || f.set || f.or || ![2, 4, 8, 16].includes(f.a.length) || [f.a].concat((f.t || []).map(t => t.v)).some(row => row.some(x => x !== '0' && x !== '1')))) fail(where + ': bits is for a column of a truth table (true) or a row of a map ("cells"): 2, 4, 8 or 16 digits, each 0 or 1, in their order');
     if (f.or) {
       if (!Array.isArray(f.or) || !f.or.length || f.set || !f.d) fail(where + ': the other right rows need words for the answer that say when each is right, and a row whose order counts');
@@ -245,6 +254,7 @@ function block(where, b) {
   else if (b.t === 'uml') umlBlock(where, b);
   else if (b.t === 'gates') logicBlock(where, b);
   else if (b.t === 'network') networkBlock(where, b);
+  else if (b.t === 'adt') adtBlock(where, b);
   else fail(where + ': a block of kind "' + b.t + '"');
 }
 // a typed expression of logic: judged by its truth table, so the answers and the traps are tried as the page tries them
@@ -293,6 +303,18 @@ function addressFault(f) {
   } catch (e) { return e.message; }
   return '';
 }
+// a blank for letterboxes to choose, judged by site/network.js: what is wrong with it, or nothing
+count.boxFields = 0;
+function nestFault(f) {
+  const it = f.nest, only = it && Object.keys(it).find(k => !['p', 'n', 'high', 'first', 'parts', 'cell'].includes(k));
+  if (!it || it.p !== 'nest' || only) return 'the nest of a blank takes p: "nest", n, high, first, parts and cell, and no ' + (only || 'other kind');
+  if (!f.set || f.or || f.bits || !f.d) return 'letterboxes are a row whose order does not count (set), with words for the answer (d)';
+  try { NETWORK.check({ t: 'network', items: [it] }); } catch (e) { return e.message; }
+  if (new Set(f.a).size !== f.a.length || f.a.length === it.n) return 'a box stands twice in the answer, or every box is right';
+  for (const text of [f.a.join(', '), f.d]) { const said = NETWORK.judgeChosen(f, text); if (!said.ok) return 'the page would turn down its own answer "' + text + '": ' + said.hint; }
+  for (const t of f.t || []) if (!Array.isArray(t.v) || NETWORK.judgeChosen(f, t.v.join(' ')).hint !== t.say) return 'the hint of the trap ' + [].concat(t.v).join(' ') + ' would never show: it is right, or another hint comes first';
+  return '';
+}
 // a block of circuits, gates, truth tables, Karnaugh maps or human gates: one that site/gates.js can draw, with a name
 // and with its content in sentences for a reader who cannot see it. A truth table is a table, and is read as one
 function logicBlock(where, b) {
@@ -321,6 +343,20 @@ function networkBlock(where, b) {
   if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of networks without items');
   b.items.forEach((it, i) => { networkPicture(where + ', picture ' + (i + 1), it); count.networkPictures++; });
   count.networkBlocks++;
+}
+// a block of lists, arrays, trees, hash tables or circles: one that site/adt.js can draw, with a name and with its content in
+// sentences for a reader who cannot see it
+function adtPicture(at, it) {
+  try { ADT.check({ t: 'adt', items: [it] }); } catch (e) { fail(at + ': ' + e.message); }
+  if (it.cap) words(at + ' label', it.cap);
+  words(at + ' name', ADT.label(it));
+  if (!ADT.inWords(it).length) fail(at + ': the picture is not said in words');
+  ADT.inWords(it).forEach(line => words(at + ' in words', line));
+}
+function adtBlock(where, b) {
+  if (!Array.isArray(b.items) || !b.items.length) fail(where + ': a block of lists and trees without items');
+  b.items.forEach((it, i) => { adtPicture(where + ', picture ' + (i + 1), it); count.adtPictures++; });
+  count.adtBlocks++;
 }
 // a block of class boxes, object boxes, names with their objects, single lines, or diagrams of several classes: one
 // that site/uml.js can draw, with a name for a screen reader, and the arrows or the lines between boxes in sentences
@@ -1018,7 +1054,11 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     ladder: x => Array.isArray(x.who) && Array.isArray(x.steps),
     wrap: x => Array.isArray(x.layers) && x.layers.length && x.layers.every(l => l && typeof l === 'object' && ('name' in l || 'ask' in l)),
     bits: x => Number.isInteger(x.n) && Array.isArray(x.rows) && x.rows.length && x.rows.every(r => r && ('value' in r) !== ('bits' in r)),
-    nest: x => Number.isInteger(x.n) && Number.isInteger(x.high) && Array.isArray(x.parts)
+    nest: x => Number.isInteger(x.n) && Number.isInteger(x.high) && Array.isArray(x.parts),
+    minutes: x => typeof x.from === 'number' && typeof x.to === 'number' && Array.isArray(x.rows) && x.rows.length && x.rows.every(r => r && (Array.isArray(r.bars) || Array.isArray(r.cells))),
+    medium: x => ['copper', 'fibre', 'radio'].includes(x.kind) && Object.keys(x).every(k => ['p', 'kind', 'w'].includes(k)),
+    rounds: x => Number.isInteger(x.rounds) && Object.keys(x).some(k => ['start', 'labels', 'first', 'every', 'one-by-one', 'wrong', 'most', 'legend', 'per'].includes(k)),
+    ports: x => Number.isInteger(x.n) && Array.isArray(x.groups) && x.groups.length && x.groups.every(g => g && Array.isArray(g.ports))
   };
   let drawn = 0;
   const walk = (x, at) => {
@@ -1034,14 +1074,19 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
   fs.readdirSync(path.join(books, 'typeset', 'gen')).filter(f => /^a2-.*\.json$/.test(f)).forEach(f => walk(read('typeset/gen/' + f), f.replace('.json', '')));
   // data that is not sound is refused
   const two = { A: { at: [0, 0], in: 'A' }, B: { at: [20, 0], in: 'B' } }, map = more => Object.assign({ p: 'net', nodes: two, links: [{ a: 'A', b: 'B' }] }, more), steps = more => Object.assign({ p: 'ladder', who: ['A', 'B'], steps: [{ from: 0, to: 1, say: 'one' }] }, more);
-  const sound = [map({}), steps({}), { p: 'wrap', layers: [{ name: 'IP' }, { name: 'data' }] }, { p: 'bits', n: 6, prefix: 2, rows: [{ value: 45 }] }, { p: 'nest', n: 16, high: 4, parts: [[0, 4], [4, 12]] }];
+  const sound = [map({}), steps({}), { p: 'wrap', layers: [{ name: 'IP' }, { name: 'data' }] }, { p: 'bits', n: 6, prefix: 2, rows: [{ value: 45 }] }, { p: 'nest', n: 16, high: 4, parts: [[0, 4], [4, 12]] },
+    { p: 'minutes', from: 1, to: 6, rows: [{ name: 'one', bars: [{ from: 1, to: 4 }, { ask: true }] }] }, { p: 'medium', kind: 'radio' }, { p: 'rounds', rounds: 3, start: 2, ask: 3, wrong: [[2, 1]] }, { p: 'ports', n: 4, groups: [{ name: 'one', ports: [1, 2] }], plugs: { 3: 'camera' }, ask: [3] }];
   sound.forEach((it, i) => networkPicture('a picture of a network, sound ' + (i + 1), it));
   [[{ p: 'lamp' }, 'a kind that is not known'], [map({ answer: 3 }), 'an option that is not known'], [map({ nodes: Object.assign({}, two, { C: { at: [40, 0], kind: 'hub' } }) }), 'a shape that is not there'], [map({ links: [{ a: 'A', b: 'C' }] }), 'a line to a node that is not there'],
     [map({ nodes: { A: two.A, B: { at: [20, 0], kind: 'router', name: 'router', ask: 'name' } } }), 'a blank with its answer beside it'], [map({ links: [{ a: 'A', b: 'B', say: '4', ask: true }] }), 'a box on a line with its answer beside it'], [map({ zones: [{ name: 'at home', around: ['C'] }] }), 'a frame round a node that is not there'],
     [map({ nodes: { A: two.A, B: { at: [5, 0], in: 'B' } } }), 'two nodes on each other'], [steps({ who: ['A', 'B', 'C', 'D', 'E'] }), 'a ladder of five'], [steps({ steps: [{ from: 0, to: 0, say: 'one' }] }), 'a message from a line to itself'], [steps({ steps: [{ from: 0, to: 1, say: 'one', ask: true }] }), 'an open message with its words'],
     [{ p: 'wrap', layers: [{ name: 'IP', bytes: 20, ask: 'bytes' }, { name: 'data' }] }, 'a blank size with its answer'], [{ p: 'wrap', style: 'bar', scale: true, layers: [{ name: 'IP' }, { name: 'data', bytes: 60 }] }, 'a bar to scale with a part of no size'],
     [{ p: 'bits', n: 6, rows: [{ value: 64 }] }, 'a number that needs seven bits'], [{ p: 'bits', n: 32, rows: [{ value: '192.0.2' }] }, 'an address of three numbers'], [{ p: 'bits', n: 6, rows: [{ value: 45 }], names: ['one', 'two'] }, 'two sides without a prefix'],
-    [{ p: 'nest', n: 16, high: 4, parts: [[2, 4]] }, 'a part that is no rectangle'], [{ p: 'nest', n: 16, high: 4, mark: [16] }, 'a letterbox that is not there']].forEach(([it, what]) => {
+    [{ p: 'nest', n: 16, high: 4, parts: [[2, 4]] }, 'a part that is no rectangle'], [{ p: 'nest', n: 16, high: 4, mark: [16] }, 'a letterbox that is not there'],
+    [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [{ from: 1, to: 4, ask: true }] }] }, 'an empty place with its answer'], [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [{ from: 1, to: 9 }] }] }, 'a bar that leaves the scale'], [{ p: 'minutes', from: 1, to: 6, rows: [{ bars: [], cells: [] }] }, 'a row with bars and cells'],
+    [{ p: 'medium', kind: 'string' }, 'a medium that is not known'], [{ p: 'rounds', rounds: 3, wrong: [[2, 3]] }, 'a cross on a sheet that is not there'], [{ p: 'rounds', rounds: 9 }, 'a picture of 512 sheets'], [{ p: 'rounds', rounds: 3, ask: [4] }, 'a line in a round that is not there'],
+    [{ p: 'ports', n: 6, groups: [{ name: 'one', ports: [1, 2] }], ask: [2] }, 'a port with its group under an empty box'], [{ p: 'ports', n: 6, groups: [{ name: 'a very long name', ports: [1] }] }, 'a name that is wider than its ports'], [{ p: 'ports', n: 16, plugs: { 3: 'camera' } }, 'a device under two rows of ports'],
+    [{ p: 'ports', n: 6, mark: { 7: 'a' } }, 'a letter at a port that is not there']].forEach(([it, what]) => {
     let refused = false;
     try { NETWORK.check({ t: 'network', items: [it] }); } catch (e) { refused = true; }
     if (!refused) fail('site/network.js takes ' + what + ' for a picture that it can draw');
@@ -1082,8 +1127,45 @@ const CHART = require(path.join(books, 'site', 'chart.js'));
     [host({ d: null }), 'an answer that does not say which others are right'], [host({ v4: { in: '192.0.2.70/26' } }), 'a network with a 1 behind its prefix'], [host({ v4: { in: '192.0.2.70/31', host: true } }), 'a network without room for a device'], [host({ v4: { in: '8.8.8.0/24' } }), 'a network of somebody'],
     [host({ v4: { in: ['192.0.2.0/24', '192.0.2.64/26'] } }), 'two networks on each other'], [host({ v4: { in: '192.0.2.64/26', not: ['192.0.2.1'] } }), 'an address taken that would not be right'], [host({ t: [{ v: '192.0.2.64/27', say: 'No.' }] }), 'a trap inside the network'],
     [host({ t: [{ v: '192.0.2.0/24', say: 'No.' }, { v: '192.0.2.128/26', say: 'Never.' }] }), 'a trap behind a wider one']].forEach(([f, what]) => { if (!addressFault(f)) fail('tools/check-site.js lets pass a blank for an address with ' + what); });
+  // letterboxes to choose: typed in many ways, a hint that never names a box, and data that are not sound
+  const run = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i)), boxes = more => Object.assign({ k: 'seq', set: true, l: 'the boxes', nest: { p: 'nest', n: 64, high: 8 }, a: run(40, 47), d: '40 to 47', t: [{ v: run(48, 55), say: 'That is the next column.' }] }, more);
+  let chosen = 0;
+  field('a blank for letterboxes', boxes({})); field('a blank for letterboxes, four of them', boxes({ a: ['3', '20', '21', '60'], d: '3, 20, 21 and 60', t: [] }));
+  Object.assign(count, before);
+  [['40 to 47', ''], ['40-47', ''], ['40 \u2013 47', ''], ['47 to 40', ''], ['[40, 41, 42, 43, 44, 45, 46, 47]', ''], ['40 to 43, 44, 45 and 46 to 47', ''], ['40 to 44 42 to 47', ''], ['48 to 55', 'That is the next column.'], ['40 to 46', 'All the boxes that you chose belong here. Something is still missing.'], ['41', 'The box that you chose belongs here. Something'],
+    ['7', 'The box that you chose does not belong here.'], ['7, 8', 'None of the boxes'], ['39 to 46', '1 of the 8 boxes that you chose does not belong here, and something is missing.'], ['38 to 47', '2 of the 10 boxes that you chose do not belong here. The others are right, and none is missing.'], ['40 to 64', 'There is no box 64. The boxes go from 0 to 63.'], ['all of them', 'such as 2, 5 and 11, or a run such as 2 to 5.'], ['40 to', 'or a run such as'], [',', 'Choose at least one box.']].forEach(([t, hint]) => {
+    const r = NETWORK.judgeChosen(boxes({}), t); chosen++;
+    if (r.ok !== (hint === '') || (hint ? !String(r.hint).includes(hint) : r.hint !== null)) fail('site/network.js says of the boxes "' + t + '": ' + JSON.stringify(r));
+  });
+  [[boxes({ set: undefined }), 'an order that counts'], [boxes({ d: undefined }), 'no words for the answer'], [boxes({ d: '40 to 46' }), 'words that say another answer'], [boxes({ nest: { p: 'nest', n: 64, high: 8, mark: [40] } }), 'a box that is filled already'], [boxes({ nest: { p: 'nest', n: 40, high: 8 } }), 'an answer outside its nest'], [boxes({ nest: { p: 'bits', n: 6, rows: [{ value: 4 }] } }), 'another picture'],
+    [boxes({ t: [{ v: run(40, 47), say: 'No.' }] }), 'a trap that is right'], [boxes({ t: [{ v: run(1, 2), say: 'One.' }, { v: run(1, 2), say: 'Two.' }] }), 'a trap that never shows'], [boxes({ a: run(0, 63), d: '0 to 63' }), 'every box as the answer']].forEach(([f, what]) => { if (!nestFault(f)) fail('tools/check-site.js lets pass a blank for letterboxes with ' + what); });
+  console.log(`site/network.js judges ${chosen} ways to name letterboxes; the site has ${count.boxFields} blanks for letterboxes outside its fresh questions`);
   console.log(`site/network.js reads ${texts.v6.length} addresses of version 6, ${texts.v4.length} of version 4 and ${texts.nets.length} networks as Python does (${[].concat(want.v6, want.v4, want.nets).filter(x => x === null).length} of them are not right in either), and judges ${judged} typed ones`);
   console.log(`site/network.js draws as typeset/network.typ does: ${names.length} shapes, ${Object.keys(samples).length} pictures of one size in both, and the same flaws found in ${Object.keys(faults).length} planted faults; the pages print ${drawn} pictures of networks that the site can draw`);
+}
+
+// ---------- 11. site/adt.js against typeset/lists.typ, trees.typ, slots.typ and circles.typ, and the printed pages ----------
+{
+  const { samples, faults } = read('tools/adt-samples.json'), printed = read('tools/adt-sizes.json'), names = Object.keys(samples);
+  const near = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 0.01 : a && b && typeof a === 'object' && typeof b === 'object' ? same(Object.keys(a).sort(), Object.keys(b).sort()) && Object.keys(a).every(k => near(a[k], b[k])) : a === b;
+  const rows = names.filter(k => samples[k].p === 'list' && samples[k].values), trees = names.filter(k => samples[k].p === 'tree');
+  if (!same(Object.keys(printed.sizes), names) || !same(Object.keys(printed.rows), rows) || !same(Object.keys(printed.trees), trees)) fail('tools/adt-sizes.json does not belong to these samples: write it again as tools/adt-sizes.typ says');
+  names.forEach(k => {
+    adtPicture('tools/adt-samples.json, ' + k, samples[k]);
+    if (!near(ADT.size(samples[k]), printed.sizes[k])) fail('site/adt.js makes the picture "' + k + '" ' + ADT.size(samples[k]).join(' x ') + ' mm, and the printed half ' + printed.sizes[k].join(' x '));
+  });
+  rows.forEach(k => { const mine = ADT.chain(samples[k]), part = ['size', 'boxes', 'arrows'].find(x => !near(mine[x], printed.rows[k][x])); if (part) fail('site/adt.js gives the row "' + k + '" other ' + part + ' than typeset/lists.typ: ' + JSON.stringify(mine[part]) + ' / ' + JSON.stringify(printed.rows[k][part])); });
+  trees.forEach(k => { if (!near(ADT.places(samples[k]), printed.trees[k])) fail('site/adt.js puts the nodes of the tree "' + k + '" into other rows and columns than typeset/trees.typ: ' + JSON.stringify(ADT.places(samples[k])) + ' / ' + JSON.stringify(printed.trees[k])); });
+  // data that is not sound is refused, and the sentence says why
+  faults.forEach(([why, it], i) => {
+    let said = null;
+    try { ADT.check({ t: 'adt', items: [it] }); } catch (e) { said = e.message; }
+    if (said === null || !said.includes(why)) fail('tools/adt-samples.json, fault ' + (i + 1) + ': site/adt.js ' + (said === null ? 'takes this picture' : 'says "' + said + '"') + ', and it should say "' + why + '"');
+  });
+  // what the pages print: a picture of this kind in typeset/gen is one that the site draws too, and holds no answer to its blanks
+  const pages = require(path.join(__dirname, 'adt-printed.js'))();
+  pages.forEach(([at, it]) => adtPicture('typeset/gen/' + at, it));
+  console.log(`site/adt.js draws as the printed half does: ${names.length} pictures of one size in both, ${rows.length} rows and ${trees.length} trees with every box in one place, ${faults.length} planted faults turned down; the pages print ${pages.length} lists, trees, tables and circles that the site can draw`);
 }
 
 // ---------- 7. the fresh questions ----------
@@ -1295,4 +1377,5 @@ console.log(`site/fresh.js agrees with the printed code: ${freshCount.questions}
 console.log(`All the site's data agrees with the plans: ${index.open.length} units, ${(index.parties || []).length} problem sets, ${marking.blanks} blanks (${marking.picks} choices, ${marking.owns} rows of the learner's own), ${marking.points} points, ${marking.traps} traps.` +
   (count.umlBlocks ? ` Class diagrams: ${count.umlBlocks} blocks (${count.classes} class boxes, ${count.objects} objects, ${count.names} pictures of names and objects, ${count.lines} single lines, ${count.diagrams} diagrams of several classes), and ${count.umlLines} typed lines of a class box.` : '') +
   (count.logicBlocks || count.expressions ? ` Logic: ${count.logicPictures} pictures and tables in ${count.logicBlocks} blocks, and ${count.expressions} typed expressions.` : '') +
-  (count.networkBlocks || count.typedAddresses ? ` Networks: ${count.networkPictures} pictures in ${count.networkBlocks} blocks, and ${count.typedAddresses} blanks for an address.` : ''));
+  (count.networkBlocks || count.typedAddresses ? ` Networks: ${count.networkPictures} pictures in ${count.networkBlocks} blocks, and ${count.typedAddresses} blanks for an address.` : '') +
+  (count.adtBlocks ? ` Lists and trees: ${count.adtPictures} pictures in ${count.adtBlocks} blocks.` : ''));
