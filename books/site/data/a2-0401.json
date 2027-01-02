@@ -1,0 +1,2739 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.4.1",
+ "door": "A2-0401",
+ "block": "A2",
+ "floor": 4,
+ "flat": 1,
+ "title": "Firewalls and NAT",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  4,
+  9
+ ],
+ "goals": [
+  "apply a list of rules in its order, and say which rule decided",
+  "say when the order of two rules matters, and where an exception stands",
+  "compare a list of names to stop with a list of names to let in",
+  "say why NAT keeps strangers out, and why it is no firewall",
+  "discuss what a firewall at the edge can and cannot stop"
+ ],
+ "can": [
+  "say which rule decides",
+  "spot a misplaced rule",
+  "choose the kind of list",
+  "name a firewall's limits"
+ ],
+ "marks": {
+  "stairs": 54,
+  "doors": 8,
+  "letters": 3,
+  "flat": 65
+ },
+ "next": "A2.4.2",
+ "agak": [
+  {
+   "say": "What the guard does",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "in",
+        "back"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "Note B in the worked example: rule 1 fits, so the note goes back."
+  },
+  {
+   "say": "The rule that wins",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "your guess",
+       "o": [
+        "the stricter",
+        "the kinder",
+        "the first"
+       ],
+       "a": [
+        2
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "The guard reads from the top and stops at the first rule that fits. How strict it is does not matter."
+  }
+ ],
+ "turn": [
+  {
+   "say": "Two packets",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "num",
+       "l": "the first: rule",
+       "a": 1,
+       "t": [
+        {
+         "v": 2,
+         "say": "The first: port 443 is open for everybody, but is rule 2 the first one that fits?"
+        },
+        {
+         "v": 4,
+         "say": "The first: read from the top. Which rule names this address?"
+        },
+        {
+         "v": 3,
+         "say": "The first: which address does rule 3 name?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the first: action",
+       "o": [
+        "allow",
+        "block"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The first: what is the action of the rule that decides?"
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "l": "the second: rule",
+       "a": 4,
+       "t": [
+        {
+         "v": 3,
+         "say": "The second: compare the whole address with rule 3, number by number."
+        },
+        {
+         "v": 2,
+         "say": "The second: which port does rule 2 name?"
+        },
+        {
+         "v": 1,
+         "say": "The second: which address does rule 1 name?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "the second: action",
+       "o": [
+        "allow",
+        "block"
+       ],
+       "a": [
+        1
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "The second: what is the action of the rule that decides?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "198.51.100.24 looks like the address in rule 3, but it is another one. So only the last rule fits."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Five notes on Tuesday",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "E: rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "E: rule 3 fits too. Does a rule above it fit as well?"
+          },
+          {
+           "v": 1,
+           "say": "E: which postbox does rule 1 name?"
+          },
+          {
+           "v": 4,
+           "say": "E: read from the top. Which rule names the box of clues?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "E goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "E: what does the rule that decides say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "F: rule",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "F: the last rule is for what no other rule names. Is Postbox 192 named?"
+          },
+          {
+           "v": 2,
+           "say": "F: which box does rule 2 name?"
+          },
+          {
+           "v": 3,
+           "say": "F: which postbox does rule 3 name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "F goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "F: what does the rule that decides say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "G: rule",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "G: which postbox does rule 1 name?"
+          },
+          {
+           "v": 2,
+           "say": "G: which box does rule 2 name?"
+          },
+          {
+           "v": 3,
+           "say": "G: which postbox does rule 3 name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "G goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "G: what does the rule that decides say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "H: rule",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "H: does a rule above the last one fit?"
+          },
+          {
+           "v": 2,
+           "say": "H: which box does rule 2 name?"
+          },
+          {
+           "v": 1,
+           "say": "H: which postbox does rule 1 name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "H goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "H: what does the rule that decides say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "I: rule",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "I: the last rule is for what no other rule names. Is Postbox 192 named?"
+          },
+          {
+           "v": 2,
+           "say": "I: which box does rule 2 name?"
+          },
+          {
+           "v": 3,
+           "say": "I: which postbox does rule 3 name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "I goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "I: what does the rule that decides say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for E and F, one for G, one for H and I."
+    },
+    {
+     "say": "Rules that the guard reads",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rules read",
+         "a": 11,
+         "t": [
+          {
+           "v": 6,
+           "say": "Those are the rules that do not fit. Count the one that decides as well."
+          },
+          {
+           "v": 5,
+           "say": "That is one rule for each note. Which rules stand above the one that decides?"
+          },
+          {
+           "v": 20,
+           "say": "Does the guard read on after the rule that decides?"
+          },
+          {
+           "v": 4,
+           "say": "That is the whole list, read once. How often does the guard begin at the top?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2 + 1 + 4 + 3 + 1 = 11."
+    }
+   ],
+   "tag": "what comes in",
+   "keeps": "the guard's four rules"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "Rules 1 and 2 change places",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "notes that go another way",
+         "a": [
+          "b",
+          "noteb",
+          "onlyb",
+          "onlynoteb"
+         ],
+         "d": "B",
+         "t": [
+          {
+           "v": "none",
+           "say": "Look for a note that both rules fit. Where does it go now?"
+          },
+          {
+           "v": "e",
+           "say": "E comes from Postbox 198. Does rule 1 fit it?"
+          },
+          {
+           "v": "c",
+           "say": "C comes from Postbox 45. Does rule 1 fit it?"
+          },
+          {
+           "v": "b,e",
+           "say": "B is right. Does rule 1 fit E?"
+          },
+          {
+           "v": "b,f,i",
+           "say": "B is right. Does rule 2 fit F or I?"
+          },
+          {
+           "v": "f",
+           "say": "For which box is F? Does rule 2 fit it?"
+          },
+          {
+           "v": "i",
+           "say": "For which box is I? Does rule 2 fit it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "B is from Postbox 192 and for the clues, so both rules fit. Now rule 2 is read first, and B comes in.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Rules 2 and 3 change places",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "notes that go another way",
+         "a": [
+          "none",
+          "nonote",
+          "nonotes",
+          "noneofthem",
+          "noneofthenotes",
+          "nothing",
+          "no",
+          "0",
+          "zero",
+          "nil"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "e",
+           "say": "Another rule decides about E now. Does E go another way?"
+          },
+          {
+           "v": "h",
+           "say": "Does rule 2 fit H?"
+          },
+          {
+           "v": "a",
+           "say": "Does rule 2 fit A?"
+          },
+          {
+           "v": "b",
+           "say": "Which rule decides about B here?"
+          },
+          {
+           "v": "e,h",
+           "say": "Another rule decides about E now. Does E go another way?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Only E fits both rules, and both of them say “in”.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "When the order matters",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "there is a note that",
+         "o": [
+          "fits both rules",
+          "fits the upper rule only",
+          "fits none of the two"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The note: if only one of the two rules fits, can their order matter?"
+          },
+          {
+           "v": 2,
+           "say": "The note: if neither of the two rules fits, can their order matter?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "and the two rules",
+         "o": [
+          "decide differently",
+          "say the same",
+          "name the same postbox"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The two rules: look at note E and rules 2 and 3 again."
+          },
+          {
+           "v": 2,
+           "say": "The two rules: look at note E and rules 2 and 3 again."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "the order",
+   "keeps": "nine notes, four rules"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 5,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "A gift from Postbox 198",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "rule",
+         "a": 3,
+         "t": [
+          {
+           "v": 4,
+           "say": "Read from the top. Does a rule above this one fit as well?"
+          },
+          {
+           "v": 5,
+           "say": "Does a rule above the last one fit?"
+          },
+          {
+           "v": 2,
+           "say": "Which box does rule 2 name?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the gift goes",
+         "o": [
+          "in",
+          "back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The gift: what does the rule that decides say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The notes of rule 4",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "notes A to I that it decides",
+         "a": [
+          "none",
+          "nonote",
+          "nonotes",
+          "noneofthem",
+          "noneofthenotes",
+          "nothing",
+          "no",
+          "0",
+          "zero",
+          "nil"
+         ],
+         "d": "none",
+         "t": [
+          {
+           "v": "h",
+           "say": "H is a gift from Postbox 198. Which rule does it meet first?"
+          },
+          {
+           "v": "a,e,h",
+           "say": "Which rule do these notes meet first?"
+          },
+          {
+           "v": "b",
+           "say": "Which rule does B meet first?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every gift from Postbox 198 has met rule 3 before.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The places where it works",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the numbers",
+         "a": [
+          "1",
+          "2",
+          "3"
+         ],
+         "set": true,
+         "d": "1, 2 and 3",
+         "t": [
+          {
+           "v": [
+            "3"
+           ],
+           "say": "That is right. Is it the only number?"
+          },
+          {
+           "v": [
+            "1"
+           ],
+           "say": "That is right. Is it the only number?"
+          },
+          {
+           "v": [
+            "1",
+            "2"
+           ],
+           "say": "Both are right, and one is missing. Which places are read before “Postbox 198, any box: in”?"
+          },
+          {
+           "v": [
+            "2",
+            "3"
+           ],
+           "say": "Both are right, and one is missing. Which places are read before “Postbox 198, any box: in”?"
+          },
+          {
+           "v": [
+            "1",
+            "3"
+           ],
+           "say": "Both are right, and one is missing. Which places are read before “Postbox 198, any box: in”?"
+          },
+          {
+           "v": [
+            "2"
+           ],
+           "say": "That is right. Is it the only number?"
+          },
+          {
+           "v": [
+            "4"
+           ],
+           "say": "Which rule is read before number 4, and fits every gift from Postbox 198?"
+          },
+          {
+           "v": [
+            "5"
+           ],
+           "say": "Which rule is read before, and fits every gift from Postbox 198?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "It has to stand anywhere above “Postbox 198, any box: in”. Rules 1 and 2 do not fit a gift from there.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The rule about special cases",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it stands",
+         "o": [
+          "above the rule for all the others",
+          "below the rule for all the others",
+          "right above the last rule"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is where the helper has hung it. Did it work?"
+          },
+          {
+           "v": 2,
+           "say": "That is where the helper has hung it. Did it work?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    }
+   ],
+   "tag": "one rule more, for one special case",
+   "keeps": "the guard's four rules",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Four notes that come in",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Tuesday, for 12-08",
+         "o": [
+          "back",
+          "in, by line 1",
+          "in, by line 2",
+          "in, by line 3"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Tuesday: who wrote to Postbox 198 on the evening before?"
+          },
+          {
+           "v": 2,
+           "say": "Tuesday: whose line is number 2?"
+          },
+          {
+           "v": 3,
+           "say": "Tuesday: whose line is number 3?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Wednesday, for 12-08",
+         "o": [
+          "back",
+          "in, by line 1",
+          "in, by line 2",
+          "in, by line 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Wednesday, for 12-08: on which evening was line 1 written?"
+          },
+          {
+           "v": 2,
+           "say": "Wednesday, for 12-08: whose line is number 2?"
+          },
+          {
+           "v": 3,
+           "say": "Wednesday, for 12-08: whose line is number 3?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Wednesday, for 17-45",
+         "o": [
+          "back",
+          "in, by line 1",
+          "in, by line 2",
+          "in, by line 3"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Wednesday, for 17-45: whose line is number 1?"
+          },
+          {
+           "v": 2,
+           "say": "Wednesday, for 17-45: to which postbox did this player write?"
+          },
+          {
+           "v": 3,
+           "say": "Wednesday, for 17-45: whose line is number 3?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Wednesday, for 15-23",
+         "o": [
+          "back",
+          "in, by line 1",
+          "in, by line 2",
+          "in, by line 3"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Wednesday, for 15-23: look for a line with this player and Postbox 45."
+          },
+          {
+           "v": 1,
+           "say": "Wednesday, for 15-23: whose line is number 1?"
+          },
+          {
+           "v": 2,
+           "say": "Wednesday, for 15-23: whose line is number 2?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Line 1 is two evenings old on Wednesday. And 17-45 wrote to Postbox 198, not to Postbox 45.",
+     "rule": "One mark for the two upper rows, one for the two lower rows."
+    },
+    {
+     "say": "The word “answer”",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Anybody can write this word. The notebook shows if one of us has written first."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Old lines",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "An old line would let somebody in long after the talk is over. Or: the notebook would get longer and longer. One of the two is enough."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "what decides",
+   "keeps": "one guard, one box of notes"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 6,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Two lists, one evening",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "list A: nasty in",
+         "a": 6,
+         "t": [
+          {
+           "v": 12,
+           "say": "List A: are 192 and 30 let in?"
+          },
+          {
+           "v": 5,
+           "say": "List A: is Postbox 192 on it?"
+          },
+          {
+           "v": 0,
+           "say": "List A: which nasty sender is not on it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "list A: friendly back",
+         "a": 0,
+         "t": [
+          {
+           "v": 3,
+           "say": "List A: is Postbox 61 on it?"
+          },
+          {
+           "v": 9,
+           "say": "List A: whom does it send back?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "list B: nasty in",
+         "a": 0,
+         "t": [
+          {
+           "v": 6,
+           "say": "List B: is Postbox 77 on it?"
+          },
+          {
+           "v": 12,
+           "say": "List B: who may pass?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "list B: friendly back",
+         "a": 3,
+         "t": [
+          {
+           "v": 0,
+           "say": "List B: which friendly sender is not on it?"
+          },
+          {
+           "v": 6,
+           "say": "List B: are 198 and 45 sent back?"
+          },
+          {
+           "v": 9,
+           "say": "List B: are 198 and 45 sent back?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A new sender",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**List A** lets every new sender in, the nasty ones too."
+      },
+      {
+       "pt": "**List B** sends every new sender back, the friendly ones too."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The last evening",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One stranger who reads the list of angels spoils the game for everybody. A friend who is sent back can ask to be added.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "your choice",
+         "o": [
+          "list A, a block list",
+          "list B, an allow list"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which mistake is worse on this evening: a friend who is sent back, or a stranger who comes in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the names on the list",
+   "keeps": "21 notes on one evening"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 6,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "What the book tells",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 1 tells",
+         "o": [
+          "P above Q",
+          "Q above P",
+          "nothing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 1: slips P and Q both fit. Whose word counted?"
+          },
+          {
+           "v": 2,
+           "say": "Line 1: slips P and Q both fit. Whose word counted?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 3 tells",
+         "o": [
+          "P above S",
+          "S above P",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 3: slips P and S both fit. What does each of them say?"
+          },
+          {
+           "v": 1,
+           "say": "Line 3: slips P and S both fit. What does each of them say?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "line 2 tells",
+         "o": [
+          "R above S",
+          "S above R",
+          "nothing"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 2: slips R and S both fit. Whose word counted?"
+          },
+          {
+           "v": 2,
+           "say": "Line 2: slips R and S both fit. Whose word counted?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "line 4 tells",
+         "o": [
+          "Q above R",
+          "R above Q",
+          "nothing"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Line 4: slips Q and R both fit. What does each of them say?"
+          },
+          {
+           "v": 1,
+           "say": "Line 4: slips Q and R both fit. What does each of them say?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for lines 1 and 3, one for lines 2 and 4. On paper you write only the two lines that tell you something."
+    },
+    {
+     "say": "The other two lines",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "In each of them, the two slips that fit say the same. So their order makes no difference."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One order that fits",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "from the top, four letters",
+         "a": [
+          "Q",
+          "P",
+          "S",
+          "R"
+         ],
+         "or": [
+          [
+           "Q",
+           "S",
+           "P",
+           "R"
+          ],
+          [
+           "Q",
+           "S",
+           "R",
+           "P"
+          ],
+          [
+           "S",
+           "Q",
+           "P",
+           "R"
+          ],
+          [
+           "S",
+           "Q",
+           "R",
+           "P"
+          ],
+          [
+           "S",
+           "R",
+           "Q",
+           "P"
+          ],
+          [
+           "QPSR"
+          ],
+          [
+           "QSPR"
+          ],
+          [
+           "QSRP"
+          ],
+          [
+           "SQPR"
+          ],
+          [
+           "SQRP"
+          ],
+          [
+           "SRQP"
+          ]
+         ],
+         "d": "Q above P and S above R: QPSR, QSPR, QSRP, SQPR, SQRP or SRQP",
+         "t": [
+          {
+           "v": [
+            "P",
+            "Q",
+            "S",
+            "R"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "P",
+            "S",
+            "Q",
+            "R"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "S",
+            "P",
+            "Q",
+            "R"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "S",
+            "P",
+            "R",
+            "Q"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "S",
+            "R",
+            "P",
+            "Q"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "P",
+            "S",
+            "R",
+            "Q"
+           ],
+           "say": "Line 1 says that Postbox 192 came in with a clue. Which slip was read first?"
+          },
+          {
+           "v": [
+            "Q",
+            "P",
+            "R",
+            "S"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "Q",
+            "R",
+            "P",
+            "S"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "Q",
+            "R",
+            "S",
+            "P"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "R",
+            "Q",
+            "P",
+            "S"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "R",
+            "Q",
+            "S",
+            "P"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "R",
+            "S",
+            "Q",
+            "P"
+           ],
+           "say": "Line 2 says that a gift from Postbox 198 went back. Which slip was read first?"
+          },
+          {
+           "v": [
+            "P",
+            "Q",
+            "R",
+            "S"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          },
+          {
+           "v": [
+            "P",
+            "R",
+            "Q",
+            "S"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          },
+          {
+           "v": [
+            "P",
+            "R",
+            "S",
+            "Q"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          },
+          {
+           "v": [
+            "R",
+            "P",
+            "Q",
+            "S"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          },
+          {
+           "v": [
+            "R",
+            "P",
+            "S",
+            "Q"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          },
+          {
+           "v": [
+            "R",
+            "S",
+            "P",
+            "Q"
+           ],
+           "say": "Look at lines 1 and 2 of the book. Each one puts one slip above another."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "four slips, and the last rule"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Two slips as rules",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the first: source address",
+         "a": [
+          "192.0.2.33"
+         ],
+         "v4": true,
+         "t": [
+          {
+           "v": "198.51.100.7",
+           "say": "The first: that is Postbox 198. Which rule of the worked example is for Postbox 192?"
+          },
+          {
+           "v": "203.0.113.14",
+           "say": "The first: that is your own postbox. Who sends the notes?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the first: port",
+         "a": 25,
+         "t": [
+          {
+           "v": 443,
+           "say": "The first: behind this port are the clues. Where do notes come in?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the first: action",
+         "o": [
+          "allow",
+          "block"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The first: what does “in” mean for a firewall?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the second: source address",
+         "a": [
+          "any",
+          "anybody",
+          "anyone",
+          "anyaddress",
+          "all",
+          "everybody",
+          "everyone",
+          "every",
+          "0.0.0.0/0",
+          "*"
+         ],
+         "d": "any",
+         "t": [
+          {
+           "v": "192.0.2.33",
+           "say": "The second: is this slip only for Postbox 192?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "the second: port",
+         "a": 25,
+         "t": [
+          {
+           "v": 443,
+           "say": "The second: behind this port are the clues. Where do notes come in?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the second: action",
+         "o": [
+          "allow",
+          "block"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The second: what does “back” mean for a firewall?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "A false sender",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It goes by what stands on the packet, so rule 3 fits. On port 443 rule 2 lets it in as well.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the firewall",
+         "o": [
+          "lets it in",
+          "blocks it"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The firewall: what does it know about the packet, apart from what stands on it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "An answer goes to the address that stands on the packet as the sender.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "an answer goes to",
+         "o": [
+          "the computer that sent the packet",
+          "the real 198.51.100.7",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The answer: which address does it get as its destination?"
+          },
+          {
+           "v": 2,
+           "say": "The answer: which address does it get as its destination?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "from the guard to the firewall",
+   "keeps": "a list, read from the top"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 7,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A packet of the stranger",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "No line of the table fits, so the router does not know for whom the packet is. It does not help to know the private address: from the internet no way leads to it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does the camera get it",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "How does the router find out for whom a packet is? Look for a line with port 41500."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "network",
+       "items": [
+        {
+         "p": "net",
+         "nodes": {
+          "L": {
+           "at": [
+            34,
+            6
+           ],
+           "kind": "laptop",
+           "name": "laptop",
+           "sub": "192.168.5.4",
+           "side": "left"
+          },
+          "C": {
+           "at": [
+            34,
+            21
+           ],
+           "kind": "camera",
+           "name": "camera",
+           "sub": "192.168.5.20",
+           "side": "left"
+          },
+          "R": {
+           "at": [
+            66,
+            13
+           ],
+           "kind": "router",
+           "name": "router",
+           "sub": "203.0.113.60"
+          },
+          "I": {
+           "at": [
+            98,
+            13
+           ],
+           "kind": "cloud",
+           "name": "the internet"
+          },
+          "S": {
+           "at": [
+            126,
+            6
+           ],
+           "kind": "server",
+           "name": "a server",
+           "sub": "198.51.100.30",
+           "side": "right"
+          },
+          "X": {
+           "at": [
+            126,
+            21
+           ],
+           "kind": "laptop",
+           "name": "a stranger",
+           "sub": "192.0.2.77",
+           "side": "right"
+          }
+         },
+         "links": [
+          {
+           "a": "L",
+           "b": "R"
+          },
+          {
+           "a": "C",
+           "b": "R"
+          },
+          {
+           "a": "R",
+           "b": "I"
+          },
+          {
+           "a": "I",
+           "b": "S"
+          },
+          {
+           "a": "I",
+           "b": "X"
+          }
+         ],
+         "zones": [
+          {
+           "around": [
+            "L",
+            "C",
+            "R"
+           ],
+           "name": "the hut"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "The line for good",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the login page opens for",
+         "o": [
+          "only the farmer",
+          "everybody in the hut and nobody else",
+          "everybody on the internet"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does the new line say who may come?"
+          },
+          {
+           "v": 1,
+           "say": "The line is there for packets from outside. Does it say who may come?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Only the farmer",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "1 from",
+         "a": [
+          "198.51.100.88"
+         ],
+         "d": "198.51.100.88",
+         "t": [
+          {
+           "v": "any",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "anybody",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "anyone",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "anyaddress",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "all",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "everybody",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "everyone",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "every",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "0.0.0.0/0",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "*",
+           "say": "Rule 1: if it is for anybody, does the router ever get to rule 2?"
+          },
+          {
+           "v": "192.168.5.20",
+           "say": "Rule 1: that is the camera. Who sends the packets?"
+          },
+          {
+           "v": "203.0.113.60",
+           "say": "Rule 1: that is the router. Who sends the packets?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "rule 1",
+         "o": [
+          "allow",
+          "block"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Rule 1: may the farmer come in?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "2 from",
+         "a": [
+          "any",
+          "anybody",
+          "anyone",
+          "anyaddress",
+          "all",
+          "everybody",
+          "everyone",
+          "every",
+          "0.0.0.0/0",
+          "*"
+         ],
+         "d": "any",
+         "t": [
+          {
+           "v": "198.51.100.88",
+           "say": "Rule 2: the farmer has a rule already. Who is left?"
+          },
+          {
+           "v": "192.0.2.77",
+           "say": "Rule 2: this stops one stranger. What about all the others?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "rule 2",
+         "o": [
+          "allow",
+          "block"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Rule 2: may everybody else come in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The harmful program",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The talk starts inside, so it gets a line like any other, and the answers come in.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "what does NAT do about it",
+         "o": [
+          "nothing",
+          "it stops the talk",
+          "it stops only the answers"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Which talks get a line in the table?"
+          },
+          {
+           "v": 2,
+           "say": "Which packets does a line of the table let in?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "who starts",
+   "keeps": "one public address, and NAT"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 7,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Can the firewall stop it?",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "1",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "1: who starts this talk? What may come in?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "2",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "2: who starts this talk, and to which port does it go?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "3: over which line does the program come in?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "4",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "4: which ports may be reached from inside?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "5",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "5: on its way to the next computer, does the copy come to the edge?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for 1 to 3, one for 4 and 5."
+    },
+    {
+     "say": "Why not",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**2:** Somebody inside starts this talk, and it goes to port 443, as every page does."
+      },
+      {
+       "pt": "**3:** The memory stick does not come over the line, so it never passes the firewall."
+      },
+      {
+       "pt": "**5:** The copy goes from one computer of the office to another, and never comes to the edge."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the danger",
+   "keeps": "one firewall at the edge"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 4,
+   "page": 8,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "In the café",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "These packets stay in the network of the café and never come to the office.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does the office’s firewall check them",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Which way do the packets take from one guest to another?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "A firewall on the laptop itself",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**In the café:** those of the other guests."
+      },
+      {
+       "pt": "**In the office:** those of the other computers in the office."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The firewall at the edge",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It also stands in front of printers, cameras and old machines that have no firewall of their own. Or: it is one list for everybody, which is changed in one place. One of the two is enough."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "the place",
+   "keeps": "one laptop"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 8,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What a firewall does",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "It compares each packet that comes in or goes out with a list of rules, by address and port."
+      },
+      {
+       "pt": "It lets the packet pass, or blocks it."
+      }
+     ],
+     "p": "a",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Three packets",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from 203.0.113.77",
+         "o": [
+          "allowed",
+          "blocked"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From 203.0.113.77: what does the rule that decides say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "from 203.0.113.77: rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 3,
+           "say": "From 203.0.113.77: does a rule above rule 3 fit as well?"
+          },
+          {
+           "v": 4,
+           "say": "From 203.0.113.77: read from the top. Which rule names port 443?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from 198.51.100.9",
+         "o": [
+          "allowed",
+          "blocked"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "From 198.51.100.9: what does the rule that decides say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "from 198.51.100.9: rule",
+         "a": 1,
+         "t": [
+          {
+           "v": 4,
+           "say": "From 198.51.100.9: does this address lie in 198.51.100.0/24?"
+          },
+          {
+           "v": 2,
+           "say": "From 198.51.100.9: which port does rule 2 name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "from 192.0.2.18",
+         "o": [
+          "allowed",
+          "blocked"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "From 192.0.2.18: what does the rule that decides say?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "from 192.0.2.18: rule",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "From 192.0.2.18: does this address lie in 198.51.100.0/24?"
+          },
+          {
+           "v": 3,
+           "say": "From 192.0.2.18: which address does rule 3 name?"
+          },
+          {
+           "v": 2,
+           "say": "From 192.0.2.18: which port does rule 2 name?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "NAT and the office",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "The office computers have private addresses. From outside, only the public address of the router can be reached."
+      },
+      {
+       "pt": "A packet that somebody outside sends first fits no line of the router’s table, so no office computer gets it."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "How well it protects the archive",
+     "m": 5,
+     "mk": [
+      {
+       "pt": "**For:** Every port that nobody needs is closed."
+      },
+      {
+       "pt": "**For:** Only the addresses of the studios come to the server with the films."
+      },
+      {
+       "pt": "**For:** One list protects every computer behind it."
+      },
+      {
+       "pt": "**Against:** Rule 3 shall stop 203.0.113.77, but rule 2 stands above it, so this sender still gets to the catalogue."
+      },
+      {
+       "pt": "**Against:** It cannot see that a page or a file which somebody in the office opens is harmful."
+      },
+      {
+       "pt": "**Against:** What goes from one office computer to another does not pass it."
+      },
+      {
+       "pt": "**Against:** The address of a sender can be false."
+      },
+      {
+       "pt": "**An end that follows from both sides.** The firewall is needed, but it is not enough. So the films need a login as well, and the office computers need updates."
+      }
+     ],
+     "p": "d",
+     "rule": "One mark for each point, at most three from one side. The last mark is only for an end that follows from both sides. 5 at most.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 3,
+   "form": "Zhng it",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "One rule that passes all six",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "From anybody, for any port: allow. All six tests ask if something works, and here everything works."
+      }
+     ]
+    },
+    {
+     "say": "A test that it fails",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A packet that must not come in. One that works: a stranger asks for the list of customers, and has to be sent back."
+      }
+     ]
+    },
+    {
+     "say": "Where the test starts",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "send it",
+         "o": [
+          "from inside",
+          "from outside"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Does a packet from a desk in the shop pass the edge on its way to a computer of the shop?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 5,
+   "form": "Compare",
+   "marks": 3,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Hours a year",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "140 rules: hours",
+         "a": 23,
+         "t": [
+          {
+           "v": 11,
+           "say": "140 rules: how often a year is every rule checked?"
+          },
+          {
+           "v": 700,
+           "say": "140 rules: those are minutes. How many hours is that, and how often a year?"
+          },
+          {
+           "v": 1400,
+           "say": "140 rules: those are minutes. How many hours is that?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "140 rules: minutes",
+         "a": 20,
+         "t": [
+          {
+           "v": 33,
+           "say": "A third of an hour: how many minutes is that?"
+          },
+          {
+           "v": 3,
+           "say": "A third of an hour: how many minutes is that?"
+          },
+          {
+           "v": 40,
+           "say": "How often a year is every rule checked?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "80 rules: hours",
+         "a": 13,
+         "t": [
+          {
+           "v": 6,
+           "say": "80 rules: how often a year is every rule checked?"
+          },
+          {
+           "v": 800,
+           "say": "80 rules: those are minutes. How many hours is that?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "80 rules: minutes",
+         "a": 20,
+         "t": [
+          {
+           "v": 33,
+           "say": "A third of an hour: how many minutes is that?"
+          },
+          {
+           "v": 3,
+           "say": "A third of an hour: how many minutes is that?"
+          },
+          {
+           "v": 40,
+           "say": "How often a year is every rule checked?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "140 × 5 × 2 = 1,400 minutes, and 80 × 5 × 2 = 800 minutes."
+    },
+    {
+     "say": "An “allow” rule that was needed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Somebody whose work stops, on the same day."
+      }
+     ]
+    },
+    {
+     "say": "A “block” rule that was needed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody, until somebody uses this way in. So rules of this kind are checked with more care, and thrown out last."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 8,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Why the page still comes",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "You have asked for it, so the firewall has a line for the answer."
+      }
+     ]
+    },
+    {
+     "say": "What is sent back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A talk that somebody outside starts."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "If two rules fit, the stricter one decides.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The first rule that fits decides."
+    }
+   ]
+  },
+  {
+   "say": "NAT is a firewall.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "NAT has no line for a packet that nobody inside has asked for. It checks nothing, and lets every talk out."
+    }
+   ]
+  },
+  {
+   "say": "A firewall reads our mails, so they are safe.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "It goes by addresses, ports and direction. A harmful mail on an open port comes in."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "B2.3.2",
+   "label": "Blk 5 #03-02 · Selection",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "Why `elif`",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A second `if` would be tried for a note that rule 1 has already decided. With `elif`, the first rule that fits is the only one that counts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.3.1",
+   "label": "#03-01 · IP addresses",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The source address 192.168.4.9",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "192.168.4.9 is a private address. Nobody on the internet has it, so the sender is false."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "#01-04 · Protocols",
+   "marks": 1,
+   "page": 9,
+   "parts": [
+    {
+     "say": "The greeting of TCP",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the message",
+         "o": [
+          "the first",
+          "the second",
+          "the third"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Who sends the second one: the side that starts, or the other?"
+          },
+          {
+           "v": 2,
+           "say": "When the third one comes, has the talk begun already?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sl": {
+  "code": "A2.4.4"
+ }
+}

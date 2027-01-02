@@ -6,12 +6,13 @@
 #import "parties/a2-01.typ" as s1
 #import "parties/a2-02.typ" as s2
 #import "parties/a2-03.typ" as s3
+#import "parties/a2-04.typ" as s4
 #show: pages-of.with(foot: [Blk 2, Level 5#sep;Problems], title: "Blk 2, Level 5: Problems", bound: true, edition: "blk-2-level-5")
 #let c = blocks.A2
 #let small = [Booklet for Blk 2, Level 5, #dated("blk-2-level-5"). #small-print]
 
 // the sections whose sets are in this booklet
-#let sets = ("A2.1", "A2.2", "A2.3")
+#let sets = ("A2.1", "A2.2", "A2.3", "A2.4")
 #assert(sets == sets-of(2).slice(0, sets.len()) and not sets.any(whole-set), message: "the sets of Blk 2 stand in the order of the levels, and each mixes one level")
 
 // something from each set, to stand beside its door on the cover: at most 22 mm wide and 38 mm high, so that a fourth door has room
@@ -73,7 +74,20 @@
     for d in (4.4, 7.4, 10.4) { ball(x + d, y + 8.6, 0.5, s: none) }
   }
 })
-#let props = (radio, crane, ships)
+// 4. a phone. The messages of the bank stand one below the other, and all of them look alike
+#let phone = box(width: 18mm, height: 38mm, {
+  panel(0.6, 2.4, 16.8, 34.6, fill: ink, s: 1pt + ink, r: 2.4mm)
+  panel(1.9, 5.4, 14.2, 28, fill: white, s: none, r: 0.6mm)
+  panel(1.9, 5.4, 14.2, 5.4, fill: c.main, s: none, r: (top: 0.6mm))
+  at(1.9, 5.4, box(width: 14.2mm, height: 5.4mm, align(center + horizon, cond([THE BANK], weight: 700, size: 7.6pt, fill: white, track: 0.06em))))
+  for (k, w) in (5.6, 7, 4.8).enumerate() {
+    panel(3, 12.4 + k * 6.8, 11.4, 5.6, fill: c.tint, s: 0.7pt + ink, r: 1mm)
+    seg(4.3, 14.2 + k * 6.8, 13, 14.2 + k * 6.8, 0.9pt + soft-ink)
+    seg(4.3, 16.1 + k * 6.8, 4.3 + w, 16.1 + k * 6.8, 0.9pt + soft-ink)
+  }
+  seg(7, 35.2, 11, 35.2, (paint: white, thickness: 1.2pt, cap: "round"))
+})
+#let props = (radio, crane, ships, phone)
 
 #problems-cover(2, sets: sets,
   tagline: [Mixed problems from the levels below. No question says which flat it is from.],
@@ -85,13 +99,13 @@
   facts: (([#(2 * sets.len()) pages], [of problems, with room to write]), ([No code], [you are the network]), ([Checked twice], [by two different methods])),
   small: small)
 
-#parts(s1, s2, s3)
+#parts(s1, s2, s3, s4)
 
 #pagebreak()
 #about-page("A2",
   kicker: [HOW THIS BOOKLET WAS MADE],
-  intro: [The top level of Blk 2: three problem sets, and a key plan for each. A set mixes the flats of one level, from Level 1 to Level 3.],
-  checks: [The calls and the late scans of a night walk, the cables and the addresses of a port, and the days on which three ships arrive come out of small programs. Another program for each set takes each answer that can be calculated, and works it out by a different method. It stops if the two differ, or if a page gives the answer away.],
-  facts: [The sources of the facts stand at the foot of each key plan. The night walk, the port, and the two houses with their letter and their ships are invented, and so are all their times, counts and prices.],
+  intro: [The top level of Blk 2: four problem sets, and a key plan for each. A set mixes the flats of one level.],
+  checks: [The calls and the late scans of a night walk, the cables and the addresses of a port, the days on which three ships arrive, and the messages and the log of one evening come out of small programs. Another program for each set takes each answer that can be calculated, and works it out by a different method. It stops if the two differ, or if a page gives the answer away.],
+  facts: [The sources of the facts stand at the foot of each key plan. The night walk, the port, the two houses with their letter and their ships, and the bank with its customers are invented, and so are all their times, counts and prices.],
   words: (([gostan], [to reverse]), ([sabo], [to set someone up]), ([zhng], [to upgrade])),
   made: [Typeset with Typst on #dated("blk-2-level-5").])

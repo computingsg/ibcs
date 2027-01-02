@@ -458,6 +458,8 @@
           add(wrap, el('div', 'pt plain', el('span', 'tx hand', rich(mk.pt))));
         }
       }
+      // a mark with words only, and no box: its note stands under the words, once the model answer is open
+      if (mk.pt && mk.why && st.open && !(mk.f && mk.f.length)) add(wrap, el('p', 'why', [el('span', 'tag', 'note'), rich(mk.why)]));
       if (done && mk.src) add(wrap, el('p', 'src', ['from ', mk.src.map(function (c, i) { return [i ? ' and ' : '', flatLink(c)]; })]));
       if (wrap.childNodes.length) add(box, wrap);
     });

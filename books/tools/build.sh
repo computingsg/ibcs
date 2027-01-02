@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the sample and the booklets of Blk 1, of Blk 2, Levels 1, 2, 3 and 5, of the playground, of Blk 5 and of Blk 6, from their sources.
+# Builds the sample and the booklets of Blk 1, of Blk 2, of the playground, of Blk 5 and of Blk 6, from their sources.
 # The comments below name a unit and a problem set by its number in the syllabus. blueprint/places.json has the address of each.
 #   sh books/tools/build.sh
 # Needs: Node, Python 3, a JDK (for the Java run), Typst 0.15, curl and sha256sum.
@@ -112,7 +112,7 @@ python3 tools/make-signs.py             # the signs for union, intersection and 
 # A booklet of a level: cover, the page of its block, guide, every flat, the key plans, the page about the making.
 # A booklet of a top level, the problems: cover, the sets of the block, their key plans, the page about the making.
 # The pages are typeset and checked four booklets at a time.
-booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-5 playground
+booklets='blk-1-level-1 blk-1-level-2 blk-1-level-3 blk-1-level-4 blk-1-level-5 blk-2-level-1 blk-2-level-2 blk-2-level-3 blk-2-level-4 blk-2-level-5 playground
   blk-5-level-1 blk-5-level-2 blk-5-level-3 blk-5-level-4 blk-5-level-5 blk-5-level-6
   blk-6-level-1 blk-6-level-2 blk-6-level-3 blk-6-level-4'
 mkdir -p booklets

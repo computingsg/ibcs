@@ -5,10 +5,10 @@ Plans and sample pages for a workbook series that goes with this site. The worki
 estate, a flat in a block or a place in the playground, and a learner practises it by changing one thing at a
 time and by looking at it from other people's points of view.
 
-**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Levels 1 to 3 of
-Blk 2, of the playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the
-site that mark them all. That is 73 units and 16 problem sets. Every one of these units has fresh questions on the site
-as well, and Level 4 of Blk 5 has two labs.
+**What exists today:** a blueprint of all 112 units, the design of the pages, the booklets of Blk 1, of Blk 2, of the
+playground, of Blk 5 and of Blk 6 with the problem sets of each, one typeset sample, and the pages on the site that mark
+them all. That is 77 units and 17 problem sets. Every one of these units has fresh questions on the site as well, and
+Level 4 of Blk 5 has two labs.
 
 **Blk 1: Computer fundamentals (A1)**
 
@@ -49,8 +49,13 @@ as well, and Level 4 of Blk 5 has two labs.
   packet switching and A2.3.4 static and dynamic routing (HL) in six pages each, A2.3.2 transmission media in four. One
   postbox for 31 players stands for network address translation, a long letter on seven cards for packets, and the lists
   of six tables in six estates for the tables of routers (`one_postbox.py`, `long_letter.py` and `six_tables.py`).
-- [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 11 pages. Three problem sets, one each for Levels 1, 2
-  and 3.
+- [Level 4: Security](booklets/same-same-but-different-blk-2-level-4.pdf): 32 pages. Four units of six pages: A2.4.1 firewalls
+  and NAT, for HL A2.4.2 common network vulnerabilities and A2.4.3 countermeasures, and A2.4.4 encryption and digital
+  certificates. In the last week of the game somebody reads the notes. A guard with a list stands for a firewall, a table
+  full of empty cards for a flood of requests, two checks in a row for defence in depth, and two numbers that undo each
+  other for a pair of keys (`first_fit.py`, `spoilers.py`, `two_checks.py` and `two_keys.py`). An attack is told by what
+  people see and what they lose, and no page gives a tool or a command for one.
+- [Level 5: Problems](booklets/same-same-but-different-blk-2-level-5.pdf): 14 pages. Four problem sets, one each for Levels 1 to 4.
 
 **The playground: Computational thinking (B1)**
 
@@ -236,7 +241,8 @@ about the making. The name of the file is the name of the booklet in `booklets/e
   `lift-by` and `lift-wide` it comes from somebody else and goes across the page: in Blk 2 the youth club puts up the
   rules of its game there.
 - **The words of the level.** The guide page takes `floor-words`: the local words that the units of this level
-  use and the estate's own list does not have. Add each one to `blueprint/registers.json` too.
+  use and the estate's own list does not have. Add each one to `blueprint/registers.json` too. With `keep` it says how many
+  facts stand under "Die die must know", for a level with a unit that has more than three.
 - **The key plans** come last but one, for the teacher. They hold no answers, and each takes one page.
 - **A level with no unit for HL only** has a problem set that is one paper for SL and HL: its title line and its key
   plan then show one count of marks, not two.

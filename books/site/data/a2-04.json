@@ -1,0 +1,1124 @@
+{
+ "v": 1,
+ "kind": "party",
+ "code": "A2.4",
+ "door": "A2-04",
+ "block": "A2",
+ "floor": 4,
+ "title": "One evening, one false message",
+ "pages": 2,
+ "at": [
+  8,
+  9
+ ],
+ "time": {
+  "sl": "40 minutes",
+  "hl": "50 minutes"
+ },
+ "marks": {
+  "sl": 25,
+  "hl": 8
+ },
+ "boxes": {
+  "sl": 312,
+  "all": 467
+ },
+ "flats": [
+  "A2.4.1",
+  "A2.4.2",
+  "A2.4.3",
+  "A2.4.4"
+ ],
+ "questions": [
+  {
+   "q": 1,
+   "form": "Why like that?",
+   "marks": 4,
+   "page": 8,
+   "from": [
+    "A2.4.1",
+    "A2.4.4"
+   ],
+   "parts": [
+    {
+     "say": "What the phone goes by",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It goes by the name that the message shows**, and by nothing else.",
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "pt": "**Whoever sends a message fills in this name.** Nobody checks it.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "On a letter, too, anybody can write any sender."
+    },
+    {
+     "say": "The two keys",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it makes the signature",
+         "o": [
+          "the bank’s private key",
+          "the bank’s public key",
+          "the phone’s private key",
+          "the phone’s public key"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Making it: everybody may have this key. Who could sign with it then?"
+          },
+          {
+           "v": 2,
+           "say": "Making it: does the phone sign, or the sender?"
+          },
+          {
+           "v": 3,
+           "say": "Making it: does the phone sign, or the sender?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it checks the signature",
+         "o": [
+          "the bank’s private key",
+          "the bank’s public key",
+          "the phone’s private key",
+          "the phone’s public key"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Checking it: would the bank give this key to every phone?"
+          },
+          {
+           "v": 2,
+           "say": "Checking it: the two keys of one pair belong together. Whose pair is it here?"
+          },
+          {
+           "v": 3,
+           "say": "Checking it: the two keys of one pair belong together. Whose pair is it here?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A stranger’s signature, checked as one from the bank",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It does not fit**, so the message is not from the bank. The bank’s public key takes only what the bank’s private key has made, and the strangers do not have that one.",
+       "src": [
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "form": "Trace",
+   "marks": 5,
+   "page": 8,
+   "from": [
+    "A2.4.1"
+   ],
+   "parts": [
+    {
+     "say": "Five messages and four rules",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "A: the bank, sent by the bank, the rule",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "A: rule 2 fits as well. Which of the two does the company read first?"
+          },
+          {
+           "v": 3,
+           "say": "A: this message shows a name. Does it show a number, too?"
+          },
+          {
+           "v": 4,
+           "say": "A: read the rules from the top. Does none of the others fit?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "A: what happens",
+         "o": [
+          "it is delivered as usual",
+          "it comes with a warning",
+          "it is stopped on the way"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "A: read what your rule says at the right."
+          },
+          {
+           "v": 2,
+           "say": "A: read what your rule says at the right."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "B: the bank, sent by a stranger, the rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "B: the name is on the register. Who sent this message?"
+          },
+          {
+           "v": 3,
+           "say": "B: how many people have reported it? The page says nothing of reports."
+          },
+          {
+           "v": 4,
+           "say": "B: read the rules from the top. Does none of the others fit?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "B: what happens",
+         "o": [
+          "it is delivered as usual",
+          "it comes with a warning",
+          "it is stopped on the way"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B: read what your rule says at the right, to the end."
+          },
+          {
+           "v": 2,
+           "say": "B: does your rule stop the message?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "C: the bakery, sent by the bakery, the rule",
+         "a": 2,
+         "t": [
+          {
+           "v": 1,
+           "say": "C: the bakery sent it. Is its name on the register?"
+          },
+          {
+           "v": 3,
+           "say": "C: how many people have reported it? The page says nothing of reports."
+          },
+          {
+           "v": 4,
+           "say": "C: read the rules from the top. Does none of the others fit?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "C: what happens",
+         "o": [
+          "it is delivered as usual",
+          "it comes with a warning",
+          "it is stopped on the way"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C: the list does not know that this sender is honest. What does your rule say?"
+          },
+          {
+           "v": 2,
+           "say": "C: does your rule stop the message?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "D: a number with 31 reports, the rule",
+         "a": 3,
+         "t": [
+          {
+           "v": 1,
+           "say": "D: does this message show a name?"
+          },
+          {
+           "v": 2,
+           "say": "D: does this message show a name?"
+          },
+          {
+           "v": 4,
+           "say": "D: rule 4 is for anything else. Does none of the others fit?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "D: what happens",
+         "o": [
+          "it is delivered as usual",
+          "it comes with a warning",
+          "it is stopped on the way"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "D: read what your rule says at the right."
+          },
+          {
+           "v": 1,
+           "say": "D: read what your rule says at the right."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "E: a friend’s number, the rule",
+         "a": 4,
+         "t": [
+          {
+           "v": 1,
+           "say": "E: does this message show a name, or a number?"
+          },
+          {
+           "v": 2,
+           "say": "E: does this message show a name, or a number?"
+          },
+          {
+           "v": 3,
+           "say": "E: how many people have reported this friend today?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "pick",
+         "l": "E: what happens",
+         "o": [
+          "it is delivered as usual",
+          "it comes with a warning",
+          "it is stopped on the way"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "E: read what your rule says at the right."
+          },
+          {
+           "v": 2,
+           "say": "E: would your friend’s message never come?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for A and B, one for C, and one for D and E."
+    },
+    {
+     "say": "The honest sender",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The bakery.** Its message comes with a warning. It can **put its name on the register**.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A new number, and 1,000 phones",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**It delivers all 1,000**, by rule 4: **nobody has reported the new number yet**.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "What is not on a list is not safe. It is only unknown."
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 8,
+   "from": [
+    "A2.4.1",
+    "A2.4.4"
+   ],
+   "parts": [
+    {
+     "say": "Can it happen?",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "somebody on the same Wi-Fi reads it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "On the Wi-Fi: the page has a valid certificate. What does the browser do with your words before they leave?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the people behind the page read it",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Behind the page: somebody must be able to read what comes in. Who holds that end?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.4"
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the browser sees that it is not your bank",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The browser: the name in the bar and the name in the certificate are the same. What else does it know?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a firewall notices that the page is false",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The firewall: what do the address and the port of a page tell it about the owner?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the authority has kept to its rules",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The authority: what does it check before it signs, the name or the plans of its owner?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.4",
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two rows, and one for the other three."
+    },
+    {
+     "say": "What the lock promises, and what not",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**It promises:** nobody on the way can read or change what goes between you and the site whose name is in the bar.",
+       "src": [
+        "A2.4.4"
+       ]
+      },
+      {
+       "pt": "**It does not promise** that this site is your bank, or that its owner is honest.",
+       "src": [
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "b"
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "form": "Predict",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A2.4.1"
+   ],
+   "parts": [
+    {
+     "say": "The first evening",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "people who reach the page",
+         "a": 200,
+         "t": [
+          {
+           "v": 300,
+           "say": "Reach the page: so many people follow the link. What happens to the last of them?"
+          },
+          {
+           "v": 50,
+           "say": "Reach the page: that is one hour. How many hours go by before the page is on the list?"
+          },
+          {
+           "v": 100,
+           "say": "Reach the page: is the page on the list in the first hours, or in the last?"
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "people whom the list saves",
+         "a": 100,
+         "t": [
+          {
+           "v": 300,
+           "say": "Saved: does the list help from the first minute?"
+          },
+          {
+           "v": 200,
+           "say": "Saved: is the page on the list in the first hours, or in the last?"
+          },
+          {
+           "v": 50,
+           "say": "Saved: that is one hour. How many hours are left once the page is on the list?"
+          },
+          {
+           "v": 0,
+           "say": "Saved: after 4 hours the page is on the list. Does nobody come after that?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "4 × 50 = 200 come before the page is on the list, and 2 × 50 = 100 come after it."
+    },
+    {
+     "say": "A new name every 3 hours",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "people whom the list saves now",
+         "a": 0,
+         "t": [
+          {
+           "v": 100,
+           "say": "How old is the second name after 6 hours?"
+          },
+          {
+           "v": 50,
+           "say": "Is any name still in use after 4 hours?"
+          },
+          {
+           "v": 150,
+           "say": "Is the first name on the list when the second one begins?"
+          },
+          {
+           "v": 300,
+           "say": "How old does a name get, and how old must it be to stand on the list?"
+          },
+          {
+           "v": 200,
+           "say": "How old does a name get, and how old must it be to stand on the list?"
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Each name is gone after 3 hours, and it would be on the list after 4. So the list never gets there in time."
+    },
+    {
+     "say": "An allow list for all pages",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Everything that is not on the list stays shut.** You could open only what somebody has put there, and most of the pages that you look for would be missing.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "An allow list with one line",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Open the bank’s own app, or type in its address yourself.** Follow no link in a message, whoever seems to have sent it.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "form": "Exam style",
+   "marks": 8,
+   "page": 9,
+   "from": [
+    "A2.4.1",
+    "A2.4.4"
+   ],
+   "parts": [
+    {
+     "say": "Why the firewall could not stop them",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The messages went from the strangers to the customers’ phones**, through the telephone company.",
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "pt": "**They never came to the bank’s network**, and a firewall checks only what passes it.",
+       "src": [
+        "A2.4.1"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "“The firewall had the wrong rules” earns nothing. No rule helps against what does not come by."
+    },
+    {
+     "say": "Only the bank’s server can read the password",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**The certificate.** It binds the name of the server to its public key, and the app checks the signature of the authority.",
+       "src": [
+        "A2.4.4"
+       ]
+      },
+      {
+       "pt": "**The private key.** The server shows that it has the one that belongs to this public key. Nobody else has it.",
+       "src": [
+        "A2.4.4"
+       ]
+      },
+      {
+       "pt": "**The encryption.** The password goes out encrypted, with a key that only the app and this server have.",
+       "src": [
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "“It is encrypted” alone earns one mark. Encrypted for whom?"
+    },
+    {
+     "say": "No more links",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "**A point in favour.** From now on, every message with a link is false, so customers can tell without knowing anything else.",
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "pt": "**A point against.** A false message can ask for a call in place of a tap. Or: customers who have not heard of the change still follow links. Or: an honest link saved time.",
+       "src": [
+        "A2.4.1"
+       ]
+      },
+      {
+       "pt": "**A judgement that follows from the two.** One that works: it costs little and helps many people, so it is right, but the bank needs a safer login as well.",
+       "src": [
+        "A2.4.1",
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "c"
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "form": "Gostan",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A2.4.2",
+    "A2.4.3"
+   ],
+   "parts": [
+    {
+     "say": "Was the password guessed?",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "guessed",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Guessed: how many tries does somebody need who only guesses?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the line that tells it",
+         "o": [
+          "20:14",
+          "20:31",
+          "20:32",
+          "20:33",
+          "20:36",
+          "20:41"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The line: this login is the customer’s own. Where does a stranger use the password?"
+          },
+          {
+           "v": 2,
+           "say": "The line: this one is about the code. Where does a stranger use the password?"
+          },
+          {
+           "v": 3,
+           "say": "The line: this one is about the code. Where does a stranger use the password?"
+          },
+          {
+           "v": 4,
+           "say": "The line: by now the stranger is in. Where does it begin?"
+          },
+          {
+           "v": 5,
+           "say": "The line: by now the stranger is in. Where does it begin?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.2"
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The way of the code",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The customer typed it into the false page**, and the people behind the page used it at once.",
+       "src": [
+        "A2.4.2",
+        "A2.4.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "A code proves that somebody has read it. It does not prove who types it in."
+    },
+    {
+     "say": "Two lines that should have warned the bank",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**The logins at 20:14 and 20:31.** Nobody gets to another country in 17 minutes. Right as well: 20:31 and 20:36, because a new phone is added five minutes after the first login from abroad.",
+       "src": [
+        "A2.4.3"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The attack, and what was lost first",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the attack",
+         "a": [
+          "phishing",
+          "phishingattack",
+          "aphishingattack",
+          "smishing",
+          "phishingbysms",
+          "smsphishing"
+         ],
+         "d": "phishing",
+         "t": [
+          {
+           "v": "spoofing",
+           "say": "The attack: that is the word for the false name above the message. What is the word for getting a password by a false page?"
+          },
+          {
+           "v": "scam",
+           "say": "The attack: that is the word for all such tricks. Which kind is it, when a false page asks for a password?"
+          },
+          {
+           "v": "socialengineering",
+           "say": "The attack: that is the word for all such tricks. Which kind is it, when a false page asks for a password?"
+          },
+          {
+           "v": "malware",
+           "say": "The attack: was a program put on the phone?"
+          },
+          {
+           "v": "hacking",
+           "say": "The attack: that word covers every one. Which kind asks people for their password?"
+          },
+          {
+           "v": "bruteforce",
+           "say": "The attack: that means very many tries. How many were there?"
+          },
+          {
+           "v": "mitm",
+           "say": "The attack: did somebody listen on the way, or did the customer type it into a false page?"
+          },
+          {
+           "v": "maninthemiddle",
+           "say": "The attack: did somebody listen on the way, or did the customer type it into a false page?"
+          },
+          {
+           "v": "ddos",
+           "say": "The attack: was there a flood of requests?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "lost first",
+         "o": [
+          "confidentiality",
+          "integrity",
+          "availability"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lost first: the account is changed at 20:36. What had the strangers got before that?"
+          },
+          {
+           "v": 2,
+           "say": "Lost first: the money is gone at 20:41. What had the strangers got before that?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.2"
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "hl": true
+  },
+  {
+   "q": 7,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 9,
+   "from": [
+    "A2.4.3",
+    "A2.4.4"
+   ],
+   "parts": [
+    {
+     "say": "Saved by the wait and the button",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "with a wait of 12 hours",
+         "a": 90,
+         "t": [
+          {
+           "v": 100,
+           "say": "12 hours: do all of them notice it before the wait is over?"
+          },
+          {
+           "v": 65,
+           "say": "12 hours: these notice it in the first 3. Who else still has time?"
+          },
+          {
+           "v": 155,
+           "say": "12 hours: the customers of the first 3 are counted again in the second number."
+          },
+          {
+           "v": 25,
+           "say": "12 hours: these notice it after more than 3. Who else still has time?"
+          },
+          {
+           "v": 10,
+           "say": "12 hours: those are the customers for whom the wait is too short."
+          }
+         ],
+         "box": 1
+        },
+        {
+         "k": "num",
+         "l": "with a wait of 3 hours",
+         "a": 65,
+         "t": [
+          {
+           "v": 90,
+           "say": "3 hours: who notices it before the wait is over?"
+          },
+          {
+           "v": 35,
+           "say": "3 hours: those are the customers for whom this wait is too short."
+          },
+          {
+           "v": 25,
+           "say": "3 hours: these notice it too late for this wait."
+          }
+         ],
+         "box": 1
+        }
+       ],
+       "src": [
+        "A2.4.3"
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "Within the wait, whoever notices it presses the button before the money can go: 90 within 12 hours, 65 within 3."
+    },
+    {
+     "say": "Who pays for the wait",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Customers with a new phone.** For 12 hours they cannot pay or send money with it.",
+       "src": [
+        "A2.4.3"
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Every check costs somebody something, and the honest pay too."
+    },
+    {
+     "say": "The change that makes the false page useless",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**For the address of the false page the key does not answer**, and there is no password left to type in.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the change",
+         "o": [
+          "the wait",
+          "the key",
+          "the button"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "With the wait, does the false page still get the password?"
+          },
+          {
+           "v": 2,
+           "say": "With the button, does the false page still get the password?"
+          }
+         ]
+        }
+       ],
+       "src": [
+        "A2.4.3",
+        "A2.4.4"
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "The wait as well?",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**A reason that says what the key does not stop, or what the wait costs.** One that works: yes, because a phone can be stolen, or a customer can be talked into adding one, and then the wait still gives time.",
+       "src": [
+        "A2.4.3"
+       ]
+      }
+     ],
+     "p": "d",
+     "why": "“The key is enough” is no reason. Say against what."
+    }
+   ],
+   "hl": true
+  }
+ ]
+}

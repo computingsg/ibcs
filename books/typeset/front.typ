@@ -138,7 +138,8 @@
 // block-id: the topic ("A1"), for its colour and its example. In the playground the page speaks of units.
 // floor-words: the words that this booklet uses and the estate's list does not have
 // code: false for a booklet that prints no code: three tags and the worked example are then told without it
-#let guide-page(block-id, floor-words: (), code: true) = [
+// keep: what the room "Die die must know" says about the number of its facts, for a booklet with a flat that has more than three
+#let guide-page(block-id, floor-words: (), code: true, keep: [Three at most.]) = [
 #let c = blocks.at(block-id)
 #let play = at-play(block-id)
 #let unit-word = if play { "unit" } else { "flat" }
@@ -172,7 +173,7 @@
     room(1, [After this #unit-word], [you can ...], [Tick each line at the end.]),
     room(2, [Agak-agak], [guess first], [Two minutes, no marks.]),
     table.cell(colspan: 2, room(3, [Like this], [a worked example], if code [First in pictures, then in code, with the steps numbered.] else if play [First as a story, then made exact, step by step.] else [First as a game, then as a computer does it, step by step.])),
-    room(4, [Die die must know], [the facts to keep], [Three at most.]),
+    room(4, [Die die must know], [the facts to keep], keep),
     table.cell(colspan: 2, fill: c.tint, room(5, [Same same but different], [the stairs: four landings of questions], [The biggest room. Most of your time goes here.])),
     room(6, [Jio a friend], [set your own question], [Swap books and mark.]),
     table.cell(colspan: 2, room(7, [Knock next door], [other points of view], [The same idea, as an engineer, a tester or a boss sees it.])),

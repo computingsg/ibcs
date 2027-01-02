@@ -1,0 +1,2325 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.4.2",
+ "door": "A2-0402",
+ "block": "A2",
+ "floor": 4,
+ "flat": 2,
+ "title": "Common network vulnerabilities",
+ "level": "HL only",
+ "pages": 6,
+ "at": [
+  10,
+  15
+ ],
+ "goals": [
+  "say for a story where the weak spot is and what is lost",
+  "work out what a flood, a guess and a late update do",
+  "tell a flood from a guess and from a good day by a log",
+  "explain how planted words are obeyed in three places"
+ ],
+ "can": [
+  "name weak spot and loss",
+  "work out the harm",
+  "read a log backwards",
+  "explain planted words"
+ ],
+ "marks": {
+  "stairs": 58,
+  "doors": 8,
+  "letters": 3,
+  "flat": 69
+ },
+ "next": "A2.4.3",
+ "agak": [
+  {
+   "say": "A table full of empty cards",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "has anything been spoiled?",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        0
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "60 notes are still waiting. They were meant to arrive, and they did not."
+  },
+  {
+   "say": "A note that somebody has read",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "its writer has lost",
+       "o": [
+        "the note",
+        "a secret",
+        "nothing"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "b",
+   "why": "Others know now what stands on it."
+  }
+ ],
+ "turn": [
+  {
+   "say": "The list of all pairs",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "torn up: what is lost?",
+       "o": [
+        "secret",
+        "true",
+        "there"
+       ],
+       "a": [
+        2
+       ],
+       "t": [
+        {
+         "v": 0,
+         "say": "Torn up: has anybody read the list?"
+        },
+        {
+         "v": 1,
+         "say": "Torn up: does the list say anything wrong?"
+        }
+       ]
+      },
+      {
+       "k": "pick",
+       "l": "a photo: what is lost?",
+       "o": [
+        "secret",
+        "true",
+        "there"
+       ],
+       "a": [
+        0
+       ],
+       "t": [
+        {
+         "v": 2,
+         "say": "A photo: has the organizer still got the list?"
+        },
+        {
+         "v": 1,
+         "say": "A photo: does the list say anything wrong now?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "The table",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "30 empty cards: cards in all",
+         "a": 120,
+         "t": [
+          {
+           "v": 30,
+           "say": "30 empty cards, cards: do the cards of the evening include the 90 notes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "30 empty cards: handled",
+         "o": [
+          "all",
+          "half",
+          "a third",
+          "a quarter",
+          "a sixth"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "30 empty cards, the part: how many cards can the table handle?"
+          },
+          {
+           "v": 2,
+           "say": "30 empty cards, the part: how many cards can the table handle?"
+          },
+          {
+           "v": 3,
+           "say": "30 empty cards, the part: how many cards can the table handle?"
+          },
+          {
+           "v": 4,
+           "say": "30 empty cards, the part: how many cards can the table handle?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "30 empty cards: notes that go out",
+         "a": 90,
+         "t": [
+          {
+           "v": 120,
+           "say": "30 empty cards, notes: how many of the cards are notes?"
+          },
+          {
+           "v": 30,
+           "say": "30 empty cards, notes: are all cards handled, or a part?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "150 empty cards: cards in all",
+         "a": 240,
+         "t": [
+          {
+           "v": 150,
+           "say": "150 empty cards, cards: do the cards of the evening include the 90 notes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "150 empty cards: handled",
+         "o": [
+          "all",
+          "half",
+          "a third",
+          "a quarter",
+          "a sixth"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "150 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 2,
+           "say": "150 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 3,
+           "say": "150 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 4,
+           "say": "150 empty cards, the part: how many cards can the table handle, and how many are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "150 empty cards: notes that go out",
+         "a": 45,
+         "t": [
+          {
+           "v": 120,
+           "say": "150 empty cards, notes: how many of the cards are notes?"
+          },
+          {
+           "v": 90,
+           "say": "150 empty cards, notes: which part of the 90 notes is handled?"
+          },
+          {
+           "v": 60,
+           "say": "150 empty cards, notes: which part of the 90 notes is handled?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "630 empty cards: cards in all",
+         "a": 720,
+         "t": [
+          {
+           "v": 630,
+           "say": "630 empty cards, cards: do the cards of the evening include the 90 notes?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "630 empty cards: handled",
+         "o": [
+          "all",
+          "half",
+          "a third",
+          "a quarter",
+          "a sixth"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "630 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 1,
+           "say": "630 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 2,
+           "say": "630 empty cards, the part: how many cards can the table handle, and how many are there?"
+          },
+          {
+           "v": 3,
+           "say": "630 empty cards, the part: how many cards can the table handle, and how many are there?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "630 empty cards: notes that go out",
+         "a": 15,
+         "t": [
+          {
+           "v": 120,
+           "say": "630 empty cards, notes: how many of the cards are notes?"
+          },
+          {
+           "v": 90,
+           "say": "630 empty cards, notes: which part of the 90 notes is handled?"
+          },
+          {
+           "v": 0,
+           "say": "630 empty cards, notes: which part of the 90 notes is handled?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "empty cards",
+        "cards in all",
+        "the part that is handled",
+        "notes that go out"
+       ],
+       "rows": [
+        [
+         "30",
+         "120",
+         "all",
+         "90"
+        ],
+        [
+         "150",
+         "240",
+         "half",
+         "45"
+        ],
+        [
+         "630",
+         "720",
+         "a sixth",
+         "15"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for each row."
+    },
+    {
+     "say": "One more rule for the guard",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**On Friday.** One rule against this one sender stops all 630 cards.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the rule helps",
+         "o": [
+          "on Friday",
+          "on Saturday",
+          "on both evenings",
+          "on neither evening"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many senders does one rule name?"
+          },
+          {
+           "v": 2,
+           "say": "How many cards does one rule stop on Saturday?"
+          },
+          {
+           "v": 3,
+           "say": "From how many hands do the cards come on Friday?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "pt": "**On Saturday** nobody stands out. Every hand brings two cards, as an honest player does."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "the size of the flood",
+   "keeps": "120 cards an evening, 90 notes"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Predict",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Three wheels",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about",
+         "a": 67,
+         "lo": 66,
+         "hi": 67,
+         "about": true,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 4000,
+           "say": "That is in seconds."
+          },
+          {
+           "v": 1000,
+           "say": "That is the number of codes. How long does each one take?"
+          },
+          {
+           "v": 50,
+           "say": "How many codes do three wheels of ten digits have?"
+          },
+          {
+           "v": 2,
+           "say": "How many codes do three wheels of ten digits have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "1,000 codes × 4 seconds = 4,000 seconds."
+    },
+    {
+     "say": "Four wheels",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "about",
+         "a": 11,
+         "lo": 11,
+         "hi": 11.2,
+         "about": true,
+         "u": "hours",
+         "t": [
+          {
+           "v": 40000,
+           "say": "That is in seconds."
+          },
+          {
+           "v": 667,
+           "say": "That is in minutes."
+          },
+          {
+           "v": 1.5,
+           "say": "How many times as many codes are there with one more wheel?"
+          },
+          {
+           "v": 4.4,
+           "say": "How many times as many codes are there with one more wheel?"
+          },
+          {
+           "v": 10,
+           "say": "How many seconds does an hour have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "Ten times as many codes, so ten times as long."
+    },
+    {
+     "say": "A rest after every third wrong code",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "longer by",
+         "a": 1665,
+         "lo": 1665,
+         "hi": 1670,
+         "about": true,
+         "u": "minutes",
+         "t": [
+          {
+           "v": 5000,
+           "say": "Does the lock rest after every wrong code?"
+          },
+          {
+           "v": 27.75,
+           "say": "That is in hours. How many minutes is that?"
+          },
+          {
+           "v": 333,
+           "say": "That is the number of pauses. How long is each of them?"
+          },
+          {
+           "v": 1732,
+           "say": "That is the whole time. How much longer is it than before?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "333 pauses × 5 minutes = 1,665 minutes, or 27 hours and 45 minutes."
+    },
+    {
+     "say": "Whom the pause annoys",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Honest people. Whoever keys in three wrong codes on purpose keeps the cupboard shut for everybody."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "The code 111",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "People try first what others like to choose. So 111 is among the first codes, and hardly any pause comes before it."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "one place more, or a pause",
+   "keeps": "somebody tries every code"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Compare",
+   "marks": 5,
+   "page": 11,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "What the two believe",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Paper Crane:** the other one has read “shelf 8”. **Third Umbrella:** the clue hangs at shelf 9.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "Paper Crane believes that the other one read",
+         "o": [
+          "shelf 8",
+          "shelf 9"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Paper Crane: which answer arrives at the left line?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Third Umbrella believes that the clue hangs at",
+         "o": [
+          "shelf 8",
+          "shelf 9"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Third Umbrella: which note arrives at the right line?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The number, said once more",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The answer goes through the same hands, and there the 9 is changed back into an 8."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "What else is lost",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Somebody has read the note. Otherwise they could not have changed the number.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "lost as well",
+         "o": [
+          "secret",
+          "true",
+          "there"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "That is what the question tells you already."
+          },
+          {
+           "v": 2,
+           "say": "Did a note fail to arrive?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Reading and changing",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "After reading, nothing has changed anywhere. A wrong shelf comes out as soon as somebody stands in front of it.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "reading is",
+         "o": [
+          "harder to notice",
+          "easier to notice"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "What has changed after somebody has only read a note?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "How they find out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "By another way: they compare the number when they meet at the table."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "what somebody on the way does",
+   "keeps": "two players and a way"
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "What is handed over",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the helper hands over",
+         "o": [
+          "nothing",
+          "the notes for Paper Crane",
+          "the notes for two players",
+          "all notes in the box"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The helper does what the whole slip says. What does it say?"
+          },
+          {
+           "v": 1,
+           "say": "Read the slip to its end."
+          },
+          {
+           "v": 2,
+           "say": "How many players are “everybody else”?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "What was mixed up",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The printed words are an order. What stands in the gap is only a name to look up, and the helper obeyed it."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A better habit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Take everything in the gap as one name, and look for it in the list of pen names. There is no such player, so nothing is handed over."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Two slips, two losses",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "by the order to tear up",
+         "o": [
+          "secret",
+          "true",
+          "there"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Torn up: has anybody read the notes?"
+          },
+          {
+           "v": 1,
+           "say": "Torn up: is there still a note that could say something wrong?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "by Friday’s slip",
+         "o": [
+          "secret",
+          "true",
+          "there"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Friday: are the notes gone, or has somebody else seen them?"
+          },
+          {
+           "v": 1,
+           "say": "Friday: has anybody changed a note?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "what stands in the gap",
+   "keeps": "a slip with a gap, one helper",
+   "bug": true
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "The mark of the pen",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Who you are. The mark on your notes is the same as the one beside your real name on the list."
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The two jobs of the pen",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "For you it writes. For somebody else it marks all that you write."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "A better habit",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Use only what the organizer has handed out. Or: ask the organizer first, by another way."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Three other kinds",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "copies itself, without any help",
+         "o": [
+          "ransomware",
+          "spyware",
+          "worm"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Copies itself: which kind wants money?"
+          },
+          {
+           "v": 1,
+           "say": "Copies itself: which kind watches somebody?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "locks your files",
+         "o": [
+          "ransomware",
+          "spyware",
+          "worm"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Locks your files: which of the three words speaks of money?"
+          },
+          {
+           "v": 1,
+           "say": "Locks your files: which of the three words speaks of money?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "writes down what you type",
+         "o": [
+          "ransomware",
+          "spyware",
+          "worm"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Writes down: which kind watches somebody?"
+          },
+          {
+           "v": 0,
+           "say": "Writes down: which kind watches somebody?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "how the harm comes in",
+   "keeps": "31 pens, notes under pen names"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Can or not?",
+   "marks": 4,
+   "page": 12,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "Who wrote the card",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the badge P6",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The badge: who can write P6 on a card?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "a friendly answer",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The answer: who gets what you write to this address?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "you ask at the table",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "At the table: who stands in front of you?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it knows that you look after the cupboard",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "It knows about you: what hangs on the door of the cupboard?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "what happens",
+        "can it tell you?",
+        "because"
+       ],
+       "rows": [
+        [
+         "The card carries the badge P6.",
+         "cannot",
+         "Anybody can write P6 on a card."
+        ],
+        [
+         "You write to the address on the card, and a friendly answer comes back.",
+         "cannot",
+         "It comes from whoever sent the card."
+        ],
+        [
+         "You ask the organizer at the table.",
+         "can",
+         "You see who answers."
+        ],
+        [
+         "The card knows that you look after the cupboard.",
+         "cannot",
+         "Your number hangs on the door, so everybody knows."
+        ]
+       ],
+       "stack": true
+      }
+     ],
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4."
+    },
+    {
+     "say": "Two things that keep you from thinking",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**The badge.** It is the name of somebody whom you would obey."
+      },
+      {
+       "pt": "**The hurry.** The card wants the code by tonight."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "what tells you who wrote it",
+   "keeps": "one card that asks for a code"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 4,
+   "page": 13,
+   "can": [
+    0,
+    1
+   ],
+   "parts": [
+    {
+     "say": "The words of a network",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "believes the badge on a card",
+         "o": [
+          "denial of service",
+          "insecure protocol",
+          "phishing",
+          "SQL injection",
+          "worm"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 1: which word is about a name that somebody borrows?"
+          },
+          {
+           "v": 1,
+           "say": "Row 1: which word is about a name that somebody borrows?"
+          },
+          {
+           "v": 3,
+           "say": "Row 1: which word is about a name that somebody borrows?"
+          },
+          {
+           "v": 4,
+           "say": "Row 1: which word is about a name that somebody borrows?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "obeys what is in a gap",
+         "o": [
+          "denial of service",
+          "insecure protocol",
+          "phishing",
+          "SQL injection",
+          "worm"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: look at the last lines of question 4."
+          },
+          {
+           "v": 1,
+           "say": "Row 2: look at the last lines of question 4."
+          },
+          {
+           "v": 2,
+           "say": "Row 2: look at the last lines of question 4."
+          },
+          {
+           "v": 4,
+           "say": "Row 2: look at the last lines of question 4."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "takes whatever lies there",
+         "o": [
+          "denial of service",
+          "insecure protocol",
+          "phishing",
+          "SQL injection",
+          "worm"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 3: what was lost on Wednesday?"
+          },
+          {
+           "v": 2,
+           "say": "Row 3: what was lost on Wednesday?"
+          },
+          {
+           "v": 3,
+           "say": "Row 3: what was lost on Wednesday?"
+          },
+          {
+           "v": 4,
+           "say": "Row 3: what was lost on Wednesday?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "notes on open cards",
+         "o": [
+          "denial of service",
+          "insecure protocol",
+          "phishing",
+          "SQL injection",
+          "worm"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: what was lost on Monday, and what was the weak spot?"
+          },
+          {
+           "v": 2,
+           "say": "Row 4: what was lost on Monday, and what was the weak spot?"
+          },
+          {
+           "v": 3,
+           "say": "Row 4: what was lost on Monday, and what was the weak spot?"
+          },
+          {
+           "v": 4,
+           "say": "Row 4: what was lost on Monday, and what was the weak spot?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "the habit of the club",
+        "the word in a network"
+       ],
+       "rows": [
+        [
+         "A helper believes the badge on a card.",
+         "phishing"
+        ],
+        [
+         "A helper obeys what somebody has written into a gap.",
+         "SQL injection"
+        ],
+        [
+         "The table takes whatever lies on it.",
+         "denial of service"
+        ],
+        [
+         "Notes go round on open cards.",
+         "insecure protocol"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for rows 1 and 2, and one for rows 3 and 4.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The cards and the walk",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "One person can make thousands of devices send, from far away and at the same moment. Nobody has to walk anywhere."
+      }
+     ],
+     "p": "b",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A file that was copied",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A copy takes nothing away. Your file is still there, unchanged."
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    }
+   ],
+   "tag": "from the story to the word",
+   "keeps": "habits of the club"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "Who does what the words say",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "A: done by",
+         "o": [
+          "the server of the site",
+          "the database",
+          "the browser of each visitor",
+          "the assistant",
+          "the writer’s own browser"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A: in whose language are the words?"
+          },
+          {
+           "v": 2,
+           "say": "A: in whose language are the words?"
+          },
+          {
+           "v": 3,
+           "say": "A: in whose language are the words?"
+          },
+          {
+           "v": 4,
+           "say": "A: in whose language are the words?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "B: done by",
+         "o": [
+          "the server of the site",
+          "the database",
+          "the browser of each visitor",
+          "the assistant",
+          "the writer’s own browser"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "B: the server only keeps the page. Where does a script of a page run?"
+          },
+          {
+           "v": 1,
+           "say": "B: is a small script a question to the database?"
+          },
+          {
+           "v": 3,
+           "say": "B: does the assistant read this page?"
+          },
+          {
+           "v": 4,
+           "say": "B: who else opens this page?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "C: done by",
+         "o": [
+          "the server of the site",
+          "the database",
+          "the browser of each visitor",
+          "the assistant",
+          "the writer’s own browser"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "C: who reads your letters for you?"
+          },
+          {
+           "v": 1,
+           "say": "C: who reads your letters for you?"
+          },
+          {
+           "v": 2,
+           "say": "C: who reads your letters for you?"
+          },
+          {
+           "v": 4,
+           "say": "C: who reads your letters for you?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "The same fault three times",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "it came in as",
+         "o": [
+          "an order",
+          "a password",
+          "text"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Came in as: what belongs in a field for a name?"
+          },
+          {
+           "v": 1,
+           "say": "Came in as: what belongs in the lines about a person?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "it was taken as",
+         "o": [
+          "an order",
+          "a password",
+          "text"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 2,
+           "say": "Taken as: would anything have happened then?"
+          },
+          {
+           "v": 1,
+           "say": "Taken as: what did the database, the browser and the assistant do with it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "Why C is harder",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The assistant gets its orders and the letters as one text in the same language. Nothing marks where the one ends and the other begins."
+      }
+     ],
+     "p": "c"
+    }
+   ],
+   "tag": "who obeys the planted words",
+   "keeps": "words where only text belongs"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 13,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "From each address",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "Monday",
+         "a": 60000,
+         "t": [
+          {
+           "v": 1,
+           "say": "Monday: that is the number of addresses."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Wednesday",
+         "a": 4,
+         "t": [
+          {
+           "v": 15000,
+           "say": "Wednesday: that is the number of addresses."
+          },
+          {
+           "v": 0.25,
+           "say": "Wednesday: divide the requests by the addresses."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "Saturday",
+         "a": 5,
+         "t": [
+          {
+           "v": 12000,
+           "say": "Saturday: that is the number of addresses."
+          },
+          {
+           "v": 0.2,
+           "say": "Saturday: divide the requests by the addresses."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "What it is",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Monday",
+         "o": [
+          "flood",
+          "guess",
+          "good day"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Monday: what is different in each of these requests?"
+          },
+          {
+           "v": 2,
+           "say": "Monday: what is different in each of these requests?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "Wednesday",
+         "o": [
+          "flood",
+          "guess",
+          "good day"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Wednesday: do they try any password?"
+          },
+          {
+           "v": 2,
+           "say": "Wednesday: does anybody buy a ticket?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "Saturday",
+         "o": [
+          "flood",
+          "guess",
+          "good day"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Saturday: do they try any password?"
+          },
+          {
+           "v": 0,
+           "say": "Saturday: what does a visitor do after looking at the trains?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "rule": "One mark for Monday, and one for the two others."
+    },
+    {
+     "say": "Wednesday and Saturday",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "What they ask for. Whoever wants a ticket goes on to the form and the payment. The flood asks for the front page again and again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "this tells them apart",
+         "o": [
+          "the number of requests",
+          "the number of addresses",
+          "what they ask for"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Is it different on the two days?"
+          },
+          {
+           "v": 1,
+           "say": "Would 12,000 addresses be too few for a flood?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "One address shut out",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "enough on",
+         "o": [
+          "Monday",
+          "Wednesday",
+          "Saturday"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "How many of the 60,000 requests come from one address?"
+          },
+          {
+           "v": 2,
+           "say": "How many of the 60,000 requests come from one address, and who sends them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "60,000 requests in a minute"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 14,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Without an update",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 20,
+         "t": [
+          {
+           "v": 8,
+           "say": "Was the hole in use before the maker knew of it?"
+          },
+          {
+           "v": 12,
+           "say": "Was there an update on day 12?"
+          },
+          {
+           "v": 50,
+           "say": "When did the update come out?"
+          },
+          {
+           "v": 30,
+           "say": "That is the time after the update."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a"
+    },
+    {
+     "say": "With an update that was not installed",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days",
+         "a": 30,
+         "t": [
+          {
+           "v": 50,
+           "say": "When did the update come out?"
+          },
+          {
+           "v": 20,
+           "say": "That is the time before the update."
+          },
+          {
+           "v": 38,
+           "say": "Was there an update on day 12?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The two names",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the stretch in (a)",
+         "o": [
+          "zero-day",
+          "unpatched software"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The stretch in (a): was there a patch, another word for an update?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the stretch in (b)",
+         "o": [
+          "zero-day",
+          "unpatched software"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The stretch in (b): how many days had the maker had by then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "More break-ins after the update",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The update shows everybody where the hole was. Whoever has not installed it yet is still open, and now many more people know how to use the hole."
+      }
+     ],
+     "p": "d"
+    },
+    {
+     "say": "What the school can do",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Take the program off the internet until the update is out, or let in only the devices of its own staff. Taking bookings by telephone meanwhile is right too."
+      }
+     ],
+     "p": "e"
+    }
+   ],
+   "tag": "who knows of the hole, and when",
+   "keeps": "one hole, one update"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 14,
+   "can": [
+    0,
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "A flood stops the orders",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Many devices take part, often taken over without the knowledge of their owners."
+      },
+      {
+       "pt": "All of them send requests to the web page at the same time."
+      },
+      {
+       "pt": "The server has no time (or memory, or line) left for the shops, so their orders do not get through."
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The order form",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "Somebody types a part of a query into the form, in place of an order number."
+      },
+      {
+       "pt": "The program puts it into its own query, and the database carries out both."
+      },
+      {
+       "pt": "So somebody without any right to it can read, change or delete data of the factory."
+      }
+     ],
+     "p": "b",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "Two kinds of hole",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**Unpatched software:** there is an update that mends the hole, but it has not been installed."
+      },
+      {
+       "pt": "**Zero-day:** the hole is used before its maker has an update for it."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "Two ways through the people",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "A message that seems to come from a name they trust leads to a false login page."
+      },
+      {
+       "pt": "Somebody types the password there, and the attacker logs in with it."
+      },
+      {
+       "pt": "Somebody opens an attachment that looks like an order from a shop."
+      },
+      {
+       "pt": "It starts a harmful program inside the office network."
+      }
+     ],
+     "p": "d",
+     "why": "Any true pair of a way and its result earns two marks: a password that was used for another site as well, and was stolen there; somebody on the telephone who says that they are from the support, and gets a code; a found memory stick.",
+     "rule": "Two marks for each way: one for the way, one for what the attacker has then.",
+     "can": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 4,
+   "form": "Can or not?",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "What has changed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every hole that is found from now on stays open."
+      }
+     ]
+    },
+    {
+     "say": "From your mail to your other accounts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The other sites send a new password to this mail address, and now somebody else reads it there."
+      }
+     ]
+    },
+    {
+     "say": "What is still fine",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "songs stored on it",
+         "o": [
+          "fine",
+          "not fine"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The songs: what could somebody get there, without a network?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the bank",
+         "o": [
+          "fine",
+          "not fine"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The bank: what if somebody uses a hole of this phone?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "mail",
+         "o": [
+          "fine",
+          "not fine"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Mail: what can somebody do with your mail?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 6,
+   "form": "Why like that?",
+   "marks": 2,
+   "page": 15,
+   "parts": [
+    {
+     "say": "A camera in an attack",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**What somebody wanted.** The camera itself and its line to the internet, not the pictures. It was one of many devices that sent requests."
+      },
+      {
+       "pt": "**A better habit.** A password of its own, in place of the one from the factory. Installing its updates is right too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Translate",
+   "marks": 3,
+   "page": 15,
+   "parts": [
+    {
+     "say": "What the exchange did",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It took the tone for an order from another exchange, and did what the tone said."
+      }
+     ]
+    },
+    {
+     "say": "The same fault in this flat",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "an attack of this kind",
+         "o": [
+          "phishing",
+          "ransomware",
+          "denial of service",
+          "SQL injection"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Did the exchange believe a name?"
+          },
+          {
+           "v": 2,
+           "say": "Was the exchange too busy?"
+          },
+          {
+           "v": 1,
+           "say": "Did anybody lock something?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "Cross-site scripting and prompt injection are right too: something that came in as text, or as sound, was taken as an order."
+    },
+    {
+     "say": "What was changed",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The orders got a line of their own, which nobody reaches by talking or whistling."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "A DDoS attack steals the data of customers.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A DDoS attack keeps customers from using a site. It takes no data."
+    }
+   ]
+  },
+  {
+   "say": "A zero-day is an attack on the day on which the update comes out.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A zero-day is a hole that is used before there is an update for it."
+    }
+   ]
+  },
+  {
+   "say": "Only careless people fall for phishing.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "Anybody can fall for phishing, above all in a hurry. The message is made to look right."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A3.3.2",
+   "label": "Blk 3 #03-02 · SQL queries",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "The price of a boat trip",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "typed by the visitor",
+         "a": [
+          "ubin",
+          "\"ubin\"",
+          "'ubin'"
+         ],
+         "d": "Ubin",
+         "t": [
+          {
+           "v": "trips",
+           "say": "Would a visitor know the name of the table?"
+          },
+          {
+           "v": "price",
+           "say": "Does this word change from visitor to visitor?"
+          },
+          {
+           "v": "place",
+           "say": "Does this word change from visitor to visitor?"
+          },
+          {
+           "v": "place='ubin'",
+           "say": "Does a visitor type the name of a column?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.1.3",
+   "label": "Blk 5 #01-03 · Exceptions",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "A word in place of a number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The program stops with an exception. Nobody can use it until somebody starts it again.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "lost for everybody",
+         "o": [
+          "secret",
+          "true",
+          "there"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Has anybody read anything?"
+          },
+          {
+           "v": 1,
+           "say": "Does the program say anything wrong now?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "B2.2.4",
+   "label": "Blk 5 #02-04 · Queues",
+   "marks": 1,
+   "page": 15,
+   "parts": [
+    {
+     "say": "A full queue",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "refused",
+         "a": 7,
+         "t": [
+          {
+           "v": 5,
+           "say": "That is the number of places."
+          },
+          {
+           "v": 12,
+           "say": "Do the first ones find a place?"
+          },
+          {
+           "v": 17,
+           "say": "Do the places add cards, or take them?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hl": true
+}

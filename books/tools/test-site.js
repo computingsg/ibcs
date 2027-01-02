@@ -1138,6 +1138,11 @@ async function narrow(page, name) {
     if (!(await page.locator('#confirm .chop:not(.off)').count())) throw new Error(code + ': no stamp');
     const cans = await page.locator('#confirm table.t').nth(1).locator('tbody tr td:last-child').allInnerTexts();
     if (cans.length !== data.can.length || cans.some(c => c !== 'ready for a new example')) throw new Error(code + ': the "I can" rows say ' + cans.join(', '));
+    // a mark with words only: its note stands under the words, once the model answer is open
+    for (const [id, item] of itemsOf(data)) for (const mk of item.parts.flatMap(p => p.mk)) if (mk.pt && mk.why && !(mk.f && mk.f.length)) {
+      const notes = (await page.locator(sel(id) + ' .mk .why').allInnerTexts()).map(tidy), want = tidy(plain(mk.why));
+      if (!notes.some(n => n.endsWith(want))) throw new Error(code + ', ' + id + ': the note "' + want + '" is not on the page');
+    }
     await place(page, data, code);
     await onPaper(page, data, code);
     await waysOn(page, data, code);
@@ -1480,8 +1485,9 @@ async function narrow(page, name) {
 
   // ---------- the flowcharts of a page ----------
   // what each figure shows: its name, how the picture names itself, the size of its words on the screen, and its frame
+  // (a picture of checks in a row has two shapes, a wide one and an upright one for a phone: the one in sight is read)
   const CHARTS_SHOWN = scope => Array.from((scope ? document.querySelector(scope) : document).querySelectorAll('figure.fc1:not(.g1)')).map(f => {
-    const svg = f.querySelector(f.matches('.n1, .a1') ? '.fcpic svg' : '.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
+    const svg = f.matches('.n1, .a1') ? Array.from(f.querySelectorAll('.fcpic svg')).find(v => v.getBoundingClientRect().width > 0) || f.querySelector('.fcpic svg') : f.querySelector('.fcpic svg.fc'), frame = f.querySelector('.fcpic'), words = f.querySelector('details.fold.fcwords'), cap = f.querySelector('figcaption.fctag'), hint = f.querySelector('.fcslide');
     const w = svg && svg.querySelector('text.fc-w'), wide = svg ? svg.getBoundingClientRect().width : 0;
     return { net: f.matches('.n1, .a1'), cap: cap ? cap.textContent : '', label: svg ? svg.getAttribute('aria-label') : null, role: svg ? svg.getAttribute('role') : null,
       wide, high: svg ? svg.getBoundingClientRect().height : 0, room: f.getBoundingClientRect().width, texts: svg ? svg.querySelectorAll('text').length : 0,
@@ -1852,7 +1858,7 @@ async function narrow(page, name) {
           if (!(moved > 0)) { await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; }); moved = -(await frame.evaluate(f => f.scrollLeft)); }   // a browser without keys for a frame: it must slide all the same
           if (moved === 0) throw new Error(at + ': the frame does not slide');
           if (moved > 0) charts.keys++;
-          const far = await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; const s = f.querySelector('svg').getBoundingClientRect(), b = f.getBoundingClientRect(); return [Math.round(s.right), Math.round(b.right)]; });
+          const far = await frame.evaluate(f => { f.scrollLeft = f.scrollWidth; const s = Array.from(f.querySelectorAll('svg')).find(v => v.getBoundingClientRect().width > 0).getBoundingClientRect(), b = f.getBoundingClientRect(); return [Math.round(s.right), Math.round(b.right)]; });
           if (far[0] > far[1] + 1) throw new Error(at + ': at the end of the slide the picture still runs ' + (far[0] - far[1]) + ' px past its frame');
         }
         count++;

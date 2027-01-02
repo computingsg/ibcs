@@ -1,0 +1,2439 @@
+{
+ "v": 1,
+ "kind": "flat",
+ "code": "A2.4.4",
+ "door": "A2-0404",
+ "block": "A2",
+ "floor": 4,
+ "flat": 4,
+ "title": "Encryption and digital certificates",
+ "level": "SL and HL",
+ "pages": 6,
+ "at": [
+  22,
+  27
+ ],
+ "goals": [
+  "close and open a word with one key and with two",
+  "say what one key and what two keys do well, and why HTTPS uses both",
+  "check a stamp and a certificate, and say what it does not prove",
+  "choose keys and look after them"
+ ],
+ "can": [
+  "use a pair of keys",
+  "say why HTTPS uses both",
+  "check a certificate",
+  "look after keys"
+ ],
+ "marks": {
+  "stairs": 59,
+  "doors": 8,
+  "letters": 3,
+  "flat": 70
+ },
+ "next": "A2.4",
+ "agak": [
+  {
+   "say": "The notes to Third Umbrella",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "pick",
+       "l": "can everybody open them",
+       "o": [
+        "yes",
+        "no"
+       ],
+       "a": [
+        1
+       ],
+       "guess": true
+      }
+     ]
+    }
+   ],
+   "p": "a",
+   "why": "The 7 closes, and it does not open."
+  },
+  {
+   "say": "What has to stay secret",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The 9. Only Third Umbrella knows it."
+    }
+   ],
+   "p": "b"
+  }
+ ],
+ "turn": [
+  {
+   "say": "The word HI for Third Umbrella",
+   "m": 0,
+   "mk": [
+    {
+     "f": [
+      {
+       "k": "seq",
+       "l": "HI, closed",
+       "a": [
+        "25",
+        "1"
+       ],
+       "t": [
+        {
+         "v": [
+          "56",
+          "63"
+         ],
+         "say": "Closed: these are the products. What is left of each when you divide by 31?"
+        },
+        {
+         "v": [
+          "8",
+          "9"
+         ],
+         "say": "Closed: these are the letters as numbers. What does the card say?"
+        },
+        {
+         "v": [
+          "15",
+          "16"
+         ],
+         "say": "Closed: here the 7 is added. What does the card say?"
+        },
+        {
+         "v": [
+          "13",
+          "14"
+         ],
+         "say": "Closed: that is the way with one key, the 5."
+        },
+        {
+         "v": [
+          "72",
+          "81"
+         ],
+         "say": "Closed: this is done with the 9. Which number hangs on the board?"
+        }
+       ]
+      },
+      {
+       "k": "seq",
+       "l": "and open again",
+       "a": [
+        "8",
+        "9"
+       ],
+       "t": [
+        {
+         "v": [
+          "225",
+          "9"
+         ],
+         "say": "Open: these are the products. What is left of each when you divide by 31?"
+        },
+        {
+         "v": [
+          "20",
+          "7"
+         ],
+         "say": "Open: here the 7 is used once more. Which number does Third Umbrella take?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "why": "56 is 31 and 25 more, and 63 is 2 × 31 and 1 more. Then 25 × 9 = 225 is 7 × 31 and 8 more, and 1 × 9 = 9."
+  }
+ ],
+ "stairs": [
+  {
+   "q": 1,
+   "land": 1,
+   "form": "Trace",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    0
+   ],
+   "parts": [
+    {
+     "say": "BUS for Paper Crane",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "times 3",
+         "a": [
+          "6",
+          "63",
+          "57"
+         ],
+         "t": [
+          {
+           "v": [
+            "2",
+            "21",
+            "19"
+           ],
+           "say": "Times 3: these are the letters as numbers. Now multiply."
+          },
+          {
+           "v": [
+            "14",
+            "147",
+            "133"
+           ],
+           "say": "Times 3: here the 7 is used. Whose card is it this time?"
+          },
+          {
+           "v": [
+            "42",
+            "441",
+            "399"
+           ],
+           "say": "Times 3: here the 21 is used. Which number stands on the card?"
+          },
+          {
+           "v": [
+            "5",
+            "24",
+            "22"
+           ],
+           "say": "Times 3: here the 3 is added."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the remainders",
+         "a": [
+          "6",
+          "1",
+          "26"
+         ],
+         "t": [
+          {
+           "v": [
+            "6",
+            "63",
+            "57"
+           ],
+           "say": "The remainders: which of these numbers are larger than 31?"
+          },
+          {
+           "v": [
+            "6",
+            "32",
+            "26"
+           ],
+           "say": "The remainders: how often does 31 go into 63?"
+          },
+          {
+           "v": [
+            "14",
+            "23",
+            "9"
+           ],
+           "say": "The remainders: here the 7 is used. Whose card is it this time?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "B",
+        "U",
+        "S"
+       ],
+       "rows": [
+        [
+         "as a number",
+         "2",
+         "21",
+         "19"
+        ],
+        [
+         "times 3",
+         "6",
+         "63",
+         "57"
+        ],
+        [
+         "the remainder",
+         "6",
+         "1",
+         "26"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the products, and one for the remainders."
+    },
+    {
+     "say": "A word for Paper Crane",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the remainders",
+         "a": [
+          "20",
+          "5",
+          "14"
+         ],
+         "t": [
+          {
+           "v": [
+            "609",
+            "315",
+            "231"
+           ],
+           "say": "The remainders: these are the products. What is left of each when you divide by 31?"
+          },
+          {
+           "v": [
+            "25",
+            "14",
+            "2"
+           ],
+           "say": "The remainders: here the 3 is used once more. Which number opens?"
+          },
+          {
+           "v": [
+            "13",
+            "11",
+            "6"
+           ],
+           "say": "The remainders: here the 9 is used. Whose word is it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "the word",
+         "a": [
+          "ten"
+         ],
+         "d": "TEN",
+         "t": [
+          {
+           "v": "ynb",
+           "say": "The word: here the 3 is used once more. Which number opens?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "show": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "29",
+        "15",
+        "11"
+       ],
+       "rows": [
+        [
+         "times 21",
+         "609",
+         "315",
+         "231"
+        ],
+        [
+         "the remainder",
+         "20",
+         "5",
+         "14"
+        ],
+        [
+         "the letter",
+         "T",
+         "E",
+         "N"
+        ]
+       ]
+      }
+     ],
+     "rule": "One mark for the remainders, and one for the word."
+    }
+   ],
+   "tag": "another pair of keys",
+   "keeps": "letters as numbers, and the 31"
+  },
+  {
+   "q": 2,
+   "land": 1,
+   "form": "Compare",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    1
+   ],
+   "parts": [
+    {
+     "say": "Way 1, a number for every two",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in all",
+         "a": 465,
+         "t": [
+          {
+           "v": 930,
+           "say": "In all: here the number of A and B is counted twice, once from each side."
+          },
+          {
+           "v": 961,
+           "say": "In all: does a player need a number for writing to themselves?"
+          },
+          {
+           "v": 31,
+           "say": "In all: that is one for each player. How many pairs are there?"
+          },
+          {
+           "v": 62,
+           "say": "In all: that is two for each player. How many pairs are there?"
+          },
+          {
+           "v": 496,
+           "say": "In all: does a player need a number for writing to themselves?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "each player keeps secret",
+         "a": 30,
+         "t": [
+          {
+           "v": 31,
+           "say": "Each player: how many others are there?"
+          },
+          {
+           "v": 1,
+           "say": "Each player: one number is shared with one other player only. How many others are there?"
+          },
+          {
+           "v": 465,
+           "say": "Each player: that is all of them together."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "31 players have 30 others each, and every pair is counted twice: 31 × 30 ÷ 2 = 465."
+    },
+    {
+     "say": "Way 2, two numbers for each player",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "in all",
+         "a": 62,
+         "t": [
+          {
+           "v": 31,
+           "say": "In all: how many numbers does one player have?"
+          },
+          {
+           "v": 465,
+           "say": "In all: that is way 1."
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "each player keeps secret",
+         "a": 1,
+         "t": [
+          {
+           "v": 2,
+           "say": "Each player: one of the two hangs on the board."
+          },
+          {
+           "v": 30,
+           "say": "Each player: that is way 1."
+          },
+          {
+           "v": 0,
+           "say": "Each player: may everybody know both numbers?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "One more player",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "way 1",
+         "a": 31,
+         "t": [
+          {
+           "v": 32,
+           "say": "Way 1: how many players were there before?"
+          },
+          {
+           "v": 1,
+           "say": "Way 1: with how many players does the new one need a number?"
+          },
+          {
+           "v": 496,
+           "say": "Way 1: that is how many there are then, in all. How many are new?"
+          },
+          {
+           "v": 30,
+           "say": "Way 1: how many players were there before?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "way 2",
+         "a": 0,
+         "t": [
+          {
+           "v": 1,
+           "say": "Way 2: to whom does the new player have to give the private number?"
+          },
+          {
+           "v": 2,
+           "say": "Way 2: which of the two numbers is a secret, and who has to get it?"
+          },
+          {
+           "v": 31,
+           "say": "Way 2: may everybody read the public number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "why": "The more players there are, the faster the secrets of way 1 grow. In way 2 nobody hands over a secret."
+    }
+   ],
+   "tag": "a key for two, or two keys for one",
+   "keeps": "31 players, all write to all"
+  },
+  {
+   "q": 3,
+   "land": 1,
+   "form": "Sabo",
+   "marks": 4,
+   "page": 23,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The note, opened with the 9",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "what comes out",
+         "a": [
+          "10",
+          "23",
+          "5",
+          "27"
+         ],
+         "t": [
+          {
+           "v": [
+            "72",
+            "54",
+            "36",
+            "27"
+           ],
+           "say": "What comes out: these are the products. What is left of each when you divide by 31?"
+          },
+          {
+           "v": [
+            "12",
+            "9",
+            "6",
+            "20"
+           ],
+           "say": "What comes out: that would be LIFT. Work out 8 × 9 and its remainder."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "is it a word",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "A word: how many letters has the alphabet?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "27 is no letter.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The number that opens it",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the number",
+         "o": [
+          "7",
+          "9",
+          "11",
+          "17"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The number: try it, in part (a)."
+          },
+          {
+           "v": 2,
+           "say": "The number: that one closed the note."
+          },
+          {
+           "v": 0,
+           "say": "The number: to which pair does the 7 belong?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "who knows it",
+         "o": [
+          "everybody",
+          "only Third Umbrella",
+          "only Lost Left Slipper",
+          "both of them, and nobody else"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who knows it: whose private number is it?"
+          },
+          {
+           "v": 1,
+           "say": "Who knows it: whose private number is it?"
+          },
+          {
+           "v": 3,
+           "say": "Who knows it: whose private number is it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "So the note went to nobody but its writer.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The habit, mended",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "close the note with",
+         "o": [
+          "my own public key",
+          "my own private key",
+          "the public key of the other one",
+          "the private key of the other one"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Who could open the note then?"
+          },
+          {
+           "v": 1,
+           "say": "Everybody has the number that opens this one. Who could read the note then?"
+          },
+          {
+           "v": 3,
+           "say": "How would you get this key?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "Why not ask for the 9",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The 9 would go round in the open, and whoever has it can open every note to Third Umbrella. One of the two reasons is enough."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "whose key closes the note",
+   "keeps": "a note to Third Umbrella",
+   "bug": true
+  },
+  {
+   "q": 4,
+   "land": 2,
+   "form": "Predict",
+   "marks": 5,
+   "page": 24,
+   "can": [
+    0,
+    3
+   ],
+   "parts": [
+    {
+     "say": "The last number that is worth a try",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "the number",
+         "a": 30,
+         "t": [
+          {
+           "v": 31,
+           "say": "What is left of 22 × 31 when you divide by 31?"
+          },
+          {
+           "v": 26,
+           "say": "That is the last letter. Which numbers can a key have?"
+          },
+          {
+           "v": 9,
+           "say": "That one opens the word. But they do not know it: how far must they go at most?"
+          },
+          {
+           "v": 32,
+           "say": "What is left of 22 × 32 when you divide by 31? Which smaller number does the same?"
+          },
+          {
+           "v": 25,
+           "say": "Which numbers can a key have?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "31 turns every letter into 0, and 32 does the same as 1.",
+     "can": [
+      0
+     ]
+    },
+    {
+     "say": "The days for 64 bits, and for 65",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days for all of them",
+         "a": 194,
+         "lo": 194,
+         "hi": 195,
+         "step": 1,
+         "t": [
+          {
+           "v": 16777216,
+           "say": "All of them: that is in seconds."
+          },
+          {
+           "v": 16800000,
+           "say": "All of them: that is in seconds."
+          },
+          {
+           "v": 4660,
+           "say": "All of them: that is in hours."
+          },
+          {
+           "v": 97,
+           "say": "All of them: how many keys are there at most, all or half?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "days with one bit more",
+         "a": 388,
+         "lo": 388,
+         "hi": 390,
+         "step": 1,
+         "t": [
+          {
+           "v": 195,
+           "say": "One bit more: how many keys does one more bit give?"
+          },
+          {
+           "v": 194,
+           "say": "One bit more: how many keys does one more bit give?"
+          },
+          {
+           "v": 197,
+           "say": "One bit more: how many keys does one more bit give?"
+          },
+          {
+           "v": 97,
+           "say": "One bit more: are there more keys, or fewer?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "2⁶⁴ ÷ 2⁴⁰ = 2²⁴ seconds, and 16.8 million ÷ 86,400 is about 194. One more bit doubles the number of keys.",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "128 bits and 64 bits",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Each bit doubles the time, and there are 64 more of them. It takes 2 to the power of 64 times as long.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "is it so",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What did one more bit do in part (b)? Here there are 64 more."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    },
+    {
+     "say": "A secret way of closing",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Every player has to know it, so it gets out. A number is changed in a minute, and a whole way of closing is not. One of the two reasons is enough."
+      }
+     ],
+     "p": "d",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "how many keys there are to try",
+   "keeps": "somebody who tries them all"
+  },
+  {
+   "q": 5,
+   "land": 2,
+   "form": "Zhng it",
+   "marks": 5,
+   "page": 24,
+   "can": [
+    1,
+    3
+   ],
+   "parts": [
+    {
+     "say": "All cards with the 7",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 40,
+         "t": [
+          {
+           "v": 41,
+           "say": "How many cards does the message have?"
+          },
+          {
+           "v": 200,
+           "say": "That is in seconds, and with adding. How long does one card take with the 7?"
+          },
+          {
+           "v": 3,
+           "say": "That is with adding. How long does one card take with the 7?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The idea",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "minutes",
+         "a": 4,
+         "t": [
+          {
+           "v": 40,
+           "say": "Minutes: how many cards are closed with the 7 now?"
+          },
+          {
+           "v": 3,
+           "say": "Minutes: does your sum hold the one more card?"
+          },
+          {
+           "v": 41,
+           "say": "Minutes: how are the 40 cards closed now?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "and seconds",
+         "a": 20,
+         "t": [
+          {
+           "v": 0,
+           "say": "Seconds: 40 cards, 5 seconds each. How many is that?"
+          },
+          {
+           "v": 260,
+           "say": "Seconds: how many whole minutes are in 260 seconds?"
+          },
+          {
+           "v": 200,
+           "say": "Seconds: how many whole minutes are in them?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "why": "60 seconds for one card and 40 × 5 = 200 seconds for the others: 260 seconds.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The steps of Third Umbrella",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "seq",
+         "l": "the order",
+         "a": [
+          "B",
+          "C",
+          "A"
+         ],
+         "or": [
+          [
+           "BCA"
+          ]
+         ],
+         "d": "B, C, A",
+         "t": [
+          {
+           "v": [
+            "A",
+            "B",
+            "C"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "B",
+            "A",
+            "C"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "C",
+            "B",
+            "A"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "C",
+            "A",
+            "B"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "A",
+            "C",
+            "B"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "ABC"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "BAC"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "CBA"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "CAB"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          },
+          {
+           "v": [
+            "ACB"
+           ],
+           "say": "The order: what must Third Umbrella have before they can do each step?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "What is good about each",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "**Two keys:** the new number gets to somebody whom Paper Crane has never met. **One key:** it is fast."
+      }
+     ],
+     "p": "d",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "A new number for each message",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "If one of them gets out, only this one message can be read."
+      }
+     ],
+     "p": "e",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "a long message",
+   "keeps": "one writer, one stranger"
+  },
+  {
+   "q": 6,
+   "land": 2,
+   "form": "Gostan",
+   "marks": 5,
+   "page": 24,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The three stamps",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the note with 7",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The note with 7: take the number on its stamp times 5. Which remainder is left?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the note with 8",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The note with 8: take the number on its stamp times 5. Which remainder is left?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the note with 9",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The note with 9: take the number on its stamp times 5. Which remainder is left?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "20 × 5 = 100 leaves 7. 12 × 5 = 60 leaves 29, and the note says 8. 8 × 5 = 40 leaves 9.",
+     "rule": "One mark for the first two notes, and one for the third."
+    },
+    {
+     "say": "The right stamp",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It takes the 25, and only the organizer knows it."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The note of last week",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The day on which the note was written."
+      }
+     ],
+     "p": "c",
+     "why": "So two true stamps can name two different hours: one of the notes is old."
+    },
+    {
+     "say": "What a digital signature is for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It shows who wrote the note, and that nobody has changed it since.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "does it hide the hour",
+         "o": [
+          "yes",
+          "no"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What stands on the three notes beside their stamps?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "backwards",
+   "keeps": "a public and a private number"
+  },
+  {
+   "q": 7,
+   "land": 3,
+   "form": "Translate",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "The second card",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "who can read your note",
+         "o": [
+          "Third Umbrella, with the 9",
+          "the one who hung it up",
+          "everybody who has the 4",
+          "nobody"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What does the 9 make of a note that the 4 has closed?"
+          },
+          {
+           "v": 2,
+           "say": "Everybody has the 4. Does the 4 open?"
+          },
+          {
+           "v": 3,
+           "say": "The 4 belongs to a pair as well. Who knows the other number?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "why": "They know the number that belongs to 4."
+    },
+    {
+     "say": "The stamp on a card",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Otherwise a real stamp for the name could stand beside a false number.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "it must cover",
+         "o": [
+          "the name",
+          "the number",
+          "both together"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "What could somebody change on the card then?"
+          },
+          {
+           "v": 1,
+           "say": "Under which name could somebody hang up this number then?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The words of a network",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the stamped card",
+         "o": [
+          "digital certificate",
+          "certificate authority",
+          "public key",
+          "private key"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "The stamped card: which word stands for the card, and which for the one who stamps?"
+          },
+          {
+           "v": 2,
+           "say": "The stamped card: which word stands for the card, and which for the one who stamps?"
+          },
+          {
+           "v": 3,
+           "say": "The stamped card: which word stands for the card, and which for the one who stamps?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the organizer",
+         "o": [
+          "digital certificate",
+          "certificate authority",
+          "public key",
+          "private key"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The organizer: who signs, in a network?"
+          },
+          {
+           "v": 2,
+           "say": "The organizer: who signs, in a network?"
+          },
+          {
+           "v": 3,
+           "say": "The organizer: who signs, in a network?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "the 7",
+         "o": [
+          "digital certificate",
+          "certificate authority",
+          "public key",
+          "private key"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The 7: may everybody know it?"
+          },
+          {
+           "v": 1,
+           "say": "The 7: may everybody know it?"
+          },
+          {
+           "v": 3,
+           "say": "The 7: may everybody know it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "the 9",
+         "o": [
+          "digital certificate",
+          "certificate authority",
+          "public key",
+          "private key"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "The 9: may everybody know it?"
+          },
+          {
+           "v": 1,
+           "say": "The 9: may everybody know it?"
+          },
+          {
+           "v": 2,
+           "say": "The 9: may everybody know it?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "c",
+     "rule": "One mark for the first line, and one for the second."
+    },
+    {
+     "say": "The authorities that a browser trusts",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It has a list of them, which came with the browser or with the device."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "who says whose key it is",
+   "keeps": "a card with a name and a number"
+  },
+  {
+   "q": 8,
+   "land": 3,
+   "form": "Why like that?",
+   "marks": 5,
+   "page": 25,
+   "can": [
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Five certificates on 4 May 2027",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "www.lantern.example",
+         "o": [
+          "goes on",
+          "warns: the name",
+          "warns: the dates",
+          "warns: who signed it",
+          "warns: it was called back"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Lantern: compare the two names, look at the dates of today and read who signed it. What is left to warn of?"
+          },
+          {
+           "v": 2,
+           "say": "Lantern: compare the two names, look at the dates of today and read who signed it. What is left to warn of?"
+          },
+          {
+           "v": 3,
+           "say": "Lantern: compare the two names, look at the dates of today and read who signed it. What is left to warn of?"
+          },
+          {
+           "v": 4,
+           "say": "Lantern: compare the two names, look at the dates of today and read who signed it. What is left to warn of?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "www.basket.example",
+         "o": [
+          "goes on",
+          "warns: the name",
+          "warns: the dates",
+          "warns: who signed it",
+          "warns: it was called back"
+         ],
+         "a": [
+          2
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Basket: which day is it today?"
+          },
+          {
+           "v": 1,
+           "say": "Basket: which day is it today?"
+          },
+          {
+           "v": 3,
+           "say": "Basket: which day is it today?"
+          },
+          {
+           "v": 4,
+           "say": "Basket: which day is it today?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "shop.ladder.example",
+         "o": [
+          "goes on",
+          "warns: the name",
+          "warns: the dates",
+          "warns: who signed it",
+          "warns: it was called back"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Ladder: read the address in the bar letter by letter."
+          },
+          {
+           "v": 2,
+           "say": "Ladder: read the address in the bar letter by letter."
+          },
+          {
+           "v": 3,
+           "say": "Ladder: read the address in the bar letter by letter."
+          },
+          {
+           "v": 4,
+           "say": "Ladder: read the address in the bar letter by letter."
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "www.pepper.example",
+         "o": [
+          "goes on",
+          "warns: the name",
+          "warns: the dates",
+          "warns: who signed it",
+          "warns: it was called back"
+         ],
+         "a": [
+          3
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Pepper: who says that this key belongs to this name?"
+          },
+          {
+           "v": 1,
+           "say": "Pepper: who says that this key belongs to this name?"
+          },
+          {
+           "v": 2,
+           "say": "Pepper: who says that this key belongs to this name?"
+          },
+          {
+           "v": 4,
+           "say": "Pepper: who says that this key belongs to this name?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "www.button.example",
+         "o": [
+          "goes on",
+          "warns: the name",
+          "warns: the dates",
+          "warns: who signed it",
+          "warns: it was called back"
+         ],
+         "a": [
+          4
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Button: what happened on 30 April?"
+          },
+          {
+           "v": 1,
+           "say": "Button: what happened on 30 April?"
+          },
+          {
+           "v": 2,
+           "say": "Button: what happened on 30 April?"
+          },
+          {
+           "v": 3,
+           "say": "Button: what happened on 30 April?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two sites, one for the next two, and one for the last.",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Last week no warning, today a warning",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Nobody has asked for a new certificate in time.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "the site",
+         "o": [
+          "www.lantern.example",
+          "www.basket.example",
+          "shop.ladder.example",
+          "www.pepper.example",
+          "www.button.example"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 4,
+           "say": "Is it true here that nobody has done anything?"
+          },
+          {
+           "v": 0,
+           "say": "Does this site warn today?"
+          },
+          {
+           "v": 2,
+           "say": "Was there no warning a week ago?"
+          },
+          {
+           "v": 3,
+           "say": "Was there no warning a week ago?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Called back",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The private key of the site has got out. Also right: the certificate was given to the wrong people, or the name has a new owner."
+      }
+     ],
+     "p": "c",
+     "can": [
+      3
+     ]
+    }
+   ],
+   "tag": "one line of the certificate",
+   "keeps": "one browser, one day"
+  },
+  {
+   "q": 9,
+   "land": 3,
+   "form": "Can or not?",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    2
+   ],
+   "parts": [
+    {
+     "say": "Can this happen?",
+     "m": 3,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 1",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 1: which key closes, and who has it?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 2",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 2: which key opens, and who has it?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 3",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 3: what does the other server not have?"
+          }
+         ]
+        },
+        {
+         "k": "pick",
+         "l": "row 4",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          1
+         ],
+         "t": [
+          {
+           "v": 0,
+           "say": "Row 4: which key does the authority see, and which one stays on the server?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "pick",
+         "l": "row 5",
+         "o": [
+          "can",
+          "cannot"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Row 5: what does an authority check, and what not?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for rows 1 and 2, one for rows 3 and 4, and one for row 5."
+    },
+    {
+     "say": "Why, for 3 and for 5",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "**3:** the other server does not have the private key, so it cannot answer as the shop would."
+      },
+      {
+       "pt": "**5:** the authority checks that they own this name. It does not check whether they are honest."
+      }
+     ],
+     "p": "b"
+    }
+   ],
+   "tag": "who has which key",
+   "keeps": "a shop with a certificate"
+  },
+  {
+   "q": 10,
+   "land": 3,
+   "form": "Like that also can?",
+   "marks": 5,
+   "page": 26,
+   "can": [
+    3
+   ],
+   "parts": [
+    {
+     "say": "The lists that a stranger can read",
+     "m": 2,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "one key for all 60 days",
+         "a": 60,
+         "t": [
+          {
+           "v": 45,
+           "say": "One key: does it open only the lists up to the day on which it got out?"
+          },
+          {
+           "v": 1,
+           "say": "One key: how many lists were closed with it?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "a new key every 30 days",
+         "a": 30,
+         "t": [
+          {
+           "v": 15,
+           "say": "Every 30 days: which lists were closed with this key, from the first day to the last?"
+          },
+          {
+           "v": 16,
+           "say": "Every 30 days: which lists were closed with this key, from the first day to the last?"
+          },
+          {
+           "v": 60,
+           "say": "Every 30 days: how many keys were there?"
+          },
+          {
+           "v": 2,
+           "say": "Every 30 days: that is how many keys there were. How many lists did one of them close?"
+          },
+          {
+           "v": 45,
+           "say": "Every 30 days: on which day did the key of day 45 begin?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "a new key every day",
+         "a": 1,
+         "t": [
+          {
+           "v": 60,
+           "say": "Every day: how many lists were closed with the key of day 45?"
+          },
+          {
+           "v": 45,
+           "say": "Every day: how many lists were closed with the key of day 45?"
+          },
+          {
+           "v": 0,
+           "say": "Every day: one key did get out."
+          },
+          {
+           "v": 2,
+           "say": "Every day: how many lists were closed with the key of day 45?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for the first two numbers, and one for the third."
+    },
+    {
+     "say": "The keys beside the lists",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Whoever gets into the backup has the lists and their keys."
+      }
+     ],
+     "p": "b"
+    },
+    {
+     "say": "The key of day 20",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The list of day 20, for ever, and for the shop as well."
+      }
+     ],
+     "p": "c"
+    },
+    {
+     "say": "Two rules for keys",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "Any two of these: Keep a key apart from what it closes. Change keys often. Keep a second copy in another safe place."
+      }
+     ],
+     "p": "d"
+    }
+   ],
+   "tag": "how long one key lives",
+   "keeps": "60 lists, one key gets out"
+  },
+  {
+   "q": 11,
+   "land": 4,
+   "form": "Exam style",
+   "marks": 12,
+   "page": 26,
+   "can": [
+    1,
+    2,
+    3
+   ],
+   "parts": [
+    {
+     "say": "Symmetric and asymmetric",
+     "m": 2,
+     "mk": [
+      {
+       "pt": "Symmetric encryption uses the same key to encrypt and to decrypt."
+      },
+      {
+       "pt": "Asymmetric encryption uses two keys that belong together. What one of them encrypts, the other one decrypts."
+      }
+     ],
+     "p": "a",
+     "rule": "One mark for each side. Both must speak about the same point.",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "How a browser uses the certificate",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "It compares the name in the certificate with the name in the address bar."
+      },
+      {
+       "pt": "It checks the dates, and the signature of an authority that it trusts."
+      },
+      {
+       "pt": "It takes the public key of the site from the certificate, to begin the secure connection."
+      }
+     ],
+     "p": "b",
+     "can": [
+      2
+     ]
+    },
+    {
+     "say": "Why HTTPS uses both",
+     "m": 3,
+     "mk": [
+      {
+       "pt": "The browser and the site have never met. Asymmetric encryption lets them agree on a key although others can listen."
+      },
+      {
+       "pt": "Asymmetric encryption is slow."
+      },
+      {
+       "pt": "So the pages themselves go with a symmetric key, which is fast and used for this visit only."
+      }
+     ],
+     "p": "c",
+     "can": [
+      1
+     ]
+    },
+    {
+     "say": "The copied private key",
+     "m": 4,
+     "mk": [
+      {
+       "pt": "They can run a false site under the name of the laboratory."
+      },
+      {
+       "pt": "Browsers go on without a warning, because the certificate is valid."
+      },
+      {
+       "pt": "The laboratory asks the authority to call the certificate back."
+      },
+      {
+       "pt": "It makes a new pair of keys, and gets a certificate for the new public key."
+      }
+     ],
+     "p": "d",
+     "why": "In the newest version of HTTPS, old messages stay closed even then.",
+     "rule": "“They can open what was encrypted with the public key” also earns a mark, in place of one of the first two.",
+     "can": [
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "door": 1,
+   "form": "Why like that?",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "How often a year",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "before, about",
+         "a": 1,
+         "lo": 0.9,
+         "hi": 1,
+         "about": true,
+         "t": [
+          {
+           "v": 398,
+           "say": "Before: that is its life in days. How often does a year need a new one?"
+          },
+          {
+           "v": 2,
+           "say": "Before: how long is 398 days, in years?"
+          },
+          {
+           "v": 12,
+           "say": "Before: how long is 398 days, in years?"
+          }
+         ]
+        },
+        {
+         "k": "num",
+         "l": "from 2029, about",
+         "a": 8,
+         "lo": 7.7,
+         "hi": 8,
+         "about": true,
+         "t": [
+          {
+           "v": 7,
+           "say": "From 2029: 7 × 47 days are 329 days. Is the year over then?"
+          },
+          {
+           "v": 47,
+           "say": "From 2029: that is its life in days. How often does a year need a new one?"
+          },
+          {
+           "v": 12,
+           "say": "From 2029: how many times 47 days make a year?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "365 ÷ 47 is nearly 7.8."
+    },
+    {
+     "say": "What this means for your work",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A program has to do it, and it has to tell somebody when it fails."
+      }
+     ]
+    },
+    {
+     "say": "What a short life is good for",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "A key that got out without anybody knowing is of use to a stranger for a few weeks only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 7,
+   "form": "Compare",
+   "marks": 2,
+   "page": 27,
+   "parts": [
+    {
+     "say": "The mark of the seal",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "They can copy it onto another letter, because the mark looks the same everywhere."
+      }
+     ]
+    },
+    {
+     "say": "A digital signature on another letter",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "It is worked out from the letter itself, so for other words it is false."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "door": 9,
+   "form": "Like that also can?",
+   "marks": 3,
+   "page": 27,
+   "parts": [
+    {
+     "say": "What would be better",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The organizer could read a nasty note, and help a player who has lost their own number. One of the two is enough."
+      }
+     ]
+    },
+    {
+     "say": "If this number gets out",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "All notes of all players are open at once."
+      }
+     ]
+    },
+    {
+     "say": "Without such a number",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The one who got it can open it. So they can show it to the organizer."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chute": [
+  {
+   "say": "I encrypt with my private key, so that only you can read it.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "I encrypt with your public key, so that only you can read it."
+    }
+   ]
+  },
+  {
+   "say": "The padlock shows that the shop is honest.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "The padlock shows that the connection is secure and the name was checked. It says nothing about the owner."
+    }
+   ]
+  },
+  {
+   "say": "A certificate keeps the private key of the site safe.",
+   "m": 0,
+   "mk": [
+    {
+     "pt": "A certificate shows the public key. The private key stays on the server and stands in no certificate."
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "from": "A1.2.3",
+   "label": "Blk 1 #02-03 · Logic gates",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "XOR with 0110, twice",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "text",
+         "l": "first",
+         "a": [
+          "1100"
+         ],
+         "d": "1100",
+         "t": [
+          {
+           "v": "0010",
+           "say": "First: that is AND. When is XOR 1?"
+          },
+          {
+           "v": "1110",
+           "say": "First: that is OR. When is XOR 1?"
+          },
+          {
+           "v": "0011",
+           "say": "First: when is XOR 1, if the two bits are the same or if they are different?"
+          }
+         ]
+        },
+        {
+         "k": "text",
+         "l": "then",
+         "a": [
+          "1010"
+         ],
+         "d": "1010",
+         "t": [
+          {
+           "v": "1100",
+           "say": "Then: use the key on what came out first."
+          },
+          {
+           "v": "0110",
+           "say": "Then: that is the key itself."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "why": "The same key closes and opens, so this is symmetric encryption."
+    }
+   ]
+  },
+  {
+   "from": "A1.2.2",
+   "label": "Blk 1 #02-02 · How binary stores text",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "L in ASCII",
+     "m": 1,
+     "mk": [
+      {
+       "f": [
+        {
+         "k": "num",
+         "l": "L is",
+         "a": 76,
+         "t": [
+          {
+           "v": 77,
+           "say": "Is A letter 0 or letter 1, if it is 65?"
+          },
+          {
+           "v": 12,
+           "say": "That is its place in the alphabet. Where does ASCII begin with A?"
+          },
+          {
+           "v": 75,
+           "say": "Count from A, which is 65, to L."
+          },
+          {
+           "v": 108,
+           "say": "That is the small letter."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "A2.1.4",
+   "label": "#01-04 · Protocols",
+   "marks": 1,
+   "page": 27,
+   "parts": [
+    {
+     "say": "Which one comes first",
+     "m": 1,
+     "mk": [
+      {
+       "pt": "The certificate itself has to travel over this connection.",
+       "f": [
+        {
+         "k": "pick",
+         "l": "first comes",
+         "o": [
+          "the greeting of TCP",
+          "the certificate"
+         ],
+         "a": [
+          0
+         ],
+         "t": [
+          {
+           "v": 1,
+           "say": "Over what does the certificate travel?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
